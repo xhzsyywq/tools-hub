@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>sleepywhale 控制台</title>
+<script src="https://accounts.google.com/gsi/client" async></script></head>
+<body style="font-family:sans-serif;background:#0b1e3a;color:#eaf2ff;padding:24px">
+<h1>🐳 sleepywhale 控制台</h1><div id="g"></div><p id="msg">请用本人谷歌账号登录</p>
+<div id="panel" style="display:none">
+<h2>存储限额</h2><p id="quota">加载中…</p>
+<h2>上传资料</h2><input type="file" id="f"><input id="title" placeholder="标题"><input id="cat" placeholder="分类" value="行测"><button onclick="up()">上传</button>
+<h2>资料列表</h2><ul id="list"></ul></div>
+<script>
+let token='';
+google.accounts.id.initialize({client_id:'REPLACE_GOOGLE_CLIENT_ID',callback:r=>{token=r.credential;load()}});
+google.accounts.id.renderButton(document.getElementById('g'),{theme:'filled_blue'});
+async function api(p,o={}){o.headers={...(o.headers||{}),Authorization:'Bearer '+token};const r=await fetch(p,o);if(!r.ok)throw new Error(await r.text());return r.json()}
+async function load(){try{const q=await api('/api/admin/quota');document.getElementById('panel').style.display='block';document.getElementById('msg').textContent='已登录';
+document.getElementById('quota').textContent=`已用 ${q.used_mb} MB / 限额 ${q.limit_mb} MB（${q.count} 个文件）`;
+const l=await api('/api/admin/list');document.getElementById('list').innerHTML=l.map(x=>`<li>${x.title}（${x.category} · ${x.size_kb}KB）</li>`).join('')||'<li>暂无</li>'}
+catch(e){document.getElementById('msg').textContent='无权访问：'+e.message}}
+async function up(){const file=document.getElementById('f').files[0];if(!file)return alert('选文件');
+const fd=new FormData();fd.append('file',file);fd.append('title',document.getElementById('title').value||file.name);fd.append('category',document.getElementById('cat').value);
+try{await api('/api/admin/upload',{method:'POST',body:fd});alert('上传成功');load()}catch(e){alert('失败：'+e.message)}}
+</script></body></html>
