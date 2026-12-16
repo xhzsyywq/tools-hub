@@ -24,7 +24,6 @@ h1{margin:18px 0 4px;font-size:52px;letter-spacing:.5px;color:#f0f9ff}
 .card ul{margin:8px 0;padding-left:20px}
 a{color:#7dd3fc;text-decoration:none}
 a:hover{text-decoration:underline}
-code{background:rgba(125,211,252,.14);padding:1px 6px;border-radius:6px;color:#bae6fd}
 footer{text-align:center;color:#7ea6cf;padding:36px 0 8px;font-size:14px}
 </style>
 </head>
@@ -44,7 +43,7 @@ footer{text-align:center;color:#7ea6cf;padding:36px 0 8px;font-size:14px}
 </div>
 <div class="card">
 <h2>📚 学习资料</h2>
-<p>资料文件放在 <code>public/materials/</code>，列表从 Turso 读（见 <code>api/materials.js</code>）。</p>
+<p>最近收集的学习资料，点开就能看。</p>
 <ul id="list"><li>加载中……</li></ul>
 </div>
 <div class="card">
@@ -59,14 +58,14 @@ function tick(){document.getElementById('clock').textContent=new Date().toLocale
 tick();setInterval(tick,1000);
 fetch('/api/materials').then(r=>r.json()).then(d=>{
   const el=document.getElementById('list');
-  if(!d.length){el.innerHTML='<li>还没有资料，先把文件放进 public/materials/ 并在 Turso 里记一条。</li>';return;}
+  if(!Array.isArray(d)||!d.length){el.innerHTML='<li>还没有资料，慢慢往里添。</li>';return;}
   el.innerHTML=d.map(m=>{
     const href=m.file_url||'#';
     const meta=[m.category,m.type].filter(Boolean).join(' · ');
     const tag=m.tags?` <span>${m.tags}</span>`:'';
     return `<li><a href="${href}">${m.title}</a>${meta?` — ${meta}`:''}${tag}</li>`;
   }).join('');
-}).catch(()=>{document.getElementById('list').innerHTML='<li>列表暂时读不到，先直接看 public/materials/ 里的文件。</li>';});
+}).catch(()=>{document.getElementById('list').innerHTML='<li>资料列表暂时打不开，稍后再来看看。</li>';});
 </script>
 </body>
 </html>
