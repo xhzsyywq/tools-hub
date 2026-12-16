@@ -3,14 +3,20 @@
 //   TURSO_DATABASE_URL  libsql://<db>.turso.io
 //   TURSO_AUTH_TOKEN    Turso 数据库 token（密钥，只在控制台填）
 
+const SQL =
+  'SELECT id,title,category,type,file_url,tags,size_kb,created_at FROM materials ORDER BY created_at DESC LIMIT 100';
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+  });
+}
+
 export async function onRequestGet({ env }) {
-  const headers = { 'content-type': 'application/json; charset=utf-8' };
   const url = env.TURSO_DATABASE_URL;
   const token = env.TURSO_AUTH_TOKEN;
-  if (!url || !token) {
-    // 没配环境变量时返回空列表，页面显示“还没有资料”，不报错。
-    return new Response('[]', { headers });
-  }
+  if (!url || !token) return json([]);
   try {
     const base = url.replace(/^libsql:\/\//, 'https://').replace(/\/$/, '');
     const res = await fetch(base + '/v2/pipeline', {
@@ -21,19 +27,15 @@ export async function onRequestGet({ env }) {
       },
       body: JSON.stringify({
         requests: [
-          {
-            type: 'execute',
-            stmt: {
-              sql: 'SELECT id,title,category,type,file_url,tags,size_kb,created_at FROM materials ORDER BY created_at DESC LIMIT 100',
-            },
-          },
+          { type: 'execute', stmt: { sql: SQL } },
           { type: 'close' },
         ],
       }),
     });
     if (!res.ok) throw new Error('turso http ' + res.status);
     const data = await res.json();
-    const result = data.results && data.results[0] && data.results[0].response && data.results[0].response.result;
+    const result =
+      data.results && data.results[0] && data.results[0].response && data.results[0].response.result;
     if (!result) throw new Error('unexpected turso response');
     const cols = result.cols.map((c) => c.name);
     const rows = (result.rows || []).map((row) => {
@@ -43,8 +45,8 @@ export async function onRequestGet({ env }) {
       });
       return obj;
     });
-    return new Response(JSON.stringify(rows), { headers });
+    return json(rows);
   } catch (e) {
-    return new Response(JSON.stringify({ error: String(e && e.message || e) }), { status: 500, headers });
+    return json({ error: 'Internal server error' }, 500);
   }
 }

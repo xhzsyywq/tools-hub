@@ -54,19 +54,6 @@ footer{text-align:center;color:#7ea6cf;padding:36px 0 8px;font-size:14px}
 <p style="text-align:center;margin-top:28px"><a href="/admin/" style="display:inline-block;padding:10px 26px;border:1px solid rgba(125,211,252,.5);border-radius:999px;background:rgba(8,47,94,.7);color:#bae6fd">控制台</a></p>
 <footer>sleepywhale.loc.cc</footer>
 </main>
-<script>
-function tick(){document.getElementById('clock').textContent=new Date().toLocaleString('zh-CN',{hour12:false});}
-tick();setInterval(tick,1000);
-fetch('/api/materials').then(r=>r.json()).then(d=>{
-  const el=document.getElementById('list');
-  if(!Array.isArray(d)||!d.length){el.innerHTML='<li>还没有资料，慢慢往里添。</li>';return;}
-  el.innerHTML=d.map(m=>{
-    const href=m.file_url||'#';
-    const meta=[m.category,m.type].filter(Boolean).join(' · ');
-    const tag=m.tags?` <span>${m.tags}</span>`:'';
-    return `<li><a href="${href}">${m.title}</a>${meta?` — ${meta}`:''}${tag}</li>`;
-  }).join('');
-}).catch(()=>{document.getElementById('list').innerHTML='<li>资料列表暂时打不开，稍后再来看看。</li>';});
-</script>
+<script src="/index.js" defer></script>
 </body>
 </html>
