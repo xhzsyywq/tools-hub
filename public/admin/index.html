@@ -8,7 +8,7 @@
 <h2>资料列表</h2><ul id="list"></ul></div>
 <script>
 let token='';
-google.accounts.id.initialize({client_id:'REPLACE_GOOGLE_CLIENT_ID',callback:r=>{token=r.credential;load()}});
+google.accounts.id.initialize({client_id:'967120186435-fnmn21ima3bqfeutr64oabsvno7bhu0d.apps.googleusercontent.com',callback:r=>{token=r.credential;load()}});
 google.accounts.id.renderButton(document.getElementById('g'),{theme:'filled_blue'});
 async function api(p,o={}){o.headers={...(o.headers||{}),Authorization:'Bearer '+token};const r=await fetch(p,o);if(!r.ok)throw new Error(await r.text());return r.json()}
 async function load(){try{const q=await api('/api/admin/quota');document.getElementById('panel').style.display='block';document.getElementById('msg').textContent='已登录';
