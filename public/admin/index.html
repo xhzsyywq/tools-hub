@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh"><head><meta charset="utf-8"><title>sleepywhale 控制台</title>
-<script src="https://accounts.google.com/gsi/client" async></script></head>
+<script src="https://accounts.google.com/gsi/client" async defer onload="initG()"></script></head>
 <body style="font-family:sans-serif;background:#0b1e3a;color:#eaf2ff;padding:24px">
 <h1>🐳 sleepywhale 控制台</h1><div id="g"></div><p id="msg">请用本人谷歌账号登录</p>
 <div id="panel" style="display:none">
@@ -8,8 +8,7 @@
 <h2>资料列表</h2><ul id="list"></ul></div>
 <script>
 let token='';
-google.accounts.id.initialize({client_id:'967120186435-fnmn21ima3bqfeutr64oabsvno7bhu0d.apps.googleusercontent.com',callback:r=>{token=r.credential;load()}});
-google.accounts.id.renderButton(document.getElementById('g'),{theme:'filled_blue'});
+function initG(){google.accounts.id.initialize({client_id:'967120186435-fnmn21ima3bqfeutr64oabsvno7bhu0d.apps.googleusercontent.com',callback:r=>{token=r.credential;load()}});google.accounts.id.renderButton(document.getElementById('g'),{theme:'filled_blue',size:'large'})}
 async function api(p,o={}){o.headers={...(o.headers||{}),Authorization:'Bearer '+token};const r=await fetch(p,o);if(!r.ok)throw new Error(await r.text());return r.json()}
 async function load(){try{const q=await api('/api/admin/quota');document.getElementById('panel').style.display='block';document.getElementById('msg').textContent='已登录';
 document.getElementById('quota').textContent=`已用 ${q.used_mb} MB / 限额 ${q.limit_mb} MB（${q.count} 个文件）`;
