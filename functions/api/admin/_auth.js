@@ -5,6 +5,7 @@ export async function requireOwner(request,env){
   const r=await fetch('https://oauth2.googleapis.com/tokeninfo?id_token='+encodeURIComponent(t));
   if(!r.ok)return null;const info=await r.json();
   if(info.aud!==env.GOOGLE_CLIENT_ID)return null;
+  if(!['accounts.google.com','https://accounts.google.com'].includes(info.iss))return null;
   if(info.email!==env.OWNER_EMAIL||String(info.email_verified)!=='true')return null;
   return info;
   }catch(e){return null}
