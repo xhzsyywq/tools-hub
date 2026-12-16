@@ -4,7 +4,7 @@ export async function onRequestPost({request,env}){
   const fd=await request.formData();const file=fd.get('file');
   if(!file||file.size>25*1024*1024)return Response.json({error:'file too large (max 25MB)'},{status:400});
   const ext=(file.name.split('.').pop()||'').toLowerCase();
-  if(['html','htm','svg','js'].includes(ext))return Response.json({error:'type not allowed'},{status:400});
+  if(file.name.toLowerCase().split('.').some(x=>['html','htm','svg','js','php','exe','sh'].includes(x)))return Response.json({error:'type not allowed'},{status:400});
   const name=Date.now()+'_'+file.name.replace(/[^\w.\-\u4e00-\u9fa5【】]/g,'_');
   const buf=new Uint8Array(await file.arrayBuffer());let bin='';buf.forEach(b=>bin+=String.fromCharCode(b));
   const gh=await fetch(`https://api.github.com/repos/xhzsyywq/tools-hub/contents/public/materials/${encodeURIComponent(name)}`,
