@@ -7,7 +7,14 @@ function setMsg(text) {
 async function api(p, o = {}) {
   o.headers = { ...(o.headers || {}), Authorization: 'Bearer ' + token };
   const r = await fetch(p, o);
-  if (!r.ok) throw new Error(await r.text());
+  if (!r.ok) {
+    let msg = '请求失败（' + r.status + '）';
+    try {
+      const d = await r.json();
+      if (d && typeof d.error === 'string') msg = d.error;
+    } catch (e) {}
+    throw new Error(msg);
+  }
   return r.json();
 }
 

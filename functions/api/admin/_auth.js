@@ -1,5 +1,15 @@
 const TOKENINFO_URL = 'https://oauth2.googleapis.com/tokeninfo?id_token=';
 
+const JSON_HEADERS = {
+  'Content-Type': 'application/json; charset=utf-8',
+  'Cache-Control': 'no-store',
+  'X-Content-Type-Options': 'nosniff',
+};
+
+export function jsonResponse(data, status = 200) {
+  return new Response(JSON.stringify(data), { status, headers: JSON_HEADERS });
+}
+
 export async function requireOwner(request, env) {
   try {
     const auth = request.headers.get('Authorization') || '';
@@ -26,10 +36,7 @@ export async function requireOwner(request, env) {
 }
 
 export function deny() {
-  return new Response(JSON.stringify({ error: 'forbidden' }), {
-    status: 403,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-  });
+  return jsonResponse({ error: 'forbidden' }, 403);
 }
 
 export async function turso(env, sql, args = []) {

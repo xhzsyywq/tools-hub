@@ -2,6 +2,7 @@
 // 环境变量（Pages 项目 Settings -> Variables and Secrets）：
 //   TURSO_DATABASE_URL  libsql://<db>.turso.io
 //   TURSO_AUTH_TOKEN    Turso 数据库 token（密钥，只在控制台填）
+//   TURSO_READONLY_TOKEN  可选，仅供公开只读接口使用的只读 token（未配置时回退 TURSO_AUTH_TOKEN）
 
 const SQL =
   'SELECT id,title,category,type,file_url,tags,size_kb,created_at FROM materials ORDER BY created_at DESC LIMIT 100';
@@ -9,13 +10,17 @@ const SQL =
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { 'content-type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+    },
   });
 }
 
 export async function onRequestGet({ env }) {
   const url = env.TURSO_DATABASE_URL;
-  const token = env.TURSO_AUTH_TOKEN;
+  const token = env.TURSO_READONLY_TOKEN || env.TURSO_AUTH_TOKEN;
   if (!url || !token) return json([]);
   try {
     const base = url.replace(/^libsql:\/\//, 'https://').replace(/\/$/, '');

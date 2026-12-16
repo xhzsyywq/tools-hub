@@ -1,4 +1,4 @@
-import { requireOwner, deny, turso } from './_auth.js';
+import { requireOwner, deny, turso, jsonResponse } from './_auth.js';
 
 // 仅允许白名单内的纯数据类扩展名，统一小写
 const ALLOWED_EXT = new Set([
@@ -22,13 +22,8 @@ const ALLOWED_EXT = new Set([
 
 const MAX_BYTES = 25 * 1024 * 1024;
 const QUOTA_KB = 5120 * 1024;
-
-function json(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
-  });
-}
+const GH_REPO = 'xhzsyywq/tools-hub';
+const GH_DIR = 'public/materials';
 
 function toBase64(bytes) {
   // 分块拼接，避免 25MB 文件一次性生成超长字符串导致内存/CPU 抖动
@@ -40,55 +35,131 @@ function toBase64(bytes) {
   return btoa(out);
 }
 
+const ascii = (u8) => String.fromCharCode(...u8);
+
+// 按扩展名校验文件魔数/内容特征，避免仅凭扩展名放行伪装文件
+function matchesMagic(ext, buf) {
+  const b = buf.subarray(0, 16);
+  const sw = (arr) => arr.every((v, i) => b[i] === v);
+  switch (ext) {
+    case 'pdf':
+      return sw([0x25, 0x50, 0x44, 0x46, 0x2d]); // %PDF-
+    case 'png':
+      return sw([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    case 'jpg':
+    case 'jpeg':
+      return sw([0xff, 0xd8, 0xff]);
+    case 'gif':
+      return sw([0x47, 0x49, 0x46, 0x38]); // GIF8
+    case 'webp':
+      return ascii(b.subarray(0, 4)) === 'RIFF' && ascii(b.subarray(8, 12)) === 'WEBP';
+    case 'zip':
+    case 'docx':
+    case 'xlsx':
+    case 'pptx':
+      return sw([0x50, 0x4b, 0x03, 0x04]) || sw([0x50, 0x4b, 0x05, 0x06]);
+    case 'doc':
+    case 'xls':
+    case 'ppt':
+      return sw([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]); // OLE2
+    case 'txt':
+    case 'md':
+    case 'csv': {
+      if (buf.includes(0x00)) return false;
+      const head = new TextDecoder('utf-8').decode(buf.subarray(0, 512)).trimStart().toLowerCase();
+      return !/^<(!doctype\s+html|html|script|svg|iframe|object)/.test(head);
+    }
+    default:
+      return false;
+  }
+}
+
+// 删除刚写入但未成功入库的 GitHub 文件；拿不到 sha 时先 GET 再删
+async function rollbackGithubFile(env, name, knownSha) {
+  const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${GH_DIR}/${encodeURIComponent(name)}`;
+  const authHeaders = {
+    Authorization: 'Bearer ' + env.GITHUB_TOKEN,
+    'User-Agent': 'sleepywhale',
+  };
+  try {
+    let sha = knownSha;
+    if (!sha) {
+      const g = await fetch(apiUrl, { headers: authHeaders });
+      if (!g.ok) return;
+      const data = await g.json();
+      sha = data && typeof data.sha === 'string' ? data.sha : null;
+    }
+    if (!sha) return;
+    await fetch(apiUrl, {
+      method: 'DELETE',
+      headers: { ...authHeaders, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: '回滚未入库文件 ' + name, sha }),
+    });
+  } catch (e) {
+    // 补偿失败交由对账任务兜底，不覆盖原始错误
+  }
+}
+
 export async function onRequestPost({ request, env }) {
   try {
-    if (!env.GITHUB_TOKEN || !env.TURSO_DATABASE_URL || !env.TURSO_AUTH_TOKEN) {
-      return json({ error: 'server not configured' }, 500);
-    }
+    // 先鉴权，再检查服务端配置，避免未授权请求探测配置状态
     if (!(await requireOwner(request, env))) return deny();
+    if (!env.GITHUB_TOKEN || !env.TURSO_DATABASE_URL || !env.TURSO_AUTH_TOKEN) {
+      return jsonResponse({ error: 'Internal server error' }, 500);
+    }
 
     let fd;
     try {
       fd = await request.formData();
     } catch (e) {
-      return json({ error: 'invalid form data' }, 400);
+      return jsonResponse({ error: 'invalid form data' }, 400);
     }
 
     const file = fd.get('file');
     if (!file || typeof file === 'string' || !file.name) {
-      return json({ error: 'missing file' }, 400);
+      return jsonResponse({ error: 'missing file' }, 400);
     }
-    if (file.size <= 0 || file.size > MAX_BYTES) {
-      return json({ error: 'file too large (max 25MB)' }, 400);
+    if (file.size <= 0) {
+      return jsonResponse({ error: 'file is empty' }, 400);
+    }
+    if (file.size > MAX_BYTES) {
+      return jsonResponse({ error: 'file too large (max 25MB)' }, 400);
     }
 
-    // 白名单 + 拒绝多段扩展名（如 a.html.pdf / a.xhtml）
+    // 扩展名白名单；同时拒绝空段（如 "a..pdf"、尾部点）与路径分隔符
     const originalName = file.name;
-    if (/[\\/]/.test(originalName)) return json({ error: 'invalid file name' }, 400);
+    if (/[\\/]/.test(originalName)) return jsonResponse({ error: 'invalid file name' }, 400);
     const parts = originalName.toLowerCase().split('.');
     if (parts.length < 2 || parts.some((p) => p === '')) {
-      return json({ error: 'invalid file name' }, 400);
+      return jsonResponse({ error: 'invalid file name' }, 400);
     }
     const ext = parts[parts.length - 1];
-    if (!ALLOWED_EXT.has(ext)) return json({ error: 'type not allowed' }, 400);
+    if (!ALLOWED_EXT.has(ext)) return jsonResponse({ error: 'type not allowed' }, 400);
 
-    // 上传前做服务端配额校验
-    const sum = await turso(env, 'SELECT COALESCE(SUM(size_kb), 0) kb FROM materials');
-    const usedKb = Number((sum[0] && sum[0].kb) || 0);
-    if (usedKb + Math.round(file.size / 1024) > QUOTA_KB) {
-      return json({ error: 'storage quota exceeded' }, 400);
+    const buf = new Uint8Array(await file.arrayBuffer());
+    if (!matchesMagic(ext, buf)) {
+      return jsonResponse({ error: 'type not allowed' }, 400);
     }
 
     const safeBase = originalName
       .replace(/\.[^.]+$/, '')
       .replace(/[^\w\-\u4e00-\u9fa5【】]/g, '_')
       .slice(0, 80);
-    const name = Date.now() + '_' + safeBase + '.' + ext;
+    // 时间戳 + 随机段 + 清洗后的基名，避免同名/同毫秒冲突与路径注入
+    const name = `${Date.now()}_${crypto.randomUUID().slice(0, 8)}_${safeBase}.${ext}`;
+    const sizeKb = Math.max(1, Math.ceil(file.size / 1024));
 
-    const buf = new Uint8Array(await file.arrayBuffer());
-    const gh = await fetch(
-      `https://api.github.com/repos/xhzsyywq/tools-hub/contents/public/materials/${encodeURIComponent(name)}`,
-      {
+    // 快速预检查：已超限时不再上传 GitHub；并发最终由条件 INSERT 保证
+    const sum = await turso(env, 'SELECT COALESCE(SUM(size_kb), 0) kb FROM materials');
+    const usedKb = Number((sum[0] && sum[0].kb) || 0);
+    if (usedKb + sizeKb > QUOTA_KB) {
+      return jsonResponse({ error: 'storage quota exceeded' }, 400);
+    }
+
+    const ghUrl = `https://api.github.com/repos/${GH_REPO}/contents/${GH_DIR}/${encodeURIComponent(name)}`;
+    let gh;
+    try {
+      gh = await fetch(ghUrl, {
         method: 'PUT',
         headers: {
           Authorization: 'Bearer ' + env.GITHUB_TOKEN,
@@ -96,25 +167,51 @@ export async function onRequestPost({ request, env }) {
           'User-Agent': 'sleepywhale',
         },
         body: JSON.stringify({ message: '上传资料 ' + name, content: toBase64(buf) }),
-      }
-    );
-    if (!gh.ok) return json({ error: 'github ' + gh.status }, 502);
+      });
+    } catch (e) {
+      // PUT 可能已在 GitHub 落盘（如响应超时），尝试按文件名回滚
+      await rollbackGithubFile(env, name, null);
+      return jsonResponse({ error: 'Internal server error' }, 500);
+    }
+    if (!gh.ok) return jsonResponse({ error: 'github ' + gh.status }, 502);
 
-    const rawTitle = String(fd.get('title') || name).trim();
-    const title = (rawTitle || name).slice(0, 200);
-    const rawCat = String(fd.get('category') || '未分类').trim();
+    const ghBody = await gh.json().catch(() => null);
+    const fileSha = (ghBody && ghBody.content && ghBody.content.sha) || null;
+
+    const rawTitle = String(fd.get('title') || '')
+      .trim()
+      .replace(/[\u0000-\u001f\u007f]/g, '');
+    const fallbackTitle = (safeBase || 'file') + '.' + ext;
+    const title = (rawTitle || fallbackTitle).slice(0, 200);
+    const rawCat = String(fd.get('category') || '')
+      .trim()
+      .replace(/[\u0000-\u001f\u007f]/g, '');
     const cat = (rawCat || '未分类').slice(0, 60);
 
-    await turso(env, 'INSERT INTO materials(title,category,type,file_url,tags,size_kb) VALUES(?,?,?,?,?,?)', [
-      title,
-      cat,
-      ext,
-      '/materials/' + name,
-      '',
-      Math.round(file.size / 1024),
-    ]);
-    return json({ ok: true, file_url: '/materials/' + name });
+    let inserted = false;
+    try {
+      const rows = await turso(
+        env,
+        `INSERT INTO materials(title,category,type,file_url,tags,size_kb)
+         SELECT ?,?,?,?,?,?
+         WHERE (SELECT COALESCE(SUM(size_kb),0) FROM materials) + ? <= ?
+         RETURNING id`,
+        [title, cat, ext, '/materials/' + name, '', sizeKb, sizeKb, QUOTA_KB]
+      );
+      inserted = rows.length > 0;
+    } catch (e) {
+      await rollbackGithubFile(env, name, fileSha);
+      return jsonResponse({ error: 'Internal server error' }, 500);
+    }
+
+    if (!inserted) {
+      // 并发导致条件写入未命中：删除刚上传的文件，避免产生孤儿文件
+      await rollbackGithubFile(env, name, fileSha);
+      return jsonResponse({ error: 'storage quota exceeded' }, 400);
+    }
+
+    return jsonResponse({ ok: true, file_url: '/materials/' + name });
   } catch (e) {
-    return json({ error: 'Internal server error' }, 500);
+    return jsonResponse({ error: 'Internal server error' }, 500);
   }
 }
