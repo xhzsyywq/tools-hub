@@ -80,14 +80,14 @@
   .nav-inner{height:100%;display:flex;align-items:center;gap:28px}
   .wordmark{
     font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.01em;
-    text-decoration:none;display:inline-flex;align-items:center;gap:9px;min-height:40px;
+    text-decoration:none;display:inline-flex;align-items:center;gap:9px;min-height:44px;
     white-space:nowrap;
   }
   .wordmark .feather{color:var(--accent)}
   .nav-links{display:flex;gap:4px;margin-left:auto}
   .nav-links a{
     position:relative;text-decoration:none;color:var(--ink-2);font-size:15px;white-space:nowrap;
-    padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;
+    padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;
     transition:color 160ms ease;
   }
   .nav-links a::after{
@@ -242,6 +242,7 @@
   .row-index{font-family:var(--mono);font-size:13px;color:var(--ink-3);width:44px;flex:none}
   .row-main{flex:1;min-width:0}
   .row-name{font-size:17px;font-weight:500}
+  .row-name a{display:inline-flex;align-items:center;min-height:44px}
   .row-desc{color:var(--ink-3);font-size:14px;margin-top:2px}
   .tag{
     font-family:var(--mono);font-size:12px;color:var(--accent);white-space:nowrap;flex:none;
@@ -297,7 +298,7 @@
   .footer-note{color:var(--ink-3);font-size:14px}
   .footer-links{margin-left:auto;display:flex;gap:8px}
   .footer-links a{
-    display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;
     color:var(--ink-2);text-decoration:none;font-size:15px;border-radius:8px;white-space:nowrap;
     transition:color 160ms ease,background-color 160ms ease;
   }
@@ -326,7 +327,10 @@
     .row-index{display:none}
     .status-panel{padding:22px 18px}
     .status-line .mono{margin-left:0;width:100%}
-    .type-name{width:64px}
+    .type-rows li{flex-wrap:wrap;row-gap:6px}
+    .type-name{width:auto;flex:1 1 100%;font-size:17px;line-height:1.5;min-height:44px;display:flex;align-items:center}
+    .type-desc{flex:1 1 auto}
+    .type-count{margin-left:auto}
     .footer-links{margin-left:0}
   }
   @media (max-width:400px){
@@ -356,7 +360,7 @@
   .mat-clear{min-height:44px;padding:8px 15px;background:var(--raise);border:1px solid var(--line-strong);border-radius:9px;color:var(--ink-2);font:inherit;cursor:pointer}
   .mat-clear:hover{background:var(--surface);color:var(--ink);border-color:var(--accent)}
   .mat-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-  .mat-filter-btn{min-height:36px;padding:5px 13px;background:var(--raise);border:1px solid var(--line);border-radius:999px;color:var(--ink-2);font:inherit;font-size:14px;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease}
+  .mat-filter-btn{min-height:44px;padding:9px 16px;background:var(--raise);border:1px solid var(--line);border-radius:999px;color:var(--ink-2);font:inherit;font-size:14px;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease}
   .mat-filter-btn:hover{border-color:var(--accent);color:var(--ink)}
   .mat-filter-btn.active{background:var(--accent);color:#211503;border-color:transparent}
   .mat-empty{color:var(--ink-3)}
@@ -373,15 +377,7 @@
   .gb-form input::placeholder,.gb-form textarea::placeholder{color:var(--ink-3)}
   .gb-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   .gb-count{font-family:var(--mono);font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
-  .gb-count.is-near{color:var(--accent)}
   .gb-status{color:var(--ink-2);font-size:14px;margin:0}
-  .gb-status.is-ok{color:#9fc48a}
-  .gb-status.is-warn{color:var(--accent)}
-  .gb-status.is-error{color:#f0a18f}
-  .gb-hint{color:var(--ink-3);font-size:13px;margin:0}
-  .gb-retry{min-height:36px;padding:4px 12px;background:transparent;border:1px solid var(--line-strong);border-radius:8px;color:var(--accent);font:inherit;font-size:14px;cursor:pointer}
-  .gb-retry:hover{border-color:var(--accent)}
-  .gb-form button[type="submit"]:disabled{opacity:.6;cursor:wait}
   .gb-honey{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
@@ -581,7 +577,6 @@
       </ul>
       <form class="gb-form rise d2" id="guestbookForm" novalidate>
         <input type="text" id="guestbookNickname" placeholder="昵称（选填）" maxlength="20" autocomplete="off" aria-label="昵称（选填）" />
-        <p class="gb-hint">昵称选填，不填将显示为“匿名访客”；正文最多 500 字。</p>
         <textarea id="guestbookContent" placeholder="说点什么…" maxlength="500" aria-label="留言内容"></textarea>
         <div class="gb-honey" aria-hidden="true">
           <label>网站<input type="text" id="guestbookWebsite" tabindex="-1" autocomplete="off" /></label>

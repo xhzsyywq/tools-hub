@@ -35,7 +35,7 @@
     :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
     .wrap{width:min(920px,100% - 40px);margin:0 auto}
     header{padding:30px 0 18px;border-bottom:1px solid var(--line)}
-    .home-link{color:var(--accent);text-decoration:none;font-size:14px}
+    .home-link{color:var(--accent);text-decoration:none;font-size:14px;display:inline-flex;align-items:center;min-height:44px}
     .home-link:hover{color:var(--accent-hover);text-decoration:underline}
     h1,h2{font-family:var(--serif)}
     h1{font-size:clamp(32px,6vw,48px);line-height:1.2;margin:20px 0 8px}
@@ -45,22 +45,23 @@
     .tool h2{font-size:24px;margin:0 0 4px}
     .tool-desc{margin:0 0 18px;color:var(--ink-2)}
     label{display:block;margin:14px 0 6px;color:var(--ink-2);font-size:14px}
-    textarea,select{display:block;width:100%;border:1px solid var(--line-strong);border-radius:9px;background:var(--bg);color:var(--ink);font:15px/1.6 var(--mono);padding:12px 14px}
+    textarea,select{display:block;width:100%;border:1px solid var(--line-strong);border-radius:9px;background:var(--bg);color:var(--ink);font:16px/1.6 var(--mono);padding:12px 14px}
     textarea{min-height:150px;resize:vertical}
     textarea[readonly]{background:#1d1713;color:var(--ink-2)}
-    select{font-family:var(--sans);max-width:380px}
+    select{font-family:var(--sans);max-width:380px;min-height:48px}
     .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
     .stat{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:rgba(0,0,0,.12)}
     .stat-label{display:block;color:var(--ink-3);font-size:13px}
     .stat-value{font-family:var(--mono);font-size:20px;font-variant-numeric:tabular-nums}
     .actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-    button{min-height:42px;border:1px solid var(--accent);border-radius:8px;padding:8px 18px;background:var(--accent);color:var(--accent-ink);font:600 15px var(--sans);cursor:pointer}
+    button{min-height:48px;border:1px solid var(--accent);border-radius:8px;padding:10px 20px;background:var(--accent);color:var(--accent-ink);font:600 15px var(--sans);cursor:pointer}
     button:hover{background:var(--accent-hover)}
     button.secondary{background:transparent;color:var(--accent)}
     button.secondary:hover{background:rgba(217,164,65,.1)}
     .privacy{margin:16px 0 0;color:var(--ink-3);font-size:13px}
     .error{min-height:1.6em;margin:8px 0;color:#f0a18f;font-size:14px}
-    @media(max-width:560px){.wrap{width:min(100% - 28px,920px)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tool{border-radius:12px}}
+    @media(max-width:560px){.wrap{width:min(100% - 28px,920px)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tool{border-radius:12px}select{max-width:100%}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms !important;animation-delay:0ms !important;transition-duration:.01ms !important;transition-delay:0ms !important}}
   </style>
 </head>
 <body>
@@ -85,7 +86,6 @@
         <div class="stat"><span class="stat-label">英文单词数</span><span class="stat-value" id="wcWords">0</span></div>
         <div class="stat"><span class="stat-label">行数</span><span class="stat-value" id="wcLines">0</span></div>
       </div>
-      <div class="actions"><button type="button" class="secondary" id="wcClear">清空文本</button></div>
       <p class="privacy">所有处理都在你的浏览器里完成，输入内容不会发送到任何服务器。</p>
     </section>
 
@@ -101,7 +101,7 @@
       </select>
       <label for="codecInput">输入</label>
       <textarea id="codecInput" placeholder="输入要转换的内容…"></textarea>
-      <div class="actions"><button type="button" id="codecRun">转换</button><button type="button" class="secondary" id="codecCopy">复制结果</button><button type="button" class="secondary" id="codecClear">清空</button></div>
+      <div class="actions"><button type="button" id="codecRun">转换</button></div>
       <p class="error" id="codecError" role="alert" aria-live="polite"></p>
       <label for="codecOutput">输出</label>
       <textarea id="codecOutput" readonly aria-label="编解码结果"></textarea>
@@ -116,8 +116,6 @@
       <div class="actions">
         <button type="button" id="jsonFormat">格式化</button>
         <button type="button" class="secondary" id="jsonMinify">压缩</button>
-        <button type="button" class="secondary" id="jsonCopy">复制结果</button>
-        <button type="button" class="secondary" id="jsonClear">清空</button>
       </div>
       <p class="error" id="jsonError" role="alert" aria-live="polite"></p>
       <label for="jsonOutput">输出</label>
