@@ -632,3 +632,33 @@ Cue 完成复测任务后，须到 **Agent 合作空间 @Mousa** 提醒汇报，
 4. 独立复测（本地静态服务 + Playwright，未向生产写入）：375/390px 与桌面 1100px 三档，首页/工具页/404 横向溢出差均为 0；全部可见输入框字号 16px；前台两处折叠默认展开、点击 80ms 时高度为中间值（资料区 347.4→300.1px、留言区 114→89.5px，260ms 过渡在跑）、收起为 0、再次展开恢复，折叠按钮 44×44px；reduced-motion 档直接切换、无横溢；字数清空 12→0 且等待 500ms 不回弹、编解码与 JSON 错误清空后为空、Base64 中文编码仍为 `5Lit5paH`；上海时区上下文渲染假留言显示 `2026-12-27 04:30` 且 `datetime=2026-12-26T20:30:00.000Z`、`.gb-city` 样式生效。线上只读复测：`tools.sleepywhale.loc.cc` 首页 200 且 CSP 头为原值，`/api/materials` 与 `/api/guestbook` 均 200（各 2 条），公开字段集不变（留言仅 id/nickname/content/geo_city/created_at，不含 IP），未登录管理接口 403；假数据仅本地拦截，未真发留言、未删改任何现有资料/留言。复测脚本与截图留在工作区 `/workspace/audit-work-002/`（未入仓）。
 5. 文档：分支 `6c65eef` 的 CUE 02:31 节含进度、时间戳（02:31 +0800）、提交状态（待审计、未推 main）与证据，并注明只写前台范围、控制台仅清单；CHANGELOG 对应条一致。与合并时 `main` 最新文档无冲突行（`main` 开审时与基线同为 `a913e36`）。
 待站主本人验收（合并上线后）：① 首页留言时间与设备时钟对照（应为本地时间）；② 工具页输入后点清空，计数归零、错误消失；③ 手机点资料标题与留言重试确认可点区域；④ 打开不存在的网址确认 404 羽毛图标正常。控制台（001）尚未交审计，本轮未代做控制台巡检，仍待交。回滚：`git revert 7b16a31`（或按文件 revert `f72a6dc`），无数据影响。
+
+### 执行记录（2026-12-27 02:38 +0800）：004 运维监控只读基线准备（容器阶段 0+1 暂停待命，仅文档口径）
+
+基线确认：仓库路径 `/workspace/work/tools-hub` 为当前主仓库（开工时 `main` HEAD `91f356a`、工作区干净，与 `origin/main` 一致）。本仓核心文档实际位于 `docs/` 下——`docs/AGENT-COLLABORATION.md`、`docs/CUE.md`、`docs/CHANGELOG.md`（仓库根目录无同名文件），后续引用以此路径为准。已按共同纪律先读上述三份最新文档。本轮状态：容器阶段 0+1 继续暂停、待命；本轮仅写只读基线口径，未登录容器控制台、未重启、未运行探活脚本、未改代码/接口/数据库，未动 CSP（`public/_headers` SHA-256 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e` 前后一致，一行未改），未加外部资源，未删任何资料/留言。本节随分支 `ops/baseline-20261227` 提交入仓（不直接合 `main`，合 `main` 待 Cue 审计放行），commit 以 `git log` 该分支最新提交为准；是否已提交：分支提交后为「已提交分支、未合 main」。
+
+**1. 「三源」定义（经文档与代码确认）。** 三源指资料数据的三个数据库来源，均为只读查询同一逻辑资料集：① Turso（东京）主库表 `materials`；② Neon（新加坡）备份表 `materials_backup`；③ TiDB（东京）备份表 `materials_backup`。代码依据：`functions/_materials.js` 的 `loadMaterials` 按 Turso→Neon→TiDB 顺序 fallback，`functions/api/materials.js` 暴露 `GET /api/materials?source=turso|neon|tidb` 强制单源诊断口径，并以响应头 `X-Materials-Source` 标明实际命中源。注意口径分离：Neon 只探不展示（Mousa 02:23 裁决）仅指后台 quota 不查询/不返回/不展示 Neon，容器探活对 Neon 的低频只读查询与三源 fallback 本身不变，勿恢复 Neon 展示。
+
+**2. 健康检查项（容器恢复后执行，本轮不执行）。**
+
+| 对象 | 检查方式（只读 GET） | 健康判据 | 备注 |
+|---|---|---|---|
+| 站点根路径 | `GET https://tools.sleepywhale.loc.cc/` | HTTP 200 且返回 HTML（含站点标题标记） | 兼记 CSP 响应头是否为原值（仅记录、不改） |
+| 三源默认链路 | `GET /api/materials`（不带 source） | HTTP 200、JSON 数组、`X-Materials-Source` 为 turso/neon/tidb 之一 | 记录实际命中源，识别是否发生 fallback |
+| 三源强制单源 | `GET /api/materials?source=turso`、`?source=neon`、`?source=tidb` 各一次 | 各 HTTP 200、JSON 数组、行结构含 `id/title/category/type/file_url/tags/size_kb/created_at` | 三源行数口径以线上当时值为准（02:21 审计时各 2 条），行数变化只记录不判错 |
+| 公开留言接口 | `GET /api/guestbook` | HTTP 200、JSON 数组、字段集仅 `id/nickname/content/geo_city/created_at`（不含 IP/哈希） | 只读 GET，不提交留言 |
+| RSS | `GET /feed.xml` | HTTP 200、XML 可解析 | 走同一三源读路径，作站点可用性旁证 |
+| 容器 api 域名 | `GET https://api.sleepywhale.loc.cc/` | HTTP 200 且页面标题为 RustXNG | 容器侧入口；直连域名仅作对照记录，不作健康判据 |
+| 后台鉴权旁证 | `GET /api/admin/quota`（未登录） | HTTP 403 `{"error":"forbidden"}` 为预期健康 | 403 在此表示鉴权生效，不是故障；不得用真实登录态探活 |
+
+**3. 响应时间记录口径（字段）。** 每轮每目标记一条结构化记录，字段固定为：`ts`（采样时刻，Asia/Shanghai，ISO 8601）、`target`（如 `site-root` / `materials:turso` / `materials:neon` / `materials:tidb` / `materials:default` / `guestbook` / `feed` / `api-domain`）、`http_status`、`latency_ms`（总耗时；工具可拆时另记 dns/connect/tls/ttfb 分段，无分段时只记总耗时，不估算）、`rows_count`（materials/guestbook/feed 的条目数，其他记 `null`）、`actual_source`（`X-Materials-Source` 值，无则 `null`）、`cf_ray`（边缘请求标识，无则 `null`）、`result`（`ok` / `degraded` / `down` / `cold_wake`，见第 5 节）、`error_class`（无错误记 `null`，有则记类别如 `timeout` / `http_5xx` / `shape_mismatch` / `network`，不记响应正文与任何密钥）、`note`（自由短备注，如「空闲后首探」）。禁止记录：连接串、token、真实 IP、留言正文、密钥值。
+
+**4. 采样口径。** ① 基线采样（容器恢复后首轮）：每目标连续采 5 次、间隔约 2 秒，记录全部原始值并计算最小值/中位数/P95/最大值；另在空闲一段时间后的首探单独记为 `cold_wake` 样本（02:21 审计已有单样本证据：api 域名根路径约 3.6–4.1 秒、慢于计划记录的约 1.1 秒，单样本不作趋势结论，冷唤醒耗时须与稳态分开统计）。② 常态采样：阶段 1 按 02:23 派工口径由容器定时低频只读探活（计划口径为每 5 分钟一轮三库 + api 域名，实际节奏以 Mousa/DeepSeek 恢复后派工为准），每轮按第 3 节字段落一条。③ 时间统一用 Asia/Shanghai，禁止混用 UTC 裸时间而不标注时区。④ 采样请求全部为 GET 只读，不写数据库、不触发留言提交、不消耗计数上报。
+
+**5. 可用性与阈值建议（建议值，待 Mousa 确认后生效，本轮不据此告警）。** 单次结果三档：`ok` = HTTP 200 且响应形状符合第 2 节判据；`degraded` = HTTP 200 但出现 fallback 命中非预期源、三源行数不一致、或单次总耗时超过建议警戒线；`down` = 非 200（后台 quota 的预期 403 除外）、超时、网络错误或形状不符。建议警戒线（稳态样本）：单次总耗时 >3000ms 记一次慢样本，连续两轮 >3000ms 或任一轮 >8000ms 升为异常候选；可用率按自然日统计（`ok` 次数 / 总采样次数），建议目标 ≥99%，低于目标须在日报中注明主因类别。上述数值仅为基线建议，容器恢复后先采满首轮基线再由 Mousa 定版阈值，不在本轮写死为告警规则。
+
+**6. 记录位置与留存。** ① 原始记录：容器内结构化日志（JSONL，一行一采样），只存容器环境、不进仓库（避免密钥面与日志膨胀进仓）；探活密钥只进容器环境配置，永不进仓库/文档/报告。② 日报摘要：容器侧汇总当日各目标的采样次数、可用率、P50/P95 延迟、异常次数与主因类别，摘要写回 `docs/CUE.md` 对应执行记录节并同步 `docs/CHANGELOG.md` 一行（含日期、时间戳、证据路径/日志位置、是否已提交、commit）。③ 审计留痕：Cue 审计 DeepSeek 探活代码时以原始 JSONL 抽样复核摘要一致性，审计结论写回 `docs/CUE.md`。④ 留存建议：原始 JSONL 至少保留 30 天供趋势复盘，超期清理须站主确认（删数据纪律），本轮不执行任何清理。
+
+**7. 容器恢复后执行清单（待站主恢复容器时再派工，本轮不执行）。** ① 站主本人登录 Altare 控制台确认容器规格/镜像/RustXNG 版本与自启配置（阶段 0 摸底，Cue/Mousa 不代登录）；② DeepSeek 按最小权限只读口径实现探活（三库只读查询 + api 域名 GET，Neon 只探不展示），代码先交 Cue 审计、通过后才可合 `main`/部署；③ 首次运行按第 4 节基线采样（每目标 5 次 + 空闲首探 `cold_wake`），原始记录落容器 JSONL；④ Cue 只读复测同口径对照（站点与三源强制单源 GET），核对摘要与原始记录一致后写回 CUE.md + CHANGELOG；⑤ Mousa 依据首轮基线定版阈值与告警口径（是否告警、告警渠道另行派工）；⑥ 阶段 0 持久性测试（标记文件、重启、回验）仍为站主配合事项，只列清单不代执行。
+
+**8. 本轮未验证项（如实记录）。** 本轮未发任何探活请求、未登录控制台、未连数据库、未读容器日志，故站点与三源的当前响应时间/可用率数值沿用既有文档证据（02:21 只读复测：三源各 2 条 200、api 域名单样本约 3.6–4.1 秒），本轮不新增数值结论；阈值建议（第 5 节）未经 Mousa 确认，不作验收依据。

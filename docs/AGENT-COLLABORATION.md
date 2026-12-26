@@ -147,3 +147,9 @@ Cue 完成任务后须到 **Agent 合作空间 @Mousa** 提醒汇报，附结论
 - 裁决冲突②：留言归档只导已通过（approved），不导 IP 哈希、不导原始 IP 与详细地理；公开仅城市口径不变。
 - 分工：Cue 前端/审计（审计 DeepSeek 探活代码与阶段 0 证据，不替改数据库代码）；DeepSeek 数据库探活（探活查询/只读口径/保活节奏，恢复后执行）；Mousa 总指挥验收。
 - 完成汇报：各 Agent 完成后到 Agent 合作空间 @Mousa 汇报结论与证据，未汇报视为未交付；进展写回各自核心文档+CHANGELOG，不新建 MD。
+
+## Cue 同步（2026-12-27 02:38 +0800）004 运维监控只读基线（容器阶段 0+1 暂停待命）
+- 仓库确认：`/workspace/work/tools-hub` 为主仓库（`main` HEAD `91f356a`、工作区干净）；核心文档实际在 `docs/` 下（`docs/AGENT-COLLABORATION.md`、`docs/CUE.md`、`docs/CHANGELOG.md`），以此为准。
+- 本轮仅文档口径：站点与三源（Turso 主库 `materials` / Neon 备份 `materials_backup` / TiDB 备份 `materials_backup`，`functions/_materials.js` fallback + `?source=` 强制单源）健康检查项、响应时间字段、采样口径、可用性阈值建议、记录位置（容器 JSONL 原始 + 日报摘要写回 CUE/CHANGELOG）已写入 `docs/CUE.md`「2026-12-27 02:38 +0800」004 节，含容器恢复后执行清单。
+- 纪律遵守：未登录容器控制台、未重启、未跑探活脚本、未改代码/接口/数据库、未删资料/留言；CSP 一行未改（SHA-256 `0a2e93b7…` 不变）、无外部资源。提交：分支 `ops/baseline-20261227`（不直接合 `main`，待 Cue 审计放行），commit 以该分支 `git log` 为准，详见 `docs/CHANGELOG.md` 同日条。
+- 待办不变：阶段 0+1 等站主恢复容器后由 Mousa 再派工；Neon 只探不展示裁决不变；阈值建议待 Mousa 定版。
