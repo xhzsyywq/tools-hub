@@ -106,12 +106,15 @@
 
 	  /* ---------- 学习资料（Turso via /api/materials） ---------- */
 	  /*__filterMaterials_start__*/
-	  /* 前台标签口径（Mousa 定版 03:31 第 3/4 项）：服务端是规范化唯一裁决方，
-	     前台只做展示匹配与本地容错显示——全角逗号同样作分隔、拉丁字母小写折叠匹配
-	     （中文不变），不自行改服务端上限口径。标签单选，与分类、关键词叠加。 */
-	  function foldTagKey(value){
-	    return String(value == null ? "" : value).replace(/[A-Z]/g, function(ch){ return ch.toLowerCase(); });
-	  }
+  /* 前台标签口径（Mousa 定版 03:31 第 3/4 项）：服务端是规范化唯一裁决方，
+     前台只做展示匹配与本地容错显示——全角逗号同样作分隔、拉丁字母小写折叠匹配
+     （中文不变），不自行改服务端上限口径。标签单选，与分类、关键词叠加。
+     OBS-2 对齐（2026-12-27）：服务端 _tags.js 用整串 toLowerCase() 折叠
+     （含 Ä→ä 等非 ASCII 拉丁），前台改用同一 toLowerCase()，不再仅折 [A-Z]；
+     中文无大小写、toLowerCase 下不变，显示文本（display）仍保留原文。 */
+  function foldTagKey(value){
+    return String(value == null ? "" : value).toLowerCase();
+  }
 	  function parseTags(raw){
 	    var seen = {};
 	    var tags = [];

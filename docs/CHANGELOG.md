@@ -1,4 +1,5 @@
 # 改动文档（CHANGELOG）
+- Cue 审计 002 前台标签折叠对齐 OBS-2 通过并合入 main（2026-12-27 03:59 +0800，本地合并，被审 `d45b029`+`0d60dc7` 于分支 `frontend/tag-fold-fix-20261227`，基线 `5e7ac53`，合并前远端 `main` `e6589eb`）：diff 仅 `public/home.js`+`docs/CUE.md`+`docs/CHANGELOG.md`，`public/_headers` SHA-256 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e` 不变，无 functions/admin 改动、无密钥；`foldTagKey` 改整串 `toLowerCase()` 与服务端 `_tags.js:26` `normalizeTags` 折叠一致（Ä/ä、İ、É 等样本及中文不变），隔离副本独立复验真实代码段并组/筛选命中、服务端六组交叉 MATCH、`node --check` 通过；CUE 冲突保留双方章节去重，代码以被审提交为准。真实存量无 Ä/ä 样本，待站主验收。详见 `docs/CUE.md`「Cue 审计 OBS-2 前台标签折叠通过并合入 main」节。
 - Cue 审计 003 标签回归执行通过并合入 main（2026-12-27 03:56 +0800，本地合并，被审 `76a2c4b` 于分支 `retest/tag-regression-20261227`，基线 `fe69539`，合并前远端 `main` `5e7ac53`）：独立隔离复测 54 通过/0 退回/0 未测纯文档与证据合入（diff 仅 CUE 节+CHANGELOG 行+证据目录，`_headers` SHA-256 `0a2e93b7…9963e` 不变）；OBS-1 裁决保留整串检查加注释（最大 167）001 随手补注不单独派工、OBS-2 以服务端为准派 002 小修正前台折叠单独提交；R8 只读复核完成 R1–R7 待站主验收。详见 `docs/CUE.md`「Cue 审计 003 标签回归执行通过并合入 main」节。
 
 - Cue 审计 003 回归清单准备通过并合入 main（2026-12-27 03:50 +0800，本地合并，被审 `164dcf6` 于分支 `retest/now-copy-adminux-checklist-20261227`，基线 `5286997`，合流时远端 `main` 已至 `fe69539` 故在最新 main 上合并、文档冲突保留双方章节去重）：实际 diff 仅 `docs/CUE.md`+`docs/CHANGELOG.md` 两文档 94 行纯新增，无业务代码/`public/_headers` 改动，CSP SHA-256 `0a2e93b7…9963e` 不变，无密钥；45 项（/now 14+文案 12+后台巡检 13+横切 6）本地模拟可测与 03:45 派工三项及 Q1–Q6 裁决逐项一致，R1–R10 只列不测声明属实，9 份仓内 skill 原文均存在可读；本轮未执行回归、未真实登录、未写生产数据。Q1–Q6 定版：缺口字段标注页面不显示占位、`/now.json` 同源静态 fetch 纯文本、保留 sleepywhale 站名与 Mousa 落款不挂真名、严重度三档、文案分开提交、标签细项归标签线。详见 `docs/CUE.md`「Cue 审计 003 回归清单准备」节。
@@ -114,3 +115,5 @@
 
 ## 2026-12-27 03:48 功能补齐+布局优化任务书下发
 - P0 布局巡检、P1 说说/相册/音乐、P2 文章/友链、P3 一言/倒计时/那年今日/随机资料，每项目标做法验收禁止，建表先提案，CSP 不放宽。详见 CUE.md 03:48 节。
+## 2026-12-27 03:57 002 前台标签折叠对齐 OBS-2（frontend/tag-fold-fix-20261227，基线 5e7ac53）
+- 前台 foldTagKey 由仅折 [A-Z] 改为与服务端 _tags.js 一致的整串 toLowerCase()，Ä/ä 不再分两组，中文不变、display 保留原文；仅改 public/home.js，CSP/接口/数据库未动。实测：真实代码段 24 项、服务端模块六组交叉核对全 MATCH、node --check 通过、Playwright 三档（375/390/1280）无横溢且点选 ä 命中 Ä 行。代码提交 d45b029，单独分支交 Cue 审计，未合 main、未混 /now。
