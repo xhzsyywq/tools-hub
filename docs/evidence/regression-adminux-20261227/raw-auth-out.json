@@ -1,0 +1,50 @@
+[
+  {
+    "case": "cookie issued Max-Age=1800 HttpOnly Secure SameSite=Lax",
+    "cookie": true,
+    "maxAgeConst": 1800
+  },
+  {
+    "case": "29min still valid",
+    "ok": true,
+    "email": "owner@example.com"
+  },
+  {
+    "case": "31min expired rejected",
+    "ok": true
+  },
+  {
+    "case": "sliding renewal at 29min extends to ~59min",
+    "renewedStatus": 200,
+    "setCookie": true,
+    "validAt58min": true,
+    "expiredAt60min": true
+  },
+  {
+    "case": "no cookie rejected",
+    "ok": true
+  },
+  {
+    "case": "tampered signature rejected",
+    "ok": true
+  },
+  {
+    "case": "requireOwner no credential null",
+    "ok": true
+  },
+  {
+    "case": "deny() 403 forbidden shape",
+    "status": 403,
+    "body": "{\"error\":\"forbidden\"}"
+  },
+  {
+    "case": "session GET unauthenticated",
+    "status": 403,
+    "body": "{\"error\":\"forbidden\"}"
+  },
+  {
+    "case": "session POST unauthenticated",
+    "status": 403,
+    "body": "{\"error\":\"forbidden\"}"
+  }
+]
