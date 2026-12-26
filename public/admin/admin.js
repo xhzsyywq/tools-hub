@@ -99,10 +99,10 @@ async function loadGuestbook() {
 async function gbAction(id, action) {
   if (action === 'delete' && !confirm('硬删除这条留言？不可恢复。')) return;
   try {
-    await api('/api/admin/guestbook/' + action, {
+    await api('/api/admin/guestbook', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id }),
+      body: JSON.stringify({ id, action }),
     });
     loadGuestbook();
   } catch (e) {

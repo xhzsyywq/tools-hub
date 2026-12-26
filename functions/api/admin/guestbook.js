@@ -1,7 +1,12 @@
 import { requireOwner, deny, turso, jsonResponse } from './_auth.js';
 
-// 站主留言管理：全部经 requireOwner，未登录一律 403（deny）。
-// GET 返回最新 100 条（含 status 与 ip_hash 前 8 位掩码）；写操作按 id 定位。
+// 站主留言管理（单文件路由）：
+//   GET  /api/admin/guestbook            返回最新 100 条（含 status 与 ip_hash 前 8 位掩码）
+//   POST /api/admin/guestbook/approve    {id} pending → approved
+//   POST /api/admin/guestbook/reject     {id} → rejected（软删）
+//   POST /api/admin/guestbook/delete     {id} 硬删
+// 全部经 requireOwner，未登录一律 403（deny）。动作由请求体 action 字段或 URL 尾段决定，
+// 以兼容 Pages Functions 的文件路由（带后缀的子路径需对应文件，故用单文件 + 分发）。
 
 const CREATE_TABLE_SQL = `CREATE TABLE IF NOT EXISTS guestbook (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -17,6 +22,12 @@ async function ensureTable(env) {
   await turso(env, 'CREATE INDEX IF NOT EXISTS idx_gb_status_created ON guestbook(status, created_at DESC)');
   await turso(env, 'CREATE INDEX IF NOT EXISTS idx_gb_ip_created ON guestbook(ip_hash, created_at DESC)');
 }
+
+const ACTIONS = {
+  approve: "UPDATE guestbook SET status = 'approved' WHERE id = ? RETURNING id",
+  reject: "UPDATE guestbook SET status = 'rejected' WHERE id = ? RETURNING id",
+  delete: 'DELETE FROM guestbook WHERE id = ? RETURNING id',
+};
 
 export async function onRequestGet({ request, env }) {
   try {
@@ -41,50 +52,31 @@ export async function onRequestGet({ request, env }) {
   }
 }
 
-async function handleAction(request, env, sql) {
-  if (!(await requireOwner(request, env))) return deny();
-  let body;
-  try {
-    body = await request.json();
-  } catch (e) {
-    return jsonResponse({ error: 'invalid json' }, 400);
-  }
-  const id = body && body.id;
-  // id 必须为正整数（拒绝字符串/小数/负数等一切非整数形态）。
-  if (!Number.isInteger(id) || id <= 0) {
-    return jsonResponse({ error: 'invalid id' }, 400);
-  }
-  await ensureTable(env);
-  const rows = await turso(env, sql, [id]);
-  if (!rows.length) {
-    return jsonResponse({ error: 'not found' }, 404);
-  }
-  return jsonResponse({ ok: true, id });
-}
-
 export async function onRequestPost({ request, env }) {
   try {
-    const url = new URL(request.url);
-    const action = url.pathname.split('/').filter(Boolean).pop();
-    if (action === 'approve') {
-      return await handleAction(
-        request, env,
-        "UPDATE guestbook SET status = 'approved' WHERE id = ? RETURNING id"
-      );
+    if (!(await requireOwner(request, env))) return deny();
+    let body;
+    try {
+      body = await request.json();
+    } catch (e) {
+      return jsonResponse({ error: 'invalid json' }, 400);
     }
-    if (action === 'reject') {
-      return await handleAction(
-        request, env,
-        "UPDATE guestbook SET status = 'rejected' WHERE id = ? RETURNING id"
-      );
+    // 动作优先取请求体 action 字段，其次取 URL 尾段（兼容将来带后缀文件路由）。
+    const fromUrl = new URL(request.url).pathname.split('/').filter(Boolean).pop();
+    const action = (body && typeof body.action === 'string' && body.action) || fromUrl;
+    const sql = ACTIONS[action];
+    if (!sql) return jsonResponse({ error: 'not found' }, 404);
+    const id = body && body.id;
+    // id 必须为正整数（拒绝字符串/小数/负数等一切非整数形态）。
+    if (!Number.isInteger(id) || id <= 0) {
+      return jsonResponse({ error: 'invalid id' }, 400);
     }
-    if (action === 'delete') {
-      return await handleAction(
-        request, env,
-        'DELETE FROM guestbook WHERE id = ? RETURNING id'
-      );
+    await ensureTable(env);
+    const rows = await turso(env, sql, [id]);
+    if (!rows.length) {
+      return jsonResponse({ error: 'not found' }, 404);
     }
-    return jsonResponse({ error: 'not found' }, 404);
+    return jsonResponse({ ok: true, id });
   } catch (e) {
     return jsonResponse({ error: 'Internal server error' }, 500);
   }
