@@ -1,0 +1,97 @@
+{
+  "ts": "2026-12-27T03:02:53.153335+08:00",
+  "pages": {
+    "home": {
+      "status": 200,
+      "requests": [
+        {
+          "method": "GET",
+          "host": "tools.sleepywhale.loc.cc",
+          "path": "/",
+          "decision": "allow-readonly"
+        },
+        {
+          "method": "GET",
+          "host": "tools.sleepywhale.loc.cc",
+          "path": "/js-init.js",
+          "decision": "allow-readonly"
+        },
+        {
+          "method": "GET",
+          "host": "tools.sleepywhale.loc.cc",
+          "path": "/avatar.webp",
+          "decision": "allow-readonly"
+        },
+        {
+          "method": "GET",
+          "host": "tools.sleepywhale.loc.cc",
+          "path": "/home.js",
+          "decision": "allow-readonly"
+        },
+        {
+          "method": "GET",
+          "host": "tools.sleepywhale.loc.cc",
+          "path": "/guestbook.js",
+          "decision": "allow-readonly"
+        },
+        {
+          "method": "GET",
+          "host": "tools.sleepywhale.loc.cc",
+          "path": "/api/materials",
+          "decision": "abort"
+        },
+        {
+          "method": "POST",
+          "host": "tools.sleepywhale.loc.cc",
+          "path": "/api/visit",
+          "decision": "abort"
+        },
+        {
+          "method": "GET",
+          "host": "tools.sleepywhale.loc.cc",
+          "path": "/api/guestbook",
+          "decision": "abort"
+        },
+        {
+          "method": "GET",
+          "host": "tools.sleepywhale.loc.cc",
+          "path": "/deepsleep-192.png",
+          "decision": "allow-readonly"
+        }
+      ],
+      "csp_messages": [
+        "CSP阻止Cloudflare Insights外部脚本",
+        "CSP阻止内联脚本"
+      ],
+      "pageerrors": []
+    },
+    "tools": {
+      "status": 200,
+      "requests": [
+        {
+          "method": "GET",
+          "host": "tools.sleepywhale.loc.cc",
+          "path": "/tools",
+          "decision": "allow-readonly"
+        },
+        {
+          "method": "GET",
+          "host": "tools.sleepywhale.loc.cc",
+          "path": "/tools.js",
+          "decision": "allow-readonly"
+        },
+        {
+          "method": "GET",
+          "host": "tools.sleepywhale.loc.cc",
+          "path": "/deepsleep-192.png",
+          "decision": "allow-readonly"
+        }
+      ],
+      "csp_messages": [
+        "CSP阻止内联脚本",
+        "CSP阻止Cloudflare Insights外部脚本"
+      ],
+      "pageerrors": []
+    }
+  }
+}

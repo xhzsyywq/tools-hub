@@ -1,0 +1,235 @@
+{
+  "meta": {
+    "executed_at": "2026-12-27T03:00:31+08:00",
+    "purpose": "003前台本轮线上只读GET核对；未执行浏览器、未提交POST",
+    "site_base": "https://tools.sleepywhale.loc.cc",
+    "git_head": "e0a1d6ea21705c3dd2f6e147a2695c78964ac888",
+    "git_branch": "retest/t002-frontend-20261227",
+    "git_commit_subject": "审计002通过并合入后写回: PR#8合并ccdbd89, 追加02:59审计结论节",
+    "git_commit_date": "2026-12-27T02:57:02+08:00",
+    "expected_baseline_commit": "e0a1d6ea21705c3dd2f6e147a2695c78964ac888",
+    "head_equals_expected_baseline": true,
+    "public_headers_sha256": "0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e",
+    "documented_headers_sha256": "0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e",
+    "headers_sha256_matches_documented": true,
+    "version_attribution": {
+      "version_or_commit_header_tokens": [],
+      "can_attribute_deployment_to_exact_git_commit": false,
+      "basis": "重复GET响应未显示可验证的本地Git commit ID；静态资源字节匹配/不匹配与缓存响应只能说明内容，不构成部署commit出处证明。",
+      "public_body_version_markers": [],
+      "markers_matching_local_git_commit": []
+    },
+    "guestbook_get_side_effect_caveat": "本地实现的GET处理器先执行ensureAdminGeoColumns，必要时会ALTER TABLE；本轮仅执行了用户明确要求的GET，没有POST，但不能把该GET断言为服务端绝无惰性schema副作用。"
+  },
+  "static_resources": {
+    "首页": {
+      "requested_url": "https://tools.sleepywhale.loc.cc/",
+      "effective_url": "https://tools.sleepywhale.loc.cc/",
+      "http_status": 200,
+      "redirects": [],
+      "local_path": "public/index.html",
+      "local_sha256": "4a3a5e7f0b10a6002f3573d6bab6f31164a830bbd39ede42dbaad8e1b69c30f8",
+      "online_sha256": "f6884796bdf7658410b886ec0f94a7f429dfe50c291c4fe8d7e896e97f3a2b07",
+      "byte_identical": false,
+      "git_head_blob": "2ee3975bf629ed24dd9ba6f66d47ee4fe6ef795b",
+      "response_headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-security-policy": "default-src 'self'; script-src 'self' https://accounts.google.com; frame-src https://accounts.google.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "server": "cloudflare",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a70253de2f41f472-LAX"
+      },
+      "curl_error": null,
+      "online_csp": "default-src 'self'; script-src 'self' https://accounts.google.com; frame-src https://accounts.google.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+      "local_headers_csp": "default-src 'self'; script-src 'self' https://accounts.google.com; frame-src https://accounts.google.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+      "csp_exact_match": true
+    },
+    "home.js": {
+      "requested_url": "https://tools.sleepywhale.loc.cc/home.js",
+      "effective_url": "https://tools.sleepywhale.loc.cc/home.js",
+      "http_status": 200,
+      "redirects": [],
+      "local_path": "public/home.js",
+      "local_sha256": "8b88185d87d8fb2e5c07042109698dc2be9f6895452b98a1cd9abcfa25f75990",
+      "online_sha256": "8b88185d87d8fb2e5c07042109698dc2be9f6895452b98a1cd9abcfa25f75990",
+      "byte_identical": true,
+      "git_head_blob": "c8ae9cdab22768d4e68d4d64b431ed5e7d36c3e3",
+      "response_headers": {
+        "content-type": "application/javascript",
+        "content-length": "13142",
+        "cache-control": "public, max-age=14400, must-revalidate",
+        "etag": "\"8a734fc52006e705b64682fac9feb489\"",
+        "content-security-policy": "default-src 'self'; script-src 'self' https://accounts.google.com; frame-src https://accounts.google.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "server": "cloudflare",
+        "cf-cache-status": "MISS",
+        "cf-ray": "a70253ec69820975-SJC"
+      },
+      "curl_error": null
+    },
+    "guestbook.js": {
+      "requested_url": "https://tools.sleepywhale.loc.cc/guestbook.js?v=20261227-1",
+      "effective_url": "https://tools.sleepywhale.loc.cc/guestbook.js?v=20261227-1",
+      "http_status": 200,
+      "redirects": [],
+      "local_path": "public/guestbook.js",
+      "local_sha256": "941d4784050b5f6050cc711d54783880cf03b96d2dc03f6fb2e689df135d605b",
+      "online_sha256": "941d4784050b5f6050cc711d54783880cf03b96d2dc03f6fb2e689df135d605b",
+      "byte_identical": true,
+      "git_head_blob": "d6ffb930ff337285f4b150f8b42a33aad4ef96fc",
+      "response_headers": {
+        "content-type": "application/javascript",
+        "content-length": "9625",
+        "cache-control": "public, max-age=14400, must-revalidate",
+        "etag": "\"bef1979a2c0ae7e00ba20ba819b9f7c8\"",
+        "content-security-policy": "default-src 'self'; script-src 'self' https://accounts.google.com; frame-src https://accounts.google.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "server": "cloudflare",
+        "cf-cache-status": "MISS",
+        "cf-ray": "a70253f9ea96ad2d-SEA"
+      },
+      "curl_error": null
+    },
+    "tools.js": {
+      "requested_url": "https://tools.sleepywhale.loc.cc/tools.js",
+      "effective_url": "https://tools.sleepywhale.loc.cc/tools.js",
+      "http_status": 200,
+      "redirects": [],
+      "local_path": "public/tools.js",
+      "local_sha256": "f8b817ca0f342341ea4d27657fb86bf42958496ea48a0a6148aa65cc9303441d",
+      "online_sha256": "f8b817ca0f342341ea4d27657fb86bf42958496ea48a0a6148aa65cc9303441d",
+      "byte_identical": true,
+      "git_head_blob": "8ab46fcf322cd7936754cccebcb7891c5fd5ace0",
+      "response_headers": {
+        "content-type": "application/javascript",
+        "content-length": "9389",
+        "cache-control": "public, max-age=14400, must-revalidate",
+        "etag": "\"01674212134d097fa775a4325e936fed\"",
+        "content-security-policy": "default-src 'self'; script-src 'self' https://accounts.google.com; frame-src https://accounts.google.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "server": "cloudflare",
+        "cf-cache-status": "EXPIRED",
+        "cf-ray": "a702540528930a83-SJC"
+      },
+      "curl_error": null
+    },
+    "工具页": {
+      "requested_url": "https://tools.sleepywhale.loc.cc/tools.html",
+      "effective_url": "https://tools.sleepywhale.loc.cc/tools",
+      "http_status": 200,
+      "redirects": [
+        {
+          "status": 308,
+          "location": "/tools"
+        }
+      ],
+      "local_path": "public/tools.html",
+      "local_sha256": "09f72daaa3a4c7c84e7c12b12f0ec83aef0ef10e5c0d38a1fb3a0d7b0e28df38",
+      "online_sha256": "0c4583f786157ca5a6ed9c9b8bd7200e4bc6d606e8ae0e2bc1641e96e4cb86fb",
+      "byte_identical": false,
+      "git_head_blob": "59330967efcb51bb6b718596fe2c7c111a9c159b",
+      "response_headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-security-policy": "default-src 'self'; script-src 'self' https://accounts.google.com; frame-src https://accounts.google.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "server": "cloudflare",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a702540f3dd57ac1-SJC"
+      },
+      "curl_error": null,
+      "online_csp": "default-src 'self'; script-src 'self' https://accounts.google.com; frame-src https://accounts.google.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+      "local_headers_csp": "default-src 'self'; script-src 'self' https://accounts.google.com; frame-src https://accounts.google.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+      "csp_exact_match": true
+    }
+  },
+  "all_five_online_bodies_byte_identical_to_local": false,
+  "public_apis": {
+    "materials": {
+      "requested_url": "https://tools.sleepywhale.loc.cc/api/materials",
+      "effective_url": "https://tools.sleepywhale.loc.cc/api/materials",
+      "http_status": 200,
+      "redirects": [],
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "response_shape": "array",
+      "entry_count": 2,
+      "observed_field_names": [
+        "category",
+        "created_at",
+        "file_url",
+        "id",
+        "size_kb",
+        "tags",
+        "title",
+        "type"
+      ],
+      "parse_error": null,
+      "curl_error": null
+    },
+    "guestbook": {
+      "requested_url": "https://tools.sleepywhale.loc.cc/api/guestbook",
+      "effective_url": "https://tools.sleepywhale.loc.cc/api/guestbook",
+      "http_status": 200,
+      "redirects": [],
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "response_shape": "array",
+      "entry_count": 2,
+      "observed_field_names": [
+        "content",
+        "created_at",
+        "geo_city",
+        "id",
+        "nickname"
+      ],
+      "parse_error": null,
+      "curl_error": null
+    }
+  },
+  "privacy": "未将API响应正文、留言正文、昵称、ID值或IP写入该证据；API部分仅记状态、计数与观察到的字段名。",
+  "cache_recheck": {
+    "首页": {
+      "requested_url": "https://tools.sleepywhale.loc.cc/",
+      "effective_url": "https://tools.sleepywhale.loc.cc/",
+      "http_status": 200,
+      "redirects": [],
+      "online_sha256": "b25b4af9d621bd661e51de2a7981c52ea3ce74d9e83db8470f9752a3b3239e3f",
+      "local_sha256": "4a3a5e7f0b10a6002f3573d6bab6f31164a830bbd39ede42dbaad8e1b69c30f8",
+      "byte_identical_to_local": false,
+      "byte_identical_to_first_get": false,
+      "online_bytes": 37749,
+      "local_bytes": 36635,
+      "response_headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "server": "cloudflare",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a70254d1fc552eeb-LAX"
+      },
+      "curl_error": null
+    },
+    "工具页": {
+      "requested_url": "https://tools.sleepywhale.loc.cc/tools.html",
+      "effective_url": "https://tools.sleepywhale.loc.cc/tools",
+      "http_status": 200,
+      "redirects": [
+        {
+          "status": 308,
+          "location": "/tools"
+        }
+      ],
+      "online_sha256": "e0c662ab2a9f2b959f816a195b827f4f2d84b6833b4194c0a82dad6e6beba007",
+      "local_sha256": "09f72daaa3a4c7c84e7c12b12f0ec83aef0ef10e5c0d38a1fb3a0d7b0e28df38",
+      "byte_identical_to_local": false,
+      "byte_identical_to_first_get": false,
+      "online_bytes": 9318,
+      "local_bytes": 8204,
+      "response_headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "server": "cloudflare",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a70254e15b70960b-NRT"
+      },
+      "curl_error": null
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "meta": {
+    "checked_at": "2026-12-27T03:10:03.023667+08:00",
+    "baseline_commit": "070a9d53fe74c453496acf798e6216640b0ef9c9",
+    "origin": "https://tools.sleepywhale.loc.cc",
+    "method_policy": "Only explicit HTTP GET; no browser or script execution; no login, cookies, or write-interface calls.",
+    "privacy": "No record values, comments, IPs, credentials, or secrets stored; only counts, field-name sets, and SHA256 hashes.",
+    "request_count": 11
+  },
+  "static_resources": {
+    "/admin/admin.js": {
+      "requested_path": "/admin/admin.js",
+      "expected_repository_file": "public/admin/admin.js",
+      "status": 200,
+      "effective_path": "/admin/admin.js",
+      "online_sha256": "ab72b584a079bea4a74d0dbddab1c148b61e8f3ae61858d7898a75ce286af431",
+      "repository_sha256": "ab72b584a079bea4a74d0dbddab1c148b61e8f3ae61858d7898a75ce286af431",
+      "sha256_match": true,
+      "response_bytes": 26669,
+      "csp": {
+        "content-security-policy": "default-src 'self'; script-src 'self' https://accounts.google.com; frame-src https://accounts.google.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      }
+    },
+    "/admin/admin.css": {
+      "requested_path": "/admin/admin.css",
+      "expected_repository_file": "public/admin/admin.css",
+      "status": 200,
+      "effective_path": "/admin/admin.css",
+      "online_sha256": "b37d94b50223f9b956107b06fccae3123a1c1ff73d3b399e1fbf537707c5fac8",
+      "repository_sha256": "b37d94b50223f9b956107b06fccae3123a1c1ff73d3b399e1fbf537707c5fac8",
+      "sha256_match": true,
+      "response_bytes": 4987,
+      "csp": {
+        "content-security-policy": "default-src 'self'; script-src 'self' https://accounts.google.com; frame-src https://accounts.google.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      }
+    },
+    "/admin": {
+      "requested_path": "/admin",
+      "expected_repository_file": "public/admin/index.html",
+      "status": 200,
+      "effective_path": "/admin/",
+      "online_sha256": "781589f8dd474d511edd61f7f0058ab7c6373af409f976a0256745d271d3bde7",
+      "repository_sha256": "1a43aea2e6301cccf6583f6c30e1b8c7dcae2dbfc0c3f1e3aee547b8593b02cd",
+      "sha256_match": false,
+      "response_bytes": 5957,
+      "csp": {
+        "content-security-policy": "default-src 'self'; script-src 'self' https://accounts.google.com; frame-src https://accounts.google.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      },
+      "repository_bytes": 4843
+    },
+    "/admin/index.html": {
+      "requested_path": "/admin/index.html",
+      "expected_repository_file": "public/admin/index.html",
+      "status": 200,
+      "effective_path": "/admin/",
+      "online_sha256": "f57fbcbf213f292042ec0372844366ea4164ddbfc6513f958d0e94b8b313a181",
+      "repository_sha256": "1a43aea2e6301cccf6583f6c30e1b8c7dcae2dbfc0c3f1e3aee547b8593b02cd",
+      "response_bytes": 5957,
+      "csp": {
+        "content-security-policy": "default-src 'self'; script-src 'self' https://accounts.google.com; frame-src https://accounts.google.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      },
+      "sha256_match": false,
+      "repository_bytes": 4843
+    }
+  },
+  "materials_sources": {
+    "turso": {
+      "requested_path": "/api/materials?source=turso",
+      "status": 200,
+      "effective_path": "/api/materials?source=turso",
+      "response_sha256": "57fa31151a5983ddf76012864784cf0b26d695077553daedab6f77dc16d63251",
+      "csp": {},
+      "row_count": 2,
+      "field_names": [
+        "category",
+        "created_at",
+        "file_url",
+        "id",
+        "size_kb",
+        "tags",
+        "title",
+        "type"
+      ],
+      "field_name_count": 8
+    },
+    "neon": {
+      "requested_path": "/api/materials?source=neon",
+      "status": 200,
+      "effective_path": "/api/materials?source=neon",
+      "response_sha256": "ed8f177c17a067d43ab52cc23280e5b6525f9e3700108d761af8fc44e0ad58a8",
+      "csp": {},
+      "row_count": 2,
+      "field_names": [
+        "category",
+        "created_at",
+        "file_url",
+        "id",
+        "size_kb",
+        "tags",
+        "title",
+        "type"
+      ],
+      "field_name_count": 8
+    },
+    "tidb": {
+      "requested_path": "/api/materials?source=tidb",
+      "status": 200,
+      "effective_path": "/api/materials?source=tidb",
+      "response_sha256": "dd8bd3d05477fa521e28951f834721a03a750dfaa9f895ca8bcc6f46740d6753",
+      "csp": {},
+      "row_count": 2,
+      "field_names": [
+        "category",
+        "created_at",
+        "file_url",
+        "id",
+        "size_kb",
+        "tags",
+        "title",
+        "type"
+      ],
+      "field_name_count": 8
+    }
+  },
+  "unauthenticated_admin": {
+    "quota": {
+      "requested_path": "/api/admin/quota",
+      "status": 403,
+      "expected_status": 403,
+      "is_403": true,
+      "effective_path": "/api/admin/quota",
+      "csp": {}
+    },
+    "list": {
+      "requested_path": "/api/admin/list",
+      "status": 403,
+      "expected_status": 403,
+      "is_403": true,
+      "effective_path": "/api/admin/list",
+      "csp": {}
+    },
+    "session": {
+      "requested_path": "/api/admin/session",
+      "status": 403,
+      "expected_status": 403,
+      "is_403": true,
+      "effective_path": "/api/admin/session",
+      "csp": {}
+    },
+    "consistency": {
+      "requested_path": "/api/admin/consistency",
+      "status": 403,
+      "expected_status": 403,
+      "is_403": true,
+      "effective_path": "/api/admin/consistency",
+      "csp": {}
+    }
+  },
+  "csp_observations": {
+    "/admin/admin.js": {
+      "content-security-policy": "default-src 'self'; script-src 'self' https://accounts.google.com; frame-src https://accounts.google.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    },
+    "/admin/admin.css": {
+      "content-security-policy": "default-src 'self'; script-src 'self' https://accounts.google.com; frame-src https://accounts.google.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    },
+    "/admin": {
+      "content-security-policy": "default-src 'self'; script-src 'self' https://accounts.google.com; frame-src https://accounts.google.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    },
+    "/admin/index.html": {
+      "content-security-policy": "default-src 'self'; script-src 'self' https://accounts.google.com; frame-src https://accounts.google.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    },
+    "/api/materials?source=turso": {},
+    "/api/materials?source=neon": {},
+    "/api/materials?source=tidb": {},
+    "/api/admin/quota": {},
+    "/api/admin/list": {},
+    "/api/admin/session": {},
+    "/api/admin/consistency": {}
+  }
+}

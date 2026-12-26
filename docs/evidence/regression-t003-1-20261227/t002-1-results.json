@@ -1,0 +1,1978 @@
+{
+  "meta": {
+    "ts": "2026-12-27T03:07:12+08:00",
+    "baseline_commit": "e0a1d6ea21705c3dd2f6e147a2695c78964ac888",
+    "branch_under_test": "retest/t002-frontend-20261227",
+    "commit_under_test": "e0a1d6ea21705c3dd2f6e147a2695c78964ac888",
+    "tester": "003 independent regression collaborator (sub-agent)",
+    "local_static_server": "http://127.0.0.1:8947",
+    "api_policy": "all /api/* default route.abort; only GET /api/materials and POST /api/visit explicitly fulfilled",
+    "api_requests": [
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/visit",
+        "method": "POST",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/visit",
+        "method": "POST",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/visit",
+        "method": "POST",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/visit",
+        "method": "POST",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/visit",
+        "method": "POST",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/visit",
+        "method": "POST",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/visit",
+        "method": "POST",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/visit",
+        "method": "POST",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/visit",
+        "method": "POST",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/visit",
+        "method": "POST",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/visit",
+        "method": "POST",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/visit",
+        "method": "POST",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/visit",
+        "method": "POST",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/visit",
+        "method": "POST",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/visit",
+        "method": "POST",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "empty"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/visit",
+        "method": "POST",
+        "mode": "empty"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "empty"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/materials",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/visit",
+        "method": "POST",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      }
+    ],
+    "uncovered_api_requests_aborted": true,
+    "uncovered_api_aborted": [
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "fail-first"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "empty"
+      },
+      {
+        "url": "http://127.0.0.1:8947/api/guestbook",
+        "method": "GET",
+        "mode": "ok"
+      }
+    ],
+    "external_requests_observed": [],
+    "pr2_baseline_comparison": {
+      "commit": "e12e464064f718ed5522c485af78268069c755a4",
+      "count_expression_same": "mCount shows N / total only when a filter is active; otherwise shows total only",
+      "collapse_toggle_same": "arrow hidden only when allRows empty; filtered-zero state retains toggle"
+    },
+    "page_errors": [],
+    "headers_sha256": "0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e"
+  },
+  "items": [
+    {
+      "id": "3.1",
+      "task": "T-002-1",
+      "verdict": "退回",
+      "viewport": "375",
+      "precondition": "本地静态首页；/api/materials mock两条资料；其它未覆盖API默认abort",
+      "steps_run": "输入 zzzqqq；观察空态计数；点击空态内清除筛选；记录恢复计数/查询/行数",
+      "expected": "空态有清除按钮，按钮高度≥44px；查询清空、列表2条、计数2 / 2 份",
+      "actual": {
+        "empty": {
+          "viewport": {
+            "w": 375,
+            "h": 844
+          },
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": 0,
+          "searchFont": "16px",
+          "listRows": 1,
+          "count": "0 / 2 份",
+          "search": "zzzqqq",
+          "category": [
+            "全部"
+          ],
+          "clearButtons": [
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 45.2
+            },
+            {
+              "text": "全部",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "政治",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "行测",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 45.2
+            }
+          ],
+          "toggle": {
+            "hidden": false,
+            "expanded": "true",
+            "label": "收起资料",
+            "w": 44,
+            "h": 44
+          }
+        },
+        "clearButtonHeight": 45.1875,
+        "restored": {
+          "viewport": {
+            "w": 375,
+            "h": 844
+          },
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": 0,
+          "searchFont": "16px",
+          "listRows": 2,
+          "count": "2 份",
+          "search": "",
+          "category": [
+            "全部"
+          ],
+          "clearButtons": [
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 45.2
+            },
+            {
+              "text": "全部",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "政治",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "行测",
+              "w": 62,
+              "h": 44
+            }
+          ],
+          "toggle": {
+            "hidden": false,
+            "expanded": "true",
+            "label": "收起资料",
+            "w": 44,
+            "h": 44
+          }
+        }
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t002-1-3.1-empty-375.png",
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t002-1-3.1-restored-375.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "3.1",
+      "task": "T-002-1",
+      "verdict": "退回",
+      "viewport": "390",
+      "precondition": "本地静态首页；/api/materials mock两条资料；其它未覆盖API默认abort",
+      "steps_run": "输入 zzzqqq；观察空态计数；点击空态内清除筛选；记录恢复计数/查询/行数",
+      "expected": "空态有清除按钮，按钮高度≥44px；查询清空、列表2条、计数2 / 2 份",
+      "actual": {
+        "empty": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "searchFont": "16px",
+          "listRows": 1,
+          "count": "0 / 2 份",
+          "search": "zzzqqq",
+          "category": [
+            "全部"
+          ],
+          "clearButtons": [
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 45.2
+            },
+            {
+              "text": "全部",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "政治",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "行测",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 45.2
+            }
+          ],
+          "toggle": {
+            "hidden": false,
+            "expanded": "true",
+            "label": "收起资料",
+            "w": 44,
+            "h": 44
+          }
+        },
+        "clearButtonHeight": 45.1875,
+        "restored": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "searchFont": "16px",
+          "listRows": 2,
+          "count": "2 份",
+          "search": "",
+          "category": [
+            "全部"
+          ],
+          "clearButtons": [
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 45.2
+            },
+            {
+              "text": "全部",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "政治",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "行测",
+              "w": 62,
+              "h": 44
+            }
+          ],
+          "toggle": {
+            "hidden": false,
+            "expanded": "true",
+            "label": "收起资料",
+            "w": 44,
+            "h": 44
+          }
+        }
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t002-1-3.1-empty-390.png",
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t002-1-3.1-restored-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "3.1",
+      "task": "T-002-1",
+      "verdict": "退回",
+      "viewport": "desktop",
+      "precondition": "本地静态首页；/api/materials mock两条资料；其它未覆盖API默认abort",
+      "steps_run": "输入 zzzqqq；观察空态计数；点击空态内清除筛选；记录恢复计数/查询/行数",
+      "expected": "空态有清除按钮，按钮高度≥44px；查询清空、列表2条、计数2 / 2 份",
+      "actual": {
+        "empty": {
+          "viewport": {
+            "w": 1100,
+            "h": 900
+          },
+          "scrollWidth": 1100,
+          "clientWidth": 1100,
+          "overflow": 0,
+          "searchFont": "16px",
+          "listRows": 1,
+          "count": "0 / 2 份",
+          "search": "zzzqqq",
+          "category": [
+            "全部"
+          ],
+          "clearButtons": [
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 47.2
+            },
+            {
+              "text": "全部",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "政治",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "行测",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 45.2
+            }
+          ],
+          "toggle": {
+            "hidden": false,
+            "expanded": "true",
+            "label": "收起资料",
+            "w": 44,
+            "h": 44
+          }
+        },
+        "clearButtonHeight": 45.1875,
+        "restored": {
+          "viewport": {
+            "w": 1100,
+            "h": 900
+          },
+          "scrollWidth": 1100,
+          "clientWidth": 1100,
+          "overflow": 0,
+          "searchFont": "16px",
+          "listRows": 2,
+          "count": "2 份",
+          "search": "",
+          "category": [
+            "全部"
+          ],
+          "clearButtons": [
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 47.2
+            },
+            {
+              "text": "全部",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "政治",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "行测",
+              "w": 62,
+              "h": 44
+            }
+          ],
+          "toggle": {
+            "hidden": false,
+            "expanded": "true",
+            "label": "收起资料",
+            "w": 44,
+            "h": 44
+          }
+        }
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t002-1-3.1-empty-desktop.png",
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t002-1-3.1-restored-desktop.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "3.2",
+      "task": "T-002-1",
+      "verdict": "退回",
+      "viewport": "390×844",
+      "precondition": "两条资料分类分别为政治/行测；选择行测后叠加无匹配关键词",
+      "steps_run": "选择行测，输入zzzqqq；从空态清除；核对分类aria-pressed、计数和列表",
+      "expected": "筛选为空后清除恢复全量且计数2 / 2 份，全部分类aria-pressed=true，行测为false",
+      "actual": {
+        "before": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "searchFont": "16px",
+          "listRows": 1,
+          "count": "0 / 2 份",
+          "search": "zzzqqq",
+          "category": [
+            "行测"
+          ],
+          "clearButtons": [
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 45.2
+            },
+            {
+              "text": "全部",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "政治",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "行测",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 45.2
+            }
+          ],
+          "toggle": {
+            "hidden": false,
+            "expanded": "true",
+            "label": "收起资料",
+            "w": 44,
+            "h": 44
+          }
+        },
+        "clearButtonHeight": 45.1875,
+        "after": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "searchFont": "16px",
+          "listRows": 2,
+          "count": "2 份",
+          "search": "",
+          "category": [
+            "全部"
+          ],
+          "clearButtons": [
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 45.2
+            },
+            {
+              "text": "全部",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "政治",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "行测",
+              "w": 62,
+              "h": 44
+            }
+          ],
+          "toggle": {
+            "hidden": false,
+            "expanded": "true",
+            "label": "收起资料",
+            "w": 44,
+            "h": 44
+          }
+        }
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t002-1-3.2-category-empty-390.png",
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t002-1-3.2-category-restored-390.png"
+      ],
+      "note": "清单要求恢复计数字面2 / 2 份；实测为2 份"
+    },
+    {
+      "id": "3.3",
+      "task": "T-002-1",
+      "verdict": "退回",
+      "viewport": "375",
+      "precondition": "本地mock首次GET /api/materials=500，第二次=200两条；其它API默认abort",
+      "steps_run": "初次加载失败；记录重试按钮；点击重试，不刷新页面；等待列表恢复",
+      "expected": "失败态有≥44px重试按钮；第二次请求恢复2行、计数2 / 2 份，无整页刷新",
+      "actual": {
+        "failed": {
+          "viewport": {
+            "w": 375,
+            "h": 844
+          },
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": 0,
+          "searchFont": "16px",
+          "listRows": 1,
+          "count": "",
+          "search": "",
+          "category": [],
+          "clearButtons": [
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 45.2
+            },
+            {
+              "text": "重试",
+              "w": 64,
+              "h": 45.2
+            }
+          ],
+          "toggle": {
+            "hidden": false,
+            "expanded": "true",
+            "label": "收起资料",
+            "w": 44,
+            "h": 44
+          }
+        },
+        "retryButtonHeight": 45.1875,
+        "materialRequests": 2,
+        "restored": {
+          "viewport": {
+            "w": 375,
+            "h": 844
+          },
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": 0,
+          "searchFont": "16px",
+          "listRows": 2,
+          "count": "2 份",
+          "search": "",
+          "category": [
+            "全部"
+          ],
+          "clearButtons": [
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 45.2
+            },
+            {
+              "text": "全部",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "政治",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "行测",
+              "w": 62,
+              "h": 44
+            }
+          ],
+          "toggle": {
+            "hidden": false,
+            "expanded": "true",
+            "label": "收起资料",
+            "w": 44,
+            "h": 44
+          }
+        },
+        "pageNavigations": "未单独监听；按钮点击由本页事件处理"
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t002-1-3.3-failed-375.png"
+      ],
+      "note": "清单要求恢复计数字面2 / 2 份；实测为2 份"
+    },
+    {
+      "id": "3.3",
+      "task": "T-002-1",
+      "verdict": "退回",
+      "viewport": "390",
+      "precondition": "本地mock首次GET /api/materials=500，第二次=200两条；其它API默认abort",
+      "steps_run": "初次加载失败；记录重试按钮；点击重试，不刷新页面；等待列表恢复",
+      "expected": "失败态有≥44px重试按钮；第二次请求恢复2行、计数2 / 2 份，无整页刷新",
+      "actual": {
+        "failed": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "searchFont": "16px",
+          "listRows": 1,
+          "count": "",
+          "search": "",
+          "category": [],
+          "clearButtons": [
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 45.2
+            },
+            {
+              "text": "重试",
+              "w": 64,
+              "h": 45.2
+            }
+          ],
+          "toggle": {
+            "hidden": false,
+            "expanded": "true",
+            "label": "收起资料",
+            "w": 44,
+            "h": 44
+          }
+        },
+        "retryButtonHeight": 45.1875,
+        "materialRequests": 2,
+        "restored": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "searchFont": "16px",
+          "listRows": 2,
+          "count": "2 份",
+          "search": "",
+          "category": [
+            "全部"
+          ],
+          "clearButtons": [
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 45.2
+            },
+            {
+              "text": "全部",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "政治",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "行测",
+              "w": 62,
+              "h": 44
+            }
+          ],
+          "toggle": {
+            "hidden": false,
+            "expanded": "true",
+            "label": "收起资料",
+            "w": 44,
+            "h": 44
+          }
+        },
+        "pageNavigations": []
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t002-1-3.3-failed-390.png",
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t002-1-3.3-recovered-390.png"
+      ],
+      "note": "清单要求恢复计数字面2 / 2 份；实测为2 份"
+    },
+    {
+      "id": "3.3",
+      "task": "T-002-1",
+      "verdict": "退回",
+      "viewport": "desktop",
+      "precondition": "本地mock首次GET /api/materials=500，第二次=200两条；其它API默认abort",
+      "steps_run": "初次加载失败；记录重试按钮；点击重试，不刷新页面；等待列表恢复",
+      "expected": "失败态有≥44px重试按钮；第二次请求恢复2行、计数2 / 2 份，无整页刷新",
+      "actual": {
+        "failed": {
+          "viewport": {
+            "w": 1100,
+            "h": 900
+          },
+          "scrollWidth": 1100,
+          "clientWidth": 1100,
+          "overflow": 0,
+          "searchFont": "16px",
+          "listRows": 1,
+          "count": "",
+          "search": "",
+          "category": [],
+          "clearButtons": [
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 47.2
+            },
+            {
+              "text": "重试",
+              "w": 64,
+              "h": 45.2
+            }
+          ],
+          "toggle": {
+            "hidden": false,
+            "expanded": "true",
+            "label": "收起资料",
+            "w": 44,
+            "h": 44
+          }
+        },
+        "retryButtonHeight": 45.1875,
+        "materialRequests": 2,
+        "restored": {
+          "viewport": {
+            "w": 1100,
+            "h": 900
+          },
+          "scrollWidth": 1100,
+          "clientWidth": 1100,
+          "overflow": 0,
+          "searchFont": "16px",
+          "listRows": 2,
+          "count": "2 份",
+          "search": "",
+          "category": [
+            "全部"
+          ],
+          "clearButtons": [
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 47.2
+            },
+            {
+              "text": "全部",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "政治",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "行测",
+              "w": 62,
+              "h": 44
+            }
+          ],
+          "toggle": {
+            "hidden": false,
+            "expanded": "true",
+            "label": "收起资料",
+            "w": 44,
+            "h": 44
+          }
+        },
+        "pageNavigations": "未单独监听；按钮点击由本页事件处理"
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t002-1-3.3-failed-desktop.png"
+      ],
+      "note": "清单要求恢复计数字面2 / 2 份；实测为2 份"
+    },
+    {
+      "id": "3.4",
+      "task": "T-002-1",
+      "verdict": "退回",
+      "viewport": "390×844",
+      "precondition": "本地mock两条资料；另开首次500、重试200场景",
+      "steps_run": "记录初始全量；搜索花生；清除；新页触发资料加载失败并重试；每步对照DOM行数",
+      "expected": "全量、过滤、清空及失败重试每一步均显示N / 总数 份且与实际行数一致",
+      "actual": {
+        "steps": [
+          {
+            "step": "全量",
+            "count": "2 份",
+            "rows": 2,
+            "matches": "2 份"
+          },
+          {
+            "step": "命中1条",
+            "count": "1 / 2 份",
+            "rows": 1,
+            "matches": "1"
+          },
+          {
+            "step": "清空恢复",
+            "count": "2 份",
+            "rows": 2,
+            "matches": "2 份"
+          },
+          {
+            "step": "加载失败",
+            "count": "",
+            "rows": 1
+          },
+          {
+            "step": "失败后重试",
+            "count": "2 份",
+            "rows": 2
+          }
+        ],
+        "full": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "searchFont": "16px",
+          "listRows": 2,
+          "count": "2 份",
+          "search": "",
+          "category": [
+            "全部"
+          ],
+          "clearButtons": [
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 45.2
+            },
+            {
+              "text": "全部",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "政治",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "行测",
+              "w": 62,
+              "h": 44
+            }
+          ],
+          "toggle": {
+            "hidden": false,
+            "expanded": "true",
+            "label": "收起资料",
+            "w": 44,
+            "h": 44
+          }
+        },
+        "oneMatch": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "searchFont": "16px",
+          "listRows": 1,
+          "count": "1 / 2 份",
+          "search": "花生",
+          "category": [
+            "全部"
+          ],
+          "clearButtons": [
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 45.2
+            },
+            {
+              "text": "全部",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "政治",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "行测",
+              "w": 62,
+              "h": 44
+            }
+          ],
+          "toggle": {
+            "hidden": false,
+            "expanded": "true",
+            "label": "收起资料",
+            "w": 44,
+            "h": 44
+          }
+        },
+        "afterClear": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "searchFont": "16px",
+          "listRows": 2,
+          "count": "2 份",
+          "search": "",
+          "category": [
+            "全部"
+          ],
+          "clearButtons": [
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 45.2
+            },
+            {
+              "text": "全部",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "政治",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "行测",
+              "w": 62,
+              "h": 44
+            }
+          ],
+          "toggle": {
+            "hidden": false,
+            "expanded": "true",
+            "label": "收起资料",
+            "w": 44,
+            "h": 44
+          }
+        },
+        "afterRetry": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "searchFont": "16px",
+          "listRows": 2,
+          "count": "2 份",
+          "search": "",
+          "category": [
+            "全部"
+          ],
+          "clearButtons": [
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 45.2
+            },
+            {
+              "text": "全部",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "政治",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "行测",
+              "w": 62,
+              "h": 44
+            }
+          ],
+          "toggle": {
+            "hidden": false,
+            "expanded": "true",
+            "label": "收起资料",
+            "w": 44,
+            "h": 44
+          }
+        }
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t002-1-3.4-count-filtered-390.png",
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t002-1-3.4-count-after-retry-390.png"
+      ],
+      "note": "观察到仅有活动筛选时显示分数（1 / 2 份）；全量及清空/重试恢复显示2 份。清单要求每步均为N / 总数 份，未满足全量/恢复态格式。"
+    },
+    {
+      "id": "3.5",
+      "task": "T-002-1",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "从页面初始焦点开始纯Tab导航；资料mock两条；重试场景首次500后200",
+      "steps_run": "不调用鼠标：Tab至空态清除并截取焦点态，Enter恢复；另一页Tab至重试并截取焦点态，Enter恢复",
+      "expected": "两按钮Tab可达、焦点环可见、Enter可触发；两恢复路径全程键盘-only",
+      "actual": {
+        "emptyTabTrace": [
+          {
+            "tag": "BUTTON",
+            "id": "materialsClear",
+            "text": "清除筛选",
+            "cls": "mat-clear"
+          }
+        ],
+        "emptyFocus": {
+          "id": "materialsClear",
+          "text": "清除筛选",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(217, 164, 65)",
+          "x": 39,
+          "y": 2254.78125,
+          "w": 96.015625,
+          "h": 45.1875
+        },
+        "afterKeyboardClear": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "searchFont": "16px",
+          "listRows": 2,
+          "count": "2 份",
+          "search": "",
+          "category": [
+            "全部"
+          ],
+          "clearButtons": [
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 45.2
+            },
+            {
+              "text": "全部",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "政治",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "行测",
+              "w": 62,
+              "h": 44
+            }
+          ],
+          "toggle": {
+            "hidden": false,
+            "expanded": "true",
+            "label": "收起资料",
+            "w": 44,
+            "h": 44
+          }
+        },
+        "retryTabTrace": [
+          {
+            "tag": "A",
+            "id": "",
+            "text": "sleepywhale",
+            "cls": "wordmark"
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "工具",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "学习资料",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "关于",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "留言",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "看看工具",
+            "cls": "btn btn-primary"
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "学习资料",
+            "cls": "btn btn-ghost"
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "小Git书 · RED.git",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "字数统计",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "Base64 / URL 编解码",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "JSON 格式化",
+            "cls": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-mat-toggle-home",
+            "text": "",
+            "cls": "collapse-toggle"
+          },
+          {
+            "tag": "INPUT",
+            "id": "materialsSearch",
+            "text": "",
+            "cls": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "materialsClear",
+            "text": "清除筛选",
+            "cls": "mat-clear"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "重试",
+            "cls": "mat-clear"
+          }
+        ],
+        "retryFocus": {
+          "text": "重试",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(217, 164, 65)",
+          "x": 43,
+          "y": 2377.765625,
+          "w": 64.015625,
+          "h": 45.1875
+        },
+        "afterKeyboardRetry": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "searchFont": "16px",
+          "listRows": 2,
+          "count": "2 份",
+          "search": "",
+          "category": [
+            "全部"
+          ],
+          "clearButtons": [
+            {
+              "text": "清除筛选",
+              "w": 96,
+              "h": 45.2
+            },
+            {
+              "text": "全部",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "政治",
+              "w": 62,
+              "h": 44
+            },
+            {
+              "text": "行测",
+              "w": 62,
+              "h": 44
+            }
+          ],
+          "toggle": {
+            "hidden": false,
+            "expanded": "true",
+            "label": "收起资料",
+            "w": 44,
+            "h": 44
+          }
+        }
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t002-1-3.5-keyboard-empty-focus-390.png",
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t002-1-3.5-keyboard-retry-focus-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "3.6",
+      "task": "T-002-1",
+      "verdict": "通过",
+      "viewport": "375×844",
+      "precondition": "本地mock两条资料；动画正常模式；数据稳定后量测折叠属性与高度",
+      "steps_run": "鼠标收起/展开；刷新后纯Tab到箭头、Enter收起/展开；再次收起后输入匹配筛选；观察空结果时箭头显隐",
+      "expected": "默认展开；aria-expanded/aria-hidden同步；按钮44×44；约260ms高度过渡；筛选自动展开；空态箭头按基线隐藏口径",
+      "actual": {
+        "initial": {
+          "hidden": false,
+          "expanded": "true",
+          "label": "收起资料",
+          "ariaHidden": "false",
+          "height": 207.8,
+          "transition": "0.26s, 0.2s",
+          "button": {
+            "w": 44,
+            "h": 44
+          }
+        },
+        "mouseCollapsed": {
+          "hidden": false,
+          "expanded": "false",
+          "label": "展开资料",
+          "ariaHidden": "true",
+          "height": 0,
+          "transition": "0.26s, 0.2s",
+          "button": {
+            "w": 44,
+            "h": 44
+          }
+        },
+        "mouseExpanded": {
+          "hidden": false,
+          "expanded": "true",
+          "label": "收起资料",
+          "ariaHidden": "false",
+          "height": 207.8,
+          "transition": "0.26s, 0.2s",
+          "button": {
+            "w": 44,
+            "h": 44
+          }
+        },
+        "keyboardTabTrace": [
+          {
+            "tag": "A",
+            "id": "",
+            "text": "sleepywhale",
+            "cls": "wordmark"
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "工具",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "学习资料",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "关于",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "留言",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "看看工具",
+            "cls": "btn btn-primary"
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "学习资料",
+            "cls": "btn btn-ghost"
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "小Git书 · RED.git",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "字数统计",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "Base64 / URL 编解码",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "JSON 格式化",
+            "cls": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-mat-toggle-home",
+            "text": "",
+            "cls": "collapse-toggle"
+          }
+        ],
+        "keyboardFocused": {
+          "tag": "BUTTON",
+          "id": "btn-mat-toggle-home",
+          "text": "",
+          "cls": "collapse-toggle"
+        },
+        "keyboardCollapsed": {
+          "hidden": false,
+          "expanded": "false",
+          "label": "展开资料",
+          "ariaHidden": "true",
+          "height": 0,
+          "transition": "0.26s, 0.2s",
+          "button": {
+            "w": 44,
+            "h": 44
+          }
+        },
+        "keyboardExpanded": {
+          "hidden": false,
+          "expanded": "true",
+          "label": "收起资料",
+          "ariaHidden": "false",
+          "height": 207.8,
+          "transition": "0.26s, 0.2s",
+          "button": {
+            "w": 44,
+            "h": 44
+          }
+        },
+        "afterFilter": {
+          "hidden": false,
+          "expanded": "true",
+          "label": "收起资料",
+          "ariaHidden": "false",
+          "height": 130.8,
+          "transition": "0.26s, 0.2s",
+          "button": {
+            "w": 44,
+            "h": 44
+          }
+        },
+        "noResult": {
+          "hidden": false,
+          "expanded": "true",
+          "label": "收起资料",
+          "ariaHidden": "false",
+          "height": 162.6,
+          "transition": "0.26s, 0.2s",
+          "button": {
+            "w": 44,
+            "h": 44
+          }
+        }
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t002-1-3.6-collapse-empty-375.png"
+      ],
+      "note": "PR#2 e12e464对照：两版均仅在全数据数组为空时 mHasItems=false 并隐藏箭头；筛选零结果不清空 mHasItems，箭头仍可见。当前总数据为空=隐藏、筛选零结果=可见，与PR#2一致，未见行为回退。"
+    },
+    {
+      "id": "3.6",
+      "task": "T-002-1",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "本地mock两条资料；动画正常模式；数据稳定后量测折叠属性与高度",
+      "steps_run": "鼠标收起/展开；刷新后纯Tab到箭头、Enter收起/展开；再次收起后输入匹配筛选；观察空结果时箭头显隐",
+      "expected": "默认展开；aria-expanded/aria-hidden同步；按钮44×44；约260ms高度过渡；筛选自动展开；空态箭头按基线隐藏口径",
+      "actual": {
+        "initial": {
+          "hidden": false,
+          "expanded": "true",
+          "label": "收起资料",
+          "ariaHidden": "false",
+          "height": 207.8,
+          "transition": "0.26s, 0.2s",
+          "button": {
+            "w": 44,
+            "h": 44
+          }
+        },
+        "mouseCollapsed": {
+          "hidden": false,
+          "expanded": "false",
+          "label": "展开资料",
+          "ariaHidden": "true",
+          "height": 0,
+          "transition": "0.26s, 0.2s",
+          "button": {
+            "w": 44,
+            "h": 44
+          }
+        },
+        "mouseExpanded": {
+          "hidden": false,
+          "expanded": "true",
+          "label": "收起资料",
+          "ariaHidden": "false",
+          "height": 207.8,
+          "transition": "0.26s, 0.2s",
+          "button": {
+            "w": 44,
+            "h": 44
+          }
+        },
+        "keyboardTabTrace": [
+          {
+            "tag": "A",
+            "id": "",
+            "text": "sleepywhale",
+            "cls": "wordmark"
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "工具",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "学习资料",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "关于",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "留言",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "看看工具",
+            "cls": "btn btn-primary"
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "学习资料",
+            "cls": "btn btn-ghost"
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "小Git书 · RED.git",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "字数统计",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "Base64 / URL 编解码",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "JSON 格式化",
+            "cls": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "btn-mat-toggle-home",
+            "text": "",
+            "cls": "collapse-toggle"
+          }
+        ],
+        "keyboardFocused": {
+          "tag": "BUTTON",
+          "id": "btn-mat-toggle-home",
+          "text": "",
+          "cls": "collapse-toggle"
+        },
+        "keyboardCollapsed": {
+          "hidden": false,
+          "expanded": "false",
+          "label": "展开资料",
+          "ariaHidden": "true",
+          "height": 0,
+          "transition": "0.26s, 0.2s",
+          "button": {
+            "w": 44,
+            "h": 44
+          }
+        },
+        "keyboardExpanded": {
+          "hidden": false,
+          "expanded": "true",
+          "label": "收起资料",
+          "ariaHidden": "false",
+          "height": 207.8,
+          "transition": "0.26s, 0.2s",
+          "button": {
+            "w": 44,
+            "h": 44
+          }
+        },
+        "afterFilter": {
+          "hidden": false,
+          "expanded": "true",
+          "label": "收起资料",
+          "ariaHidden": "false",
+          "height": 130.8,
+          "transition": "0.26s, 0.2s",
+          "button": {
+            "w": 44,
+            "h": 44
+          }
+        },
+        "noResult": {
+          "hidden": false,
+          "expanded": "true",
+          "label": "收起资料",
+          "ariaHidden": "false",
+          "height": 162.6,
+          "transition": "0.26s, 0.2s",
+          "button": {
+            "w": 44,
+            "h": 44
+          }
+        }
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t002-1-3.6-collapse-empty-390.png"
+      ],
+      "note": "PR#2 e12e464对照：两版均仅在全数据数组为空时 mHasItems=false 并隐藏箭头；筛选零结果不清空 mHasItems，箭头仍可见。当前总数据为空=隐藏、筛选零结果=可见，与PR#2一致，未见行为回退。"
+    },
+    {
+      "id": "3.6-empty-dataset",
+      "task": "T-002-1",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "/api/materials mock返回空数组；其余未覆盖API默认abort",
+      "steps_run": "打开首页读取空数据状态并检查资料折叠箭头hidden属性",
+      "expected": "总资料为空时资料折叠箭头隐藏",
+      "actual": {
+        "status": "暂无资料 — 添加后会自动出现在这里",
+        "count": "",
+        "hidden": true,
+        "expanded": "true",
+        "height": 24
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t002-1-3.6-empty-dataset-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "6.3",
+      "task": "T-002-1",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "Chromium context prefers-reduced-motion: reduce；本地mock两条资料",
+      "steps_run": "读取资料折叠容器计算样式transition-duration并截图",
+      "expected": "reduced motion下折叠过渡时长为0或无过渡",
+      "actual": {
+        "pref": true,
+        "transition": "1e-05s",
+        "expanded": "true"
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t002-1-6.3-reduced-motion-390.png"
+      ],
+      "note": ""
+    }
+  ],
+  "_superseded_note": "注：本文件为前台初始逐项记录，按清单字面将3.1-3.4判退回；最新Cue裁决已覆盖：恢复计数「2 份」数值正确判通过、文案差异延后。最终判定以顶层results.json为准。"
+}

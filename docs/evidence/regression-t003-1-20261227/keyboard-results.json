@@ -1,0 +1,124 @@
+{
+  "wc": {
+    "pass": true,
+    "trace": {
+      "input": [
+        "A",
+        "wcInput"
+      ],
+      "copy": [
+        "wcCopy"
+      ],
+      "clear": [
+        "wcClear"
+      ]
+    },
+    "copy_focus": {
+      "id": "wcCopy",
+      "outline": "solid 2px",
+      "shadow": "none"
+    },
+    "clear_focus": {
+      "id": "wcClear",
+      "outline": "solid 2px",
+      "shadow": "none"
+    },
+    "copied": "总字符数：14\n去空格字符数：13\nUTF-8 字节数：14\n中文字符数：0\n英文单词数：2\n行数：1",
+    "expected_copy": "总字符数：14\n去空格字符数：13\nUTF-8 字节数：14\n中文字符数：0\n英文单词数：2\n行数：1",
+    "feedback": "已复制",
+    "after_clear": {
+      "input": "",
+      "focus": "wcInput",
+      "total": "0",
+      "lines": "0"
+    }
+  },
+  "codec": {
+    "pass": true,
+    "trace": {
+      "input": [
+        "A",
+        "wcInput",
+        "wcCopy",
+        "wcClear",
+        "codecMode",
+        "codecInput"
+      ],
+      "run": [
+        "codecRun"
+      ],
+      "copy": [
+        "codecCopy"
+      ],
+      "clear": [
+        "codecClear"
+      ]
+    },
+    "copy_focus": {
+      "id": "codecCopy",
+      "outline": "solid 2px",
+      "shadow": "none"
+    },
+    "clear_focus": {
+      "id": "codecClear",
+      "outline": "solid 2px",
+      "shadow": "none"
+    },
+    "copied": "SGVsbG8ga2V5Ym9hcmQ=",
+    "expected_copy": "SGVsbG8ga2V5Ym9hcmQ=",
+    "feedback": "已复制",
+    "after_clear": {
+      "input": "",
+      "focus": "codecInput",
+      "output": "",
+      "error": ""
+    }
+  },
+  "json": {
+    "pass": true,
+    "trace": {
+      "input": [
+        "A",
+        "wcInput",
+        "wcCopy",
+        "wcClear",
+        "codecMode",
+        "codecInput",
+        "codecRun",
+        "codecCopy",
+        "codecClear",
+        "codecOutput",
+        "jsonInput"
+      ],
+      "run": [
+        "jsonFormat"
+      ],
+      "copy": [
+        "jsonMinify",
+        "jsonCopy"
+      ],
+      "clear": [
+        "jsonClear"
+      ]
+    },
+    "copy_focus": {
+      "id": "jsonCopy",
+      "outline": "solid 2px",
+      "shadow": "none"
+    },
+    "clear_focus": {
+      "id": "jsonClear",
+      "outline": "solid 2px",
+      "shadow": "none"
+    },
+    "copied": "{\n  \"key\": 1\n}",
+    "expected_copy": "{\n  \"key\": 1\n}",
+    "feedback": "已复制",
+    "after_clear": {
+      "input": "",
+      "focus": "jsonInput",
+      "output": "",
+      "error": ""
+    }
+  }
+}
