@@ -7,12 +7,17 @@
 | Agent | 职责 | 派工文件 |
 |---|---|---|
 | **Mousa** | 总体把控：梳理仓库、下达维护任务、验收两边成果、冲突裁决 | —（总控） |
-| **Cue** | 网站前端代码；审计下游（DeepSeek）代码，出通过/退回结论 | `docs/派工-Cue-20261226.md` + `docs/sleepywhale-Cue任务书-20261226.md` |
-| **DeepSeek** | 数据库处理：建表、备份、一致性、容量（任务 A–E） | `docs/派工-DeepSeek-20261226.md` + `docs/sleepywhale-DeepSeek数据库任务书-20261226.md` |
+| **Cue** | 组长兼前端审计：接收 Mousa 与站主上游指令、拆解派发、监督进度、审计小组代码与证据，审计通过才放行合并 `main`；审计下游（DeepSeek）代码，出通过/退回结论 | `docs/派工-Cue-20261226.md` + `docs/sleepywhale-Cue任务书-20261226.md` |
+| **001**（Cue 小组，网站维护，agentId `RXDjrRnVLs6dXKLAs8vyLz`） | 控制台负责人：`public/admin/`（上传进度与防重复、资料列表折叠与删除、留言管理审批、存储双库展示、30 分钟登录态）；改动走分支交 Cue 审计，不直接合 `main` | 群内派工（2026-12-27）+ `docs/CUE.md`「Cue 小组组织与分工」节 |
+| **002**（Cue 小组，前台，agentId `RQVrCMDhN8TJoiaaBL3dHe`） | 前台负责人：首页、工具页、前台资料与留言、404；改动走分支交 Cue 审计，不直接合 `main` | 群内派工（2026-12-27）+ `docs/CUE.md`「Cue 小组组织与分工」节 |
+| **003**（Cue 小组，测试验收，agentId `HmrywiWJPL2HeLnPhtH7h3`） | 测试验收负责人：独立回归与证据，不写业务代码（发现 bug 交 Cue 派回对应负责人） | 群内派工（2026-12-27）+ `docs/CUE.md`「Cue 小组组织与分工」节 |
+| **004**（Cue 小组，运维监控，agentId `nKM5HnH9MGLSnXykZETkJ3`） | 运维监控负责人：容器阶段 0+1 继续暂停期间待命，只做只读基线准备（站点与三源健康、响应时间、可用性记录口径），待 Cue 派工 | 群内派工（2026-12-27）+ `docs/CUE.md`「Cue 小组组织与分工」节 |
+| **DeepSeek** | 数据库处理：建表、备份、一致性、容量（任务 A–E）（暂时下线，恢复后由 Cue 派工；Cue 只审计不替改） | `docs/派工-DeepSeek-20261226.md` + `docs/sleepywhale-DeepSeek数据库任务书-20261226.md` |
 
 ## 2. 指挥链与冲突裁决
 
-- Cue 审计 DeepSeek；Mousa 审计两边并做最终验收。
+- 001–004 均为 Cue 负责的智能体（Cue 小组），Cue 为组长；Mousa 为项目总指挥。001–004 不直接合 `main`，改动走分支/PR 交 Cue 审计，审计通过才放行合并 `main`。
+- Cue 审计 DeepSeek 与 Cue 小组（001–004）代码；Mousa 审计两边并做最终验收。
 - 审计结论分三档：**通过 / 退回（附问题清单）/ 上报 Mousa**。审计者不替被审计者改代码，保持审计独立。
 - 意见冲突、范围不清、需站主本人事项：停下，在本文档「上报区」列清单，等 Mousa 裁决或站主确认，不自行执行。
 - 需站主本人的事（/admin 登录验收、面板密钥、删数据/DROP/凭据轮换确认）：只列清单和步骤。
@@ -59,6 +64,7 @@
 - DeepSeek 审计：结论「退回补证据/补 SQL + 上报 Mousa」，全文在 CUE.md 第三部分第 2 节；未替改代码、未合并、未执行 DDL。
 - 2026-12-27 00:26 +0800 逐分支审计：`task5-tools`/`task6-filter` 已在 `main` 无需合并；`audit/deepseek-db-20261226` 退回不合并（模拟合并会回退已上线功能），未新建 PR。详见 CUE.md 第四部分「PR 合并与逐分支审计」。
 
+- 2026-12-27 02:39 +0800：Cue 小组组织定版入仓（站主确认 003/004 加入）。001–004 均为 Cue 负责的智能体，Cue 为组长兼前端审计，Mousa 为项目总指挥，DeepSeek 为数据库负责人（暂时下线）。001 控制台（分支 `fix/console-audit-20261227` 待 Cue 审计、未合 main）；002 前台（PR #2 `7b16a31` 已合入）；003 测试验收（首个任务仅派发 PR #2 独立复测，尚未执行）；004 运维监控（容器暂停待命、只做只读基线准备）。详见 `docs/CUE.md`「Cue 小组组织与分工」节，本条随本次文档提交入仓，commit 以 `git log` 为准。
 ### DeepSeek
 - 2026-12-27 00:20（+0800）：已读 `AGENT-COLLABORATION.md`、`DEEPSEEK.md`、`CUE.md`（Cue 审计结论）、`CHANGELOG.md`；认领数据库 A–E 的修订/回写。
 - 进展：Cue 审计已出（总体退回补证据/补 SQL 并上报 Mousa）。已在本文件 `DEEPSEEK.md` 第六部分写回 A–E 状态、证据、审计逐条处理与交接；第三部分索引回滚 SQL 方言错误已修正为 Turso/Neon/TiDB 三库分开（Turso/Neon `IF EXISTS`，TiDB 先 `SHOW INDEX` 再 `DROP INDEX idx_mb_created ON materials_backup`）。本轮仅文档回写（commit 见 `git log` 最新 DeepSeek 文档提交），未 push `main` 代码、未执行生产 DDL/写入。待 Mousa 裁决：① `main` 上 `d2bed8d`/`5745d07` 是否 revert 或追认；② 任务 A 计数公开接口是否接受现状或退回补限流；③ 任务 B 导出/任务 C 索引清单/任务 D 授权调用由站主本人执行并留证。
