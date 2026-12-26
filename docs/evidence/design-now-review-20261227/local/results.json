@@ -1,0 +1,667 @@
+{
+  "note": "源码静态服务器；生产零请求；未模拟真实数据；首页 API 404 为本地静态服务器结果。基线为 git archive 5286997 完整 public/。",
+  "base": "5286997",
+  "reviewed": "4439c16（27cf685 仅文档审计更新）",
+  "pages": {
+    "home-375": {
+      "sw": 375,
+      "cw": 375,
+      "navHeight": 109,
+      "small": [],
+      "nav": [
+        {
+          "text": "现在",
+          "w": 44,
+          "h": 44,
+          "x": 107,
+          "y": 58
+        },
+        {
+          "text": "工具",
+          "w": 44,
+          "h": 44,
+          "x": 153,
+          "y": 58
+        },
+        {
+          "text": "学习资料",
+          "w": 64,
+          "h": 44,
+          "x": 199,
+          "y": 58
+        },
+        {
+          "text": "关于",
+          "w": 44,
+          "h": 44,
+          "x": 265,
+          "y": 58
+        },
+        {
+          "text": "留言",
+          "w": 44,
+          "h": 44,
+          "x": 311,
+          "y": 58
+        }
+      ],
+      "firstFocus": {
+        "text": "sleepywhale",
+        "outline": "solid"
+      },
+      "http": 200,
+      "url": "/",
+      "shot": "home-375.png"
+    },
+    "home-390": {
+      "sw": 390,
+      "cw": 390,
+      "navHeight": 109,
+      "small": [],
+      "nav": [
+        {
+          "text": "现在",
+          "w": 44,
+          "h": 44,
+          "x": 122,
+          "y": 58
+        },
+        {
+          "text": "工具",
+          "w": 44,
+          "h": 44,
+          "x": 168,
+          "y": 58
+        },
+        {
+          "text": "学习资料",
+          "w": 64,
+          "h": 44,
+          "x": 214,
+          "y": 58
+        },
+        {
+          "text": "关于",
+          "w": 44,
+          "h": 44,
+          "x": 280,
+          "y": 58
+        },
+        {
+          "text": "留言",
+          "w": 44,
+          "h": 44,
+          "x": 326,
+          "y": 58
+        }
+      ],
+      "firstFocus": {
+        "text": "sleepywhale",
+        "outline": "solid"
+      },
+      "http": 200,
+      "url": "/",
+      "shot": "home-390.png"
+    },
+    "home-641": {
+      "sw": 783,
+      "cw": 641,
+      "navHeight": 64,
+      "small": [],
+      "nav": [
+        {
+          "text": "现在",
+          "w": 58,
+          "h": 44,
+          "x": 209,
+          "y": 10
+        },
+        {
+          "text": "工具",
+          "w": 58,
+          "h": 44,
+          "x": 271,
+          "y": 10
+        },
+        {
+          "text": "学习资料",
+          "w": 88,
+          "h": 44,
+          "x": 333,
+          "y": 10
+        },
+        {
+          "text": "关于",
+          "w": 58,
+          "h": 44,
+          "x": 425,
+          "y": 10
+        },
+        {
+          "text": "留言",
+          "w": 58,
+          "h": 44,
+          "x": 487,
+          "y": 10
+        }
+      ],
+      "firstFocus": {
+        "text": "sleepywhale",
+        "outline": "solid"
+      },
+      "http": 200,
+      "url": "/",
+      "shot": "home-641.png"
+    },
+    "home-768": {
+      "sw": 783,
+      "cw": 768,
+      "navHeight": 64,
+      "small": [],
+      "nav": [
+        {
+          "text": "现在",
+          "w": 58,
+          "h": 44,
+          "x": 209,
+          "y": 10
+        },
+        {
+          "text": "工具",
+          "w": 58,
+          "h": 44,
+          "x": 271,
+          "y": 10
+        },
+        {
+          "text": "学习资料",
+          "w": 88,
+          "h": 44,
+          "x": 333,
+          "y": 10
+        },
+        {
+          "text": "关于",
+          "w": 58,
+          "h": 44,
+          "x": 425,
+          "y": 10
+        },
+        {
+          "text": "留言",
+          "w": 58,
+          "h": 44,
+          "x": 487,
+          "y": 10
+        }
+      ],
+      "firstFocus": {
+        "text": "sleepywhale",
+        "outline": "solid"
+      },
+      "http": 200,
+      "url": "/",
+      "shot": "home-768.png"
+    },
+    "home-1100": {
+      "sw": 1100,
+      "cw": 1100,
+      "navHeight": 64,
+      "small": [],
+      "nav": [
+        {
+          "text": "现在",
+          "w": 58,
+          "h": 44,
+          "x": 494,
+          "y": 10
+        },
+        {
+          "text": "工具",
+          "w": 58,
+          "h": 44,
+          "x": 556,
+          "y": 10
+        },
+        {
+          "text": "学习资料",
+          "w": 88,
+          "h": 44,
+          "x": 618,
+          "y": 10
+        },
+        {
+          "text": "关于",
+          "w": 58,
+          "h": 44,
+          "x": 710,
+          "y": 10
+        },
+        {
+          "text": "留言",
+          "w": 58,
+          "h": 44,
+          "x": 772,
+          "y": 10
+        }
+      ],
+      "firstFocus": {
+        "text": "sleepywhale",
+        "outline": "solid"
+      },
+      "http": 200,
+      "url": "/",
+      "shot": "home-1100.png"
+    },
+    "now-375": {
+      "sw": 375,
+      "cw": 375,
+      "navHeight": 109,
+      "small": [],
+      "nav": [
+        {
+          "text": "现在",
+          "w": 44,
+          "h": 44,
+          "x": 107,
+          "y": 58
+        },
+        {
+          "text": "工具",
+          "w": 44,
+          "h": 44,
+          "x": 153,
+          "y": 58
+        },
+        {
+          "text": "学习资料",
+          "w": 64,
+          "h": 44,
+          "x": 199,
+          "y": 58
+        },
+        {
+          "text": "关于",
+          "w": 44,
+          "h": 44,
+          "x": 265,
+          "y": 58
+        },
+        {
+          "text": "留言",
+          "w": 44,
+          "h": 44,
+          "x": 311,
+          "y": 58
+        }
+      ],
+      "firstFocus": {
+        "text": "sleepywhale",
+        "outline": "solid"
+      },
+      "http": 200,
+      "url": "/now.html",
+      "shot": "now-375.png"
+    },
+    "now-390": {
+      "sw": 390,
+      "cw": 390,
+      "navHeight": 109,
+      "small": [],
+      "nav": [
+        {
+          "text": "现在",
+          "w": 44,
+          "h": 44,
+          "x": 122,
+          "y": 58
+        },
+        {
+          "text": "工具",
+          "w": 44,
+          "h": 44,
+          "x": 168,
+          "y": 58
+        },
+        {
+          "text": "学习资料",
+          "w": 64,
+          "h": 44,
+          "x": 214,
+          "y": 58
+        },
+        {
+          "text": "关于",
+          "w": 44,
+          "h": 44,
+          "x": 280,
+          "y": 58
+        },
+        {
+          "text": "留言",
+          "w": 44,
+          "h": 44,
+          "x": 326,
+          "y": 58
+        }
+      ],
+      "firstFocus": {
+        "text": "sleepywhale",
+        "outline": "solid"
+      },
+      "http": 200,
+      "url": "/now.html",
+      "shot": "now-390.png"
+    },
+    "now-641": {
+      "sw": 641,
+      "cw": 641,
+      "navHeight": 64,
+      "small": [],
+      "nav": [
+        {
+          "text": "现在",
+          "w": 58,
+          "h": 44,
+          "x": 273,
+          "y": 10
+        },
+        {
+          "text": "工具",
+          "w": 58,
+          "h": 44,
+          "x": 335,
+          "y": 10
+        },
+        {
+          "text": "学习资料",
+          "w": 88,
+          "h": 44,
+          "x": 397,
+          "y": 10
+        },
+        {
+          "text": "关于",
+          "w": 58,
+          "h": 44,
+          "x": 489,
+          "y": 10
+        },
+        {
+          "text": "留言",
+          "w": 58,
+          "h": 44,
+          "x": 551,
+          "y": 10
+        }
+      ],
+      "firstFocus": {
+        "text": "sleepywhale",
+        "outline": "solid"
+      },
+      "http": 200,
+      "url": "/now.html",
+      "shot": "now-641.png"
+    },
+    "now-768": {
+      "sw": 768,
+      "cw": 768,
+      "navHeight": 64,
+      "small": [],
+      "nav": [
+        {
+          "text": "现在",
+          "w": 58,
+          "h": 44,
+          "x": 400,
+          "y": 10
+        },
+        {
+          "text": "工具",
+          "w": 58,
+          "h": 44,
+          "x": 462,
+          "y": 10
+        },
+        {
+          "text": "学习资料",
+          "w": 88,
+          "h": 44,
+          "x": 524,
+          "y": 10
+        },
+        {
+          "text": "关于",
+          "w": 58,
+          "h": 44,
+          "x": 616,
+          "y": 10
+        },
+        {
+          "text": "留言",
+          "w": 58,
+          "h": 44,
+          "x": 678,
+          "y": 10
+        }
+      ],
+      "firstFocus": {
+        "text": "sleepywhale",
+        "outline": "solid"
+      },
+      "http": 200,
+      "url": "/now.html",
+      "shot": "now-768.png"
+    },
+    "now-1100": {
+      "sw": 1100,
+      "cw": 1100,
+      "navHeight": 64,
+      "small": [],
+      "nav": [
+        {
+          "text": "现在",
+          "w": 58,
+          "h": 44,
+          "x": 732,
+          "y": 10
+        },
+        {
+          "text": "工具",
+          "w": 58,
+          "h": 44,
+          "x": 794,
+          "y": 10
+        },
+        {
+          "text": "学习资料",
+          "w": 88,
+          "h": 44,
+          "x": 856,
+          "y": 10
+        },
+        {
+          "text": "关于",
+          "w": 58,
+          "h": 44,
+          "x": 948,
+          "y": 10
+        },
+        {
+          "text": "留言",
+          "w": 58,
+          "h": 44,
+          "x": 1010,
+          "y": 10
+        }
+      ],
+      "firstFocus": {
+        "text": "sleepywhale",
+        "outline": "solid"
+      },
+      "http": 200,
+      "url": "/now.html",
+      "shot": "now-1100.png"
+    },
+    "tools-375": {
+      "sw": 375,
+      "cw": 375,
+      "navHeight": null,
+      "small": [],
+      "nav": [],
+      "firstFocus": {
+        "text": "← 回首页",
+        "outline": "solid"
+      },
+      "http": 200,
+      "url": "/tools.html",
+      "shot": "tools-375.png"
+    },
+    "tools-390": {
+      "sw": 390,
+      "cw": 390,
+      "navHeight": null,
+      "small": [],
+      "nav": [],
+      "firstFocus": {
+        "text": "← 回首页",
+        "outline": "solid"
+      },
+      "http": 200,
+      "url": "/tools.html",
+      "shot": "tools-390.png"
+    },
+    "tools-641": {
+      "sw": 641,
+      "cw": 641,
+      "navHeight": null,
+      "small": [],
+      "nav": [],
+      "firstFocus": {
+        "text": "← 回首页",
+        "outline": "solid"
+      },
+      "http": 200,
+      "url": "/tools.html",
+      "shot": "tools-641.png"
+    },
+    "tools-768": {
+      "sw": 768,
+      "cw": 768,
+      "navHeight": null,
+      "small": [],
+      "nav": [],
+      "firstFocus": {
+        "text": "← 回首页",
+        "outline": "solid"
+      },
+      "http": 200,
+      "url": "/tools.html",
+      "shot": "tools-768.png"
+    },
+    "tools-1100": {
+      "sw": 1100,
+      "cw": 1100,
+      "navHeight": null,
+      "small": [],
+      "nav": [],
+      "firstFocus": {
+        "text": "← 回首页",
+        "outline": "solid"
+      },
+      "http": 200,
+      "url": "/tools.html",
+      "shot": "tools-1100.png"
+    },
+    "404-375": {
+      "sw": 375,
+      "cw": 375,
+      "navHeight": null,
+      "small": [],
+      "nav": [],
+      "firstFocus": {
+        "text": "回首页",
+        "outline": "solid"
+      },
+      "http": 200,
+      "url": "/404.html",
+      "shot": "404-375.png"
+    },
+    "404-390": {
+      "sw": 390,
+      "cw": 390,
+      "navHeight": null,
+      "small": [],
+      "nav": [],
+      "firstFocus": {
+        "text": "回首页",
+        "outline": "solid"
+      },
+      "http": 200,
+      "url": "/404.html",
+      "shot": "404-390.png"
+    },
+    "404-641": {
+      "sw": 641,
+      "cw": 641,
+      "navHeight": null,
+      "small": [],
+      "nav": [],
+      "firstFocus": {
+        "text": "回首页",
+        "outline": "solid"
+      },
+      "http": 200,
+      "url": "/404.html",
+      "shot": "404-641.png"
+    },
+    "404-768": {
+      "sw": 768,
+      "cw": 768,
+      "navHeight": null,
+      "small": [],
+      "nav": [],
+      "firstFocus": {
+        "text": "回首页",
+        "outline": "solid"
+      },
+      "http": 200,
+      "url": "/404.html",
+      "shot": "404-768.png"
+    },
+    "404-1100": {
+      "sw": 1100,
+      "cw": 1100,
+      "navHeight": null,
+      "small": [],
+      "nav": [],
+      "firstFocus": {
+        "text": "回首页",
+        "outline": "solid"
+      },
+      "http": 200,
+      "url": "/404.html",
+      "shot": "404-1100.png"
+    }
+  },
+  "baseline": {
+    "641": {
+      "cw": 641,
+      "sw": 721,
+      "clockRight": 721.34375
+    },
+    "768": {
+      "cw": 768,
+      "sw": 768,
+      "clockRight": 736
+    }
+  },
+  "longTitleFixture": {
+    "title": "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890",
+    "measure": {
+      "sw": 645,
+      "cw": 390
+    },
+    "shot": "now-fixture-long-title-390.png"
+  }
+}

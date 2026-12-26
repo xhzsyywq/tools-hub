@@ -1,0 +1,382 @@
+{
+  "out-390": {
+    "measure": {
+      "g": {
+        "x": 16,
+        "y": 189.2,
+        "w": 307.5,
+        "h": 40,
+        "display": "block",
+        "visibility": "visible",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": "0px",
+        "marginTop": "0px",
+        "gap": "normal",
+        "inlineDisplay": ""
+      },
+      "account": {
+        "x": 16,
+        "y": 189.2,
+        "w": 307.5,
+        "h": 71,
+        "display": "block",
+        "visibility": "visible",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": "0px",
+        "marginTop": "0px",
+        "gap": "normal",
+        "inlineDisplay": ""
+      },
+      "msg": {
+        "x": 16,
+        "y": 237.2,
+        "w": 307.5,
+        "h": 23,
+        "display": "block",
+        "visibility": "visible",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": "0px",
+        "marginTop": "8px",
+        "gap": "normal",
+        "inlineDisplay": ""
+      },
+      "msgText": "请用本人谷歌账号登录",
+      "pageHead": {
+        "x": 16,
+        "y": 16,
+        "w": 358,
+        "h": 269.2,
+        "display": "flex",
+        "visibility": "visible",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": "0px 0px 24px",
+        "marginTop": "0px",
+        "gap": "20px",
+        "inlineDisplay": ""
+      },
+      "firstCard": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "display": "block",
+        "visibility": "visible",
+        "bg": "rgb(36, 29, 24)",
+        "radius": "14px",
+        "padding": "18px",
+        "marginTop": "18px",
+        "gap": "normal",
+        "inlineDisplay": ""
+      },
+      "panelDisplay": "none",
+      "gRect": {
+        "w": 307.453125,
+        "h": 40
+      },
+      "gChildren": 1,
+      "mockBtn": {
+        "h": 40,
+        "w": 307.453125
+      },
+      "gsiOpts": {
+        "theme": "filled_blue",
+        "size": "large"
+      },
+      "gapIntroToG": 20,
+      "gapGToMsg": 8,
+      "gapHeadToCard": -285.2,
+      "scrollW": 390,
+      "clientW": 390
+    },
+    "shot": "loginbox-mainprobe-out-390.png"
+  },
+  "out-1100": {
+    "measure": {
+      "g": {
+        "x": 742.5,
+        "y": 127.5,
+        "w": 307.5,
+        "h": 40,
+        "display": "block",
+        "visibility": "visible",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": "0px",
+        "marginTop": "0px",
+        "gap": "normal",
+        "inlineDisplay": ""
+      },
+      "account": {
+        "x": 742.5,
+        "y": 127.5,
+        "w": 307.5,
+        "h": 71,
+        "display": "block",
+        "visibility": "visible",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": "0px",
+        "marginTop": "0px",
+        "gap": "normal",
+        "inlineDisplay": ""
+      },
+      "msg": {
+        "x": 742.5,
+        "y": 175.5,
+        "w": 307.5,
+        "h": 23,
+        "display": "block",
+        "visibility": "visible",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": "0px",
+        "marginTop": "8px",
+        "gap": "normal",
+        "inlineDisplay": ""
+      },
+      "msgText": "请用本人谷歌账号登录",
+      "pageHead": {
+        "x": 50,
+        "y": 30,
+        "w": 1000,
+        "h": 193.5,
+        "display": "flex",
+        "visibility": "visible",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": "0px 0px 24px",
+        "marginTop": "0px",
+        "gap": "24px",
+        "inlineDisplay": ""
+      },
+      "firstCard": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "display": "block",
+        "visibility": "visible",
+        "bg": "rgb(36, 29, 24)",
+        "radius": "14px",
+        "padding": "22px",
+        "marginTop": "18px",
+        "gap": "normal",
+        "inlineDisplay": ""
+      },
+      "panelDisplay": "none",
+      "gRect": {
+        "w": 307.453125,
+        "h": 40
+      },
+      "gChildren": 1,
+      "mockBtn": {
+        "h": 40,
+        "w": 307.453125
+      },
+      "gsiOpts": {
+        "theme": "filled_blue",
+        "size": "large"
+      },
+      "gapIntroToG": -71,
+      "gapGToMsg": 8,
+      "gapHeadToCard": -223.5,
+      "scrollW": 1100,
+      "clientW": 1100
+    },
+    "shot": "loginbox-mainprobe-out-1100.png"
+  },
+  "in-390": {
+    "measure": {
+      "g": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "display": "none",
+        "visibility": "visible",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": "0px",
+        "marginTop": "0px",
+        "gap": "normal",
+        "inlineDisplay": "none"
+      },
+      "account": {
+        "x": 16,
+        "y": 189.2,
+        "w": 42,
+        "h": 31,
+        "display": "block",
+        "visibility": "visible",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": "0px",
+        "marginTop": "0px",
+        "gap": "normal",
+        "inlineDisplay": ""
+      },
+      "msg": {
+        "x": 16,
+        "y": 197.2,
+        "w": 42,
+        "h": 23,
+        "display": "block",
+        "visibility": "visible",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": "0px",
+        "marginTop": "8px",
+        "gap": "normal",
+        "inlineDisplay": ""
+      },
+      "msgText": "已登录",
+      "pageHead": {
+        "x": 16,
+        "y": 16,
+        "w": 358,
+        "h": 229.2,
+        "display": "flex",
+        "visibility": "visible",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": "0px 0px 24px",
+        "marginTop": "0px",
+        "gap": "20px",
+        "inlineDisplay": ""
+      },
+      "firstCard": {
+        "x": 16,
+        "y": 263.2,
+        "w": 358,
+        "h": 208.2,
+        "display": "block",
+        "visibility": "visible",
+        "bg": "rgb(36, 29, 24)",
+        "radius": "14px",
+        "padding": "18px",
+        "marginTop": "18px",
+        "gap": "normal",
+        "inlineDisplay": ""
+      },
+      "panelDisplay": "block",
+      "gRect": {
+        "w": 0,
+        "h": 0
+      },
+      "gChildren": 1,
+      "mockBtn": {
+        "h": 0,
+        "w": 0
+      },
+      "gsiOpts": {
+        "theme": "filled_blue",
+        "size": "large"
+      },
+      "gapIntroToG": -169.2,
+      "gapGToMsg": 197.2,
+      "gapHeadToCard": 18,
+      "scrollW": 390,
+      "clientW": 390
+    },
+    "shot": "loginbox-mainprobe-in-390.png"
+  },
+  "in-1100": {
+    "measure": {
+      "g": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "display": "none",
+        "visibility": "visible",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": "0px",
+        "marginTop": "0px",
+        "gap": "normal",
+        "inlineDisplay": "none"
+      },
+      "account": {
+        "x": 1008,
+        "y": 167.5,
+        "w": 42,
+        "h": 31,
+        "display": "block",
+        "visibility": "visible",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": "0px",
+        "marginTop": "0px",
+        "gap": "normal",
+        "inlineDisplay": ""
+      },
+      "msg": {
+        "x": 1008,
+        "y": 175.5,
+        "w": 42,
+        "h": 23,
+        "display": "block",
+        "visibility": "visible",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": "0px",
+        "marginTop": "8px",
+        "gap": "normal",
+        "inlineDisplay": ""
+      },
+      "msgText": "已登录",
+      "pageHead": {
+        "x": 50,
+        "y": 30,
+        "w": 1000,
+        "h": 193.5,
+        "display": "flex",
+        "visibility": "visible",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": "0px 0px 24px",
+        "marginTop": "0px",
+        "gap": "24px",
+        "inlineDisplay": ""
+      },
+      "firstCard": {
+        "x": 50,
+        "y": 241.5,
+        "w": 1000,
+        "h": 165,
+        "display": "block",
+        "visibility": "visible",
+        "bg": "rgb(36, 29, 24)",
+        "radius": "14px",
+        "padding": "22px",
+        "marginTop": "18px",
+        "gap": "normal",
+        "inlineDisplay": ""
+      },
+      "panelDisplay": "block",
+      "gRect": {
+        "w": 0,
+        "h": 0
+      },
+      "gChildren": 1,
+      "mockBtn": {
+        "h": 0,
+        "w": 0
+      },
+      "gsiOpts": {
+        "theme": "filled_blue",
+        "size": "large"
+      },
+      "gapIntroToG": -198.5,
+      "gapGToMsg": 175.5,
+      "gapHeadToCard": 18,
+      "scrollW": 1100,
+      "clientW": 1100
+    },
+    "shot": "loginbox-mainprobe-in-1100.png"
+  }
+}

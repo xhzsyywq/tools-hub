@@ -1,0 +1,3181 @@
+{
+  "generated_local_time": "2026-12-27T03:56:00+08:00",
+  "source": {
+    "repo": "/workspace/work/tools-hub-console",
+    "branch": "fix/admin-ux-inspect-20261227",
+    "head": "5c354f53e302a3d853e27e1679443abd4b559782",
+    "clean_tracked_worktree": true,
+    "branch_notes": "工作树在origin/main之上4提交；5e7ac53..HEAD 后台相关交付涉及 public/admin/index.html、admin.css、admin.js（另有纯文档改动）。另核对002前台分支 frontend/now-page-20261227:27cf68558231497bdd2ee48fa5612788068c6434；相对main确有后台差异（7个admin文件，含标签/上传/列表API删改及admin.js/index.html改动），本次只以001交付HEAD渲染，不把002分支差异混入主评审。"
+  },
+  "safety": {
+    "live_method_allowlist": [
+      "GET",
+      "HEAD"
+    ],
+    "all_other_methods_aborted_before_navigation": true,
+    "login_attempted": false,
+    "credentials_used": false,
+    "online_admin_api_write": false,
+    "local_mock_api_only": true,
+    "upload_submit_clicked": false,
+    "production_mutation_count": 0
+  },
+  "live": {
+    "requested_url": "https://tools.sleepywhale.loc.cc/admin",
+    "redirect_expected": "/admin/",
+    "reached_url": "https://tools.sleepywhale.loc.cc/admin",
+    "reachable": false,
+    "screenshots": [
+      {
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/live-login-375.png",
+        "width": 375,
+        "height": 900,
+        "content": "线上实际 /admin 登录页（仅截图；没有登录）",
+        "measurements": {
+          "viewportWidth": 375,
+          "documentScrollWidth": 375,
+          "bodyScrollWidth": 375,
+          "horizontalOverflow": false,
+          "viewportHeight": 900,
+          "documentHeight": 900,
+          "sections": [],
+          "visibleControlCount": 2,
+          "controlsUnder44": [
+            {
+              "tag": "a",
+              "text": "Cloudflare",
+              "x": 212.2,
+              "y": 866,
+              "width": 58.2,
+              "height": 18,
+              "min44": false
+            },
+            {
+              "tag": "a",
+              "text": "Privacy",
+              "x": 288.3,
+              "y": 866,
+              "width": 40,
+              "height": 18,
+              "min44": false
+            }
+          ],
+          "controls": [
+            {
+              "tag": "a",
+              "text": "Cloudflare",
+              "x": 212.2,
+              "y": 866,
+              "width": 58.2,
+              "height": 18,
+              "min44": false
+            },
+            {
+              "tag": "a",
+              "text": "Privacy",
+              "x": 288.3,
+              "y": 866,
+              "width": 40,
+              "height": 18,
+              "min44": false
+            }
+          ],
+          "keyboardFocus": null,
+          "visibleHeadings": [
+            "tools.sleepywhale.loc.cc",
+            "Performing security verification"
+          ]
+        }
+      },
+      {
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/live-login-390.png",
+        "width": 390,
+        "height": 900,
+        "content": "线上实际 /admin 登录页（仅截图；没有登录）",
+        "measurements": {
+          "viewportWidth": 390,
+          "documentScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "horizontalOverflow": false,
+          "viewportHeight": 900,
+          "documentHeight": 900,
+          "sections": [],
+          "visibleControlCount": 2,
+          "controlsUnder44": [
+            {
+              "tag": "a",
+              "text": "Cloudflare",
+              "x": 219.7,
+              "y": 866,
+              "width": 58.2,
+              "height": 18,
+              "min44": false
+            },
+            {
+              "tag": "a",
+              "text": "Privacy",
+              "x": 295.8,
+              "y": 866,
+              "width": 40,
+              "height": 18,
+              "min44": false
+            }
+          ],
+          "controls": [
+            {
+              "tag": "a",
+              "text": "Cloudflare",
+              "x": 219.7,
+              "y": 866,
+              "width": 58.2,
+              "height": 18,
+              "min44": false
+            },
+            {
+              "tag": "a",
+              "text": "Privacy",
+              "x": 295.8,
+              "y": 866,
+              "width": 40,
+              "height": 18,
+              "min44": false
+            }
+          ],
+          "keyboardFocus": null,
+          "visibleHeadings": [
+            "tools.sleepywhale.loc.cc",
+            "Performing security verification"
+          ]
+        }
+      },
+      {
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/live-login-641.png",
+        "width": 641,
+        "height": 900,
+        "content": "线上实际 /admin 登录页（仅截图；没有登录）",
+        "measurements": {
+          "viewportWidth": 641,
+          "documentScrollWidth": 641,
+          "bodyScrollWidth": 641,
+          "horizontalOverflow": false,
+          "viewportHeight": 900,
+          "documentHeight": 900,
+          "sections": [],
+          "visibleControlCount": 2,
+          "controlsUnder44": [
+            {
+              "tag": "a",
+              "text": "Cloudflare",
+              "x": 345.2,
+              "y": 866,
+              "width": 58.2,
+              "height": 18,
+              "min44": false
+            },
+            {
+              "tag": "a",
+              "text": "Privacy",
+              "x": 421.3,
+              "y": 866,
+              "width": 40,
+              "height": 18,
+              "min44": false
+            }
+          ],
+          "controls": [
+            {
+              "tag": "a",
+              "text": "Cloudflare",
+              "x": 345.2,
+              "y": 866,
+              "width": 58.2,
+              "height": 18,
+              "min44": false
+            },
+            {
+              "tag": "a",
+              "text": "Privacy",
+              "x": 421.3,
+              "y": 866,
+              "width": 40,
+              "height": 18,
+              "min44": false
+            }
+          ],
+          "keyboardFocus": null,
+          "visibleHeadings": [
+            "tools.sleepywhale.loc.cc",
+            "Performing security verification"
+          ]
+        }
+      },
+      {
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/live-login-768.png",
+        "width": 768,
+        "height": 900,
+        "content": "线上实际 /admin 登录页（仅截图；没有登录）",
+        "measurements": {
+          "viewportWidth": 768,
+          "documentScrollWidth": 768,
+          "bodyScrollWidth": 768,
+          "horizontalOverflow": false,
+          "viewportHeight": 900,
+          "documentHeight": 900,
+          "sections": [],
+          "visibleControlCount": 2,
+          "controlsUnder44": [
+            {
+              "tag": "a",
+              "text": "Cloudflare",
+              "x": 408.7,
+              "y": 866,
+              "width": 58.2,
+              "height": 18,
+              "min44": false
+            },
+            {
+              "tag": "a",
+              "text": "Privacy",
+              "x": 484.8,
+              "y": 866,
+              "width": 40,
+              "height": 18,
+              "min44": false
+            }
+          ],
+          "controls": [
+            {
+              "tag": "a",
+              "text": "Cloudflare",
+              "x": 408.7,
+              "y": 866,
+              "width": 58.2,
+              "height": 18,
+              "min44": false
+            },
+            {
+              "tag": "a",
+              "text": "Privacy",
+              "x": 484.8,
+              "y": 866,
+              "width": 40,
+              "height": 18,
+              "min44": false
+            }
+          ],
+          "keyboardFocus": null,
+          "visibleHeadings": [
+            "tools.sleepywhale.loc.cc",
+            "Performing security verification"
+          ]
+        }
+      },
+      {
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/live-login-1100.png",
+        "width": 1100,
+        "height": 900,
+        "content": "线上实际 /admin 登录页（仅截图；没有登录）",
+        "measurements": {
+          "viewportWidth": 1100,
+          "documentScrollWidth": 1100,
+          "bodyScrollWidth": 1100,
+          "horizontalOverflow": false,
+          "viewportHeight": 900,
+          "documentHeight": 900,
+          "sections": [],
+          "visibleControlCount": 2,
+          "controlsUnder44": [
+            {
+              "tag": "a",
+              "text": "Cloudflare",
+              "x": 574.7,
+              "y": 866,
+              "width": 58.2,
+              "height": 18,
+              "min44": false
+            },
+            {
+              "tag": "a",
+              "text": "Privacy",
+              "x": 650.8,
+              "y": 866,
+              "width": 40,
+              "height": 18,
+              "min44": false
+            }
+          ],
+          "controls": [
+            {
+              "tag": "a",
+              "text": "Cloudflare",
+              "x": 574.7,
+              "y": 866,
+              "width": 58.2,
+              "height": 18,
+              "min44": false
+            },
+            {
+              "tag": "a",
+              "text": "Privacy",
+              "x": 650.8,
+              "y": 866,
+              "width": 40,
+              "height": 18,
+              "min44": false
+            }
+          ],
+          "keyboardFocus": null,
+          "visibleHeadings": [
+            "tools.sleepywhale.loc.cc",
+            "Performing security verification"
+          ]
+        }
+      }
+    ],
+    "error": null,
+    "http_status": 403,
+    "title": "Just a moment...",
+    "page_text": "tools.sleepywhale.loc.cc\nPerforming security verification\n\nThis website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.\n\nRay ID: a702ab7cef1dc5f1\nPerformance and Security by Cloudflare\nPrivacy",
+    "keyboard_focus_test": {
+      "viewportWidth": 390,
+      "documentScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "horizontalOverflow": false,
+      "viewportHeight": 900,
+      "documentHeight": 900,
+      "sections": [],
+      "visibleControlCount": 2,
+      "controlsUnder44": [
+        {
+          "tag": "a",
+          "text": "Cloudflare",
+          "x": 219.7,
+          "y": 866,
+          "width": 58.2,
+          "height": 18,
+          "min44": false
+        },
+        {
+          "tag": "a",
+          "text": "Privacy",
+          "x": 295.8,
+          "y": 866,
+          "width": 40,
+          "height": 18,
+          "min44": false
+        }
+      ],
+      "controls": [
+        {
+          "tag": "a",
+          "text": "Cloudflare",
+          "x": 219.7,
+          "y": 866,
+          "width": 58.2,
+          "height": 18,
+          "min44": false
+        },
+        {
+          "tag": "a",
+          "text": "Privacy",
+          "x": 295.8,
+          "y": 866,
+          "width": 40,
+          "height": 18,
+          "min44": false
+        }
+      ],
+      "keyboardFocus": {
+        "tag": "a",
+        "text": "Cloudflare",
+        "outlineStyle": "auto",
+        "outlineWidth": "1px",
+        "outlineColor": "rgb(16, 16, 16)",
+        "rect": {
+          "x": 219.7,
+          "y": 866,
+          "width": 58.2,
+          "height": 18
+        }
+      },
+      "visibleHeadings": [
+        "tools.sleepywhale.loc.cc",
+        "Performing security verification"
+      ]
+    },
+    "notes": "线上请求通过 Playwright route 先检查 method；仅 GET/HEAD 放行，所有其他方法立即 abort；未尝试登录。可达性/重定向以页面结果为准。"
+  },
+  "local_source_login": {
+    "base_url": "http://127.0.0.1:37195/admin/",
+    "method": "serve repository public/admin/index.html and original linked CSS/JS as-is; GET session receives local 401; third-party Google Identity script blocked; no credentials or auth",
+    "screenshots": [
+      {
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-source-login-box-375.png",
+        "width": 375,
+        "height": 900,
+        "content": "仓库原始 admin 页面本地直开（未授权状态；外部 Google 登录脚本因隔离被拦；页面内明确本地标识）",
+        "measurements": {
+          "viewportWidth": 375,
+          "documentScrollWidth": 375,
+          "bodyScrollWidth": 375,
+          "horizontalOverflow": false,
+          "viewportHeight": 900,
+          "documentHeight": 900,
+          "sections": [],
+          "visibleControlCount": 1,
+          "controlsUnder44": [],
+          "controls": [
+            {
+              "tag": "a",
+              "text": "← 返回网站",
+              "x": 16,
+              "y": 52,
+              "width": 84.2,
+              "height": 44,
+              "min44": true
+            }
+          ],
+          "keyboardFocus": null,
+          "visibleHeadings": [
+            "控制台"
+          ]
+        },
+        "login_box": {
+          "account": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "box": {
+              "x": 16,
+              "y": 225.171875,
+              "width": 302.21875,
+              "height": 31.046875
+            },
+            "visible": true
+          },
+          "gsiContainer": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "box": {
+              "x": 16,
+              "y": 225.171875,
+              "width": 302.21875,
+              "height": 0
+            },
+            "visible": false
+          },
+          "status": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "box": {
+              "x": 16,
+              "y": 233.171875,
+              "width": 302.21875,
+              "height": 23.046875
+            },
+            "visible": true
+          },
+          "pageHead": {
+            "x": 16,
+            "y": 52,
+            "width": 343,
+            "height": 229.21875
+          },
+          "firstCard": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "accountStyles": {
+            "border": "0px none rgb(243, 234, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "borderRadius": "0px"
+          },
+          "loginStatusText": "登录组件加载失败，请检查网络后刷新页面重试"
+        }
+      },
+      {
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-source-login-box-390.png",
+        "width": 390,
+        "height": 900,
+        "content": "仓库原始 admin 页面本地直开（未授权状态；外部 Google 登录脚本因隔离被拦；页面内明确本地标识）",
+        "measurements": {
+          "viewportWidth": 390,
+          "documentScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "horizontalOverflow": false,
+          "viewportHeight": 900,
+          "documentHeight": 900,
+          "sections": [],
+          "visibleControlCount": 1,
+          "controlsUnder44": [],
+          "controls": [
+            {
+              "tag": "a",
+              "text": "← 返回网站",
+              "x": 16,
+              "y": 52,
+              "width": 84.2,
+              "height": 44,
+              "min44": true
+            }
+          ],
+          "keyboardFocus": null,
+          "visibleHeadings": [
+            "控制台"
+          ]
+        },
+        "login_box": {
+          "account": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "box": {
+              "x": 16,
+              "y": 225.171875,
+              "width": 302.21875,
+              "height": 31.046875
+            },
+            "visible": true
+          },
+          "gsiContainer": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "box": {
+              "x": 16,
+              "y": 225.171875,
+              "width": 302.21875,
+              "height": 0
+            },
+            "visible": false
+          },
+          "status": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "box": {
+              "x": 16,
+              "y": 233.171875,
+              "width": 302.21875,
+              "height": 23.046875
+            },
+            "visible": true
+          },
+          "pageHead": {
+            "x": 16,
+            "y": 52,
+            "width": 358,
+            "height": 229.21875
+          },
+          "firstCard": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "accountStyles": {
+            "border": "0px none rgb(243, 234, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "borderRadius": "0px"
+          },
+          "loginStatusText": "登录组件加载失败，请检查网络后刷新页面重试"
+        }
+      },
+      {
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-source-login-box-641.png",
+        "width": 641,
+        "height": 900,
+        "content": "仓库原始 admin 页面本地直开（未授权状态；外部 Google 登录脚本因隔离被拦；页面内明确本地标识）",
+        "measurements": {
+          "viewportWidth": 641,
+          "documentScrollWidth": 641,
+          "bodyScrollWidth": 641,
+          "horizontalOverflow": false,
+          "viewportHeight": 900,
+          "documentHeight": 900,
+          "sections": [],
+          "visibleControlCount": 1,
+          "controlsUnder44": [],
+          "controls": [
+            {
+              "tag": "a",
+              "text": "← 返回网站",
+              "x": 16,
+              "y": 52,
+              "width": 84.2,
+              "height": 44,
+              "min44": true
+            }
+          ],
+          "keyboardFocus": null,
+          "visibleHeadings": [
+            "控制台"
+          ]
+        },
+        "login_box": {
+          "account": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "box": {
+              "x": 16,
+              "y": 225.234375,
+              "width": 302.21875,
+              "height": 31.046875
+            },
+            "visible": true
+          },
+          "gsiContainer": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "box": {
+              "x": 16,
+              "y": 225.234375,
+              "width": 302.21875,
+              "height": 0
+            },
+            "visible": false
+          },
+          "status": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "box": {
+              "x": 16,
+              "y": 233.234375,
+              "width": 302.21875,
+              "height": 23.046875
+            },
+            "visible": true
+          },
+          "pageHead": {
+            "x": 16,
+            "y": 52,
+            "width": 609,
+            "height": 229.28125
+          },
+          "firstCard": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "accountStyles": {
+            "border": "0px none rgb(243, 234, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "borderRadius": "0px"
+          },
+          "loginStatusText": "登录组件加载失败，请检查网络后刷新页面重试"
+        }
+      },
+      {
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-source-login-box-768.png",
+        "width": 768,
+        "height": 900,
+        "content": "仓库原始 admin 页面本地直开（未授权状态；外部 Google 登录脚本因隔离被拦；页面内明确本地标识）",
+        "measurements": {
+          "viewportWidth": 768,
+          "documentScrollWidth": 768,
+          "bodyScrollWidth": 768,
+          "horizontalOverflow": false,
+          "viewportHeight": 900,
+          "documentHeight": 900,
+          "sections": [],
+          "visibleControlCount": 1,
+          "controlsUnder44": [],
+          "controls": [
+            {
+              "tag": "a",
+              "text": "← 返回网站",
+              "x": 20,
+              "y": 66,
+              "width": 84.2,
+              "height": 44,
+              "min44": true
+            }
+          ],
+          "keyboardFocus": null,
+          "visibleHeadings": [
+            "控制台"
+          ]
+        },
+        "login_box": {
+          "account": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "box": {
+              "x": 445.78125,
+              "y": 195.8125,
+              "width": 302.21875,
+              "height": 31.046875
+            },
+            "visible": true
+          },
+          "gsiContainer": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "box": {
+              "x": 445.78125,
+              "y": 195.8125,
+              "width": 302.21875,
+              "height": 0
+            },
+            "visible": false
+          },
+          "status": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "box": {
+              "x": 445.78125,
+              "y": 203.8125,
+              "width": 302.21875,
+              "height": 23.046875
+            },
+            "visible": true
+          },
+          "pageHead": {
+            "x": 20,
+            "y": 66,
+            "width": 728,
+            "height": 185.859375
+          },
+          "firstCard": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "accountStyles": {
+            "border": "0px none rgb(243, 234, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "borderRadius": "0px"
+          },
+          "loginStatusText": "登录组件加载失败，请检查网络后刷新页面重试"
+        }
+      },
+      {
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-source-login-box-1100.png",
+        "width": 1100,
+        "height": 900,
+        "content": "仓库原始 admin 页面本地直开（未授权状态；外部 Google 登录脚本因隔离被拦；页面内明确本地标识）",
+        "measurements": {
+          "viewportWidth": 1100,
+          "documentScrollWidth": 1100,
+          "bodyScrollWidth": 1100,
+          "horizontalOverflow": false,
+          "viewportHeight": 900,
+          "documentHeight": 900,
+          "sections": [],
+          "visibleControlCount": 1,
+          "controlsUnder44": [],
+          "controls": [
+            {
+              "tag": "a",
+              "text": "← 返回网站",
+              "x": 50,
+              "y": 66,
+              "width": 84.2,
+              "height": 44,
+              "min44": true
+            }
+          ],
+          "keyboardFocus": null,
+          "visibleHeadings": [
+            "控制台"
+          ]
+        },
+        "login_box": {
+          "account": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "box": {
+              "x": 747.78125,
+              "y": 203.484375,
+              "width": 302.21875,
+              "height": 31.046875
+            },
+            "visible": true
+          },
+          "gsiContainer": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "box": {
+              "x": 747.78125,
+              "y": 203.484375,
+              "width": 302.21875,
+              "height": 0
+            },
+            "visible": false
+          },
+          "status": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "box": {
+              "x": 747.78125,
+              "y": 211.484375,
+              "width": 302.21875,
+              "height": 23.046875
+            },
+            "visible": true
+          },
+          "pageHead": {
+            "x": 50,
+            "y": 66,
+            "width": 1000,
+            "height": 193.53125
+          },
+          "firstCard": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "accountStyles": {
+            "border": "0px none rgb(243, 234, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "borderRadius": "0px"
+          },
+          "loginStatusText": "登录组件加载失败，请检查网络后刷新页面重试"
+        }
+      }
+    ],
+    "login_box_crop": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-source-login-box-crop-390.png",
+    "keyboard_focus_test": {
+      "viewportWidth": 390,
+      "documentScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "horizontalOverflow": false,
+      "viewportHeight": 900,
+      "documentHeight": 900,
+      "sections": [],
+      "visibleControlCount": 1,
+      "controlsUnder44": [],
+      "controls": [
+        {
+          "tag": "a",
+          "text": "← 返回网站",
+          "x": 16,
+          "y": 52,
+          "width": 84.2,
+          "height": 44,
+          "min44": true
+        }
+      ],
+      "keyboardFocus": {
+        "tag": "a",
+        "text": "← 返回网站",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(224, 180, 94)",
+        "rect": {
+          "x": 16,
+          "y": 52,
+          "width": 84.2,
+          "height": 44
+        }
+      },
+      "visibleHeadings": [
+        "控制台"
+      ]
+    }
+  },
+  "local_console_mock": {
+    "base_url": "http://127.0.0.1:37195/admin/",
+    "method": "same repository HTML/CSS/JS; browser-only GET mocks for /api/admin/session, quota, list and guestbook; all non-GET/HEAD aborted; no backend functions/server API; fixed banner identifies local simulation/synthetic samples",
+    "synthetic_samples": {
+      "materials": 1,
+      "guestbook": 2,
+      "storage": 3
+    },
+    "screenshots": [
+      {
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-console-mock-390.png",
+        "width": 390,
+        "height": 2200,
+        "content": "本地合成存储样本、上传表单/空文件反馈、资料/标签入口、留言状态/操作入口；画面顶部声明仅本地模拟",
+        "measurements": {
+          "viewportWidth": 390,
+          "documentScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "horizontalOverflow": false,
+          "viewportHeight": 2200,
+          "documentHeight": 2627,
+          "sections": [
+            {
+              "heading": "存储用量（分数据库）",
+              "x": 16,
+              "y": 299.2,
+              "width": 358,
+              "height": 259.3
+            },
+            {
+              "heading": "上传资料",
+              "x": 16,
+              "y": 576.6,
+              "width": 358,
+              "height": 709.5
+            },
+            {
+              "heading": "资料列表",
+              "x": 16,
+              "y": 1304.1,
+              "width": 358,
+              "height": 313.2
+            },
+            {
+              "heading": "留言管理 （待审 1）",
+              "x": 16,
+              "y": 1635.2,
+              "width": 358,
+              "height": 615.5
+            },
+            {
+              "heading": "数据维护",
+              "x": 16,
+              "y": 2268.8,
+              "width": 358,
+              "height": 293.8
+            }
+          ],
+          "visibleControlCount": 17,
+          "controlsUnder44": [],
+          "controls": [
+            {
+              "tag": "a",
+              "text": "← 返回网站",
+              "x": 16,
+              "y": 52,
+              "width": 84.2,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "file",
+              "x": 35,
+              "y": 666.8,
+              "width": 320,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "选择文件后自动填入，可修改",
+              "x": 35,
+              "y": 751.8,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "分类",
+              "x": 35,
+              "y": 838.5,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "可选，如 片段阅读,花生",
+              "x": 35,
+              "y": 925.1,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "上传",
+              "x": 35,
+              "y": 982.7,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "收起资料列表",
+              "x": 311,
+              "y": 1323.1,
+              "width": 44,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "改标签",
+              "x": 35,
+              "y": 1499,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "删除资料",
+              "x": 35,
+              "y": 1552.6,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "收起留言管理",
+              "x": 311,
+              "y": 1654.2,
+              "width": 44,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "通过（公开显示）",
+              "x": 35,
+              "y": 1852.1,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "拒绝（不公开）",
+              "x": 35,
+              "y": 1905.7,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "硬删（永久删除）",
+              "x": 35,
+              "y": 1959.3,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "拒绝（下架，不再公开显示）",
+              "x": 35,
+              "y": 2132.6,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "硬删（永久删除）",
+              "x": 35,
+              "y": 2186.2,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "导出已通过留言到 TiDB 归档",
+              "x": 35,
+              "y": 2329.9,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "备份一致性检查",
+              "x": 35,
+              "y": 2383.5,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            }
+          ],
+          "keyboardFocus": {
+            "tag": "button",
+            "text": "上传",
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(243, 234, 220)",
+            "rect": {
+              "x": 35,
+              "y": 982.7,
+              "width": 320,
+              "height": 45.6
+            }
+          },
+          "visibleHeadings": [
+            "控制台",
+            "存储用量（分数据库）",
+            "上传资料",
+            "资料列表",
+            "留言管理 （待审 1）",
+            "数据维护"
+          ]
+        }
+      },
+      {
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-console-progress-1100.png",
+        "width": 1100,
+        "height": 2200,
+        "content": "U1本地注入的上传中/42%合成显示，仅DOM视觉状态，无文件、无XHR/POST",
+        "measurements": {
+          "viewportWidth": 1100,
+          "documentScrollWidth": 1100,
+          "bodyScrollWidth": 1100,
+          "horizontalOverflow": false,
+          "viewportHeight": 2200,
+          "documentHeight": 2200,
+          "sections": [
+            {
+              "heading": "存储用量（分数据库）",
+              "x": 50,
+              "y": 277.5,
+              "width": 1000,
+              "height": 190.6
+            },
+            {
+              "heading": "上传资料",
+              "x": 50,
+              "y": 486.1,
+              "width": 1000,
+              "height": 399.8
+            },
+            {
+              "heading": "资料列表",
+              "x": 50,
+              "y": 903.9,
+              "width": 1000,
+              "height": 165.2
+            },
+            {
+              "heading": "留言管理 （待审 1）",
+              "x": 50,
+              "y": 1087.1,
+              "width": 1000,
+              "height": 251.3
+            },
+            {
+              "heading": "数据维护",
+              "x": 50,
+              "y": 1356.4,
+              "width": 1000,
+              "height": 197
+            }
+          ],
+          "visibleControlCount": 17,
+          "controlsUnder44": [],
+          "controls": [
+            {
+              "tag": "a",
+              "text": "← 返回网站",
+              "x": 50,
+              "y": 66,
+              "width": 84.2,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "file",
+              "x": 73,
+              "y": 581.9,
+              "width": 249.4,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "选择文件后自动填入，可修改",
+              "x": 334.4,
+              "y": 580.3,
+              "width": 249.4,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "分类",
+              "x": 595.8,
+              "y": 580.3,
+              "width": 166.3,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "可选，如 片段阅读,花生",
+              "x": 774,
+              "y": 580.3,
+              "width": 253,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "上传",
+              "x": 73,
+              "y": 637.9,
+              "width": 249.4,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "收起资料列表",
+              "x": 983,
+              "y": 926.9,
+              "width": 44,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "改标签",
+              "x": 847,
+              "y": 1000.5,
+              "width": 78,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "删除资料",
+              "x": 933,
+              "y": 1000.5,
+              "width": 94,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "收起留言管理",
+              "x": 983,
+              "y": 1110.1,
+              "width": 44,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "通过（公开显示）",
+              "x": 553,
+              "y": 1183.7,
+              "width": 158,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "拒绝（不公开）",
+              "x": 719,
+              "y": 1183.7,
+              "width": 142,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "硬删（永久删除）",
+              "x": 869,
+              "y": 1183.7,
+              "width": 158,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "拒绝（下架，不再公开显示）",
+              "x": 623,
+              "y": 1264.1,
+              "width": 238,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "硬删（永久删除）",
+              "x": 869,
+              "y": 1264.1,
+              "width": 158,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "导出已通过留言到 TiDB 归档",
+              "x": 73,
+              "y": 1421.6,
+              "width": 233.4,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "备份一致性检查",
+              "x": 314.4,
+              "y": 1421.6,
+              "width": 142,
+              "height": 45.6,
+              "min44": true
+            }
+          ],
+          "keyboardFocus": {
+            "tag": "button",
+            "text": "收起资料列表",
+            "outlineStyle": "solid",
+            "outlineWidth": "2px",
+            "outlineColor": "rgb(224, 180, 94)",
+            "rect": {
+              "x": 983,
+              "y": 926.9,
+              "width": 44,
+              "height": 44
+            }
+          },
+          "visibleHeadings": [
+            "控制台",
+            "存储用量（分数据库）",
+            "上传资料",
+            "资料列表",
+            "留言管理 （待审 1）",
+            "数据维护"
+          ]
+        }
+      },
+      {
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-console-mock-1100.png",
+        "width": 1100,
+        "height": 2200,
+        "content": "本地合成存储样本、上传表单/空文件反馈、资料/标签入口、留言状态/操作入口；画面顶部声明仅本地模拟",
+        "measurements": {
+          "viewportWidth": 1100,
+          "documentScrollWidth": 1100,
+          "bodyScrollWidth": 1100,
+          "horizontalOverflow": false,
+          "viewportHeight": 2200,
+          "documentHeight": 2200,
+          "sections": [
+            {
+              "heading": "存储用量（分数据库）",
+              "x": 50,
+              "y": 277.5,
+              "width": 1000,
+              "height": 190.6
+            },
+            {
+              "heading": "上传资料",
+              "x": 50,
+              "y": 486.1,
+              "width": 1000,
+              "height": 399.8
+            },
+            {
+              "heading": "资料列表",
+              "x": 50,
+              "y": 903.9,
+              "width": 1000,
+              "height": 165.2
+            },
+            {
+              "heading": "留言管理 （待审 1）",
+              "x": 50,
+              "y": 1087.1,
+              "width": 1000,
+              "height": 251.3
+            },
+            {
+              "heading": "数据维护",
+              "x": 50,
+              "y": 1356.4,
+              "width": 1000,
+              "height": 197
+            }
+          ],
+          "visibleControlCount": 17,
+          "controlsUnder44": [],
+          "controls": [
+            {
+              "tag": "a",
+              "text": "← 返回网站",
+              "x": 50,
+              "y": 66,
+              "width": 84.2,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "file",
+              "x": 73,
+              "y": 581.9,
+              "width": 249.4,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "选择文件后自动填入，可修改",
+              "x": 334.4,
+              "y": 580.3,
+              "width": 249.4,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "分类",
+              "x": 595.8,
+              "y": 580.3,
+              "width": 166.3,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "可选，如 片段阅读,花生",
+              "x": 774,
+              "y": 580.3,
+              "width": 253,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "上传",
+              "x": 73,
+              "y": 637.9,
+              "width": 249.4,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "收起资料列表",
+              "x": 983,
+              "y": 926.9,
+              "width": 44,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "改标签",
+              "x": 847,
+              "y": 1000.5,
+              "width": 78,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "删除资料",
+              "x": 933,
+              "y": 1000.5,
+              "width": 94,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "收起留言管理",
+              "x": 983,
+              "y": 1110.1,
+              "width": 44,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "通过（公开显示）",
+              "x": 553,
+              "y": 1183.7,
+              "width": 158,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "拒绝（不公开）",
+              "x": 719,
+              "y": 1183.7,
+              "width": 142,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "硬删（永久删除）",
+              "x": 869,
+              "y": 1183.7,
+              "width": 158,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "拒绝（下架，不再公开显示）",
+              "x": 623,
+              "y": 1264.1,
+              "width": 238,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "硬删（永久删除）",
+              "x": 869,
+              "y": 1264.1,
+              "width": 158,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "导出已通过留言到 TiDB 归档",
+              "x": 73,
+              "y": 1421.6,
+              "width": 233.4,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "备份一致性检查",
+              "x": 314.4,
+              "y": 1421.6,
+              "width": 142,
+              "height": 45.6,
+              "min44": true
+            }
+          ],
+          "keyboardFocus": {
+            "tag": "button",
+            "text": "收起资料列表",
+            "outlineStyle": "solid",
+            "outlineWidth": "2px",
+            "outlineColor": "rgb(224, 180, 94)",
+            "rect": {
+              "x": 983,
+              "y": 926.9,
+              "width": 44,
+              "height": 44
+            }
+          },
+          "visibleHeadings": [
+            "控制台",
+            "存储用量（分数据库）",
+            "上传资料",
+            "资料列表",
+            "留言管理 （待审 1）",
+            "数据维护"
+          ]
+        }
+      },
+      {
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-console-errors-390.png",
+        "width": 390,
+        "height": 2200,
+        "content": "本地错误态：quota、资料列表、留言 API 全部返回本地合成 HTTP 503；不触碰线上",
+        "measurements": {
+          "viewportWidth": 390,
+          "documentScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "horizontalOverflow": false,
+          "viewportHeight": 2200,
+          "documentHeight": 2200,
+          "sections": [
+            {
+              "heading": "存储用量（分数据库）",
+              "x": 16,
+              "y": 299.2,
+              "width": 358,
+              "height": 131.4
+            },
+            {
+              "heading": "上传资料",
+              "x": 16,
+              "y": 448.6,
+              "width": 358,
+              "height": 673.9
+            },
+            {
+              "heading": "资料列表",
+              "x": 16,
+              "y": 1140.5,
+              "width": 358,
+              "height": 216.2
+            },
+            {
+              "heading": "留言管理",
+              "x": 16,
+              "y": 1374.7,
+              "width": 358,
+              "height": 190.6
+            },
+            {
+              "heading": "数据维护",
+              "x": 16,
+              "y": 1583.2,
+              "width": 358,
+              "height": 293.8
+            }
+          ],
+          "visibleControlCount": 8,
+          "controlsUnder44": [],
+          "controls": [
+            {
+              "tag": "a",
+              "text": "← 返回网站",
+              "x": 16,
+              "y": 52,
+              "width": 84.2,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "file",
+              "x": 35,
+              "y": 538.8,
+              "width": 320,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "选择文件后自动填入，可修改",
+              "x": 35,
+              "y": 623.9,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "分类",
+              "x": 35,
+              "y": 710.5,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "可选，如 片段阅读,花生",
+              "x": 35,
+              "y": 797.2,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "上传",
+              "x": 35,
+              "y": 854.8,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "导出已通过留言到 TiDB 归档",
+              "x": 35,
+              "y": 1644.4,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "备份一致性检查",
+              "x": 35,
+              "y": 1698,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            }
+          ],
+          "keyboardFocus": null,
+          "visibleHeadings": [
+            "控制台",
+            "存储用量（分数据库）",
+            "上传资料",
+            "资料列表",
+            "留言管理",
+            "数据维护"
+          ]
+        }
+      },
+      {
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-console-403-390.png",
+        "width": 390,
+        "height": 1100,
+        "content": "会话仅本地模拟成功，quota返回合成403，验证未登录访问提示/面板隐藏",
+        "measurements": {
+          "viewportWidth": 390,
+          "documentScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "horizontalOverflow": false,
+          "viewportHeight": 1100,
+          "documentHeight": 1100,
+          "sections": [],
+          "visibleControlCount": 2,
+          "controlsUnder44": [],
+          "controls": [
+            {
+              "tag": "a",
+              "text": "← 返回网站",
+              "x": 16,
+              "y": 52,
+              "width": 84.2,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "Google 登录（本地模拟按钮，不可登录）",
+              "x": 16,
+              "y": 225.2,
+              "width": 328.2,
+              "height": 45.6,
+              "min44": true
+            }
+          ],
+          "keyboardFocus": null,
+          "visibleHeadings": [
+            "控制台"
+          ]
+        }
+      },
+      {
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-console-empty-390.png",
+        "width": 390,
+        "height": 1800,
+        "content": "本地空资料/空留言样本与维护初始提示",
+        "measurements": {
+          "viewportWidth": 390,
+          "documentScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "horizontalOverflow": false,
+          "viewportHeight": 1800,
+          "documentHeight": 1986,
+          "sections": [
+            {
+              "heading": "存储用量（分数据库）",
+              "x": 16,
+              "y": 299.2,
+              "width": 358,
+              "height": 259.3
+            },
+            {
+              "heading": "上传资料",
+              "x": 16,
+              "y": 576.6,
+              "width": 358,
+              "height": 673.9
+            },
+            {
+              "heading": "资料列表",
+              "x": 16,
+              "y": 1268.5,
+              "width": 358,
+              "height": 174.6
+            },
+            {
+              "heading": "留言管理",
+              "x": 16,
+              "y": 1461,
+              "width": 358,
+              "height": 149
+            },
+            {
+              "heading": "数据维护",
+              "x": 16,
+              "y": 1628,
+              "width": 358,
+              "height": 293.8
+            }
+          ],
+          "visibleControlCount": 8,
+          "controlsUnder44": [],
+          "controls": [
+            {
+              "tag": "a",
+              "text": "← 返回网站",
+              "x": 16,
+              "y": 52,
+              "width": 84.2,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "file",
+              "x": 35,
+              "y": 666.8,
+              "width": 320,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "选择文件后自动填入，可修改",
+              "x": 35,
+              "y": 751.8,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "分类",
+              "x": 35,
+              "y": 838.5,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "可选，如 片段阅读,花生",
+              "x": 35,
+              "y": 925.1,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "上传",
+              "x": 35,
+              "y": 982.7,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "导出已通过留言到 TiDB 归档",
+              "x": 35,
+              "y": 1689.2,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "备份一致性检查",
+              "x": 35,
+              "y": 1742.8,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            }
+          ],
+          "keyboardFocus": null,
+          "visibleHeadings": [
+            "控制台",
+            "存储用量（分数据库）",
+            "上传资料",
+            "资料列表",
+            "留言管理",
+            "数据维护"
+          ]
+        }
+      },
+      {
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-tag-save-failure-390.png",
+        "width": 390,
+        "height": 1500,
+        "content": "本地Mock标签修改失败(400)，只由路由拦截并返回，不访问API服务器",
+        "measurements": {
+          "viewportWidth": 390,
+          "documentScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "horizontalOverflow": false,
+          "viewportHeight": 1500,
+          "documentHeight": 2688,
+          "sections": [
+            {
+              "heading": "存储用量（分数据库）",
+              "x": 16,
+              "y": 290.2,
+              "width": 358,
+              "height": 259.3
+            },
+            {
+              "heading": "上传资料",
+              "x": 16,
+              "y": 567.6,
+              "width": 358,
+              "height": 673.9
+            },
+            {
+              "heading": "资料列表",
+              "x": 16,
+              "y": 1259.5,
+              "width": 358,
+              "height": 409.9
+            },
+            {
+              "heading": "留言管理 （待审 1）",
+              "x": 16,
+              "y": 1687.4,
+              "width": 358,
+              "height": 615.5
+            },
+            {
+              "heading": "数据维护",
+              "x": 16,
+              "y": 2320.9,
+              "width": 358,
+              "height": 293.8
+            }
+          ],
+          "visibleControlCount": 17,
+          "controlsUnder44": [],
+          "controls": [
+            {
+              "tag": "a",
+              "text": "← 返回网站",
+              "x": 16,
+              "y": 43,
+              "width": 84.2,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "file",
+              "x": 35,
+              "y": 657.8,
+              "width": 320,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "选择文件后自动填入，可修改",
+              "x": 35,
+              "y": 742.8,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "分类",
+              "x": 35,
+              "y": 829.5,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "可选，如 片段阅读,花生",
+              "x": 35,
+              "y": 916.1,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "上传",
+              "x": 35,
+              "y": 973.7,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "收起资料列表",
+              "x": 311,
+              "y": 1278.5,
+              "width": 44,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "改标签",
+              "x": 35,
+              "y": 1551.2,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "删除资料",
+              "x": 35,
+              "y": 1604.8,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "收起留言管理",
+              "x": 311,
+              "y": 1706.4,
+              "width": 44,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "通过（公开显示）",
+              "x": 35,
+              "y": 1904.3,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "拒绝（不公开）",
+              "x": 35,
+              "y": 1957.9,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "硬删（永久删除）",
+              "x": 35,
+              "y": 2011.5,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "拒绝（下架，不再公开显示）",
+              "x": 35,
+              "y": 2184.8,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "硬删（永久删除）",
+              "x": 35,
+              "y": 2238.3,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "导出已通过留言到 TiDB 归档",
+              "x": 35,
+              "y": 2382.1,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "备份一致性检查",
+              "x": 35,
+              "y": 2435.7,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            }
+          ],
+          "keyboardFocus": null,
+          "visibleHeadings": [
+            "控制台",
+            "存储用量（分数据库）",
+            "上传资料",
+            "资料列表",
+            "留言管理 （待审 1）",
+            "数据维护"
+          ]
+        }
+      },
+      {
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-tag-save-success-stale-error-390.png",
+        "width": 390,
+        "height": 1500,
+        "content": "标签POST仅在本地Mock成功；刻意先置真实错误样式，再检查直接写成功文案是否清除is-error",
+        "measurements": {
+          "viewportWidth": 390,
+          "documentScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "horizontalOverflow": false,
+          "viewportHeight": 1500,
+          "documentHeight": 2637,
+          "sections": [
+            {
+              "heading": "存储用量（分数据库）",
+              "x": 16,
+              "y": -482.8,
+              "width": 358,
+              "height": 259.3
+            },
+            {
+              "heading": "上传资料",
+              "x": 16,
+              "y": -205.4,
+              "width": 358,
+              "height": 673.9
+            },
+            {
+              "heading": "资料列表",
+              "x": 16,
+              "y": 486.5,
+              "width": 358,
+              "height": 358.8
+            },
+            {
+              "heading": "留言管理 （待审 1）",
+              "x": 16,
+              "y": 863.2,
+              "width": 358,
+              "height": 615.5
+            },
+            {
+              "heading": "数据维护",
+              "x": 16,
+              "y": 1496.8,
+              "width": 358,
+              "height": 293.8
+            }
+          ],
+          "visibleControlCount": 17,
+          "controlsUnder44": [],
+          "controls": [
+            {
+              "tag": "a",
+              "text": "← 返回网站",
+              "x": 16,
+              "y": -730,
+              "width": 84.2,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "file",
+              "x": 35,
+              "y": -115.2,
+              "width": 320,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "选择文件后自动填入，可修改",
+              "x": 35,
+              "y": -30.2,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "分类",
+              "x": 35,
+              "y": 56.5,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "可选，如 片段阅读,花生",
+              "x": 35,
+              "y": 143.1,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "上传",
+              "x": 35,
+              "y": 200.7,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "收起资料列表",
+              "x": 311,
+              "y": 505.5,
+              "width": 44,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "改标签",
+              "x": 35,
+              "y": 727,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "删除资料",
+              "x": 35,
+              "y": 780.6,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "收起留言管理",
+              "x": 311,
+              "y": 882.2,
+              "width": 44,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "通过（公开显示）",
+              "x": 35,
+              "y": 1080.1,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "拒绝（不公开）",
+              "x": 35,
+              "y": 1133.7,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "硬删（永久删除）",
+              "x": 35,
+              "y": 1187.3,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "拒绝（下架，不再公开显示）",
+              "x": 35,
+              "y": 1360.6,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "硬删（永久删除）",
+              "x": 35,
+              "y": 1414.2,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "导出已通过留言到 TiDB 归档",
+              "x": 35,
+              "y": 1557.9,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "备份一致性检查",
+              "x": 35,
+              "y": 1611.5,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            }
+          ],
+          "keyboardFocus": null,
+          "visibleHeadings": [
+            "控制台",
+            "存储用量（分数据库）",
+            "上传资料",
+            "资料列表",
+            "留言管理 （待审 1）",
+            "数据维护"
+          ]
+        }
+      }
+    ],
+    "login_success_header_screenshot": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-sim-login-hidden-g-390.png",
+    "keyboard_focus_test": {
+      "viewportWidth": 390,
+      "documentScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "horizontalOverflow": false,
+      "viewportHeight": 2200,
+      "documentHeight": 2627,
+      "sections": [
+        {
+          "heading": "存储用量（分数据库）",
+          "x": 16,
+          "y": 299.2,
+          "width": 358,
+          "height": 259.3
+        },
+        {
+          "heading": "上传资料",
+          "x": 16,
+          "y": 576.6,
+          "width": 358,
+          "height": 709.5
+        },
+        {
+          "heading": "资料列表",
+          "x": 16,
+          "y": 1304.1,
+          "width": 358,
+          "height": 313.2
+        },
+        {
+          "heading": "留言管理 （待审 1）",
+          "x": 16,
+          "y": 1635.2,
+          "width": 358,
+          "height": 615.5
+        },
+        {
+          "heading": "数据维护",
+          "x": 16,
+          "y": 2268.8,
+          "width": 358,
+          "height": 293.8
+        }
+      ],
+      "visibleControlCount": 17,
+      "controlsUnder44": [],
+      "controls": [
+        {
+          "tag": "a",
+          "text": "← 返回网站",
+          "x": 16,
+          "y": 52,
+          "width": 84.2,
+          "height": 44,
+          "min44": true
+        },
+        {
+          "tag": "input",
+          "text": "file",
+          "x": 35,
+          "y": 666.8,
+          "width": 320,
+          "height": 44,
+          "min44": true
+        },
+        {
+          "tag": "input",
+          "text": "选择文件后自动填入，可修改",
+          "x": 35,
+          "y": 751.8,
+          "width": 320,
+          "height": 45.6,
+          "min44": true
+        },
+        {
+          "tag": "input",
+          "text": "分类",
+          "x": 35,
+          "y": 838.5,
+          "width": 320,
+          "height": 45.6,
+          "min44": true
+        },
+        {
+          "tag": "input",
+          "text": "可选，如 片段阅读,花生",
+          "x": 35,
+          "y": 925.1,
+          "width": 320,
+          "height": 45.6,
+          "min44": true
+        },
+        {
+          "tag": "button",
+          "text": "上传",
+          "x": 35,
+          "y": 982.7,
+          "width": 320,
+          "height": 45.6,
+          "min44": true
+        },
+        {
+          "tag": "button",
+          "text": "收起资料列表",
+          "x": 311,
+          "y": 1323.1,
+          "width": 44,
+          "height": 44,
+          "min44": true
+        },
+        {
+          "tag": "button",
+          "text": "改标签",
+          "x": 35,
+          "y": 1499,
+          "width": 320,
+          "height": 45.6,
+          "min44": true
+        },
+        {
+          "tag": "button",
+          "text": "删除资料",
+          "x": 35,
+          "y": 1552.6,
+          "width": 320,
+          "height": 45.6,
+          "min44": true
+        },
+        {
+          "tag": "button",
+          "text": "收起留言管理",
+          "x": 311,
+          "y": 1654.2,
+          "width": 44,
+          "height": 44,
+          "min44": true
+        },
+        {
+          "tag": "button",
+          "text": "通过（公开显示）",
+          "x": 35,
+          "y": 1852.1,
+          "width": 320,
+          "height": 45.6,
+          "min44": true
+        },
+        {
+          "tag": "button",
+          "text": "拒绝（不公开）",
+          "x": 35,
+          "y": 1905.7,
+          "width": 320,
+          "height": 45.6,
+          "min44": true
+        },
+        {
+          "tag": "button",
+          "text": "硬删（永久删除）",
+          "x": 35,
+          "y": 1959.3,
+          "width": 320,
+          "height": 45.6,
+          "min44": true
+        },
+        {
+          "tag": "button",
+          "text": "拒绝（下架，不再公开显示）",
+          "x": 35,
+          "y": 2132.6,
+          "width": 320,
+          "height": 45.6,
+          "min44": true
+        },
+        {
+          "tag": "button",
+          "text": "硬删（永久删除）",
+          "x": 35,
+          "y": 2186.2,
+          "width": 320,
+          "height": 45.6,
+          "min44": true
+        },
+        {
+          "tag": "button",
+          "text": "导出已通过留言到 TiDB 归档",
+          "x": 35,
+          "y": 2329.9,
+          "width": 320,
+          "height": 45.6,
+          "min44": true
+        },
+        {
+          "tag": "button",
+          "text": "备份一致性检查",
+          "x": 35,
+          "y": 2383.5,
+          "width": 320,
+          "height": 45.6,
+          "min44": true
+        }
+      ],
+      "keyboardFocus": {
+        "tag": "button",
+        "text": "收起资料列表",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(224, 180, 94)",
+        "rect": {
+          "x": 311,
+          "y": 1323.1,
+          "width": 44,
+          "height": 44
+        }
+      },
+      "visibleHeadings": [
+        "控制台",
+        "存储用量（分数据库）",
+        "上传资料",
+        "资料列表",
+        "留言管理 （待审 1）",
+        "数据维护"
+      ]
+    },
+    "notes": "GET API均由浏览器Playwright route fulfill为本地虚构JSON；默认场景所有非GET/HEAD均abort。唯U5标签配色探针的两次POST仅由专用本地route分别返回合成400/200，绝无转发到本地服务或生产。上传按钮只触发“请先选择文件”客户端提示；进度用本地DOM合成态，不选文件、不发XHR。"
+  },
+  "u1_u8": {
+    "successful_session_state": {
+      "msg": "已登录",
+      "gsiDisplay": "none",
+      "gsiVisibility": "visible",
+      "gsiOpacity": "1",
+      "gsiBox": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "panelDisplay": "block",
+      "guestbookPanelDisplay": "block",
+      "accountBox": {
+        "x": 16,
+        "y": 225.171875,
+        "width": 43.1875,
+        "height": 31.046875,
+        "titleBottom": 205.171875,
+        "gapTitleToAccount": 20,
+        "pageHeadBottom": 281.21875,
+        "gapAccountToHeaderBottom": 25,
+        "firstCardTop": 299.21875,
+        "gapHeaderToFirstCard": 18,
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(243, 234, 220)",
+        "padding": "0px",
+        "borderRadius": "0px"
+      }
+    },
+    "computed_styles": {
+      "collapseChevronTransition": "transform 0.26s ease-in-out",
+      "guestbookMetaDisplay": "block",
+      "categoryOptions": [
+        "行测"
+      ],
+      "matErrorColor": "rgb(243, 234, 220)",
+      "gbErrorColor": "rgb(243, 234, 220)"
+    },
+    "upload_feedback_layout": {
+      ".upload-fields .hint": {
+        "gridColumn": "1 / -1",
+        "gridColumnStart": "1",
+        "width": 954,
+        "visible": true,
+        "text": "支持 pdf / epub / 图片 / txt / md / csv / Office / zip，单文件 ≤25MB。选择文件后标题会自动填入文件名（去掉扩展名），可再修改；手动改过标题后换文件不会覆盖。标签可选，多个用半角逗号分隔（全角逗号也会自动转半角），单个不超过 20 字、最多 8 个，留空表示无标签。"
+      },
+      "#up-status": {
+        "gridColumn": "1 / -1",
+        "gridColumnStart": "1",
+        "width": 954,
+        "visible": true,
+        "text": "上传中… 42%"
+      },
+      "#up-progress-wrap": {
+        "gridColumn": "1 / -1",
+        "gridColumnStart": "1",
+        "width": 954,
+        "visible": true,
+        "text": "42%（本地合成进度）"
+      }
+    },
+    "error_status_styles": {
+      "#mat-msg": {
+        "text": "资料列表加载失败：本地模拟错误（HTTP 503），无线上请求",
+        "className": "is-error",
+        "color": "rgb(245, 196, 182)"
+      },
+      "#gb-msg": {
+        "text": "留言加载失败：本地模拟错误（HTTP 503），无线上请求",
+        "className": "is-error",
+        "color": "rgb(245, 196, 182)"
+      }
+    },
+    "403_state": {
+      "message": "无权访问",
+      "panelDisplay": "none",
+      "guestbookPanelDisplay": "none",
+      "gsiContainerDisplay": "block"
+    },
+    "empty_and_maintenance": {
+      "materials": "暂无资料。上传第一份资料后会显示在这里。",
+      "guestbook": "暂无留言。访客留言后会显示在这里。",
+      "maintenance": "还没检查。点上面的按钮跑一次，结果会显示在这里。"
+    },
+    "tag_post_mock_count": 2,
+    "tag_palette_probe": {
+      "failure_after_clear_status": {
+        "text": "保存标签失败：上传被拒（HTTP 400：本地模拟标签失败），本次未上传。标题和分类已保留，请按上提示调整后重新上传。",
+        "className": "",
+        "color": "rgb(224, 180, 94)",
+        "staleError": false
+      },
+      "success_after_prior_error": {
+        "text": "标签已保存：本地模拟标签",
+        "className": "is-error",
+        "color": "rgb(245, 196, 182)",
+        "staleError": true
+      },
+      "interpretation": "若失败类/旧错误色仍保留，属于已复现的状态着色缺陷；Local POST均由Playwright route fulfill，生产未触达。"
+    },
+    "U1": {
+      "status": "通过（版式与校验反馈；实际进度仅本地注入）",
+      "evidence": [
+        "local-console-mock-390.png",
+        "local-console-progress-1100.png"
+      ],
+      "measurement": "上传提示/状态/进度为跨列整行；上传/进度为本地合成画面。"
+    },
+    "U2": {
+      "status": "通过（本地模拟）",
+      "evidence": [
+        "local-console-mock-390.png",
+        "local-console-403-390.png"
+      ],
+      "measurement": "成功状态时GSI容器隐藏且面板展示；本地403显示无权访问并保持面板隐藏。"
+    },
+    "U3": {
+      "status": "通过（仅源码样式/本地控件）",
+      "evidence": [
+        "local-console-mock-390.png",
+        "local-console-mock-1100.png"
+      ],
+      "measurement": "移动端操作按钮纵向满宽；桌面行内；触控控件按CSS设44px最小高，实测值列于screenshots。"
+    },
+    "U4": {
+      "status": "通过",
+      "evidence": [
+        "local-console-mock-390.png",
+        "local-console-mock-1100.png"
+      ],
+      "measurement": ".gb-meta computed display:block，留言正文与元信息另行。"
+    },
+    "U5": {
+      "status": "标签入口失败/成功配色需修正（DOM探针已复现）",
+      "evidence": [
+        "local-tag-save-failure-390.png",
+        "local-tag-save-success-stale-error-390.png",
+        "local-console-errors-390.png"
+      ],
+      "measurement": "普通标签失败初始无is-error时仍金色；后续成功直写未清除旧is-error，会继续呈错误红色；一般list/guestbook失败走setStatusMsg可呈红。"
+    },
+    "U6": {
+      "status": "通过",
+      "evidence": [
+        "local-console-mock-390.png",
+        "local-console-mock-1100.png"
+      ],
+      "measurement": "合成资料分类行测填入#cat-list datalist选项。"
+    },
+    "U7": {
+      "status": "通过",
+      "evidence": [
+        "local-console-empty-390.png"
+      ],
+      "measurement": "合成空资料/留言提示可见，维护初始态提示可见。"
+    },
+    "U8": {
+      "status": "通过（有限验证）",
+      "evidence": [
+        "local-source-login-box-390.png",
+        "local-console-mock-390.png"
+      ],
+      "measurement": "本地身份脚本被隔离拦截，fallback状态可观察；折叠按钮箭头transition 260ms在本地CSS计算样式核实。"
+    }
+  },
+  "request_log": [
+    {
+      "mode": "live",
+      "method": "GET",
+      "url": "https://tools.sleepywhale.loc.cc/admin",
+      "action": "allowed_read_only_get_head"
+    },
+    {
+      "mode": "live",
+      "method": "GET",
+      "url": "https://tools.sleepywhale.loc.cc/cdn-cgi/challenge-platform/h/g/orchestrate/chl_page/v1?ray=a702ab7cef1dc5f1",
+      "action": "allowed_read_only_get_head"
+    },
+    {
+      "mode": "live",
+      "method": "GET",
+      "url": "https://challenges.cloudflare.com/turnstile/v0/g/17ee31ac63b7/api.js?onload=_cbc06446dd3f3857fab983df&render=explicit",
+      "action": "allowed_read_only_get_head"
+    },
+    {
+      "mode": "live",
+      "method": "POST",
+      "url": "https://tools.sleepywhale.loc.cc/cdn-cgi/challenge-platform/h/g/fo/112160001:1798312229:OB5U5U0GnkUGj--mY-IAxZm8J6rasRZcs4dAfPMjCKw/a702ab7cef1dc5f1/Cor9I1Djt6xr6_e-isHvNR9F-T9U3hxnXm0smV3S8CQXvhza_Jd8lF-pNPAFXTtev5VhJA3Z0oabhLpG1p1JwieiCpcR06gBySEcZuQjqQLPmDe4Bdr4B4gI5dZweXm4cw",
+      "action": "aborted_non_get_head"
+    },
+    {
+      "mode": "live",
+      "method": "POST",
+      "url": "https://tools.sleepywhale.loc.cc/cdn-cgi/challenge-platform/h/g/fo/112160001:1798312229:OB5U5U0GnkUGj--mY-IAxZm8J6rasRZcs4dAfPMjCKw/a702ab7cef1dc5f1/Cor9I1Djt6xr6_e-isHvNR9F-T9U3hxnXm0smV3S8CQXvhza_Jd8lF-pNPAFXTtev5VhJA3Z0oabhLpG1p1JwieiCpcR06gBySEcZuQjqQLPmDe4Bdr4B4gI5dZweXm4cw",
+      "action": "aborted_non_get_head"
+    },
+    {
+      "mode": "live",
+      "method": "POST",
+      "url": "https://tools.sleepywhale.loc.cc/cdn-cgi/challenge-platform/h/g/fo/112160001:1798312229:OB5U5U0GnkUGj--mY-IAxZm8J6rasRZcs4dAfPMjCKw/a702ab7cef1dc5f1/Cor9I1Djt6xr6_e-isHvNR9F-T9U3hxnXm0smV3S8CQXvhza_Jd8lF-pNPAFXTtev5VhJA3Z0oabhLpG1p1JwieiCpcR06gBySEcZuQjqQLPmDe4Bdr4B4gI5dZweXm4cw",
+      "action": "aborted_non_get_head"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/admin.css",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/admin.js",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/session",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "https://accounts.google.com/gsi/client",
+      "action": "aborted_external_local"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/admin.css",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/admin.js",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/session",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "https://accounts.google.com/gsi/client",
+      "action": "aborted_external_local"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/admin.css",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/admin.js",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/session",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "https://accounts.google.com/gsi/client",
+      "action": "aborted_external_local"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/admin.css",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/admin.js",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/session",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "https://accounts.google.com/gsi/client",
+      "action": "aborted_external_local"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/admin.css",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/admin.js",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/session",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-login",
+      "method": "GET",
+      "url": "https://accounts.google.com/gsi/client",
+      "action": "aborted_external_local"
+    },
+    {
+      "mode": "local-console",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-console",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/admin.css",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-console",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/admin.js",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-console",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/session",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-console",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/quota",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-console",
+      "method": "GET",
+      "url": "https://accounts.google.com/gsi/client",
+      "action": "fulfilled_explicit_local_GSI_stub_no_login"
+    },
+    {
+      "mode": "local-console",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/list",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-console",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/guestbook",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-console-error",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-console-error",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/admin.css",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-console-error",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/admin.js",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-console-error",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/session",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-console-error",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/quota",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-console-error",
+      "method": "GET",
+      "url": "https://accounts.google.com/gsi/client",
+      "action": "fulfilled_explicit_local_GSI_stub_no_login"
+    },
+    {
+      "mode": "local-console-error",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/list",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-console-error",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/guestbook",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-console-403",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-console-403",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/admin.css",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-console-403",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/admin.js",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-console-403",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/session",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-console-403",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/quota",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-console-403",
+      "method": "GET",
+      "url": "https://accounts.google.com/gsi/client",
+      "action": "fulfilled_explicit_local_GSI_stub_no_login"
+    },
+    {
+      "mode": "local-empty",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-empty",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/admin.css",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-empty",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/admin.js",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-empty",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/session",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-empty",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/quota",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-empty",
+      "method": "GET",
+      "url": "https://accounts.google.com/gsi/client",
+      "action": "fulfilled_explicit_local_GSI_stub_no_login"
+    },
+    {
+      "mode": "local-empty",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/list",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-empty",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/guestbook",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-tag",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-tag",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/admin.css",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-tag",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/admin/admin.js",
+      "action": "allowed_local_static"
+    },
+    {
+      "mode": "local-tag",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/session",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-tag",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/quota",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-tag",
+      "method": "GET",
+      "url": "https://accounts.google.com/gsi/client",
+      "action": "fulfilled_explicit_local_GSI_stub_no_login"
+    },
+    {
+      "mode": "local-tag",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/list",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-tag",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/guestbook",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-tag",
+      "method": "POST",
+      "url": "http://127.0.0.1:37195/api/admin/material-tags",
+      "action": "fulfilled_local_only_tag_mock"
+    },
+    {
+      "mode": "local-tag",
+      "method": "POST",
+      "url": "http://127.0.0.1:37195/api/admin/material-tags",
+      "action": "fulfilled_local_only_tag_mock"
+    },
+    {
+      "mode": "local-tag",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/quota",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-tag",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/list",
+      "action": "local_api_mock_or_empty"
+    },
+    {
+      "mode": "local-tag",
+      "method": "GET",
+      "url": "http://127.0.0.1:37195/api/admin/guestbook",
+      "action": "local_api_mock_or_empty"
+    }
+  ]
+}
