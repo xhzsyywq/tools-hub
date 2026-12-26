@@ -350,6 +350,16 @@
     .js .in .rise,.js .in .mask-line>span{animation:none}
     .hero-layer,.portrait-zone{transform:none !important}
   }
+  .mat-controls{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
+  #materialsSearch{flex:1 1 220px;min-width:0;min-height:44px;padding:9px 13px;background:var(--surface);border:1px solid var(--line);border-radius:9px;color:var(--ink);font:inherit}
+  #materialsSearch::placeholder{color:var(--ink-3)}
+  .mat-clear{min-height:44px;padding:8px 15px;background:var(--raise);border:1px solid var(--line-strong);border-radius:9px;color:var(--ink-2);font:inherit;cursor:pointer}
+  .mat-clear:hover{background:var(--surface);color:var(--ink);border-color:var(--accent)}
+  .mat-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .mat-filter-btn{min-height:36px;padding:5px 13px;background:var(--raise);border:1px solid var(--line);border-radius:999px;color:var(--ink-2);font:inherit;font-size:14px;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease}
+  .mat-filter-btn:hover{border-color:var(--accent);color:var(--ink)}
+  .mat-filter-btn.active{background:var(--accent);color:#211503;border-color:transparent}
+  .mat-empty{color:var(--ink-3)}
 </style>
 </head>
 <body>
@@ -488,6 +498,11 @@
           <span id="materialsStatus"><b>加载中</b> — 正在读取资料列表</span>
           <span class="mono" id="materialsCount"></span>
         </div>
+        <div class="mat-controls">
+          <input id="materialsSearch" type="search" placeholder="搜索标题、分类或标签" aria-label="搜索资料标题、分类或标签" autocomplete="off">
+          <button id="materialsClear" type="button" class="mat-clear">清除筛选</button>
+        </div>
+        <div id="materialsFilters" class="mat-filters" role="group" aria-label="按分类筛选资料"></div>
         <ul class="type-rows" id="materialsList">
           <li>
             <span class="type-name">图片</span>
