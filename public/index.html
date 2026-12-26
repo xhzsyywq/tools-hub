@@ -451,15 +451,15 @@
         <h2><span class="mask-line"><span>
           <svg class="feather" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
           学习资料</span></span></h2>
-        <p class="section-lede rise">书架上的图片、PDF、表格，动态加载。</p>
+        <p class="section-lede rise">图片、PDF、表格，点击即可打开。</p>
       </div>
       <div class="status-panel rise d1" role="status">
         <div class="status-line">
           <span class="status-dot" aria-hidden="true"></span>
-          <span><b>接口待接</b> — 动态加载占位，数据接入后这里会列出资料</span>
-          <span class="mono">LOADING · PENDING</span>
+          <span id="materialsStatus"><b>加载中</b> — 正在读取资料列表</span>
+          <span class="mono" id="materialsCount"></span>
         </div>
-        <ul class="type-rows">
+        <ul class="type-rows" id="materialsList">
           <li>
             <span class="type-name">图片</span>
             <span class="type-desc">截图、图示与照片类资料</span>
@@ -477,7 +477,7 @@
           </li>
         </ul>
       </div>
-      <p class="section-note rise d2">现在还没有数据，不假装有。接口接好后，数量与列表会自动出现在这里。</p>
+      <p class="section-note rise d2">资料持续添加中。</p>
     </div>
   </section>
 

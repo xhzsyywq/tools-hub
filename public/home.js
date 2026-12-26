@@ -103,4 +103,40 @@
     }, { rootMargin: "-45% 0px -45% 0px" });
     heroIO.observe(hero);
   }
+
+  /* ---------- 学习资料（Turso via /api/materials） ---------- */
+  var mList = document.getElementById("materialsList");
+  var mStatus = document.getElementById("materialsStatus");
+  var mCount = document.getElementById("materialsCount");
+  if (mList) {
+    fetch("/api/materials").then(function(r){
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function(rows){
+      mList.innerHTML = "";
+      if (!rows.length) {
+        mStatus.innerHTML = "<b>暂无资料</b> — 添加后会自动出现在这里";
+        return;
+      }
+      mStatus.innerHTML = "<b>已加载</b> — 点击标题打开资料";
+      mCount.textContent = rows.length + " 份";
+      rows.forEach(function(row){
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = row.file_url; a.target = "_blank"; a.rel = "noopener";
+        a.className = "type-name"; a.textContent = (row.title || "未命名").trim();
+        var meta = document.createElement("span");
+        meta.className = "type-desc";
+        meta.textContent = [row.category, row.type && row.type.toUpperCase(), row.tags].filter(Boolean).join(" · ");
+        var size = document.createElement("span");
+        size.className = "type-count";
+        var kb = parseInt(row.size_kb, 10);
+        size.textContent = kb ? (kb >= 1024 ? (kb/1024).toFixed(1) + " MB" : kb + " KB") : "";
+        li.appendChild(a); li.appendChild(meta); li.appendChild(size);
+        mList.appendChild(li);
+      });
+    }).catch(function(){
+      mStatus.innerHTML = "<b>加载失败</b> — 请刷新重试";
+    });
+  }
 })();
