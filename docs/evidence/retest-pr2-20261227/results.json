@@ -1,0 +1,622 @@
+{
+  "home-375": {
+    "vw": 375,
+    "docW": 375,
+    "clientW": 375,
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "A",
+        "id": "",
+        "cls": "",
+        "w": 38,
+        "h": 44,
+        "text": "工具"
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "cls": "",
+        "w": 38,
+        "h": 44,
+        "text": "关于"
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "cls": "",
+        "w": 38,
+        "h": 44,
+        "text": "留言"
+      },
+      {
+        "tag": "INPUT",
+        "id": "guestbookWebsite",
+        "cls": "",
+        "w": 28,
+        "h": 49.2,
+        "text": ""
+      }
+    ],
+    "inputs": [
+      {
+        "id": "materialsSearch",
+        "fs": 16
+      },
+      {
+        "id": "guestbookNickname",
+        "fs": 16
+      },
+      {
+        "id": "guestbookContent",
+        "fs": 16
+      },
+      {
+        "id": "guestbookWebsite",
+        "fs": 16
+      }
+    ],
+    "errors": [],
+    "pageerrors": [],
+    "gbTimes": [
+      {
+        "t": "2026-12-27 04:30",
+        "dt": "2026-12-26T20:30:00.000Z"
+      },
+      {
+        "t": "2026-12-27 02:00",
+        "dt": "2026-12-26T18:00:00.000Z"
+      }
+    ],
+    "gbCity": {
+      "text": "城市 东京",
+      "fs": "13px",
+      "color": "rgb(163, 142, 117)"
+    },
+    "matLinks": [
+      {
+        "text": "文革简论",
+        "w": 91.7,
+        "h": 44
+      },
+      {
+        "text": "花生600题",
+        "w": 99.4,
+        "h": 44
+      }
+    ],
+    "matToggle": {
+      "hidden": false,
+      "expanded": "true",
+      "w": 44,
+      "h": 44
+    },
+    "gbToggle": {
+      "hidden": false,
+      "expanded": "true",
+      "w": 44,
+      "h": 44
+    }
+  },
+  "tools-375": {
+    "vw": 375,
+    "docW": 375,
+    "clientW": 375,
+    "overflow": 0,
+    "small": [],
+    "inputs": [
+      {
+        "id": "wcInput",
+        "fs": 16
+      },
+      {
+        "id": "codecMode",
+        "fs": 16
+      },
+      {
+        "id": "codecInput",
+        "fs": 16
+      },
+      {
+        "id": "codecOutput",
+        "fs": 16
+      },
+      {
+        "id": "jsonInput",
+        "fs": 16
+      },
+      {
+        "id": "jsonOutput",
+        "fs": 16
+      }
+    ],
+    "errors": [],
+    "pageerrors": []
+  },
+  "404-375": {
+    "vw": 375,
+    "docW": 375,
+    "clientW": 375,
+    "overflow": 0,
+    "small": [],
+    "inputs": [],
+    "errors": [],
+    "pageerrors": [],
+    "featherSvg": true,
+    "featherText": "",
+    "links": [
+      "/",
+      "/#materials"
+    ],
+    "title": "页面不存在 · sleepywhale"
+  },
+  "home-390": {
+    "vw": 390,
+    "docW": 390,
+    "clientW": 390,
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "A",
+        "id": "",
+        "cls": "",
+        "w": 38,
+        "h": 44,
+        "text": "工具"
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "cls": "",
+        "w": 38,
+        "h": 44,
+        "text": "关于"
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "cls": "",
+        "w": 38,
+        "h": 44,
+        "text": "留言"
+      },
+      {
+        "tag": "INPUT",
+        "id": "guestbookWebsite",
+        "cls": "",
+        "w": 28,
+        "h": 49.2,
+        "text": ""
+      }
+    ],
+    "inputs": [
+      {
+        "id": "materialsSearch",
+        "fs": 16
+      },
+      {
+        "id": "guestbookNickname",
+        "fs": 16
+      },
+      {
+        "id": "guestbookContent",
+        "fs": 16
+      },
+      {
+        "id": "guestbookWebsite",
+        "fs": 16
+      }
+    ],
+    "errors": [],
+    "pageerrors": [],
+    "gbTimes": [
+      {
+        "t": "2026-12-27 04:30",
+        "dt": "2026-12-26T20:30:00.000Z"
+      },
+      {
+        "t": "2026-12-27 02:00",
+        "dt": "2026-12-26T18:00:00.000Z"
+      }
+    ],
+    "gbCity": {
+      "text": "城市 东京",
+      "fs": "13px",
+      "color": "rgb(163, 142, 117)"
+    },
+    "matLinks": [
+      {
+        "text": "文革简论",
+        "w": 99.2,
+        "h": 44
+      },
+      {
+        "text": "花生600题",
+        "w": 106.9,
+        "h": 44
+      }
+    ],
+    "matToggle": {
+      "hidden": false,
+      "expanded": "true",
+      "w": 44,
+      "h": 44
+    },
+    "gbToggle": {
+      "hidden": false,
+      "expanded": "true",
+      "w": 44,
+      "h": 44
+    }
+  },
+  "tools-390": {
+    "vw": 390,
+    "docW": 390,
+    "clientW": 390,
+    "overflow": 0,
+    "small": [],
+    "inputs": [
+      {
+        "id": "wcInput",
+        "fs": 16
+      },
+      {
+        "id": "codecMode",
+        "fs": 16
+      },
+      {
+        "id": "codecInput",
+        "fs": 16
+      },
+      {
+        "id": "codecOutput",
+        "fs": 16
+      },
+      {
+        "id": "jsonInput",
+        "fs": 16
+      },
+      {
+        "id": "jsonOutput",
+        "fs": 16
+      }
+    ],
+    "errors": [],
+    "pageerrors": []
+  },
+  "404-390": {
+    "vw": 390,
+    "docW": 390,
+    "clientW": 390,
+    "overflow": 0,
+    "small": [],
+    "inputs": [],
+    "errors": [],
+    "pageerrors": [],
+    "featherSvg": true,
+    "featherText": "",
+    "links": [
+      "/",
+      "/#materials"
+    ],
+    "title": "页面不存在 · sleepywhale"
+  },
+  "home-desktop": {
+    "vw": 1100,
+    "docW": 1100,
+    "clientW": 1100,
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "INPUT",
+        "id": "guestbookWebsite",
+        "cls": "",
+        "w": 28,
+        "h": 49.2,
+        "text": ""
+      }
+    ],
+    "inputs": [
+      {
+        "id": "materialsSearch",
+        "fs": 16
+      },
+      {
+        "id": "guestbookNickname",
+        "fs": 16
+      },
+      {
+        "id": "guestbookContent",
+        "fs": 16
+      },
+      {
+        "id": "guestbookWebsite",
+        "fs": 16
+      }
+    ],
+    "errors": [],
+    "pageerrors": [],
+    "gbTimes": [
+      {
+        "t": "2026-12-27 04:30",
+        "dt": "2026-12-26T20:30:00.000Z"
+      },
+      {
+        "t": "2026-12-27 02:00",
+        "dt": "2026-12-26T18:00:00.000Z"
+      }
+    ],
+    "gbCity": {
+      "text": "城市 东京",
+      "fs": "13px",
+      "color": "rgb(163, 142, 117)"
+    },
+    "matLinks": [
+      {
+        "text": "文革简论",
+        "w": 473.5,
+        "h": 44
+      },
+      {
+        "text": "花生600题",
+        "w": 484.7,
+        "h": 44
+      }
+    ],
+    "matToggle": {
+      "hidden": false,
+      "expanded": "true",
+      "w": 44,
+      "h": 44
+    },
+    "gbToggle": {
+      "hidden": false,
+      "expanded": "true",
+      "w": 44,
+      "h": 44
+    }
+  },
+  "tools-desktop": {
+    "vw": 1100,
+    "docW": 1100,
+    "clientW": 1100,
+    "overflow": 0,
+    "small": [],
+    "inputs": [
+      {
+        "id": "wcInput",
+        "fs": 16
+      },
+      {
+        "id": "codecMode",
+        "fs": 16
+      },
+      {
+        "id": "codecInput",
+        "fs": 16
+      },
+      {
+        "id": "codecOutput",
+        "fs": 16
+      },
+      {
+        "id": "jsonInput",
+        "fs": 16
+      },
+      {
+        "id": "jsonOutput",
+        "fs": 16
+      }
+    ],
+    "errors": [],
+    "pageerrors": []
+  },
+  "404-desktop": {
+    "vw": 1100,
+    "docW": 1100,
+    "clientW": 1100,
+    "overflow": 0,
+    "small": [],
+    "inputs": [],
+    "errors": [],
+    "pageerrors": [],
+    "featherSvg": true,
+    "featherText": "",
+    "links": [
+      "/",
+      "/#materials"
+    ],
+    "title": "页面不存在 · sleepywhale"
+  },
+  "time-shanghai": [
+    {
+      "t": "2026-12-27 04:30",
+      "dt": "2026-12-26T20:30:00.000Z"
+    },
+    {
+      "t": "2026-12-27 02:00",
+      "dt": "2026-12-26T18:00:00.000Z"
+    }
+  ],
+  "time-shanghai-tz": "Asia/Shanghai",
+  "time-newyork": [
+    {
+      "t": "2026-12-26 15:30",
+      "dt": "2026-12-26T20:30:00.000Z"
+    },
+    {
+      "t": "2026-12-26 13:00",
+      "dt": "2026-12-26T18:00:00.000Z"
+    }
+  ],
+  "time-newyork-tz": "America/New_York",
+  "time-utc": [
+    {
+      "t": "2026-12-26 20:30",
+      "dt": "2026-12-26T20:30:00.000Z"
+    },
+    {
+      "t": "2026-12-26 18:00",
+      "dt": "2026-12-26T18:00:00.000Z"
+    }
+  ],
+  "time-utc-tz": "UTC",
+  "gb-retry": {
+    "text": "点击重试",
+    "w": 88,
+    "h": 44
+  },
+  "gb-retry-list-text": "留言加载失败，点击重试",
+  "wc-before": "17",
+  "wc-immediate": {
+    "v": "",
+    "total": "0",
+    "lines": "0"
+  },
+  "wc-after600ms": {
+    "v": "",
+    "total": "0"
+  },
+  "codec-encode-zh": "5Lit5paH",
+  "codec-error-before-clear": "Base64 中有非法字符“!”（第 1 个字符），请删掉它再试。",
+  "codec-after-clear": {
+    "i": "",
+    "o": "",
+    "e": ""
+  },
+  "json-error-before-clear": "JSON 解析失败：第 1 行第 2 列附近出错（…{bad json…）。Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+  "json-after-clear": {
+    "i": "",
+    "o": "",
+    "e": ""
+  },
+  "json-valid-output": "{\n  \"a\": 1\n}",
+  "collapse-normal": {
+    "materials": {
+      "h_open": 178,
+      "h_mid80ms": 153.8,
+      "h_closed": 0,
+      "expanded_after_close": "false",
+      "h_reopened": 178
+    },
+    "guestbook": {
+      "h_open": 231.8,
+      "h_mid80ms": 200.2,
+      "h_closed": 0,
+      "expanded_after_close": "false",
+      "h_reopened": 231.8
+    }
+  },
+  "reduced-home-390": {
+    "vw": 390,
+    "docW": 390,
+    "clientW": 390,
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "A",
+        "id": "",
+        "cls": "",
+        "w": 38,
+        "h": 44,
+        "text": "工具"
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "cls": "",
+        "w": 38,
+        "h": 44,
+        "text": "关于"
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "cls": "",
+        "w": 38,
+        "h": 44,
+        "text": "留言"
+      },
+      {
+        "tag": "INPUT",
+        "id": "guestbookWebsite",
+        "cls": "",
+        "w": 28,
+        "h": 49.2,
+        "text": ""
+      }
+    ],
+    "inputs": [
+      {
+        "id": "materialsSearch",
+        "fs": 16
+      },
+      {
+        "id": "guestbookNickname",
+        "fs": 16
+      },
+      {
+        "id": "guestbookContent",
+        "fs": 16
+      },
+      {
+        "id": "guestbookWebsite",
+        "fs": 16
+      }
+    ],
+    "errors": []
+  },
+  "reduced-transition": "1e-05s",
+  "reduced-reveal-opacity": [
+    "1",
+    "1",
+    "1"
+  ],
+  "reduced-collapse": {
+    "h_open": 207.8,
+    "h_after60ms": 0
+  },
+  "reduced-tools-390": {
+    "vw": 390,
+    "docW": 390,
+    "clientW": 390,
+    "overflow": 0,
+    "small": [],
+    "inputs": [
+      {
+        "id": "wcInput",
+        "fs": 16
+      },
+      {
+        "id": "codecMode",
+        "fs": 16
+      },
+      {
+        "id": "codecInput",
+        "fs": 16
+      },
+      {
+        "id": "codecOutput",
+        "fs": 16
+      },
+      {
+        "id": "jsonInput",
+        "fs": 16
+      },
+      {
+        "id": "jsonOutput",
+        "fs": 16
+      }
+    ],
+    "errors": []
+  },
+  "reduced-404-390": {
+    "vw": 390,
+    "docW": 390,
+    "clientW": 390,
+    "overflow": 0,
+    "small": [],
+    "inputs": [],
+    "errors": []
+  }
+}
