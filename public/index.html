@@ -76,16 +76,18 @@
   .navlinks a{color:var(--sub);font-size:15px;padding:10px 12px;border-radius:999px;white-space:nowrap;word-break:keep-all;min-height:44px;display:inline-flex;align-items:center;flex:none;transition:transform .18s ease,background-color .18s ease,color .18s ease}
   .nav-clock{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--faint);white-space:nowrap;flex:none}
   .nav-clock .mono{font-family:var(--mono)}
+  .admin-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none;flex:none;transition:transform .18s ease,background-color .2s ease,border-color .2s ease}
   .theme{display:flex;gap:8px;align-items:center;flex:none}
   .theme button{min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:transform .18s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
   .theme button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px var(--glass-sh)}
   @media (hover:hover) and (pointer:fine){
     .navlinks a:hover{color:var(--text);background:var(--surface2)}
+    .admin-link:hover{background:var(--surface2);border-color:var(--accent-text)}
     .theme button:hover{filter:brightness(.96)}
     .btn.primary:hover{transform:translateY(-1px);background:var(--btn-hover)}
     .btn.ghost:hover{transform:translateY(-1px)}
   }
-  .btn:active,.theme button:active,.navlinks a:active,.mat-clear:active,.mat-filter-btn:active,.mat-tag-btn:active,.mat-chip:active,.gb-retry:active{transform:translateY(1px) scale(.99);transition-duration:100ms}
+  .btn:active,.theme button:active,.navlinks a:active,.admin-link:active,.mat-clear:active,.mat-filter-btn:active,.mat-tag-btn:active,.mat-chip:active,.gb-retry:active{transform:translateY(1px) scale(.99);transition-duration:100ms}
   .btn.primary:active{background:var(--btn-active);transform:translateY(1px) scale(.99);transition-duration:100ms}
   .btn.primary:hover:active{transform:translateY(1px) scale(.99)}
   .card:active{transform:translateY(1px) scale(.995);transition-duration:100ms}
@@ -238,7 +240,7 @@
     html{scroll-behavior:auto}
     html.js .rv{opacity:1 !important;transform:none !important}
     .btn:hover,.card:hover,.rows li:hover{transform:none !important}
-    .btn:active,.card:active,.theme button:active,.collapse-toggle:active{transform:none !important}
+    .btn:active,.card:active,.theme button:active,.admin-link:active,.collapse-toggle:active{transform:none !important}
     *{transition:none !important}
   }
   @media print{
@@ -248,7 +250,8 @@
     .grid{grid-template-columns:1fr}
     .top-in{gap:6px 8px;padding:8px 12px;flex-wrap:wrap}
     .logo{font-size:16px}
-    .theme{margin-left:auto}
+    .theme{margin-left:0}
+    .admin-link{margin-left:auto;padding:8px 12px;font-size:13px}
     .nav-clock{display:none}
     .navlinks{order:3;flex-basis:100%;border-top:1px solid var(--line);padding-top:2px;justify-content:flex-start;gap:4px}
     .navlinks a{font-size:14px;padding:10px 9px;min-width:44px;min-height:44px}
@@ -272,8 +275,13 @@
     .hero .btn{min-height:48px;padding:0 24px;font-size:15px;border-radius:10px;white-space:nowrap}
   }
   @media (max-width:400px){
+    .top-in{gap:6px 6px}
+    .logo{font-size:15px}
     .navlinks{gap:2px}
     .navlinks a{padding:10px 6px;font-size:13px;min-width:44px;min-height:44px}
+    .admin-link{padding:8px 8px}
+    .theme{gap:6px}
+    .theme button{padding:8px 8px;font-size:12px}
   }
   .ck-banner{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:14px 16px;display:none}
   .ck-banner.show{display:block}
@@ -296,6 +304,7 @@
       <a href="/now.html">现在</a><a href="#tools">工具</a><a href="#materials">学习资料</a><a href="#guestbook">留言</a><a href="#about">关于</a>
     </nav>
     <div class="nav-clock" aria-label="当前时间"><span id="navDate"></span><span class="mono" id="navClock">--:--:--</span></div>
+    <a class="admin-link" href="/admin/">控制台</a>
     <div class="theme" role="group" aria-label="主题切换，浅色或深色">
       <button type="button" id="btnLight" aria-pressed="true">☀ 浅色</button>
       <button type="button" id="btnDark" aria-pressed="false">🌙 深色</button>
@@ -527,11 +536,8 @@
     </span>
     <span>由 Mousa 维护 · 不用登录</span>
     <div class="footer-links">
-      <a href="https://tools.sleepywhale.loc.cc/admin">控制台
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6m0 0H9m9 0v9"/></svg>
-      </a>
       <a href="/privacy.html">隐私政策</a>
-      <a href="#top">回到门口
+      <a href="/">回到首页
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m0 0-6 6m6-6 6 6"/></svg>
       </a>
     </div>
