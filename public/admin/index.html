@@ -22,10 +22,11 @@
         <section class="card" aria-labelledby="upload-heading">
           <h2 id="upload-heading">上传资料</h2>
           <div class="upload-fields">
-            <label>选择文件<input type="file" id="f"></label>
+            <label>选择文件<input type="file" id="f" accept=".pdf,.epub,.png,.jpg,.jpeg,.gif,.webp,.txt,.md,.csv,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,application/pdf,application/epub+zip"></label>
             <label>标题<input id="title" placeholder="留空使用文件名"></label>
             <label>分类<input id="cat" placeholder="分类" value="行测"></label>
             <button id="btn-up" type="button">上传</button>
+            <p class="hint">支持 pdf / epub / 图片 / txt / md / csv / Office / zip，单文件 ≤25MB。</p>
           </div>
         </section>
         <section class="card" aria-labelledby="list-heading">

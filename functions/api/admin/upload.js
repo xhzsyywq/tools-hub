@@ -19,6 +19,7 @@ const ALLOWED_EXT = new Set([
   'xls',
   'xlsx',
   'zip',
+  'epub',
 ]);
 
 const MAX_BYTES = 25 * 1024 * 1024;
@@ -54,6 +55,13 @@ function matchesMagic(ext, buf) {
       return sw([0x47, 0x49, 0x46, 0x38]); // GIF8
     case 'webp':
       return ascii(b.subarray(0, 4)) === 'RIFF' && ascii(b.subarray(8, 12)) === 'WEBP';
+    case 'epub': {
+      // EPUB 是 ZIP 容器：须 PK 本地文件头，且首部 mimetype 条目内容为 application/epub+zip
+      // （规范要求 mimetype 为首个未压缩条目，故该字符串出现在文件头部）
+      if (!sw([0x50, 0x4b, 0x03, 0x04])) return false;
+      const head = ascii(buf.subarray(0, 2048));
+      return head.includes('mimetype') && head.includes('application/epub+zip');
+    }
     case 'zip':
     case 'docx':
     case 'xlsx':
