@@ -38,3 +38,4 @@ button:hover{background:#5a4227}button:focus-visible,input:focus-visible,a:focus
 .item-list li{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 14px}.item-list .mat-label,.item-list .gb-main{flex:1 1 260px;min-width:0}.mat-actions,.gb-actions{flex:0 0 auto;margin-top:0}.gb-meta{display:block;margin-top:4px;color:var(--muted);font-size:.85rem;overflow-wrap:anywhere}
 #mat-msg.is-error,#gb-msg.is-error,#up-status.is-error{color:#f5c4b6}
 .upload-fields .hint,.upload-fields #up-status,.upload-fields #up-progress-wrap,.upload-fields #up-dup-warning{grid-column:1/-1}
+@media(max-width:680px){.item-list li{display:block}.mat-actions,.gb-actions{display:flex;flex-direction:column}.mat-actions button,.gb-actions button{flex:1 1 auto;width:100%}}
