@@ -1,0 +1,34 @@
+{
+  "before": {
+    "theme": "light",
+    "box": {
+      "w": 320,
+      "left": 35,
+      "rightGap": 35
+    },
+    "border": "rgb(201, 210, 220)",
+    "bg": "rgb(255, 255, 255)",
+    "radius": "16px",
+    "gsiBg": "rgb(255, 255, 255)",
+    "gsiColor": "rgb(31, 31, 31)",
+    "gsiW": 286,
+    "gsiH": 40,
+    "msgH": 20
+  },
+  "after": {
+    "theme": "dark",
+    "box": {
+      "w": 320,
+      "left": 35,
+      "rightGap": 35
+    },
+    "border": "rgb(44, 44, 49)",
+    "bg": "rgb(22, 22, 26)",
+    "radius": "16px",
+    "gsiBg": "rgb(19, 19, 20)",
+    "gsiColor": "rgb(255, 255, 255)",
+    "gsiW": 286,
+    "gsiH": 40,
+    "msgH": 20
+  }
+}
