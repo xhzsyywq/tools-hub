@@ -1754,3 +1754,14 @@ IndieWeb 优先批（/now → /reading → /uses）内容口径定版：先走�
 - **002 时钟修复独立复测（dabae0b）**：002 追加提交 `dabae0b`（`@media (max-width:900px)` 段 `.nav-clock{display:none}`，另删「酒馆」注释、静态空态句改为与 JS 一致的「还没有留言，来留第一句。」）。美术独立核实（不采信自述）：`git show dabae0b` 确认三处改动属实；本地解包该提交 `public/` 独立复跑十一档（375/390/400/401/640/641/700/768/900/901/1100）首页溢出全为 0（`sw==cw`），≤900px 时钟 `display:none` 宽 0，901px 起时钟恢复 `block` 宽约 210px 且仍不溢出；`/now` 390/641/768 溢出亦为 0。证据 `local/navclock-recheck-dabae0b.json`（与 002 自备 `docs/evidence/navclock-900fix-20261227/results.json` 结论一致）。我此前评审测的是修复前 HEAD `27cf685`（含 `4439c16`）：641px 基线已溢 80px、本次加「现在」后 142px，768px 基线 0、本次新增 15px，根源 `.nav-clock` 与 ≤640/≤400 规则区间缺口——归属判断不变，`dabae0b` 已最小修复该阻断，认同 Cue 裁决（不否决 /now 成果，003 抽验 641/768 两档）。
 - **文案保留项**：`dabae0b` 只对齐了静态空态句；留言引导句「站主看过后会显示」（`index.html:635`、`guestbook.js:228`）仍缺「审核通过」条件，维持「明显」级建议：恢复「站主审核通过后会显示」口径，待 002 后续修正。
 - **已读 skill（本补充）**：仓内 `frontend-design`、`ui-ux-pro-max`、`unslop` 配色口径（4–6 命名色、语义令牌 ≥4.5:1、强调色只花一处）；`impeccable` 仅引要点未跑引擎。仍只出方案与证据，未改业务代码/CSS/CSP、未合 main。
+
+## 网页预览（供老板点开，2026-12-27 04:06 +0800）
+
+- **预览地址（临时本地预览，非正式部署）**：`https://8899-iuz4zvtzy51y2jylrth0s-97fa288d.sg4.manus.computer/`（8899 端口转发模板拼接）。服务为本机静态预览（`0.0.0.0:8899`，前台取 002 `dabae0b` 的 `public/`、控制台取 001 `5c354f5` 源码渲染，`/api/*` 仅本地 mock、未写生产、未真实登录、无个人邮箱）。已逐页打开核查（390px 截图 `local/preview-{home,now,tools,404,admin}-390.png` 及 `preview-admin-1100.png`，溢出均为 0）：
+  - 首页 `https://8899-iuz4zvtzy51y2jylrth0s-97fa288d.sg4.manus.computer/`
+  - /now `https://8899-iuz4zvtzy51y2jylrth0s-97fa288d.sg4.manus.computer/now`
+  - 工具页 `https://8899-iuz4zvtzy51y2jylrth0s-97fa288d.sg4.manus.computer/tools`
+  - 404 `https://8899-iuz4zvtzy51y2jylrth0s-97fa288d.sg4.manus.computer/404`
+  - 控制台登录页 `https://8899-iuz4zvtzy51y2jylrth0s-97fa288d.sg4.manus.computer/admin/`
+- **只有截图、网页预览不了的**：控制台「登录成功」状态——真实登录需真实 Google 凭据与生产会话，本预览按纪律不真实登录；该状态以本地模拟截图为准：`admin/loginbox-mainprobe-in-390.png`（GSI 完全隐藏）、`admin/local-console-mock-390.png`（模拟登录后全貌）。预览里的 `/api/*` 为本地 mock 假数据，仅供看版式。
+- 本预览未改业务代码/`_headers`/CSP，服务停止后地址失效，正式上线仍以部署为准。
