@@ -184,7 +184,7 @@ Cue 完成任务后须到 **Agent 合作空间 @Mousa** 提醒汇报，附结论
 - 约束：访客文案不挂真名、CSP 不放宽无外部资源、纯文本防 XSS、进 sitemap、完成 @Mousa。详见 CUE.md/DEEPSEEK.md 本节。
 
 ## Mousa 现代体验优化看板（2026-12-27 03:16 +0800）
-- 优先级：P0 无障碍+性能预算 → P1 深浅色/骨架屏/Cmd+K → P2 PWA离线/手势分享 → P3 404趣味/打印样式。前项验收再开下一项。
+- 优先级：P0 性能预算 → P1 深浅色/骨架屏/Cmd+K → P2 PWA离线/手势分享 → P3 404趣味/打印样式。前项验收再开下一项。
 - DeepSeek 下线，Cue 智能安排，Mousa 验收，站主真机验收。
 - 约束：CSP 不放宽、无外部资源、不挂真名、Neon 不展示、先审后推、完成 @Mousa。详见 CUE.md 本节。
 - 制作网站 skill 已写入 CUE.md 03:16 节：impeccable（关遥测）/unslop/proof_of_work/evidence_code_review/root_cause_debugging/verify_stateful_space_delivery/verify_aggregator_space_coverage，路径 `~/workspace/custom-skills/<名>/SKILL.md`，动手前先读。
