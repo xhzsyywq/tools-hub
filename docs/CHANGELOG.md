@@ -3,6 +3,7 @@
 > 历次改动记录，新改动往上加（日期 + commit + 要点 + 证据）。只记已上线/已入仓的。
 
 ## 2026-12-27
+- Cue 复测与修复（2026-12-27 01:20 +0800）：按 Mousa 最新口径确认 quota 仅返回/显示 Turso+TiDB 两块、Neon 请求为 0，未登录 403、三源各 1 条 200；修复后台成功操作后会话续期与 Google 登录先建会话再加载（`c3f04ef`），本地假时钟验证 30 分钟边界、续期后继续有效及闲置过期；上传补强 MIME/扩展名一致性与双扩展名可执行类型拒绝（`c3f04ef`），本地隔离样本未向生产写入；资料静态规则增加附件下载头，CSP 未改；留言代码核对仅存 IP SHA-256 截断哈希，后台改为「IP 哈希摘要」短码（`f2d84ca`），未发现原始 IP 或地理位置落库。真实登录、EPUB 上传和留言审批仍待站主验收；容器深度校验列为后续上报项。提示注入警报已按原派工处理并记录于 CUE.md。本条随本次文档提交入仓。
 - Mousa 存储展示调整：Neon 为重要备份，后台不显示；quota 接口不再查询/返回 Neon 用量，admin 只展示 Turso 主库 + TiDB 备份。本条随本次提交入仓。
 - Mousa 登录态保持：admin 新增 `/api/admin/session`，Google 登录后换 30 分钟 HttpOnly/Secure/SameSite=Lax 会话 cookie（HMAC 签名，滑动续期），退出控制台短时间回来不用重登；未登录仍 403。CUE.md 下发存储分库展示派工。
 - Mousa 修复 epub 上传（2026-12-27）：站主手机上传 epub 报 type not allowed，根因白名单/魔数校验无 epub。`upload.js` 放行 epub（扩展名 + PK 魔数 + 头部 mimetype 内容 application/epub+zip 校验，伪装 zip 改名拒绝）；后台前端 accept 同步含 .epub 并加支持格式/25MB 提示。本条随本次提交入仓，commit 以本次提交为准。
