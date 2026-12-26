@@ -1661,3 +1661,14 @@ IndieWeb 优先批（/now → /reading → /uses）内容口径定版：先走�
 4. 上传/审批/存储展示真机手感与读屏。
 
 提交：清单 `2a9926c`、代码 `343b66e`、合并 `3524da9`（合入 `origin/main` `5e7ac53`）、移动端整行补强与本文档提交见分支 `git log`；推送 `fix/admin-ux-inspect-20261227`，不合 main、不建 PR，交 Cue 审计合流。
+
+## Cue 技术审计 001 后台体验巡检修复（2026-12-27 03:58 +0800，分支 `fix/admin-ux-inspect-20261227`，被审 `5c354f5`，基线 `5e7ac53`）
+
+结论：通过（技术面），不合 main。待美术源码渲染设计评审结论齐后由 Cue 裁决合流。已实际读取仓内 `docs/skills/proof_of_work/SKILL.md` 与 `docs/skills/evidence_code_review/SKILL.md` 原文执行（仓内无 references 子文件，以原文人工 diff/命令留证）。
+
+- 范围与底线：远端分支与隔离副本核对一致，提交链 `2a9926c`→`343b66e`→`3524da9`→`5c354f5` 属实；相对基线 `5e7ac53` 实际 diff 仅 5 文件（`public/admin/admin.js`、`admin.css`、`index.html`、`docs/CUE.md`、`docs/CHANGELOG.md`），无前台/`functions` 标签服务端改动；`public/_headers` 零改动，SHA-256 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`、md5 `39b37fc079ef3e49bf4dd27f261f0707` 与声明一致，CSP 未改；diff 无密钥（Google `client_id` 为既有公开标识）；与当前远端 main `e6589eb` 三方 diff 仍为同 5 文件，合流时 CUE/CHANGELOG 保留双方章节去重即可。
+- U1–U8 逐项对应：U1 上传提示/状态/进度/重复警告 `grid-column:1/-1` 整行，属实；U2 `setLoggedInUi` 登录成功隐藏 GSI、403 收面板并恢复登录提示，非 403 不误判（`api()` 仅 403 分支调用），属实；U3 桌面 `.item-list li` flex 同行靠右、移动端 `.mat-actions`/`.gb-actions` 纵向整行（含合并后「改标签」按钮，两按钮各整行），属实；U4 留言正文 `.gb-main` 与 `.gb-meta` 次行分行、内容不变仍仅后台、仍走 textContent，属实；U5 `setStatusMsg` 失败 `is-error` 浅红、成功/进行中金色，主要路径已覆盖（见非阻断小项）；U6 分类 `list="cat-list"` + `renderList` 以已有分类填充 datalist（`option.value` 写入防注入），与标签输入 `#tags` 并存，属实；U7 空状态引导句、维护区初始提示、`#quota` 改 div，属实；U8 GSI 缺失兜底提示、箭头统一 260ms、`autocomplete="off"`，属实。严重度重标（U1–U5 明显、U6–U8 轻微、无阻断）与 Q4 三档一致。
+- 未动底线：鉴权模型与 30 分钟滑动续期（`renewSessionAfterActivity`）未改，diff 无会话逻辑变更；标签入口只核体验衔接（列表标签展示、「改标签」入口、提示文案均保留且未改标签线代码，合并后 `matEditTags`/`material-tags` 接口调用与 main 一致），功能正确性归标签线；原生 `confirm()`/`prompt()` 保留的延后理由成立。
+- 独立复现：`node --check public/admin/admin.js` 通过、`git diff --check` 干净；线上只读未登录 `tools.sleepywhale.loc.cc` 的 `quota/list/consistency` 本轮实测均 403，与声明一致。本地模拟 108/108 与服务端单测 21/21 的测试脚本未入仓（仓内无 `test_admin.py`/`test_tags.mjs`），以被审记录为准，本轮未独立复跑该两项，登记为证据边界而非退回理由。真实登录验收清单（GSI 隐藏、403 收面板、整行触控、红字、分类建议、标签衔接）只列不执行，归站主本人。
+- 非阻断小项（登记延后，不卡合并）：① `matEditTags` 标签保存路径仍用裸 `textContent`、未切 `setStatusMsg`，失败红字在此入口不生效（标签线代码、体验一致性问题，建议后续小修）；② CSS `.gb-label` 旧类已无 JS 使用、残留无害，可随后续清理；③ `setUploadUi` 以文案相等判成功着色，文案变更时易碎，建议后续改为显式参数。以上均不影响本轮 U1–U8 结论。
+- 待美术确认项：控制台整体设计语言、桌面/移动端视觉节奏、触控与动效观感是否达标（源码渲染评审对准本分支 `5c354f5`）；技术审计与美术结论都齐后 Cue 再裁决合流，本轮不合 main、不建 PR、不写生产数据、不真实登录、不执行 DDL。
