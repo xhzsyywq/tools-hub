@@ -1,0 +1,376 @@
+{
+ "shots": [
+  "C12-tools-390.png",
+  "C10-404-390.png",
+  "X1supp-tested-home-641.png",
+  "X1supp-tested-now-641.png",
+  "X1supp-tested-home-768.png",
+  "X1supp-tested-now-768.png",
+  "X1supp-baseline-home-641.png",
+  "X1supp-baseline-home-768.png",
+  "X1-home-desktop.png",
+  "X1-tools-desktop.png",
+  "X1-home-375.png"
+ ],
+ "tools": {
+  "wcTotal": "8",
+  "wcBytes": "12",
+  "codec": "5Lit5paH",
+  "h1": "小工具",
+  "overflow": 0,
+  "json_fmt": "{\n  \"a\": 1\n}",
+  "json_error": "JSON 解析失败：第 1 行第 2 列附近出错（…{bad…）。Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+  "after_clear": {
+   "inp": "",
+   "out": "",
+   "err": ""
+  },
+  "json_minify": "{\"a\":1}"
+ },
+ "p404": {
+  "h1": "这一页不存在",
+  "links": [
+   {
+    "t": "回首页",
+    "h": "/",
+    "hh": 47
+   },
+   {
+    "t": "看学习资料",
+    "h": "/#materials",
+    "hh": 47
+   }
+  ],
+  "ps": [
+   "这个地址找不到了。可能是我把页面挪走了，也可能它本来就不在这里。先回首页，从头找吧。",
+   "sleepywhale.loc.cc"
+  ]
+ },
+ "supp": {
+  "tested-home-641": {
+   "sw": 783,
+   "cw": 641,
+   "overflow": 142,
+   "bodySw": 783,
+   "top": [
+    {
+     "tag": "svg",
+     "id": "",
+     "cls": "svg",
+     "right": 901,
+     "left": 81,
+     "w": 820,
+     "txt": ""
+    },
+    {
+     "tag": "path",
+     "id": "",
+     "cls": "svg",
+     "right": 792,
+     "left": 190,
+     "w": 601,
+     "txt": ""
+    },
+    {
+     "tag": "DIV",
+     "id": "",
+     "cls": "nav-clock",
+     "right": 783,
+     "left": 573,
+     "w": 210,
+     "txt": "12月27日 周日03:55:41"
+    },
+    {
+     "tag": "SPAN",
+     "id": "navClock",
+     "cls": "",
+     "right": 783,
+     "left": 711,
+     "w": 72,
+     "txt": "03:55:41"
+    },
+    {
+     "tag": "path",
+     "id": "",
+     "cls": "svg",
+     "right": 710,
+     "left": 272,
+     "w": 437,
+     "txt": ""
+    },
+    {
+     "tag": "SPAN",
+     "id": "navDate",
+     "cls": "date",
+     "right": 701,
+     "left": 598,
+     "w": 103,
+     "txt": "12月27日 周日"
+    }
+   ]
+  },
+  "tested-now-641": {
+   "sw": 641,
+   "cw": 641,
+   "overflow": 0,
+   "bodySw": 641,
+   "top": []
+  },
+  "tested-home-768": {
+   "sw": 783,
+   "cw": 768,
+   "overflow": 15,
+   "bodySw": 783,
+   "top": [
+    {
+     "tag": "svg",
+     "id": "",
+     "cls": "svg",
+     "right": 1028,
+     "left": 226,
+     "w": 802,
+     "txt": ""
+    },
+    {
+     "tag": "path",
+     "id": "",
+     "cls": "svg",
+     "right": 921,
+     "left": 333,
+     "w": 588,
+     "txt": ""
+    },
+    {
+     "tag": "path",
+     "id": "",
+     "cls": "svg",
+     "right": 841,
+     "left": 413,
+     "w": 428,
+     "txt": ""
+    },
+    {
+     "tag": "DIV",
+     "id": "",
+     "cls": "nav-clock",
+     "right": 783,
+     "left": 573,
+     "w": 210,
+     "txt": "12月27日 周日03:55:44"
+    },
+    {
+     "tag": "SPAN",
+     "id": "navClock",
+     "cls": "",
+     "right": 783,
+     "left": 711,
+     "w": 72,
+     "txt": "03:55:44"
+    }
+   ]
+  },
+  "tested-now-768": {
+   "sw": 768,
+   "cw": 768,
+   "overflow": 0,
+   "bodySw": 768,
+   "top": []
+  },
+  "baseline-home-641": {
+   "sw": 721,
+   "cw": 641,
+   "overflow": 80,
+   "bodySw": 721,
+   "top": [
+    {
+     "tag": "svg",
+     "id": "",
+     "cls": "svg",
+     "right": 901,
+     "left": 81,
+     "w": 820,
+     "txt": ""
+    },
+    {
+     "tag": "path",
+     "id": "",
+     "cls": "svg",
+     "right": 792,
+     "left": 190,
+     "w": 601,
+     "txt": ""
+    },
+    {
+     "tag": "DIV",
+     "id": "",
+     "cls": "nav-clock",
+     "right": 721,
+     "left": 511,
+     "w": 210,
+     "txt": "12月27日 周日03:55:47"
+    },
+    {
+     "tag": "SPAN",
+     "id": "navClock",
+     "cls": "",
+     "right": 721,
+     "left": 649,
+     "w": 72,
+     "txt": "03:55:47"
+    },
+    {
+     "tag": "path",
+     "id": "",
+     "cls": "svg",
+     "right": 710,
+     "left": 272,
+     "w": 437,
+     "txt": ""
+    }
+   ]
+  },
+  "baseline-home-768": {
+   "sw": 768,
+   "cw": 768,
+   "overflow": 0,
+   "bodySw": 768,
+   "top": [
+    {
+     "tag": "svg",
+     "id": "",
+     "cls": "svg",
+     "right": 1028,
+     "left": 226,
+     "w": 802,
+     "txt": ""
+    },
+    {
+     "tag": "path",
+     "id": "",
+     "cls": "svg",
+     "right": 921,
+     "left": 333,
+     "w": 588,
+     "txt": ""
+    },
+    {
+     "tag": "path",
+     "id": "",
+     "cls": "svg",
+     "right": 841,
+     "left": 413,
+     "w": 428,
+     "txt": ""
+    }
+   ]
+  }
+ },
+ "desktop_overflow": {
+  "home": {
+   "sw": 1100,
+   "cw": 1100,
+   "overflow": 0,
+   "bodySw": 1100,
+   "top": [
+    {
+     "tag": "svg",
+     "id": "",
+     "cls": "svg",
+     "right": 1220,
+     "left": 551,
+     "w": 669,
+     "txt": ""
+    },
+    {
+     "tag": "path",
+     "id": "",
+     "cls": "svg",
+     "right": 1131,
+     "left": 640,
+     "w": 490,
+     "txt": ""
+    }
+   ]
+  },
+  "tools": {
+   "sw": 1100,
+   "cw": 1100,
+   "overflow": 0,
+   "bodySw": 1100,
+   "top": []
+  }
+ },
+ "home375": {
+  "sw": 375,
+  "cw": 375,
+  "overflow": 0,
+  "bodySw": 375,
+  "top": [
+   {
+    "tag": "svg",
+    "id": "",
+    "cls": "svg",
+    "right": 635,
+    "left": -77,
+    "w": 712,
+    "txt": ""
+   },
+   {
+    "tag": "path",
+    "id": "",
+    "cls": "svg",
+    "right": 540,
+    "left": 18,
+    "w": 522,
+    "txt": ""
+   },
+   {
+    "tag": "path",
+    "id": "",
+    "cls": "svg",
+    "right": 469,
+    "left": 89,
+    "w": 380,
+    "txt": ""
+   },
+   {
+    "tag": "path",
+    "id": "",
+    "cls": "svg",
+    "right": 398,
+    "left": 160,
+    "w": 237,
+    "txt": ""
+   }
+  ]
+ },
+ "folds_home": [
+  {
+   "id": "btn-mat-toggle-home",
+   "exp": "true",
+   "controls": "materials-collapse-wrap",
+   "hidden": true,
+   "rect": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "btn-gb-toggle-home",
+   "exp": "true",
+   "controls": "guestbook-collapse-wrap",
+   "hidden": true,
+   "rect": [
+    0,
+    0
+   ]
+  }
+ ],
+ "mat_toggle_vis": {
+  "hidden": true,
+  "rect": [
+   0,
+   0
+  ]
+ }
+}

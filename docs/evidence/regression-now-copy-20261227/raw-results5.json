@@ -1,0 +1,115 @@
+{
+ "home_rows": {
+  "titles": [
+   "片段阅读练习",
+   "图形推理题"
+  ],
+  "status": "2 / 2 份",
+  "toggles": [
+   {
+    "id": "btn-mat-toggle-home",
+    "exp": "true",
+    "hidden": false,
+    "rect": [
+     44,
+     44
+    ]
+   },
+   {
+    "id": "btn-gb-toggle-home",
+    "exp": "true",
+    "hidden": true,
+    "rect": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "search_selector": "materialsSearch",
+ "after_search": {
+  "titles": [
+   "图形推理题"
+  ]
+ },
+ "search_nomatch": {
+  "text": "没有找到匹配的资料。换个关键词，或者点下面的按钮清掉筛选再看看。清除筛选",
+  "clearBtn": true
+ },
+ "after_clear": {
+  "titles": [
+   "片段阅读练习",
+   "图形推理题"
+  ]
+ },
+ "fold": {
+  "before": {
+   "exp": "true",
+   "hidden": false
+  },
+  "after": {
+   "exp": "false",
+   "label": "展开资料"
+  },
+  "after2": {
+   "exp": "true"
+  }
+ },
+ "tools_btns": [
+  {
+   "id": "wcCopy",
+   "t": "复制结果",
+   "h": 48,
+   "w": 102
+  },
+  {
+   "id": "wcClear",
+   "t": "清空文本",
+   "h": 48,
+   "w": 102
+  },
+  {
+   "id": "codecRun",
+   "t": "转换",
+   "h": 48,
+   "w": 72
+  },
+  {
+   "id": "codecCopy",
+   "t": "复制结果",
+   "h": 48,
+   "w": 102
+  },
+  {
+   "id": "codecClear",
+   "t": "清空",
+   "h": 48,
+   "w": 72
+  },
+  {
+   "id": "jsonFormat",
+   "t": "格式化",
+   "h": 48,
+   "w": 87
+  },
+  {
+   "id": "jsonMinify",
+   "t": "压缩",
+   "h": 48,
+   "w": 72
+  },
+  {
+   "id": "jsonCopy",
+   "t": "复制结果",
+   "h": 48,
+   "w": 102
+  },
+  {
+   "id": "jsonClear",
+   "t": "清空",
+   "h": 48,
+   "w": 72
+  }
+ ],
+ "gb_err": "Page.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#gbName\")\n"
+}

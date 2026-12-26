@@ -1,0 +1,710 @@
+{
+ "meta": {
+  "ts": "2026-12-27T03:57+08:00",
+  "baseline_commit": "5286997",
+  "branch_under_test": "frontend/now-page-20261227",
+  "commit_under_test": "4439c16",
+  "local_main_commit": "95a7a4a (落后origin/main 5e7ac53，含fe69539 001后台标签)",
+  "online_version": "未部署：线上/now.html经跳转后404、首页仍基线标题sleepywhale·Mousa的酒馆，与4439c16不一致",
+  "tester": "003独立回归",
+  "scope": "/now14+文案12+相关横切X1-X6+X1supp补充；后台A1-A13未测，标签回归另行"
+ },
+ "items": [
+  {
+   "id": "N1.1",
+   "task": "now",
+   "verdict": "通过",
+   "viewport": "375/390/1100",
+   "precondition": "本地托管被测4439c16 public/",
+   "steps_run": "diff核查+网络日志",
+   "expected": "仓内JSON静态、无新接口、无DDL",
+   "actual": "diff仅public/data/now.json+now.html/now.js，无CREATE TABLE（0命中），无admin/functions改动；请求仅同源静态+GET /data/now.json，外部请求0",
+   "evidence": "raw-results4.json; N1.11-now-*.png",
+   "note": "Q2 fetch同源静态符合定版"
+  },
+  {
+   "id": "N1.2",
+   "task": "now",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "JSON updated=2026-12-27；另测空日期副本",
+   "steps_run": "对照页顶time与JSON；拦截空updated",
+   "expected": "显示值=JSON值；缺失不显示错误日期",
+   "actual": "正常态显示2026-12-27且datetime一致；空日期副本保留静态兜底2026-12-27不白屏（now.js仅非空才覆盖）",
+   "evidence": "N1.11-now-390.png; raw-results4.json(date_missing见首轮日志)",
+   "note": "缺失回退为静态日期，保守可接受"
+  },
+  {
+   "id": "N1.3",
+   "task": "now",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "正常JSON",
+   "steps_run": "查看三区标题与层级",
+   "expected": "正在做的事/在读的书/最近的关注齐全",
+   "actual": "三区齐全，h1现在+h2分区，标题原文与JSON一致",
+   "evidence": "N1.11-now-390.png",
+   "note": "Q1空段隐藏见N1.9 one_section_empty"
+  },
+  {
+   "id": "N1.4",
+   "task": "now",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "正常JSON",
+   "steps_run": "逐句计数items",
+   "expected": "5-8句",
+   "actual": "共5句（2+1+2），逐句：在维护这个小站：把工具和学习资料整理好，方便随时打开来用；站里有资料要补、留言要看，日常更新都会先过一遍再放上来；手边放着几本还没读完的书，空下来就接着往下看；最近在留意一些顺手的小工具和好用的资料，觉得不错就收进站里；这个页面会不定期更新，改了什么、补了什么，都会在这里留一句",
+   "evidence": "raw-results4.json",
+   "note": "计数方法：JSON sections.items非空字符串条数"
+  },
+  {
+   "id": "N1.5",
+   "task": "now",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "正常页",
+   "steps_run": "读维护标注与人称",
+   "expected": "由Mousa维护、访客视角、无官腔",
+   "actual": "页顶与页脚含由Mousa维护；正文访客可读，无团队官腔",
+   "evidence": "N1.11-now-390.png",
+   "note": ""
+  },
+  {
+   "id": "N1.6",
+   "task": "now",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "全页扫描",
+   "steps_run": "词表：真名(不入仓)、老板娘及变体、酒馆类人物称谓",
+   "expected": "命中0",
+   "actual": "访客可见文本命中0；仅index.html:59 CSS注释夜越深酒馆的底色越沉（非访客可见，见BUG登记延后）",
+   "evidence": "raw-results4.json",
+   "note": "扫描范围now.html/now.js/now.json+首页可见区"
+  },
+  {
+   "id": "N1.7",
+   "task": "now",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "无Mousa初稿，Q1定版",
+   "steps_run": "逐句核具体近况来源",
+   "expected": "保守通用不编造、页面不显示待补、缺口在JSON note",
+   "actual": "5句均为通用表述无书名/具体事件；JSON每段note标注待Mousa/站主补充，页面无待补字样；空段整段隐藏",
+   "evidence": "N1.11-now-390.png; N1.9-one_section_empty-390.png",
+   "note": "Q1定版口径下通过；具体近况待补列R清单"
+  },
+  {
+   "id": "N1.8",
+   "task": "now",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "拦截注入6样本+正常句+标题样本",
+   "steps_run": "打开页查弹窗/DOM/源码路径",
+   "expected": "纯文本显示、无执行",
+   "actual": "dialogs=0，script仍2、img=0、onerror/onload节点0，样本原文以textContent显示；源码无innerHTML拼接",
+   "evidence": "N1.8-xss-390.png; raw-results4.json",
+   "note": ""
+  },
+  {
+   "id": "N1.9",
+   "task": "now",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "6版坏JSON副本+断网首载",
+   "steps_run": "逐版打开+点重试",
+   "expected": "不白屏、降级保留兜底",
+   "actual": "缺字段/空sections/空文件走静态兜底+重试提示；坏items仅留真实字符串句；全空显这里还没记内容；断网首载保留5句兜底，重试恢复JSON 5句（去句号版）",
+   "evidence": "N1.9-fail-390.png; N1.9-empty_file-390.png; N1.9-one_section_empty-390.png",
+   "note": ""
+  },
+  {
+   "id": "N1.10",
+   "task": "now",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "sitemap/robots/首页导航",
+   "steps_run": "核sitemap含now、robots未屏蔽、点导航",
+   "expected": "三项齐全",
+   "actual": "sitemap含https://sleepywhale.loc.cc/now.html；robots Allow:/仅屏蔽/admin//api/；首页导航现在->/now.html可达",
+   "evidence": "C11-home-390.png; raw-results4.json",
+   "note": "线上未部署见R7"
+  },
+  {
+   "id": "N1.11",
+   "task": "now",
+   "verdict": "通过",
+   "viewport": "375/390/1100",
+   "precondition": "正常态",
+   "steps_run": "量scrollWidth与触控",
+   "expected": "无横溢、触控≥44",
+   "actual": "三档overflow=0；导航链高44宽≥44；重试按钮高44",
+   "evidence": "N1.11-now-375.png,N1.11-now-390.png,N1.11-now-desktop.png",
+   "note": "长句样本态未单独加测，XSS长样本无横溢迹象（390截图）"
+  },
+  {
+   "id": "N1.12",
+   "task": "now",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "键盘/reduced-motion/关JS",
+   "steps_run": "Tab走链、模拟reduce、关JS",
+   "expected": "焦点环可见、reduce不丢内容、无JS可见",
+   "actual": "Tab依次聚焦wordmark+5导航+回首页，outline solid 2px；reduce时scrollBehavior=auto且5句在；关JS静态5句+日期可见",
+   "evidence": "N1.12-focus-390.png",
+   "note": ""
+  },
+  {
+   "id": "N1.13",
+   "task": "now",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "被测分支",
+   "steps_run": "_headers SHA+外部请求+Neon扫描",
+   "expected": "SHA不变、无外部、Neon不展示",
+   "actual": "_headers与基线零字节差异SHA 0a2e93b7…9963e；外部请求0；now页Neon命中0",
+   "evidence": "raw-results4.json",
+   "note": ""
+  },
+  {
+   "id": "N1.14",
+   "task": "now",
+   "verdict": "通过",
+   "viewport": "375/390/1100",
+   "precondition": "三档截图",
+   "steps_run": "按skill核层级/间距/动效/模板腔",
+   "expected": "无模板件、与首页同体系",
+   "actual": "沿用首页深色令牌与衬线标题层级，间距一致；仅hover轻反馈，无跑马灯/渐变发光/emoji图标；页顶mono日期小字带tracking属既有首页体系非新增模板标签",
+   "evidence": "N1.11-now-*.png",
+   "note": "观感无阻断项"
+  },
+  {
+   "id": "C1",
+   "task": "copy",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "diff 5286997..4439c16",
+   "steps_run": "逐页对号public页面",
+   "expected": "每页登记或无改动声明",
+   "actual": "首页(index/home/guestbook)、工具(tools.html)、404、/now均有文案提交；tools.js无改动（纯逻辑页已核）；后台文案归A节本轮不测",
+   "evidence": "raw-results4.json",
+   "note": "逐页表见CUE节"
+  },
+  {
+   "id": "C2",
+   "task": "copy",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "改后代表句",
+   "steps_run": "抽验人称视角",
+   "expected": "Mousa维护口吻+访客视角",
+   "actual": "标题sleepywhale·Mousa的小站、hero由Mousa维护的个人小站、留言有话就留一句站主看过后显示；无站主第一人称混入访客页（404我把页面挪走为助手口吻，见注）",
+   "evidence": "C11-home-390.png",
+   "note": "404第一人称指助手Mousa，与关于区助手自述一致，不判视角错位"
+  },
+  {
+   "id": "C3",
+   "task": "copy",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "新增行扫描",
+   "steps_run": "unslop词表+感叹号",
+   "expected": "命中0",
+   "actual": "hype词表0命中、新增行全角感叹号0；短标签句号细节：留言空态加句号句（见BUG延后观察）",
+   "evidence": "raw-results4.json",
+   "note": ""
+  },
+  {
+   "id": "C4",
+   "task": "copy",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "diff全文扫描",
+   "steps_run": "真名/老板娘/酒馆人物称谓",
+   "expected": "命中0",
+   "actual": "访客可见0；index.html:59 CSS注释残留酒馆二字非访客可见，登记延后不判退回",
+   "evidence": "raw-results4.json",
+   "note": "Q3保留sleepywhale站名"
+  },
+  {
+   "id": "C5",
+   "task": "copy",
+   "verdict": "通过",
+   "viewport": "-",
+   "precondition": "逐commit核5352224/1875e6e/8d8a947",
+   "steps_run": "逐hunk判逻辑vs字符串",
+   "expected": "文案与功能分离、无夹带逻辑",
+   "actual": "5352224功能(/now+导航+sitemap，含≤640导航换行CSS属功能布局)、1875e6e首页留言文案、8d8a947工具404now说明，文案提交仅字符串替换；唯一字符串删酒馆时间后缀致heroDate仅日期（home.js:20）属文案效果非逻辑改",
+   "evidence": "git show 1875e6e/8d8a947留证于CUE节",
+   "note": "Q5逐类分开符合"
+  },
+  {
+   "id": "C6",
+   "task": "copy",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "本地mock行/留言/工具",
+   "steps_run": "资料搜索计数、留言四态、工具三件、折叠抽验",
+   "expected": "行为不退回",
+   "actual": "资料2/2份、搜图形仅剩图形推理题、无结果新文案+清除筛选恢复2条；留言11/500计数、200已提交等站主看过后会显示在这里、429保留内容、500保留内容；工具见C12；资料折叠44x44展开true→收起false展开资料→再展开true",
+   "evidence": "C6-home-rows-390.png; C6-gb-ok200-390.png; C12-tools-390.png",
+   "note": "留言折叠钮空列表时hidden沿既有口径"
+  },
+  {
+   "id": "C7",
+   "task": "copy",
+   "verdict": "通过",
+   "viewport": "-",
+   "precondition": "被测分支",
+   "steps_run": "_headers SHA+接口面",
+   "expected": "不变",
+   "actual": "SHA不变、无新增接口字段、tools.js零改动",
+   "evidence": "raw-results4.json",
+   "note": ""
+  },
+  {
+   "id": "C8",
+   "task": "copy",
+   "verdict": "通过",
+   "viewport": "375/390/1100",
+   "precondition": "三档各页",
+   "steps_run": "量横溢",
+   "expected": "无新增横溢",
+   "actual": "原清单三档首页/工具/now/404均0（641/768补充档见X1supp单独退回登记）",
+   "evidence": "X1-home-375.png; X1-home-desktop.png; X1-tools-desktop.png",
+   "note": "补充档不改原判据表述"
+  },
+  {
+   "id": "C9",
+   "task": "copy",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "新增数字句扫描",
+   "steps_run": "无源数字承诺",
+   "expected": "新增数字仅计数口径(2/2份为mock实测、500上限为既有校验)与日期，无无源承诺",
+   "actual": "raw-results5.json",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "C10",
+   "task": "copy",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "打开404页",
+   "steps_run": "读文案测触控核返回链",
+   "expected": "有人味、返回≥44、无外部",
+   "actual": "h1这一页不存在，正文这个地址找不到了…先回首页从头找吧；回首页/看学习资料高47px",
+   "evidence": "C10-404-390.png",
+   "note": ""
+  },
+  {
+   "id": "C11",
+   "task": "copy",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "空/错/计数/反馈逐句对号",
+   "steps_run": "对照T-003-1期望语义",
+   "expected": "无语义丢失",
+   "actual": "无资料新句含清除指引、加载失败点下方重试或者刷新页面、已加载点标题就能打开、留言空态还没有留言来留第一句。保留来留第一句语义",
+   "evidence": "C11-home-390.png; C6-gb-ok200-390.png",
+   "note": "index.html:638静态空态仍吧句与JS句不一致，登记延后"
+  },
+  {
+   "id": "C12",
+   "task": "copy",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "工具三区实操",
+   "steps_run": "字数/编解码/JSON+清空+错误定位",
+   "expected": "三区过、错误行列不变",
+   "actual": "你好 world总字符8、中文Base64 5Lit5paH、JSON格式化正确、坏JSON报第1行第2列附近出错、清空清输入输出错误、压缩{\"a\":1}；按钮高48",
+   "evidence": "C12-tools-390.png",
+   "note": "复制兜底句未被文案提交改动（tools.js零改动）"
+  },
+  {
+   "id": "X1",
+   "task": "cross",
+   "verdict": "通过",
+   "viewport": "375/390/1100",
+   "precondition": "三档首页工具now404",
+   "steps_run": "逐页测scrollWidth",
+   "expected": "原三档无横溢",
+   "actual": "原三档均0；641/768补充档单独列X1supp退回（基线已有+本次加重）",
+   "evidence": "X1supp-*.png",
+   "note": "补充档见BUG-X1supp-1"
+  },
+  {
+   "id": "X1supp",
+   "task": "cross-supp",
+   "verdict": "退回",
+   "viewport": "641/768",
+   "precondition": "被测4439c16 vs 基线5286997首页同档",
+   "steps_run": "测溢出量与元素+源码归属",
+   "expected": "补充实测：无横溢",
+   "actual": "被测641溢142px、768溢15px，溢出元素.nav-clock(navDate/navClock) index.html:101-106,456；基线641溢80px、768溢0，差62/15px恰为新增现在导航宽；被测≤640已换行但641-768区间仍单行且无≤900收窄clock规则，now页641/768溢0。归属：基线已有641溢出，本次新增导航加重并新引入768溢出",
+   "evidence": "X1supp-tested-home-641.png; X1supp-tested-home-768.png; X1supp-baseline-home-641.png; X1supp-baseline-home-768.png; X1supp-tested-now-641.png; X1supp-tested-now-768.png",
+   "note": "与美术口径一致（量值复现）；派回002，Cue冻结合流待裁决，本项不改原三档判据"
+  },
+  {
+   "id": "X2",
+   "task": "cross",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "新增改动控件",
+   "steps_run": "量高宽",
+   "expected": "≥44px",
+   "actual": "now导航44、重试44、工具按钮48、404链47、资料折叠44x44",
+   "evidence": "raw-results5.json(tools_btns)",
+   "note": ""
+  },
+  {
+   "id": "X3",
+   "task": "cross",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "键盘-only now+首页",
+   "steps_run": "Tab路径",
+   "expected": "焦点可见可达",
+   "actual": "now Tab路径见N1.12，outline solid 2px",
+   "evidence": "N1.12-focus-390.png",
+   "note": "后台键盘归A节本轮不测"
+  },
+  {
+   "id": "X4",
+   "task": "cross",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "reduced-motion模拟",
+   "steps_run": "测过渡与内容",
+   "expected": "不丢内容无报错",
+   "actual": "now scrollBehavior auto、过渡1e-05s、5句在",
+   "evidence": "N1.12-focus-390.png",
+   "note": "折叠260ms既有口径未在本轮改动面，资料折叠点击正常"
+  },
+  {
+   "id": "X5",
+   "task": "cross",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "前台两处折叠",
+   "steps_run": "查aria与热区并点击资料折叠",
+   "expected": "默认展开、属性切换、44热区",
+   "actual": "资料钮44x44、aria-expanded true→false(展开资料)→true、aria-controls不变；留言钮空态hidden沿既有",
+   "evidence": "C6-home-rows-390.png",
+   "note": "后台两处折叠归A节不测"
+  },
+  {
+   "id": "X6",
+   "task": "cross",
+   "verdict": "通过",
+   "viewport": "-",
+   "precondition": "被测分支",
+   "steps_run": "SHA/外部/Neon/DDL",
+   "expected": "不变",
+   "actual": "SHA不变、外部0（canonical/og同源绝对URL不计外部资源）、Neon访客面0、无CREATE TABLE",
+   "evidence": "raw-results4.json",
+   "note": ""
+  }
+ ],
+ "supp": {
+  "tested-home-641": {
+   "sw": 783,
+   "cw": 641,
+   "overflow": 142,
+   "bodySw": 783,
+   "top": [
+    {
+     "tag": "svg",
+     "id": "",
+     "cls": "svg",
+     "right": 901,
+     "left": 81,
+     "w": 820,
+     "txt": ""
+    },
+    {
+     "tag": "path",
+     "id": "",
+     "cls": "svg",
+     "right": 792,
+     "left": 190,
+     "w": 601,
+     "txt": ""
+    },
+    {
+     "tag": "DIV",
+     "id": "",
+     "cls": "nav-clock",
+     "right": 783,
+     "left": 573,
+     "w": 210,
+     "txt": "12月27日 周日03:55:41"
+    },
+    {
+     "tag": "SPAN",
+     "id": "navClock",
+     "cls": "",
+     "right": 783,
+     "left": 711,
+     "w": 72,
+     "txt": "03:55:41"
+    },
+    {
+     "tag": "path",
+     "id": "",
+     "cls": "svg",
+     "right": 710,
+     "left": 272,
+     "w": 437,
+     "txt": ""
+    },
+    {
+     "tag": "SPAN",
+     "id": "navDate",
+     "cls": "date",
+     "right": 701,
+     "left": 598,
+     "w": 103,
+     "txt": "12月27日 周日"
+    }
+   ]
+  },
+  "tested-now-641": {
+   "sw": 641,
+   "cw": 641,
+   "overflow": 0,
+   "bodySw": 641,
+   "top": []
+  },
+  "tested-home-768": {
+   "sw": 783,
+   "cw": 768,
+   "overflow": 15,
+   "bodySw": 783,
+   "top": [
+    {
+     "tag": "svg",
+     "id": "",
+     "cls": "svg",
+     "right": 1028,
+     "left": 226,
+     "w": 802,
+     "txt": ""
+    },
+    {
+     "tag": "path",
+     "id": "",
+     "cls": "svg",
+     "right": 921,
+     "left": 333,
+     "w": 588,
+     "txt": ""
+    },
+    {
+     "tag": "path",
+     "id": "",
+     "cls": "svg",
+     "right": 841,
+     "left": 413,
+     "w": 428,
+     "txt": ""
+    },
+    {
+     "tag": "DIV",
+     "id": "",
+     "cls": "nav-clock",
+     "right": 783,
+     "left": 573,
+     "w": 210,
+     "txt": "12月27日 周日03:55:44"
+    },
+    {
+     "tag": "SPAN",
+     "id": "navClock",
+     "cls": "",
+     "right": 783,
+     "left": 711,
+     "w": 72,
+     "txt": "03:55:44"
+    }
+   ]
+  },
+  "tested-now-768": {
+   "sw": 768,
+   "cw": 768,
+   "overflow": 0,
+   "bodySw": 768,
+   "top": []
+  },
+  "baseline-home-641": {
+   "sw": 721,
+   "cw": 641,
+   "overflow": 80,
+   "bodySw": 721,
+   "top": [
+    {
+     "tag": "svg",
+     "id": "",
+     "cls": "svg",
+     "right": 901,
+     "left": 81,
+     "w": 820,
+     "txt": ""
+    },
+    {
+     "tag": "path",
+     "id": "",
+     "cls": "svg",
+     "right": 792,
+     "left": 190,
+     "w": 601,
+     "txt": ""
+    },
+    {
+     "tag": "DIV",
+     "id": "",
+     "cls": "nav-clock",
+     "right": 721,
+     "left": 511,
+     "w": 210,
+     "txt": "12月27日 周日03:55:47"
+    },
+    {
+     "tag": "SPAN",
+     "id": "navClock",
+     "cls": "",
+     "right": 721,
+     "left": 649,
+     "w": 72,
+     "txt": "03:55:47"
+    },
+    {
+     "tag": "path",
+     "id": "",
+     "cls": "svg",
+     "right": 710,
+     "left": 272,
+     "w": 437,
+     "txt": ""
+    }
+   ]
+  },
+  "baseline-home-768": {
+   "sw": 768,
+   "cw": 768,
+   "overflow": 0,
+   "bodySw": 768,
+   "top": [
+    {
+     "tag": "svg",
+     "id": "",
+     "cls": "svg",
+     "right": 1028,
+     "left": 226,
+     "w": 802,
+     "txt": ""
+    },
+    {
+     "tag": "path",
+     "id": "",
+     "cls": "svg",
+     "right": 921,
+     "left": 333,
+     "w": 588,
+     "txt": ""
+    },
+    {
+     "tag": "path",
+     "id": "",
+     "cls": "svg",
+     "right": 841,
+     "left": 413,
+     "w": 428,
+     "txt": ""
+    }
+   ]
+  }
+ },
+ "tools": {
+  "wcTotal": "8",
+  "wcBytes": "12",
+  "codec": "5Lit5paH",
+  "h1": "小工具",
+  "overflow": 0,
+  "json_fmt": "{\n  \"a\": 1\n}",
+  "json_error": "JSON 解析失败：第 1 行第 2 列附近出错（…{bad…）。Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+  "after_clear": {
+   "inp": "",
+   "out": "",
+   "err": ""
+  },
+  "json_minify": "{\"a\":1}"
+ },
+ "p404": {
+  "h1": "这一页不存在",
+  "links": [
+   {
+    "t": "回首页",
+    "h": "/",
+    "hh": 47
+   },
+   {
+    "t": "看学习资料",
+    "h": "/#materials",
+    "hh": 47
+   }
+  ],
+  "ps": [
+   "这个地址找不到了。可能是我把页面挪走了，也可能它本来就不在这里。先回首页，从头找吧。",
+   "sleepywhale.loc.cc"
+  ]
+ },
+ "home_rows": {
+  "titles": [
+   "片段阅读练习",
+   "图形推理题"
+  ],
+  "status": "2 / 2 份",
+  "toggles": [
+   {
+    "id": "btn-mat-toggle-home",
+    "exp": "true",
+    "hidden": false,
+    "rect": [
+     44,
+     44
+    ]
+   },
+   {
+    "id": "btn-gb-toggle-home",
+    "exp": "true",
+    "hidden": true,
+    "rect": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "gb_mock": {
+  "ok200": {
+   "count_before": "11 / 500",
+   "status": "已提交，等站主看过后会显示在这里。",
+   "content": "",
+   "count": "0 / 500"
+  },
+  "rate429": {
+   "count_before": "11 / 500",
+   "status": "提交太频繁了，已被限流，请稍后再试。你填写的内容已保留，不用重填。",
+   "content": "你好，这是本地模拟留言",
+   "count": "11 / 500"
+  },
+  "err500": {
+   "count_before": "11 / 500",
+   "status": "校验未通过：boom。你填写的内容已保留，修改后直接重提即可。",
+   "content": "你好，这是本地模拟留言",
+   "count": "11 / 500"
+  }
+ }
+}
