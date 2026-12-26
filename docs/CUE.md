@@ -1471,3 +1471,13 @@ IndieWeb 优先批（/now → /reading → /uses）内容口径定版：先走�
 - **设计 skill 声明抽读**：仓内 `frontend-design`、`ui-ux-pro-max`、`taste-skill`、`hallmark`、`impeccable` 五份 SKILL.md 均存在可读，被审节「已读 skill」清单与实际文件一致；`impeccable` 引擎未跑、仅口径声明，被审节已如实登记，不冒充引擎结论。本轮只核声明真实性，设计优劣判定归美术评审（见下）。
 - **待美术评审确认项（2oMKJuzDvex38kqFt6VHsh，合流前齐）**：① /now 页视觉层级与首页一致性（三段标题/短句排版、窄屏导航两行、触控与焦点环手感）请美术确认是否达标或需调整；② 全站去 AI 味文案的人味程度（首页/工具/404 短句口语化是否过头或仍生硬）请美术抽验拍板；③ CSS 注释「酒馆」一行是否顺手清掉（非阻断，可延后）。
 - **未审/未执行范围**：未重跑浏览器探针（以被审证据 + 本轮源码复核为准）、未部署探活（部署后线上 `/now.html` 与 `/data/now.json` 200、sitemap 收录、CSP 头原值复测见 003 清单 R7）、未做真机触控/读屏与真实留言提交（待站主本人，R5/R6）、JSON 具体近况/书名待 Mousa/站主补（不编造）。本轮未写生产数据、未真实登录、未执行 DDL、未删数据、未放密钥。技术审计与美术评审都齐后由 Cue 合流 main。
+
+---
+## 002 最小修复：≤900px 隐藏导航时钟（2026-12-27 04:03 +0800，分支 frontend/now-page-20261227，待 Cue 快速核对）
+- **基线与被修 HEAD**：基线 `5286997`；被审 HEAD `4439c16`（`5352224` /now、`1875e6e` 首页留言文案、`8d8a947` 工具/404/now 说明、`4439c16` 写回），其后审计写回 `27cf685`。本节为在其上追加的小提交（提交号见 CHANGELOG 本行回填），不改写已审历史、不混入 OBS-2 分支 `frontend/tag-fold-fix-20261227`。
+- **问题（003 证据 X1supp）**：首页 641px 溢出 142px、768px 溢出 15px（`scrollWidth` 783），根源 `.nav-clock`（`public/index.html:101-106` 定义、`:456` 元素、`home.js:16-17` 填时），原仅 ≤640px 收窄日期、≤400px 隐藏时钟，641–768px 无收窄规则；本次新增「现在」导航（`index.html:450`）加宽约 62px。/now 页同档零溢出。
+- **改法（选隐藏整钟）**：在既有 `@media (max-width:900px)` 段追加一行 `.nav-clock{display:none}`，不动导航结构。先试只藏日期（`.nav-clock .date{display:none}` + 13px/12px padding）：641px 仍溢出 12px（`scrollWidth` 653，整钟余宽 80px + 单行总宽仍超 641），未达零溢出，故改隐藏整钟；901px 以上桌面时钟不变（210px，日期+时分秒照常）。
+- **顺手项（仅限裁决两项）**：删 `index.html:59` CSS 注释「夜越深，酒馆的底色越沉」；`index.html:638` 静态留言空态旧句「还没有留言，来留第一句吧」改与 `guestbook.js:103` 一致「还没有留言，来留第一句。」（关 JS 时访客可见）。空态句尾句号轻微出入按裁决延后登记，不卡合流——本轮已对齐为同一句（含句号），若 Cue 另有口径再议。
+- **硬约束复核**：`public/_headers` 一行未改（`git diff -- public/_headers` 零行）；未动导航结构（链接/顺序/高度不变）；仅改 `public/index.html` 三处 + 本节与 CHANGELOG + 证据目录，无 admin/functions/接口/数据库改动。
+- **复测证据**（本地托管 `public/` + mock `/api/*`，同 003 `regress4.py` 口径 `scrollWidth-clientWidth`，脚本与结果 `docs/evidence/navclock-900fix-20261227/measure.py`、`results.json`）：改前复现 641px ow142（sw783）、768px ow15（sw783），`.nav-clock` 宽 210px（日期 103px + 时钟 72px）；改后首页 375/390/400/401/640/641/700/768/900/901/1100 十一档 ow 均为 0，其中 641px sw641、768px sw768，≤900px 时钟 `display:none`、901px 恢复 `block`（210px）；/now 页 641/768px ow 均为 0。未跑全量回归（按裁决 003 抽验两档即可），未做真机验证（待站主本人）。
+- **状态**：已推送 `frontend/now-page-20261227` 交 Cue 快速核对，未经审计不合入 main。

@@ -56,7 +56,6 @@
     transition:background-color 900ms ease;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
-  /* 夜越深，酒馆的底色越沉 */
   html[data-depth="1"] body{background:#15100d}
   html[data-depth="2"] body{background:#120d0b}
   html[data-depth="3"] body{background:#0f0b09}
@@ -315,6 +314,7 @@
     .portrait{width:min(300px,76vw)}
     .feather-meter{display:none}
     .layer-arches svg{right:-260px}
+    .nav-clock{display:none}
   }
   @media (max-width:640px){
     .wrap{padding:0 20px}
@@ -635,7 +635,7 @@
         <p class="section-lede rise">有话就留一句，站主看过后会显示出来。</p>
       </div>
       <div class="collapse-wrap" id="guestbook-collapse-wrap"><div class="collapse-inner" id="guestbook-collapse-inner"><ul class="gb-list rise d1" id="guestbookList">
-        <li class="gb-empty">还没有留言，来留第一句吧</li>
+        <li class="gb-empty">还没有留言，来留第一句。</li>
       </ul></div></div>
       <form class="gb-form rise d2" id="guestbookForm" novalidate>
         <input type="text" id="guestbookNickname" placeholder="昵称（选填）" maxlength="20" autocomplete="off" aria-label="昵称（选填）" />
