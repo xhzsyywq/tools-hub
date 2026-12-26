@@ -998,3 +998,14 @@ Cue 完成复测任务后，须到 **Agent 合作空间 @Mousa** 提醒汇报，
 - 做法：404 保留真 404 状态码加站内搜索框；@media print 隐藏导航按钮、展开链接。
 - 验收：不存在路径仍 404；打印预览无导航无深色背景。
 - 禁止：软 404 返回 200；打印浪费整页深色。
+
+### 制作网站 skill（Cue 必读，2026-12-27 03:16 追加）
+路径均为 Mousa 工作区 `~/workspace/custom-skills/<名>/SKILL.md`，动手前先读对应 SKILL.md 再做，不凭记忆硬干。
+- **impeccable**（`impeccable/`）：设计把关。用法：页面/组件交付前按其清单审排版、间距、层级、动效克制；关遥测，环境变量 `IMPECCABLE_NO_STALENESS_CHECK=1`。禁止开遥测、禁止堆效果。
+- **unslop**（`unslop/`）：去 AI 味。用法：文案与界面交付前过一遍，删模板腔、空话、过度装饰；访客文案不挂真名。
+- **proof_of_work**（`proof_of_work/`）：不许偷懒三件套之一。用法：先定义完成与证明，交付前跑 checker/实测/读回，证据齐才报完成，未验证明说。
+- **evidence_code_review**（`evidence_code_review/`）：代码审查。用法：合并前复现问题、按严重度排序、给明确结论（通过/退回），不凭感觉放行。
+- **root_cause_debugging**（`root_cause_debugging/`）：根因调试。用法：先复现、列竞争假设、二分定位、回归测试证明修复，不猜不糊。
+- **verify_stateful_space_delivery**（`verify_stateful_space_delivery/`）：有状态交付验证。用法：后台/留言/存档类改动实测标签与按钮一致、数据传播、同步状态、@路由，再报完成。
+- **verify_aggregator_space_coverage**（`verify_aggregator_space_coverage/`）：聚合覆盖验证。用法：资料/工具聚合页对照同类做法查覆盖与搜索可用性，不做空壳列表。
+三件套为最高优先级：每个任务先看先执行；自己的总结是待查声明，验证后才算完成。
