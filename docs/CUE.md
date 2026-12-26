@@ -2306,3 +2306,9 @@ Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 
 - **窄屏布局**：≤760px 两行布局下入口在第一行、pill 左侧同行（入口 `margin-left:auto` 推齐、pill 紧随右对齐），第二行五项导航左对齐紧凑排不变；≤400px 细档收紧间距与字号保证同行不挤压（320 下 logo+入口+pill 同行、页头两行高 122px）。
 - **实测（本地 Playwright，浅深 × 320/360/375/390/768/1280）**：横向溢出均为 0、无页面错误、浅深 resolved 正确；入口高 44px 且位于 pill 左侧同行（桌面 72×44、手机 57×44）；五项导航每项 ≥44×44 未被挤压；页脚两链接高 44px；320/375 四个锚点（#tools/#materials/#guestbook/#about）落点均在吸顶页头之下可见；关 JS 时入口与页脚链接可见可点、溢出 0。证据帧：`admin-1280-light.jpg`、`admin-375-light.jpg`、`admin-375-dark.jpg`、`admin-320-light.jpg`。
 - **待验**：登录页方向 B 由 001 落码，合入后由 Cue 亲查入口跳转与登录页衔接。等 Cue 审计，未合 main。
+
+## 2026-12-27 首页入口合入（Cue 审计并合入 main，写回）
+- **审计结论**：通过可合入。`ls-remote` 核被审 HEAD `ad40b73813d3627e81f82b9e6336c461fa482223` 与自述一致；基线 `114a009`；业务代码仅 `public/index.html`（另文档追加与 4 张证据帧入仓），JS 零改动，`public/admin/` 与访问面板零 diff，无新增外链/字体/CDN/脚本；`public/_headers` SHA-256 仍为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`。
+- **复测（本地 HTTP 渲染，浅深 × 320/360/375/390/500/768/1024/1280）**：横向溢出均为 0、无页面错误；入口高 44px（桌面 72×44、手机 57×44），与深浅 pill 同行且在其左侧；五项导航每项 ≥44×44 未挤压；页脚隐私政策与回到首页两链接高 44px；≤760px 页头两行高 122px（320 不增高）、桌面 79px；#tools/#materials/#guestbook/#about 四锚点落点均在吸顶页头之下；关 JS 入口与页脚链接可见可点。证据在审计副本 `/workspace/work/login-redesign-b-20261227/audit002/`。
+- **合入**：基于换肤版 main `409bee56` 普通 merge（无 --ff、无强推），合并提交 `1aefae5892f4c46df4be97ec979ea15574a4fb10`；业务文件 `public/index.html` 无冲突自动合入，`docs/CHANGELOG.md`/`docs/CUE.md` 文档追加冲突保留双方去标记。本节与 CHANGELOG 首条为合入写回，随后推送 main。
+- **待验**：合入后首页「控制台」入口跳转到登录页的真机衔接由站主验收（001 登录页当时尚未合入，见 001 定点量测回报）。

@@ -1,3 +1,5 @@
+## 2026-12-27 Cue 合入main并推送: 首页右上角控制台入口(被审frontend/home-console-entry-20261227 ad40b73,基线main 114a009,普通merge 1aefae5892f4c46df4be97ec979ea15574a4fb10,基于换肤版main 409bee56)
+- 首页页头第一行深浅 pill 左侧新增 44px「控制台」入口指向 /admin/,页脚撤重复控制台链接、「回到门口」统一为「回到首页」指向 /; 只改 public/index.html 零 JS 改动, Cue 本地审计复测浅深×320/360/375/390/500/768/1024/1280 横溢0、入口44px同行左位、导航与页脚触控达标、四锚点不遮、关JS可点; docs/CUE.md与CHANGELOG冲突保留双方追加, public/_headers SHA-256 0a2e93b7…9963e 不变, public/admin/ 与访问面板零改动。合入后入口跳转登录页衔接待站主真机验收。详见 docs/CUE.md「首页入口合入」节。
 ## 2026-12-27 Cue 合入main并推送: /now、工具页、404换肤(被审frontend/restyle-pages-20261227 d48a9ac+补正febab2,基线main 114a009,普通merge 65d72005b752ad19304c2a3ca5b742b6f7986ed4)
 - 三页由旧暖墨深底换成与首页一致的新浅色画风(浅深双令牌、系统字体、js-init 主题接线),只换样式不动内容与脚本; 审计结论需小补后合入无阻断,两处小补为删三页未引用 --serif 定义、工具页补两态 --err 令牌; 本地模拟48组抽测(浅深多规格含320窄屏)无横溢、关JS全显、触控达标、锚点不遮挡; 页内无深浅按钮靠跟随系统/首页记忆登记后续增强; public/_headers SHA-256 0a2e93b7…9963e 不变, functions/ 未动。详见 docs/CUE.md「换肤合入」节。
 ## 2026-12-27 Cue 合入main并推送: 访问统计面板(被审feat/admin-visit-panel-20261227 b6543d1,基线main 66dfde6,普通merge,隔离副本合入)
