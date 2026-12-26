@@ -100,7 +100,7 @@
       gbExpanded = true;
       var empty = document.createElement("li");
       empty.className = "gb-empty";
-      empty.textContent = "还没有留言，来留第一句吧";
+      empty.textContent = "还没有留言，来留第一句。";
       listEl.appendChild(empty);
       applyGbCollapsed();
       return;
@@ -225,7 +225,7 @@
           if (honeyEl) honeyEl.value = "";
           renderedAt = Date.now();
           updateCount();
-          setStatus("已提交，待审核 — 站主审核通过后会显示在这里。", "ok");
+          setStatus("已提交，等站主看过后会显示在这里。", "ok");
         } else if (res.status === 429) {
           setStatus("提交太频繁了，已被限流，请稍后再试。你填写的内容已保留，不用重填。", "warn");
         } else {

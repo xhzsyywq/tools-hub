@@ -17,7 +17,7 @@
     navDate.textContent = dateStr;
     heroClock.textContent = hms;
     heroClock.setAttribute("datetime", now.toISOString());
-    heroDate.textContent = dateStr + " · 酒馆时间";
+    heroDate.textContent = dateStr;
   }
   tick();
   setInterval(tick, 1000);
@@ -290,7 +290,7 @@
         var empty = document.createElement("li");
         empty.className = "mat-empty";
         var emptyText = document.createElement("span");
-        emptyText.textContent = "没有找到匹配的资料，换个关键词、分类或标签试试。";
+        emptyText.textContent = "没有找到匹配的资料。换个关键词，或者点下面的按钮清掉筛选再看看。";
         var emptyClear = document.createElement("button");
         emptyClear.type = "button";
         emptyClear.className = "mat-clear";
@@ -371,7 +371,7 @@
       if (loadingMaterials) return;
       loadingMaterials = true;
       if (isRetry){
-        mStatus.textContent = "正在重试 — 重新读取资料列表";
+        mStatus.textContent = "正在重试 — 再读一遍资料列表";
         var existingRetry = mList.querySelector("button");
         if (existingRetry){ existingRetry.disabled = true; existingRetry.textContent = "重试中…"; }
       }
@@ -383,7 +383,7 @@
         allRows = Array.isArray(rows) ? rows : [];
         if (!allRows.length){
           mList.textContent = "";
-          mStatus.textContent = "暂无资料 — 添加后会自动出现在这里";
+          mStatus.textContent = "暂时没有资料 — 有新的会放进来";
           mCount.textContent = "";
           mHasItems = false;
           mExpanded = true;
@@ -393,14 +393,14 @@
           return;
         }
         mHasItems = true;
-        mStatus.textContent = "已加载 — 点击标题打开资料";
+        mStatus.textContent = "已加载 — 点标题就能打开";
         renderFilters();
         renderTagFilters();
         renderMaterials();
         if (isRetry && mSearch) mSearch.focus();
       }).catch(function(){
         loadingMaterials = false;
-        mStatus.textContent = "加载失败 — 可点下方重试，或刷新页面";
+        mStatus.textContent = "加载失败 — 点下方重试，或者刷新页面";
         renderTagFilters();
         renderMaterialsLoadFailed(!!isRetry);
       });
