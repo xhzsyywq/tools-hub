@@ -1,0 +1,322 @@
+{
+  "base": "https://8943-iuz4zvtzy51y2jylrth0s-97fa288d.sg4.manus.computer/",
+  "frames": {
+    "login-full": {
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "right": 0,
+        "bottom": 0,
+        "vw": 1280,
+        "vh": 800
+      },
+      "selector": "#console"
+    },
+    "guest-before": {
+      "box": {
+        "x": 100,
+        "y": 88.9375,
+        "width": 1080,
+        "height": 90,
+        "right": 1180,
+        "bottom": 178.9375,
+        "vw": 1280,
+        "vh": 800
+      },
+      "selector": "#guestCollapse"
+    },
+    "guest-after": {
+      "box": {
+        "x": 100,
+        "y": 88.9375,
+        "width": 1080,
+        "height": 424.59375,
+        "right": 1180,
+        "bottom": 513.53125,
+        "vw": 1280,
+        "vh": 800
+      },
+      "selector": "#guestCollapse",
+      "checks": {
+        "bodyVisible": true,
+        "expanded": true,
+        "fields": {
+          "name": {
+            "top": 193.734375,
+            "bottom": 241.734375,
+            "inView": true
+          },
+          "message": {
+            "top": 289.53125,
+            "bottom": 385.53125,
+            "inView": true
+          },
+          "submit": {
+            "top": 444.53125,
+            "bottom": 492.53125,
+            "inView": true
+          }
+        }
+      }
+    },
+    "cards-normal": {
+      "box": {
+        "x": 100,
+        "y": 88.59375,
+        "width": 1080,
+        "height": 868.34375,
+        "right": 1180,
+        "bottom": 956.9375,
+        "vw": 1280,
+        "vh": 800
+      },
+      "selector": "#tools"
+    },
+    "cards-reduced": {
+      "box": {
+        "x": 100,
+        "y": 88.59375,
+        "width": 1080,
+        "height": 868.34375,
+        "right": 1180,
+        "bottom": 956.9375,
+        "vw": 1280,
+        "vh": 800
+      },
+      "selector": "#tools"
+    },
+    "cards-nojs": {
+      "box": {
+        "x": 100,
+        "y": 88.59375,
+        "width": 1080,
+        "height": 1253.9375,
+        "right": 1180,
+        "bottom": 1342.53125,
+        "vw": 1280,
+        "vh": 800
+      },
+      "selector": "#tools"
+    },
+    "home-light": {
+      "box": {
+        "x": 0,
+        "y": 61,
+        "width": 1280,
+        "height": 2752.6875,
+        "right": 1280,
+        "bottom": 2813.6875,
+        "vw": 1280,
+        "vh": 800
+      },
+      "selector": "main (viewport shot)"
+    },
+    "home-dark": {
+      "box": {
+        "x": 0,
+        "y": 61,
+        "width": 1280,
+        "height": 2752.6875,
+        "right": 1280,
+        "bottom": 2813.6875,
+        "vw": 1280,
+        "vh": 800
+      },
+      "selector": "main (viewport shot)"
+    },
+    "home-mobile-light": {
+      "box": {
+        "x": 0,
+        "y": 114,
+        "width": 390,
+        "height": 6026.75,
+        "right": 390,
+        "bottom": 6140.75,
+        "vw": 390,
+        "vh": 844
+      },
+      "selector": "main (viewport shot)"
+    },
+    "home-mobile-dark": {
+      "box": {
+        "x": 0,
+        "y": 114,
+        "width": 390,
+        "height": 6026.75,
+        "right": 390,
+        "bottom": 6140.75,
+        "vw": 390,
+        "vh": 844
+      },
+      "selector": "main (viewport shot)"
+    },
+    "icon-light": {
+      "box": {
+        "x": 121,
+        "y": 88.59375,
+        "width": 44,
+        "height": 44,
+        "right": 165,
+        "bottom": 132.59375,
+        "vw": 1280,
+        "vh": 800
+      },
+      "clip": {
+        "x": 85,
+        "y": 52.59375,
+        "width": 116,
+        "height": 116.0
+      },
+      "scale": 2,
+      "selector": "#tools .card:first-child .icon-chip"
+    },
+    "icon-dark": {
+      "box": {
+        "x": 121,
+        "y": 88.59375,
+        "width": 44,
+        "height": 44,
+        "right": 165,
+        "bottom": 132.59375,
+        "vw": 1280,
+        "vh": 800
+      },
+      "clip": {
+        "x": 85,
+        "y": 52.59375,
+        "width": 116,
+        "height": 116.0
+      },
+      "scale": 2,
+      "selector": "#tools .card:first-child .icon-chip"
+    },
+    "icon-mobile": {
+      "box": {
+        "x": 31,
+        "y": 141.96875,
+        "width": 42,
+        "height": 42,
+        "right": 73,
+        "bottom": 183.96875,
+        "vw": 390,
+        "vh": 844
+      },
+      "clip": {
+        "x": 0,
+        "y": 105.96875,
+        "width": 109,
+        "height": 114.0
+      },
+      "scale": 2,
+      "selector": "#tools .card:first-child .icon-chip"
+    },
+    "card-first": {
+      "box": {
+        "x": 100,
+        "y": 210.59375,
+        "width": 348,
+        "height": 468.34375,
+        "right": 448,
+        "bottom": 678.9375,
+        "vw": 1280,
+        "vh": 800
+      },
+      "selector": "#tools .card:first-child"
+    },
+    "card-first-dark": {
+      "box": {
+        "x": 100,
+        "y": 210.59375,
+        "width": 348,
+        "height": 468.34375,
+        "right": 448,
+        "bottom": 678.9375,
+        "vw": 1280,
+        "vh": 800
+      },
+      "selector": "#tools .card:first-child"
+    },
+    "login-page-mobile-light": {
+      "selector": ".login-live",
+      "status": "ok",
+      "box": {
+        "x": 35,
+        "y": 366.5625,
+        "width": 320,
+        "height": 110,
+        "right": 355,
+        "bottom": 476.5625,
+        "vw": 390,
+        "vh": 844
+      },
+      "gsiBg": "rgb(255, 255, 255)"
+    },
+    "login-page-mobile-dark": {
+      "selector": ".login-live",
+      "status": "ok",
+      "box": {
+        "x": 35,
+        "y": 366.5625,
+        "width": 320,
+        "height": 110,
+        "right": 355,
+        "bottom": 476.5625,
+        "vw": 390,
+        "vh": 844
+      },
+      "gsiBg": "rgb(19, 19, 20)"
+    },
+    "input-focus": {
+      "box": {
+        "x": 121,
+        "y": 88.734375,
+        "width": 1038,
+        "height": 48,
+        "right": 1159,
+        "bottom": 136.734375,
+        "vw": 1280,
+        "vh": 800
+      },
+      "selector": "#guestCollapse input[type=text]",
+      "focus": {
+        "border": "rgb(14, 124, 134) 1px",
+        "outline": "solid 2px",
+        "shadow": "none"
+      }
+    },
+    "guest-after-mobile": {
+      "box": {
+        "x": 12,
+        "y": 142,
+        "width": 366,
+        "height": 424.59375,
+        "right": 378,
+        "bottom": 566.59375,
+        "vw": 390,
+        "vh": 844
+      },
+      "selector": "#guestCollapse",
+      "checks": {
+        "nameFont": "16px",
+        "msgFont": "16px",
+        "submit": [
+          112,
+          48
+        ]
+      }
+    },
+    "icon-on-image": {
+      "selector": "#tools .card .icon-chip over img",
+      "status": "locator-failed",
+      "reason": "no chip overlaps a card image on the current page (chip sits below the image)",
+      "overlap": {
+        "overlapPx": [
+          44,
+          0
+        ]
+      }
+    }
+  }
+}
