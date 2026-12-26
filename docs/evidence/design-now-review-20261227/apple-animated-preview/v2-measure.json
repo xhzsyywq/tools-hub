@@ -1,0 +1,62 @@
+{
+  "mobile390": {
+    "sw": 390,
+    "cw": 390,
+    "overflow": 0,
+    "links": [
+      {
+        "t": "首页",
+        "w": 52,
+        "h": 44
+      },
+      {
+        "t": "现在",
+        "w": 52,
+        "h": 44
+      },
+      {
+        "t": "工具",
+        "w": 52,
+        "h": 44
+      },
+      {
+        "t": "资料",
+        "w": 52,
+        "h": 44
+      },
+      {
+        "t": "留言",
+        "w": 52,
+        "h": 44
+      },
+      {
+        "t": "控制台",
+        "w": 66,
+        "h": 44
+      }
+    ],
+    "themeH": [
+      44,
+      44
+    ],
+    "firstCardTop": 1265,
+    "scrollY": 0,
+    "viewportH": 844,
+    "collapseScrollBefore": 1079,
+    "collapseScrollAfterOpen": 1456,
+    "bgAfterDark80ms": "rgb(99, 104, 114)"
+  },
+  "mobile375": {
+    "sw": 375,
+    "cw": 375,
+    "overflow": 0
+  },
+  "reducedMotion": {
+    "opacity": "1",
+    "transform": "none"
+  },
+  "noJS": {
+    "opacity": "1",
+    "transform": "none"
+  }
+}
