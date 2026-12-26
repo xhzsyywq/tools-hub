@@ -2139,3 +2139,9 @@ Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 
 - **关 JS 更正口径**：关 JS 时走 noscript 浅色套（4 张浅色 WebP 经 noscript picture 显示，内容全显、主题按钮隐藏），不宣称关 JS 跟随系统深色。
 - **`public/_headers` 不变**：合入前后 SHA-256 均为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`，推送后复核仍一致。
 - **待验清单（合入不关闭，只列不执行）**：①真机触摸 `:active` 手感；②部署后闪白与线上请求复核（样式前主题、首载只下当前主题）；③正式页 pill 实例核验。
+
+## 2026-12-27 Cue 审计通过并合入 main：003 SELFCHECK 文档入仓（被审 97303e2，基线 main 75cfdad）
+- **合流方式**：合入前 fetch 并 ls-remote 复核远端双 HEAD 与任务给定值一致——`main` 为 `75cfdadc66d32b89fdd3f2fe55e61999afe46299`、`docs/selfcheck-landing-20261227` 为 `97303e2c568631d4a1b8e6640f43824f5c5efbe1`（基线即 `main` `75cfdad`，merge-base 同为基线）；`main` 未移动，在隔离副本 `/workspace/work/audit003-landing-20261227` 以快进合并至 `97303e2`，本节与 CHANGELOG 一行随写回提交后普通推送 `main`（非强推）。
+- **diff 核验（隔离副本实测）**：仅 1 文件 `docs/evidence/design-interaction-materials-20261227/frames-v2/SELFCHECK.md`，111 insertions、0 deletions 纯追加，main 版前 261 行逐行一致；分支版 372 行、75002 字节，SHA256 `ed3bc1dcbdc32fb88de103e7831ee4dff5433fb912dc35c759b5b8ce40552f12`，与自报一致。无业务代码、帧图、密钥进入 diff（diff 仅该 Markdown 文件；密钥样式扫描仅命中「令牌」一词的正常文案）。
+- **增量口径核对**：含 v13/v14 窄项两节、落码复测·001 控制台节 + Neon 补测小节（锚 `e4d704f`，所测 HEAD 全称 `e4d704f73ea0c2dccc796a5fece12262e617d4b3`，只锚分支 HEAD）、落码复测·002 前台节（锚 `1cb30ea`，全称 `1cb30eaceaeadc1dc0e06acf21eb696f96b56ba1`）、合后复测节（锚远端 main `75cfdad`）。合后复测核心结论与任务口径一致：合并完整性过（`bd58da8` 双亲 `cefe361`+`1cb30ea`、`_headers` 与 `45f2041` 逐字节一致）、js-init 并集版 2792 字节双页定主题正常、Neon 摘要合并版仍只 Turso+TiDB 两行（查看原始含 neon 键为登记例外）、矩阵抽点与分支底数一致、关 JS 四图可见。主按钮按下位移缺失如实登记（transform 与 hover 同值 −1px，待 002 小修后复测销账，未写成已修）；真机登录/触摸/读屏/浏览器闪白/正式页登录按钮实例仍只列待验，未把待验写成已验。
+- **`public/_headers` 不变**：合入前后 SHA-256 均为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`，推送后复核仍一致。
