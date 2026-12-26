@@ -1,0 +1,2252 @@
+{
+ "cards-390-light": {
+  "overflow": 0,
+  "cards": [
+   {
+    "title": "顺手的小工具",
+    "boxW": 364,
+    "boxH": 121,
+    "boxRatio": 3.009,
+    "natW": 600,
+    "natH": 199,
+    "cur": "card-tools-light-mobile-600.webp",
+    "fit": "cover",
+    "pos": "50% 38%",
+    "vhPct": 14
+   },
+   {
+    "title": "常翻的资料",
+    "boxW": 364,
+    "boxH": 121,
+    "boxRatio": 3.009,
+    "natW": 600,
+    "natH": 199,
+    "cur": "card-materials-light-mobile-600.webp",
+    "fit": "cover",
+    "pos": "50% 55%",
+    "vhPct": 14
+   },
+   {
+    "title": "留一句话",
+    "boxW": 364,
+    "boxH": 121,
+    "boxRatio": 3.009,
+    "natW": 600,
+    "natH": 199,
+    "cur": "card-guestbook-light-mobile-600.webp",
+    "fit": "cover",
+    "pos": "50% 55%",
+    "vhPct": 14
+   }
+  ]
+ },
+ "cards-390-dark": {
+  "overflow": 0,
+  "cards": [
+   {
+    "title": "顺手的小工具",
+    "boxW": 364,
+    "boxH": 121,
+    "boxRatio": 3.009,
+    "natW": 600,
+    "natH": 199,
+    "cur": "card-tools-dark-mobile-600.webp",
+    "fit": "cover",
+    "pos": "50% 55%",
+    "vhPct": 14
+   },
+   {
+    "title": "常翻的资料",
+    "boxW": 364,
+    "boxH": 121,
+    "boxRatio": 3.009,
+    "natW": 600,
+    "natH": 199,
+    "cur": "card-materials-dark-mobile-600.webp",
+    "fit": "cover",
+    "pos": "50% 38%",
+    "vhPct": 14
+   },
+   {
+    "title": "留一句话",
+    "boxW": 364,
+    "boxH": 121,
+    "boxRatio": 3.009,
+    "natW": 600,
+    "natH": 199,
+    "cur": "card-guestbook-dark-mobile-600.webp",
+    "fit": "cover",
+    "pos": "50% 55%",
+    "vhPct": 14
+   }
+  ]
+ },
+ "cards-375-light": {
+  "overflow": 0,
+  "cards": [
+   {
+    "title": "顺手的小工具",
+    "boxW": 349,
+    "boxH": 116,
+    "boxRatio": 3.009,
+    "natW": 600,
+    "natH": 199,
+    "cur": "card-tools-light-mobile-600.webp",
+    "fit": "cover",
+    "pos": "50% 38%",
+    "vhPct": 14
+   },
+   {
+    "title": "常翻的资料",
+    "boxW": 349,
+    "boxH": 116,
+    "boxRatio": 3.009,
+    "natW": 600,
+    "natH": 199,
+    "cur": "card-materials-light-mobile-600.webp",
+    "fit": "cover",
+    "pos": "50% 55%",
+    "vhPct": 14
+   },
+   {
+    "title": "留一句话",
+    "boxW": 349,
+    "boxH": 116,
+    "boxRatio": 3.009,
+    "natW": 600,
+    "natH": 199,
+    "cur": "card-guestbook-light-mobile-600.webp",
+    "fit": "cover",
+    "pos": "50% 55%",
+    "vhPct": 14
+   }
+  ]
+ },
+ "cards-375-dark": {
+  "overflow": 0,
+  "cards": [
+   {
+    "title": "顺手的小工具",
+    "boxW": 349,
+    "boxH": 116,
+    "boxRatio": 3.009,
+    "natW": 600,
+    "natH": 199,
+    "cur": "card-tools-dark-mobile-600.webp",
+    "fit": "cover",
+    "pos": "50% 55%",
+    "vhPct": 14
+   },
+   {
+    "title": "常翻的资料",
+    "boxW": 349,
+    "boxH": 116,
+    "boxRatio": 3.009,
+    "natW": 600,
+    "natH": 199,
+    "cur": "card-materials-dark-mobile-600.webp",
+    "fit": "cover",
+    "pos": "50% 38%",
+    "vhPct": 14
+   },
+   {
+    "title": "留一句话",
+    "boxW": 349,
+    "boxH": 116,
+    "boxRatio": 3.009,
+    "natW": 600,
+    "natH": 199,
+    "cur": "card-guestbook-dark-mobile-600.webp",
+    "fit": "cover",
+    "pos": "50% 55%",
+    "vhPct": 14
+   }
+  ]
+ },
+ "cards-1280-light": {
+  "overflow": 0,
+  "cards": [
+   {
+    "title": "顺手的小工具",
+    "boxW": 346,
+    "boxH": 115,
+    "boxRatio": 3.009,
+    "natW": 900,
+    "natH": 299,
+    "cur": "card-tools-light-desktop-900.webp",
+    "fit": "cover",
+    "pos": "50% 38%",
+    "vhPct": 14
+   },
+   {
+    "title": "常翻的资料",
+    "boxW": 346,
+    "boxH": 115,
+    "boxRatio": 3.009,
+    "natW": 900,
+    "natH": 299,
+    "cur": "card-materials-light-desktop-900.webp",
+    "fit": "cover",
+    "pos": "50% 55%",
+    "vhPct": 14
+   },
+   {
+    "title": "留一句话",
+    "boxW": 346,
+    "boxH": 115,
+    "boxRatio": 3.009,
+    "natW": 900,
+    "natH": 299,
+    "cur": "card-guestbook-light-desktop-900.webp",
+    "fit": "cover",
+    "pos": "50% 55%",
+    "vhPct": 14
+   }
+  ]
+ },
+ "cards-1280-dark": {
+  "overflow": 0,
+  "cards": [
+   {
+    "title": "顺手的小工具",
+    "boxW": 346,
+    "boxH": 115,
+    "boxRatio": 3.009,
+    "natW": 900,
+    "natH": 299,
+    "cur": "card-tools-dark-desktop-900.webp",
+    "fit": "cover",
+    "pos": "50% 55%",
+    "vhPct": 14
+   },
+   {
+    "title": "常翻的资料",
+    "boxW": 346,
+    "boxH": 115,
+    "boxRatio": 3.009,
+    "natW": 900,
+    "natH": 299,
+    "cur": "card-materials-dark-desktop-900.webp",
+    "fit": "cover",
+    "pos": "50% 38%",
+    "vhPct": 14
+   },
+   {
+    "title": "留一句话",
+    "boxW": 346,
+    "boxH": 115,
+    "boxRatio": 3.009,
+    "natW": 900,
+    "natH": 299,
+    "cur": "card-guestbook-dark-desktop-900.webp",
+    "fit": "cover",
+    "pos": "50% 55%",
+    "vhPct": 14
+   }
+  ]
+ },
+ "btn-light": {
+  "states": {
+   "default": {
+    "t": "none",
+    "bg": "rgb(14, 124, 134)",
+    "fg": "rgb(255, 255, 255)"
+   },
+   "hover": {
+    "t": "matrix(1, 0, 0, 1, 0, -1)",
+    "bg": "rgb(26, 99, 144)",
+    "fg": "rgb(255, 255, 255)"
+   },
+   "down": {
+    "t": "matrix(0.99, 0, 0, 0.99, 0, 1)",
+    "bg": "rgb(20, 82, 116)",
+    "fg": "rgb(255, 255, 255)"
+   },
+   "released": {
+    "t": "matrix(1, 0, 0, 1, 0, -1)",
+    "bg": "rgb(26, 99, 144)",
+    "fg": "rgb(255, 255, 255)"
+   }
+  },
+  "contrastWhite": {
+   "default": 4.95,
+   "hover": 6.5,
+   "down": 8.44
+  },
+  "focus": {
+   "ow": "3px",
+   "ost": "none",
+   "ocol": "rgb(255, 255, 255)",
+   "ooff": "0px"
+  }
+ },
+ "cardfb-light": {
+  "default": {
+   "t": "none"
+  },
+  "hover": {
+   "t": "matrix(1, 0, 0, 1, 0, -3)"
+  },
+  "down": {
+   "t": "matrix(0.995012, 0, 0, 0.995012, 0, 0.990375)"
+  },
+  "released": {
+   "t": "matrix(0.999996, 0, 0, 0.999996, 0, -2.99686)"
+  }
+ },
+ "btn-dark": {
+  "states": {
+   "default": {
+    "t": "none",
+    "bg": "rgb(34, 115, 165)",
+    "fg": "rgb(255, 255, 255)"
+   },
+   "hover": {
+    "t": "matrix(1, 0, 0, 1, 0, -1)",
+    "bg": "rgb(26, 99, 144)",
+    "fg": "rgb(255, 255, 255)"
+   },
+   "down": {
+    "t": "matrix(0.99, 0, 0, 0.99, 0, 1)",
+    "bg": "rgb(20, 82, 116)",
+    "fg": "rgb(255, 255, 255)"
+   },
+   "released": {
+    "t": "matrix(1, 0, 0, 1, 0, -1)",
+    "bg": "rgb(26, 99, 144)",
+    "fg": "rgb(255, 255, 255)"
+   }
+  },
+  "contrastWhite": {
+   "default": 5.17,
+   "hover": 6.5,
+   "down": 8.44
+  },
+  "focus": {
+   "ow": "3px",
+   "ost": "none",
+   "ocol": "rgb(255, 255, 255)",
+   "ooff": "0px"
+  }
+ },
+ "cardfb-dark": {
+  "default": {
+   "t": "none"
+  },
+  "hover": {
+   "t": "matrix(1, 0, 0, 1, 0, -3)"
+  },
+  "down": {
+   "t": "matrix(0.995012, 0, 0, 0.995012, 0, 0.990372)"
+  },
+  "released": {
+   "t": "matrix(0.999988, 0, 0, 0.999988, 0, -2.99038)"
+  }
+ },
+ "login-light": {
+  "cardW": 320,
+  "padL": "15px",
+  "padR": "15px",
+  "innerW": 288,
+  "left": 35,
+  "rightGap": 35,
+  "gsiW": 288,
+  "gsiH": 40,
+  "gsiRadius": "999px",
+  "gsiBg": "rgb(255, 255, 255)",
+  "gsiColor": "rgb(31, 31, 31)",
+  "border": "rgb(201, 210, 220)",
+  "bg": "rgb(255, 255, 255)",
+  "msgH": 20,
+  "inView": true,
+  "overflow": 0
+ },
+ "login-dark": {
+  "cardW": 320,
+  "padL": "15px",
+  "padR": "15px",
+  "innerW": 288,
+  "left": 35,
+  "rightGap": 35,
+  "gsiW": 288,
+  "gsiH": 40,
+  "gsiRadius": "999px",
+  "gsiBg": "rgb(19, 19, 20)",
+  "gsiColor": "rgb(255, 255, 255)",
+  "border": "rgb(44, 44, 49)",
+  "bg": "rgb(22, 22, 26)",
+  "msgH": 20,
+  "inView": true,
+  "overflow": 0
+ },
+ "fold": {
+  "closed": {
+   "h": 0,
+   "rows": "0px",
+   "vis": "hidden",
+   "inert": true,
+   "chevBF": "none",
+   "chevBg": "rgb(255, 255, 255)"
+  },
+  "closedTabs": [
+   "a|首页",
+   "a|现在",
+   "a|工具",
+   "a|资料",
+   "a|留言",
+   "a|控制台",
+   "button|☀ 浅色",
+   "button|🌙 深色",
+   "button|首页子页",
+   "button|控制台登录子页",
+   "button|404 子页",
+   "a|看看工具",
+   "a|去留言板坐坐 ›",
+   "a|去看看 ›",
+   "a|去翻翻 ›",
+   "a|写留言 ›",
+   "button|小工具⌄",
+   "button|资料收藏⌄",
+   "button|留言区⌄",
+   "button|↺ 重播入场动画",
+   "button|◐ 切换深浅色",
+   "body|sleepywhale\n  \n    首页现在工"
+  ],
+  "open": {
+   "h": 355,
+   "vis": "visible",
+   "inert": false,
+   "chev": "matrix(0, 1, -1, 0, 0, 0)",
+   "aria": "true"
+  },
+  "openTabs": [
+   "input|你的名字",
+   "textarea|写下你想说的话…",
+   "button|提交留言",
+   "button|↺ 重播入场动画",
+   "button|◐ 切换深浅色",
+   "body|sleepywhale\n  \n    首页现在工",
+   "a|首页",
+   "a|现在",
+   "a|工具",
+   "a|资料",
+   "a|留言",
+   "a|控制台",
+   "button|☀ 浅色",
+   "button|🌙 深色",
+   "button|首页子页",
+   "button|控制台登录子页",
+   "button|404 子页",
+   "a|看看工具",
+   "a|去留言板坐坐 ›",
+   "a|去看看 ›",
+   "a|去翻翻 ›",
+   "a|写留言 ›"
+  ]
+ },
+ "layout-1280": {
+  "firstCardTop": 793,
+  "firstCardBottom": 1077,
+  "h3Top": 924,
+  "vh": 800,
+  "overflow": 0,
+  "themeBtn": {
+   "w": 79,
+   "h": 44,
+   "trans": "transform 0.18s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s"
+  },
+  "chev": {
+   "w": 44,
+   "h": 44
+  },
+  "links": [
+   {
+    "w": 54,
+    "h": 44
+   },
+   {
+    "w": 54,
+    "h": 44
+   },
+   {
+    "w": 54,
+    "h": 44
+   },
+   {
+    "w": 54,
+    "h": 44
+   },
+   {
+    "w": 54,
+    "h": 44
+   },
+   {
+    "w": 69,
+    "h": 44
+   }
+  ],
+  "heroBtn": {
+   "w": 110,
+   "h": 48
+  }
+ },
+ "layout-390": {
+  "firstCardTop": 763,
+  "firstCardBottom": 1059,
+  "h3Top": 904,
+  "vh": 844,
+  "overflow": 0,
+  "themeBtn": {
+   "w": 72,
+   "h": 44,
+   "trans": "transform 0.18s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s"
+  },
+  "chev": {
+   "w": 44,
+   "h": 44
+  },
+  "links": [
+   {
+    "w": 44,
+    "h": 44
+   },
+   {
+    "w": 44,
+    "h": 44
+   },
+   {
+    "w": 44,
+    "h": 44
+   },
+   {
+    "w": 44,
+    "h": 44
+   },
+   {
+    "w": 44,
+    "h": 44
+   },
+   {
+    "w": 51,
+    "h": 44
+   }
+  ],
+  "heroBtn": {
+   "w": 358,
+   "h": 48
+  }
+ },
+ "layout-375": {
+  "firstCardTop": 831,
+  "firstCardBottom": 1123,
+  "h3Top": 967,
+  "vh": 812,
+  "overflow": 0,
+  "themeBtn": {
+   "w": 72,
+   "h": 44,
+   "trans": "transform 0.18s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s"
+  },
+  "chev": {
+   "w": 44,
+   "h": 44
+  },
+  "links": [
+   {
+    "w": 44,
+    "h": 44
+   },
+   {
+    "w": 44,
+    "h": 44
+   },
+   {
+    "w": 44,
+    "h": 44
+   },
+   {
+    "w": 44,
+    "h": 44
+   },
+   {
+    "w": 44,
+    "h": 44
+   },
+   {
+    "w": 51,
+    "h": 44
+   }
+  ],
+  "heroBtn": {
+   "w": 343,
+   "h": 48
+  }
+ },
+ "pills": {
+  "tagpill": {
+   "w": 70,
+   "h": 26,
+   "cursor": "default",
+   "tag": "SPAN"
+  },
+  "admPill": {
+   "w": 93,
+   "h": 44,
+   "cursor": "pointer"
+  }
+ },
+ "touch": {
+  "method": "CDP Input.dispatchTouchEvent touchStart 保压400ms后量 computed",
+  "down": {
+   "active": false,
+   "t": "none",
+   "bg": "rgb(14, 124, 134)"
+  },
+  "up": {
+   "active": false,
+   "t": "none",
+   "bg": "rgb(14, 124, 134)"
+  }
+ },
+ "touchRetry": {
+  "mouseInTouch": {
+   "active": true,
+   "t": "matrix(0.99, 0, 0, 0.99, 0, 1)",
+   "bg": "rgb(20, 82, 116)"
+  },
+  "tap": {
+   "active": false
+  },
+  "cdpMove": {
+   "active": false,
+   "t": "none",
+   "bg": "rgb(14, 124, 134)",
+   "hover": false
+  }
+ },
+ "tabfocus-light": {
+  "found": true,
+  "tabs": 12,
+  "focus": {
+   "cls": "btn primary",
+   "ow": "3px",
+   "ost": "solid",
+   "ocol": "rgb(15, 111, 168)",
+   "ooff": "3px"
+  }
+ },
+ "tabfocus-dark": {
+  "found": true,
+  "tabs": 12,
+  "focus": {
+   "cls": "btn primary",
+   "ow": "3px",
+   "ost": "solid",
+   "ocol": "rgb(127, 212, 242)",
+   "ooff": "3px"
+  }
+ },
+ "darkCardPosAfterFix": [
+  {
+   "cls": "thumb pos-tools loaded",
+   "pos": "50% 38%"
+  },
+  {
+   "cls": "thumb pos-materials loaded",
+   "pos": "50% 55%"
+  },
+  {
+   "cls": "thumb pos-guestbook loaded",
+   "pos": "50% 55%"
+  }
+ ],
+ "widthScan": [
+  {
+   "overflow": 0,
+   "cardImg": {
+    "w": 346,
+    "h": 115,
+    "ratio": 3.009
+   },
+   "art": {
+    "w": 920,
+    "h": 322,
+    "ratio": 2.857
+   },
+   "navRows": 1,
+   "navMinH": 44,
+   "btnStacked": false,
+   "btn1": {
+    "w": 110,
+    "h": 48
+   },
+   "btn2": {
+    "w": 149,
+    "h": 48
+   },
+   "firstCardTop": 72,
+   "vh": 900,
+   "width": 1440
+  },
+  {
+   "overflow": 0,
+   "cardImg": {
+    "w": 346,
+    "h": 115,
+    "ratio": 3.009
+   },
+   "art": {
+    "w": 920,
+    "h": 322,
+    "ratio": 2.857
+   },
+   "navRows": 1,
+   "navMinH": 44,
+   "btnStacked": false,
+   "btn1": {
+    "w": 110,
+    "h": 48
+   },
+   "btn2": {
+    "w": 149,
+    "h": 48
+   },
+   "firstCardTop": 72,
+   "vh": 900,
+   "width": 1280
+  },
+  {
+   "overflow": 0,
+   "cardImg": {
+    "w": 314,
+    "h": 104,
+    "ratio": 3.008
+   },
+   "art": {
+    "w": 920,
+    "h": 322,
+    "ratio": 2.857
+   },
+   "navRows": 1,
+   "navMinH": 44,
+   "btnStacked": false,
+   "btn1": {
+    "w": 110,
+    "h": 48
+   },
+   "btn2": {
+    "w": 149,
+    "h": 48
+   },
+   "firstCardTop": 72,
+   "vh": 900,
+   "width": 1024
+  },
+  {
+   "overflow": 0,
+   "cardImg": {
+    "w": 273,
+    "h": 91,
+    "ratio": 3.009
+   },
+   "art": {
+    "w": 860,
+    "h": 301,
+    "ratio": 2.857
+   },
+   "navRows": 1,
+   "navMinH": 44,
+   "btnStacked": false,
+   "btn1": {
+    "w": 110,
+    "h": 48
+   },
+   "btn2": {
+    "w": 149,
+    "h": 48
+   },
+   "firstCardTop": 72,
+   "vh": 900,
+   "width": 900
+  },
+  {
+   "overflow": 0,
+   "cardImg": {
+    "w": 229,
+    "h": 76,
+    "ratio": 3.009
+   },
+   "art": {
+    "w": 728,
+    "h": 255,
+    "ratio": 2.857
+   },
+   "navRows": 1,
+   "navMinH": 44,
+   "btnStacked": false,
+   "btn1": {
+    "w": 110,
+    "h": 48
+   },
+   "btn2": {
+    "w": 149,
+    "h": 48
+   },
+   "firstCardTop": 65,
+   "vh": 900,
+   "width": 768
+  },
+  {
+   "overflow": 0,
+   "cardImg": {
+    "w": 674,
+    "h": 224,
+    "ratio": 3.009
+   },
+   "art": {
+    "w": 668,
+    "h": 234,
+    "ratio": 2.857
+   },
+   "navRows": 1,
+   "navMinH": 44,
+   "btnStacked": true,
+   "btn1": {
+    "w": 668,
+    "h": 48
+   },
+   "btn2": {
+    "w": 668,
+    "h": 48
+   },
+   "firstCardTop": 62,
+   "vh": 900,
+   "width": 700
+  },
+  {
+   "overflow": 0,
+   "cardImg": {
+    "w": 614,
+    "h": 204,
+    "ratio": 3.008
+   },
+   "art": {
+    "w": 608,
+    "h": 213,
+    "ratio": 2.857
+   },
+   "navRows": 1,
+   "navMinH": 44,
+   "btnStacked": true,
+   "btn1": {
+    "w": 608,
+    "h": 48
+   },
+   "btn2": {
+    "w": 608,
+    "h": 48
+   },
+   "firstCardTop": 59,
+   "vh": 900,
+   "width": 640
+  },
+  {
+   "overflow": 0,
+   "cardImg": {
+    "w": 574,
+    "h": 191,
+    "ratio": 3.008
+   },
+   "art": {
+    "w": 568,
+    "h": 199,
+    "ratio": 2.857
+   },
+   "navRows": 1,
+   "navMinH": 44,
+   "btnStacked": true,
+   "btn1": {
+    "w": 568,
+    "h": 48
+   },
+   "btn2": {
+    "w": 568,
+    "h": 48
+   },
+   "firstCardTop": 59,
+   "vh": 900,
+   "width": 600
+  },
+  {
+   "overflow": 0,
+   "cardImg": {
+    "w": 454,
+    "h": 151,
+    "ratio": 3.008
+   },
+   "art": {
+    "w": 448,
+    "h": 157,
+    "ratio": 2.857
+   },
+   "navRows": 1,
+   "navMinH": 44,
+   "btnStacked": true,
+   "btn1": {
+    "w": 448,
+    "h": 48
+   },
+   "btn2": {
+    "w": 448,
+    "h": 48
+   },
+   "firstCardTop": 59,
+   "vh": 900,
+   "width": 480
+  },
+  {
+   "overflow": 0,
+   "cardImg": {
+    "w": 404,
+    "h": 134,
+    "ratio": 3.009
+   },
+   "art": {
+    "w": 398,
+    "h": 139,
+    "ratio": 2.857
+   },
+   "navRows": 1,
+   "navMinH": 44,
+   "btnStacked": true,
+   "btn1": {
+    "w": 398,
+    "h": 48
+   },
+   "btn2": {
+    "w": 398,
+    "h": 48
+   },
+   "firstCardTop": 59,
+   "vh": 900,
+   "width": 430
+  },
+  {
+   "overflow": 0,
+   "cardImg": {
+    "w": 388,
+    "h": 129,
+    "ratio": 3.008
+   },
+   "art": {
+    "w": 382,
+    "h": 134,
+    "ratio": 2.857
+   },
+   "navRows": 1,
+   "navMinH": 44,
+   "btnStacked": true,
+   "btn1": {
+    "w": 382,
+    "h": 48
+   },
+   "btn2": {
+    "w": 382,
+    "h": 48
+   },
+   "firstCardTop": 59,
+   "vh": 900,
+   "width": 414
+  },
+  {
+   "overflow": 0,
+   "cardImg": {
+    "w": 374,
+    "h": 124,
+    "ratio": 3.009
+   },
+   "art": {
+    "w": 368,
+    "h": 129,
+    "ratio": 2.857
+   },
+   "navRows": 1,
+   "navMinH": 44,
+   "btnStacked": true,
+   "btn1": {
+    "w": 368,
+    "h": 48
+   },
+   "btn2": {
+    "w": 368,
+    "h": 48
+   },
+   "firstCardTop": 59,
+   "vh": 900,
+   "width": 400
+  },
+  {
+   "overflow": 0,
+   "cardImg": {
+    "w": 364,
+    "h": 121,
+    "ratio": 3.009
+   },
+   "art": {
+    "w": 358,
+    "h": 125,
+    "ratio": 2.857
+   },
+   "navRows": 1,
+   "navMinH": 44,
+   "btnStacked": true,
+   "btn1": {
+    "w": 358,
+    "h": 48
+   },
+   "btn2": {
+    "w": 358,
+    "h": 48
+   },
+   "firstCardTop": 59,
+   "vh": 900,
+   "width": 390
+  },
+  {
+   "overflow": 0,
+   "cardImg": {
+    "w": 349,
+    "h": 116,
+    "ratio": 3.009
+   },
+   "art": {
+    "w": 343,
+    "h": 120,
+    "ratio": 2.857
+   },
+   "navRows": 1,
+   "navMinH": 44,
+   "btnStacked": true,
+   "btn1": {
+    "w": 343,
+    "h": 48
+   },
+   "btn2": {
+    "w": 343,
+    "h": 48
+   },
+   "firstCardTop": 59,
+   "vh": 900,
+   "width": 375
+  },
+  {
+   "overflow": 0,
+   "cardImg": {
+    "w": 334,
+    "h": 111,
+    "ratio": 3.009
+   },
+   "art": {
+    "w": 328,
+    "h": 115,
+    "ratio": 2.857
+   },
+   "navRows": 1,
+   "navMinH": 44,
+   "btnStacked": true,
+   "btn1": {
+    "w": 328,
+    "h": 48
+   },
+   "btn2": {
+    "w": 328,
+    "h": 48
+   },
+   "firstCardTop": 59,
+   "vh": 900,
+   "width": 360
+  },
+  {
+   "overflow": 0,
+   "cardImg": {
+    "w": 294,
+    "h": 98,
+    "ratio": 3.009
+   },
+   "art": {
+    "w": 288,
+    "h": 101,
+    "ratio": 2.857
+   },
+   "navRows": 1,
+   "navMinH": 44,
+   "btnStacked": true,
+   "btn1": {
+    "w": 288,
+    "h": 48
+   },
+   "btn2": {
+    "w": 288,
+    "h": 48
+   },
+   "firstCardTop": 59,
+   "vh": 900,
+   "width": 320
+  }
+ ],
+ "hidpiTest": {
+  "1920-dpr1": {
+   "hero": {
+    "box": [
+     918,
+     321
+    ],
+    "nat": [
+     920,
+     321
+    ],
+    "cur": "hero-light-desktop-1600.webp"
+   },
+   "card": {
+    "box": [
+     346,
+     115
+    ],
+    "nat": [
+     360,
+     119
+    ],
+    "cur": "card-tools-light-mobile-600.webp"
+   },
+   "dpr": 1
+  },
+  "2560-dpr2": {
+   "hero": {
+    "box": [
+     918,
+     321
+    ],
+    "nat": [
+     920,
+     321
+    ],
+    "cur": "hero-light-hidpi-3200.webp"
+   },
+   "card": {
+    "box": [
+     346,
+     115
+    ],
+    "nat": [
+     361,
+     119
+    ],
+    "cur": "card-tools-light-desktop-900.webp"
+   },
+   "dpr": 2
+  },
+  "1280-dpr2": {
+   "hero": {
+    "box": [
+     918,
+     321
+    ],
+    "nat": [
+     920,
+     321
+    ],
+    "cur": "hero-light-hidpi-3200.webp"
+   },
+   "card": {
+    "box": [
+     346,
+     115
+    ],
+    "nat": [
+     361,
+     119
+    ],
+    "cur": "card-tools-light-desktop-900.webp"
+   },
+   "dpr": 2
+  },
+  "390-dpr2": {
+   "hero": {
+    "box": [
+     356,
+     124
+    ],
+    "nat": [
+     358,
+     124
+    ],
+    "cur": "hero-light-mobile-800.webp"
+   },
+   "card": {
+    "box": [
+     364,
+     121
+    ],
+    "nat": [
+     366,
+     121
+    ],
+    "cur": "card-tools-light-desktop-900.webp"
+   },
+   "dpr": 2
+  },
+  "390-dpr1": {
+   "hero": {
+    "box": [
+     356,
+     124
+    ],
+    "nat": [
+     358,
+     124
+    ],
+    "cur": "hero-light-mobile-800.webp"
+   },
+   "card": {
+    "box": [
+     364,
+     121
+    ],
+    "nat": [
+     366,
+     121
+    ],
+    "cur": "card-tools-light-mobile-600.webp"
+   },
+   "dpr": 1
+  }
+ },
+ "genCards361": {
+  "card-tools-light-desktop-900": {
+   "size": [
+    900,
+    299
+   ],
+   "webp": 21508,
+   "jpg": 39895,
+   "src": "anime-desk-afternoon.png",
+   "srcSize": [
+    2368,
+    1776
+   ],
+   "cropBox": [
+    0,
+    430,
+    2368,
+    1217
+   ],
+   "ratio": "361:120",
+   "note": "脸完整(头顶约497留白67)+笔记本上半入画; 下部桌面裁去, 非硬主体"
+  },
+  "card-tools-light-mobile-600": {
+   "size": [
+    600,
+    199
+   ],
+   "webp": 12314,
+   "jpg": 21214,
+   "src": "anime-desk-afternoon.png",
+   "srcSize": [
+    2368,
+    1776
+   ],
+   "cropBox": [
+    0,
+    430,
+    2368,
+    1217
+   ],
+   "ratio": "361:120",
+   "note": "脸完整(头顶约497留白67)+笔记本上半入画; 下部桌面裁去, 非硬主体"
+  },
+  "card-materials-light-desktop-900": {
+   "size": [
+    900,
+    299
+   ],
+   "webp": 22620,
+   "jpg": 41728,
+   "src": "anime-materials-library.png",
+   "srcSize": [
+    2816,
+    1584
+   ],
+   "cropBox": [
+    0,
+    480,
+    2816,
+    1416
+   ],
+   "ratio": "361:120",
+   "note": "开书完整+绿植完整+书架两层; 上层书顶裁去"
+  },
+  "card-materials-light-mobile-600": {
+   "size": [
+    600,
+    199
+   ],
+   "webp": 12928,
+   "jpg": 21855,
+   "src": "anime-materials-library.png",
+   "srcSize": [
+    2816,
+    1584
+   ],
+   "cropBox": [
+    0,
+    480,
+    2816,
+    1416
+   ],
+   "ratio": "361:120",
+   "note": "开书完整+绿植完整+书架两层; 上层书顶裁去"
+  },
+  "card-guestbook-light-desktop-900": {
+   "size": [
+    900,
+    299
+   ],
+   "webp": 17746,
+   "jpg": 36534,
+   "src": "anime-guestbook-notes.png",
+   "srcSize": [
+    2816,
+    1584
+   ],
+   "cropBox": [
+    0,
+    430,
+    2816,
+    1366
+   ],
+   "ratio": "361:120",
+   "note": "信纸钢笔完整+花杯身完整; 花朵上部与信纸下角少量裁去(开图复核)"
+  },
+  "card-guestbook-light-mobile-600": {
+   "size": [
+    600,
+    199
+   ],
+   "webp": 9862,
+   "jpg": 18802,
+   "src": "anime-guestbook-notes.png",
+   "srcSize": [
+    2816,
+    1584
+   ],
+   "cropBox": [
+    0,
+    430,
+    2816,
+    1366
+   ],
+   "ratio": "361:120",
+   "note": "信纸钢笔完整+花杯身完整; 花朵上部与信纸下角少量裁去(开图复核)"
+  },
+  "card-tools-dark-desktop-900": {
+   "size": [
+    900,
+    299
+   ],
+   "webp": 19448,
+   "jpg": 39049,
+   "src": "anime-tools-night.png",
+   "srcSize": [
+    2816,
+    1584
+   ],
+   "cropBox": [
+    0,
+    430,
+    2816,
+    1366
+   ],
+   "ratio": "361:120",
+   "note": "台灯+笔记本电脑完整; 开书底边少量裁去"
+  },
+  "card-tools-dark-mobile-600": {
+   "size": [
+    600,
+    199
+   ],
+   "webp": 11060,
+   "jpg": 20534,
+   "src": "anime-tools-night.png",
+   "srcSize": [
+    2816,
+    1584
+   ],
+   "cropBox": [
+    0,
+    430,
+    2816,
+    1366
+   ],
+   "ratio": "361:120",
+   "note": "台灯+笔记本电脑完整; 开书底边少量裁去"
+  },
+  "card-materials-dark-desktop-900": {
+   "size": [
+    900,
+    299
+   ],
+   "webp": 23388,
+   "jpg": 45290,
+   "src": "anime-materials-night.png",
+   "srcSize": [
+    2816,
+    1584
+   ],
+   "cropBox": [
+    0,
+    360,
+    2816,
+    1296
+   ],
+   "ratio": "361:120",
+   "note": "书架两层书露出完整+台灯+开书; 开书底边少量裁去"
+  },
+  "card-materials-dark-mobile-600": {
+   "size": [
+    600,
+    199
+   ],
+   "webp": 13802,
+   "jpg": 23929,
+   "src": "anime-materials-night.png",
+   "srcSize": [
+    2816,
+    1584
+   ],
+   "cropBox": [
+    0,
+    360,
+    2816,
+    1296
+   ],
+   "ratio": "361:120",
+   "note": "书架两层书露出完整+台灯+开书; 开书底边少量裁去"
+  },
+  "card-guestbook-dark-desktop-900": {
+   "size": [
+    900,
+    299
+   ],
+   "webp": 25516,
+   "jpg": 45401,
+   "src": "anime-guestbook-night.png",
+   "srcSize": [
+    2816,
+    1584
+   ],
+   "cropBox": [
+    0,
+    460,
+    2816,
+    1396
+   ],
+   "ratio": "361:120",
+   "note": "信纸信封钢笔完整+花杯完整; 台灯顶为源图贴边非裁切"
+  },
+  "card-guestbook-dark-mobile-600": {
+   "size": [
+    600,
+    199
+   ],
+   "webp": 14926,
+   "jpg": 24114,
+   "src": "anime-guestbook-night.png",
+   "srcSize": [
+    2816,
+    1584
+   ],
+   "cropBox": [
+    0,
+    460,
+    2816,
+    1396
+   ],
+   "ratio": "361:120",
+   "note": "信纸信封钢笔完整+花杯完整; 台灯顶为源图贴边非裁切"
+  }
+ },
+ "genHidpi": {
+  "card-tools-light-hidpi-1800": {
+   "size": [
+    1800,
+    598
+   ],
+   "webp": 55746,
+   "jpg": 121098,
+   "src": "anime-desk-afternoon.png",
+   "cropBox": [
+    0,
+    430,
+    2368,
+    1217
+   ],
+   "ratio": "361:120"
+  },
+  "card-materials-light-hidpi-1800": {
+   "size": [
+    1800,
+    598
+   ],
+   "webp": 62060,
+   "jpg": 130669,
+   "src": "anime-materials-library.png",
+   "cropBox": [
+    0,
+    480,
+    2816,
+    1416
+   ],
+   "ratio": "361:120"
+  },
+  "card-guestbook-light-hidpi-1800": {
+   "size": [
+    1800,
+    598
+   ],
+   "webp": 50994,
+   "jpg": 117369,
+   "src": "anime-guestbook-notes.png",
+   "cropBox": [
+    0,
+    430,
+    2816,
+    1366
+   ],
+   "ratio": "361:120"
+  },
+  "card-tools-dark-hidpi-1800": {
+   "size": [
+    1800,
+    598
+   ],
+   "webp": 53122,
+   "jpg": 124271,
+   "src": "anime-tools-night.png",
+   "cropBox": [
+    0,
+    430,
+    2816,
+    1366
+   ],
+   "ratio": "361:120"
+  },
+  "card-materials-dark-hidpi-1800": {
+   "size": [
+    1800,
+    598
+   ],
+   "webp": 64928,
+   "jpg": 139439,
+   "src": "anime-materials-night.png",
+   "cropBox": [
+    0,
+    360,
+    2816,
+    1296
+   ],
+   "ratio": "361:120"
+  },
+  "card-guestbook-dark-hidpi-1800": {
+   "size": [
+    1800,
+    598
+   ],
+   "webp": 72452,
+   "jpg": 141329,
+   "src": "anime-guestbook-night.png",
+   "cropBox": [
+    0,
+    460,
+    2816,
+    1396
+   ],
+   "ratio": "361:120"
+  },
+  "hero-light-hidpi-3200": {
+   "size": [
+    3200,
+    1119
+   ],
+   "webp": 151658,
+   "jpg": 377650,
+   "src": "anime-coast-waves.png",
+   "srcSize": [
+    3136,
+    1344
+   ],
+   "cropBox": [
+    0,
+    123,
+    3136,
+    1221
+   ],
+   "ratio": "1600:560"
+  },
+  "hero-dark-hidpi-3200": {
+   "size": [
+    3200,
+    1119
+   ],
+   "webp": 138484,
+   "jpg": 365261,
+   "src": "anime-evening-window.png",
+   "srcSize": [
+    2368,
+    1776
+   ],
+   "cropBox": [
+    0,
+    473,
+    2368,
+    1302
+   ],
+   "ratio": "1600:560"
+  }
+ },
+ "imageTiers": [
+  {
+   "file": "card-guestbook-dark-desktop-900",
+   "w": 900,
+   "h": 299,
+   "webpKB": 24.9,
+   "jpgKB": 44.3
+  },
+  {
+   "file": "card-guestbook-dark-hidpi-1800",
+   "w": 1800,
+   "h": 598,
+   "webpKB": 70.8,
+   "jpgKB": 138.0
+  },
+  {
+   "file": "card-guestbook-dark-mobile-600",
+   "w": 600,
+   "h": 199,
+   "webpKB": 14.6,
+   "jpgKB": 23.5
+  },
+  {
+   "file": "card-guestbook-light-desktop-900",
+   "w": 900,
+   "h": 299,
+   "webpKB": 17.3,
+   "jpgKB": 35.7
+  },
+  {
+   "file": "card-guestbook-light-hidpi-1800",
+   "w": 1800,
+   "h": 598,
+   "webpKB": 49.8,
+   "jpgKB": 114.6
+  },
+  {
+   "file": "card-guestbook-light-mobile-600",
+   "w": 600,
+   "h": 199,
+   "webpKB": 9.6,
+   "jpgKB": 18.4
+  },
+  {
+   "file": "card-materials-dark-desktop-900",
+   "w": 900,
+   "h": 299,
+   "webpKB": 22.8,
+   "jpgKB": 44.2
+  },
+  {
+   "file": "card-materials-dark-hidpi-1800",
+   "w": 1800,
+   "h": 598,
+   "webpKB": 63.4,
+   "jpgKB": 136.2
+  },
+  {
+   "file": "card-materials-dark-mobile-600",
+   "w": 600,
+   "h": 199,
+   "webpKB": 13.5,
+   "jpgKB": 23.4
+  },
+  {
+   "file": "card-materials-light-desktop-900",
+   "w": 900,
+   "h": 299,
+   "webpKB": 22.1,
+   "jpgKB": 40.8
+  },
+  {
+   "file": "card-materials-light-hidpi-1800",
+   "w": 1800,
+   "h": 598,
+   "webpKB": 60.6,
+   "jpgKB": 127.6
+  },
+  {
+   "file": "card-materials-light-mobile-600",
+   "w": 600,
+   "h": 199,
+   "webpKB": 12.6,
+   "jpgKB": 21.3
+  },
+  {
+   "file": "card-tools-dark-desktop-900",
+   "w": 900,
+   "h": 299,
+   "webpKB": 19.0,
+   "jpgKB": 38.1
+  },
+  {
+   "file": "card-tools-dark-hidpi-1800",
+   "w": 1800,
+   "h": 598,
+   "webpKB": 51.9,
+   "jpgKB": 121.4
+  },
+  {
+   "file": "card-tools-dark-mobile-600",
+   "w": 600,
+   "h": 199,
+   "webpKB": 10.8,
+   "jpgKB": 20.1
+  },
+  {
+   "file": "card-tools-light-desktop-900",
+   "w": 900,
+   "h": 299,
+   "webpKB": 21.0,
+   "jpgKB": 39.0
+  },
+  {
+   "file": "card-tools-light-hidpi-1800",
+   "w": 1800,
+   "h": 598,
+   "webpKB": 54.4,
+   "jpgKB": 118.3
+  },
+  {
+   "file": "card-tools-light-mobile-600",
+   "w": 600,
+   "h": 199,
+   "webpKB": 12.0,
+   "jpgKB": 20.7
+  },
+  {
+   "file": "hero-dark-desktop-1600",
+   "w": 1600,
+   "h": 559,
+   "webpKB": 32.7,
+   "jpgKB": 90.2
+  },
+  {
+   "file": "hero-dark-hidpi-3200",
+   "w": 3200,
+   "h": 1119,
+   "webpKB": 135.2,
+   "jpgKB": 356.7
+  },
+  {
+   "file": "hero-dark-mobile-800",
+   "w": 800,
+   "h": 279,
+   "webpKB": 12.7,
+   "jpgKB": 30.1
+  },
+  {
+   "file": "hero-light-desktop-1600",
+   "w": 1600,
+   "h": 559,
+   "webpKB": 33.6,
+   "jpgKB": 94.2
+  },
+  {
+   "file": "hero-light-hidpi-3200",
+   "w": 3200,
+   "h": 1119,
+   "webpKB": 148.1,
+   "jpgKB": 368.8
+  },
+  {
+   "file": "hero-light-mobile-800",
+   "w": 800,
+   "h": 279,
+   "webpKB": 11.5,
+   "jpgKB": 29.5
+  }
+ ],
+ "tokenCounts": {
+  "method003": "六位hex源文件直数; 定义=样式表自定义属性定义值出现次数; 说明文字/行内示意单列; rgba与三位色分开数; 与003同脚本复数",
+  "total6": 104,
+  "tokenDefOccurrences": 57,
+  "defOutsideTotal": 47,
+  "bodyOutsideHex": 33,
+  "inlineStyleHexOccurrences": 5,
+  "styleOutside": 14,
+  "styleSameTokenValue": 0,
+  "styleNoSameToken": 14,
+  "rgbaTotal": 59,
+  "hex3MaskWhite": 4,
+  "hex3MaskWhiteLines": [
+   32,
+   33
+  ],
+  "hex3OtherNote": "#fff其余出现为样式表color:#fff等三位白字写法与正文引用, 六位口径不计, 逐行见token-list附注",
+  "deadLoginOldColors": "未找到: grep式 .loginbox{ 1次(现行行208) .loginbox.darkbox{ 1次(行209), 无成组旧登录色残留, 与003补测一致",
+  "btnThreeStatesScatter": 0,
+  "gsiScatter": "样式表散写0(全var(--gsi-*)/var(--login-*)); 行内手绘G字母3处示意色单列",
+  "focusRing": "浅色var(--focus-ring)无散写; 深色重复2行已删(同var且--accent-text与--focus-ring深色同值#7FD4F2); Tab实测浅rgb(15,111,168)深rgb(127,212,242)均为3px+3px",
+  "note": "111/79旧口径按Cue定版作废只认003直数; 与003基线122/56/66差值: 本轮total6 104较003少18(删重复/收同值), 定义57较56多1(新增--login-dark-text), 定义外47较66少19",
+  "bodyTextHexNote": "正文33处=说明文字28处(标注区色值引用等,行354两处含在内按文字计)+行内style示意3处(G字母#4285F4x2+#8AB4F8,行340/344/351); 行354的#B3261E/#8A5A00为note正文引用非style属性色, 故行内style属性真色仅3处; 与003说明文字29/行内3口径基本一致(差1为行354归类)"
+ },
+ "tokenStyleOutsideRows": [
+  {
+   "line": 38,
+   "value": "#084A7A",
+   "category": "无同值原文保留",
+   "token": ""
+  },
+  {
+   "line": 38,
+   "value": "#064E5E",
+   "category": "无同值原文保留",
+   "token": ""
+  },
+  {
+   "line": 38,
+   "value": "#7A3208",
+   "category": "无同值原文保留",
+   "token": ""
+  },
+  {
+   "line": 39,
+   "value": "#8CB8FF",
+   "category": "无同值原文保留",
+   "token": ""
+  },
+  {
+   "line": 39,
+   "value": "#FFC79A",
+   "category": "无同值原文保留",
+   "token": ""
+  },
+  {
+   "line": 52,
+   "value": "#1E3442",
+   "category": "无同值原文保留",
+   "token": ""
+  },
+  {
+   "line": 61,
+   "value": "#132A40",
+   "category": "无同值原文保留",
+   "token": ""
+  },
+  {
+   "line": 61,
+   "value": "#08111C",
+   "category": "无同值原文保留",
+   "token": ""
+  },
+  {
+   "line": 192,
+   "value": "#B9C6DA",
+   "category": "无同值原文保留",
+   "token": ""
+  },
+  {
+   "line": 216,
+   "value": "#B06000",
+   "category": "无同值原文保留",
+   "token": ""
+  },
+  {
+   "line": 216,
+   "value": "#FFF3E0",
+   "category": "无同值原文保留",
+   "token": ""
+  },
+  {
+   "line": 216,
+   "value": "#F0C98A",
+   "category": "无同值原文保留",
+   "token": ""
+  },
+  {
+   "line": 217,
+   "value": "#3A2A12",
+   "category": "无同值原文保留",
+   "token": ""
+  },
+  {
+   "line": 217,
+   "value": "#7A5A24",
+   "category": "无同值原文保留",
+   "token": ""
+  }
+ ],
+ "compressedManifest": [
+  {
+   "file": "admin-controls-dark.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 92684,
+   "quality": 85,
+   "src": "admin-controls-dark.png"
+  },
+  {
+   "file": "admin-controls-light.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 88497,
+   "quality": 85,
+   "src": "admin-controls-light.png"
+  },
+  {
+   "file": "card375-dark-1.jpg",
+   "w": 375,
+   "h": 812,
+   "bytes": 53590,
+   "quality": 85,
+   "src": "card375-dark-1.png"
+  },
+  {
+   "file": "card375-dark-2.jpg",
+   "w": 375,
+   "h": 812,
+   "bytes": 50617,
+   "quality": 85,
+   "src": "card375-dark-2.png"
+  },
+  {
+   "file": "card375-dark-3.jpg",
+   "w": 375,
+   "h": 812,
+   "bytes": 49184,
+   "quality": 85,
+   "src": "card375-dark-3.png"
+  },
+  {
+   "file": "card375-light-1.jpg",
+   "w": 375,
+   "h": 812,
+   "bytes": 51378,
+   "quality": 85,
+   "src": "card375-light-1.png"
+  },
+  {
+   "file": "card375-light-2.jpg",
+   "w": 375,
+   "h": 812,
+   "bytes": 46595,
+   "quality": 85,
+   "src": "card375-light-2.png"
+  },
+  {
+   "file": "card375-light-3.jpg",
+   "w": 375,
+   "h": 812,
+   "bytes": 45522,
+   "quality": 85,
+   "src": "card375-light-3.png"
+  },
+  {
+   "file": "card390-dark-1.jpg",
+   "w": 390,
+   "h": 844,
+   "bytes": 57585,
+   "quality": 85,
+   "src": "card390-dark-1.png"
+  },
+  {
+   "file": "card390-dark-2.jpg",
+   "w": 390,
+   "h": 844,
+   "bytes": 52226,
+   "quality": 85,
+   "src": "card390-dark-2.png"
+  },
+  {
+   "file": "card390-dark-3.jpg",
+   "w": 390,
+   "h": 844,
+   "bytes": 56260,
+   "quality": 85,
+   "src": "card390-dark-3.png"
+  },
+  {
+   "file": "card390-light-1.jpg",
+   "w": 390,
+   "h": 844,
+   "bytes": 55039,
+   "quality": 85,
+   "src": "card390-light-1.png"
+  },
+  {
+   "file": "card390-light-2.jpg",
+   "w": 390,
+   "h": 844,
+   "bytes": 47946,
+   "quality": 85,
+   "src": "card390-light-2.png"
+  },
+  {
+   "file": "card390-light-3.jpg",
+   "w": 390,
+   "h": 844,
+   "bytes": 51732,
+   "quality": 85,
+   "src": "card390-light-3.png"
+  },
+  {
+   "file": "cards1280-dark.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 72907,
+   "quality": 85,
+   "src": "cards1280-dark.png"
+  },
+  {
+   "file": "cards1280-light.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 66845,
+   "quality": 85,
+   "src": "cards1280-light.png"
+  },
+  {
+   "file": "fb-btn-down-dark.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 54097,
+   "quality": 85,
+   "src": "fb-btn-down-dark.png"
+  },
+  {
+   "file": "fb-btn-down-light.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 51391,
+   "quality": 85,
+   "src": "fb-btn-down-light.png"
+  },
+  {
+   "file": "fb-btn-focus-dark.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 62189,
+   "quality": 85,
+   "src": "fb-btn-focus-dark.png"
+  },
+  {
+   "file": "fb-btn-focus-light.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 56649,
+   "quality": 85,
+   "src": "fb-btn-focus-light.png"
+  },
+  {
+   "file": "fb-btn-hover-dark.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 54208,
+   "quality": 85,
+   "src": "fb-btn-hover-dark.png"
+  },
+  {
+   "file": "fb-btn-hover-light.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 51441,
+   "quality": 85,
+   "src": "fb-btn-hover-light.png"
+  },
+  {
+   "file": "fb-btn-tabfocus-dark.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 54560,
+   "quality": 85,
+   "src": "fb-btn-tabfocus-dark.png"
+  },
+  {
+   "file": "fb-btn-tabfocus-light.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 51840,
+   "quality": 85,
+   "src": "fb-btn-tabfocus-light.png"
+  },
+  {
+   "file": "fb-card-down-dark.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 61663,
+   "quality": 85,
+   "src": "fb-card-down-dark.png"
+  },
+  {
+   "file": "fb-card-down-light.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 56176,
+   "quality": 85,
+   "src": "fb-card-down-light.png"
+  },
+  {
+   "file": "fb-card-hover-dark.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 62198,
+   "quality": 85,
+   "src": "fb-card-hover-dark.png"
+  },
+  {
+   "file": "fb-card-hover-light.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 56807,
+   "quality": 85,
+   "src": "fb-card-hover-light.png"
+  },
+  {
+   "file": "fold-closed-390.jpg",
+   "w": 390,
+   "h": 844,
+   "bytes": 88643,
+   "quality": 85,
+   "src": "fold-closed-390.png"
+  },
+  {
+   "file": "glass-normal-dark.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 61148,
+   "quality": 85,
+   "src": "glass-normal-dark.png"
+  },
+  {
+   "file": "glass-normal-light.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 55721,
+   "quality": 85,
+   "src": "glass-normal-light.png"
+  },
+  {
+   "file": "glass-onimage-dark.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 63803,
+   "quality": 85,
+   "src": "glass-onimage-dark.png"
+  },
+  {
+   "file": "glass-onimage-light.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 59837,
+   "quality": 85,
+   "src": "glass-onimage-light.png"
+  },
+  {
+   "file": "home1280-dark.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 54187,
+   "quality": 85,
+   "src": "home1280-dark.png"
+  },
+  {
+   "file": "home1280-light.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 51393,
+   "quality": 85,
+   "src": "home1280-light.png"
+  },
+  {
+   "file": "home375-dark.jpg",
+   "w": 375,
+   "h": 812,
+   "bytes": 60431,
+   "quality": 85,
+   "src": "home375-dark.png"
+  },
+  {
+   "file": "home375-light.jpg",
+   "w": 375,
+   "h": 812,
+   "bytes": 58974,
+   "quality": 85,
+   "src": "home375-light.png"
+  },
+  {
+   "file": "home390-dark.jpg",
+   "w": 390,
+   "h": 844,
+   "bytes": 68979,
+   "quality": 85,
+   "src": "home390-dark.png"
+  },
+  {
+   "file": "home390-light.jpg",
+   "w": 390,
+   "h": 844,
+   "bytes": 67486,
+   "quality": 85,
+   "src": "home390-light.png"
+  },
+  {
+   "file": "login390-dark.jpg",
+   "w": 390,
+   "h": 844,
+   "bytes": 65503,
+   "quality": 85,
+   "src": "login390-dark.png"
+  },
+  {
+   "file": "login390-light.jpg",
+   "w": 390,
+   "h": 844,
+   "bytes": 69194,
+   "quality": 85,
+   "src": "login390-light.png"
+  },
+  {
+   "file": "switch-0ms.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 31674,
+   "quality": 85,
+   "src": "switch-0ms.png"
+  },
+  {
+   "file": "switch-180ms.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 54183,
+   "quality": 85,
+   "src": "switch-180ms.png"
+  },
+  {
+   "file": "switch-60ms.jpg",
+   "w": 800,
+   "h": 500,
+   "bytes": 54183,
+   "quality": 85,
+   "src": "switch-60ms.png"
+  }
+ ],
+ "note": "v12(补充八)测量汇总: 三档+16宽扫描+高清抽测; 帧源screenshots/v12/(原图)+compressed/(群发压缩); 令牌逐行见token-list-v12.md",
+ "selfcheckOpenedFrames": "v12已逐张开图: 390浅深三卡(6)、375浅深三卡(6)、桌面卡区浅深(2)、首页1280/390/375浅深(6)、玻璃normal浅深+onimage浅深(4)、反馈btn-hover/down/tabfocus浅深+card-hover/down浅深(8)、login390浅深(2)、admin浅深(2)、switch0/60/180(3)、fold-closed(1)、glass-normal-light(1)、hidpi1920/2560(2); 结论: 脸/开书/书架/信纸花杯主体完整, 标题图标文字不被盖, 无拉扁; 浅留言花朵上部与信纸下角少量裁去(文件层361:120窗口内, 主体完整)如实记录"
+}
