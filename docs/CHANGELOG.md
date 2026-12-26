@@ -1,6 +1,7 @@
 # 改动文档（CHANGELOG）
 
 > 历次改动记录，新改动往上加（日期 + commit + 要点 + 证据）。只记已上线/已入仓的。
+- Cue 审计 001 后台标签系统通过并合入 main（2026-12-27 03:49 +0800，本地合并 `6a30e94`，被审代码 `a8f5082`+文档 `77b7439` 于分支 `fix/tag-system-admin-20261227`，基线 `86690cc`，合并前远端 `main` 为 `5286997`）：实际 diff 仅 `functions/api/admin/*`+`public/admin/*`+2 文档共 9 文件，无前台误改，`public/_headers` 零改动 CSP SHA-256 `0a2e93b7…9963e` 不变，无密钥；定版 7 项+Q1–Q4 逐项核对通过（服务端唯一裁决规范化、独立小接口 403 错误不改数据、一致性只报告、备份整行 upsert 不变、列表展示与改标签入口）；隔离副本独立复现单测 21/21、`material-tags` 模拟 7/7、`node --check` 全过，87/87 以被审记录为准；代码与被审提交逐字节一致，文档冲突保留双方章节去重。真实登录验收待站主本人。详见 `docs/CUE.md`「Cue 审计 001 后台标签系统」节。
 - 001 标签系统后台三项（2026-12-27 03:46 +0800，分支 `fix/tag-system-admin-20261227`，基线 `86690cc`，已推远端待 Cue 审计、未合 main）：新建共享规范化 `_tags.js`（全角转半角/trim/去空/拉丁小写折叠去重/控制字符剔除，单≤20 码点、每条≤8 个、整串≤200 码点超限报错不存不截断、空存空串）；上传魔数后、GitHub 前校验并存规范化 tags（备份整行 upsert 不变）；新增独立小接口 `POST /api/admin/material-tags` 改存量标签（未登录 403、错误不改数据、成功同步备份）；一致性三源增比对 tags（`tags_mismatch` 只报告）；后台表单加标签输入提示、列表展示标签与改标签入口、上传三组超限分型文案。仅改 `functions/api/admin/*`+后台 `public/admin/*`，零 DDL、CSP md5 `39b37fc0…` 不变、无外部资源；服务端单测 21/21、本地模拟 87/87（既有回归+tags 新增），线上只读未登录 403、CSP 原值，新接口未部署 404 符合预期；真实登录验收清单见 CUE.md 03:46 节，只列不执行。已读仓内 skills（proof_of_work/evidence_code_review/unslop/root_cause_debugging/impeccable/frontend-design/ui-ux-pro-max/taste-skill/hallmark）并注明。
 
 ## 2026-12-27

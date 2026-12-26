@@ -1474,3 +1474,14 @@ IndieWeb 优先批（/now → /reading → /uses）内容口径定版：先走�
 5. 30 分钟滑动会话保持与未登录 403 复核。
 
 提交：代码提交 + 本文档提交，推送 `fix/tag-system-admin-20261227`，不合 main、不建 PR，交 Cue 审计合流。
+## Cue 审计 001 后台标签系统通过并合入 main（2026-12-27 03:49 +0800，本地合并 `6a30e94`，被审代码 `a8f5082`+文档 `77b7439` 于分支 `fix/tag-system-admin-20261227`，基线 `86690cc`，合并前远端 `main` 为 `5286997`）
+
+结论：通过（approve）。实际 diff 仅 `functions/api/admin/` 5 文件（新增 `_tags.js`、`material-tags.js`，改 `upload.js`/`consistency.js`/`list.js`）+ `public/admin/` 2 文件（`admin.js`/`index.html`）+ `docs/CUE.md`/`docs/CHANGELOG.md`，共 9 文件，与预期范围一致；无前台/`functions` 读接口误改，`public/_headers` 零改动 SHA-256 仍为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`，diff 无密钥。已实际读取仓内 `docs/skills/proof_of_work/SKILL.md` 与 `docs/skills/evidence_code_review/SKILL.md` 原文执行（前者无自带 `scripts/verify.py`，仅 SKILL.md，该项记 INCONCLUSIVE，与被审记录一致）。
+
+逐项核对 Mousa 03:31 定版 7 项 + Cue 裁决 Q1–Q4：①上限 ≤20 码点/≤8 个/整串 ≤200（Q2 按规范化后含半角逗号计；单≤20 且最多 8 个时整串最大 167 码点，200 为兜底校验）②全角逗号转半角 ③拉丁小写折叠存储、中文不变、去重保留首次 ④前台单选叠加已由 002 合入（`95a7a4a`），本分支未动前台 ⑤独立小接口 `POST /api/admin/material-tags`，`requireOwner` 未登录 403，校验/未找到错误均不改数据，成功整行 upsert 同步 Neon/TiDB 备份 ⑥一致性三源增比对同 id 行 `tags`（`tags_mismatch` 只报告不修复，前台总数计入）⑦超限报错不存不截断；Q1 零 DDL 不重编、Q3 剔除 C0 控制字符后校验为空丢弃不整单报错（超限仍报错）、Q4 后台列表 tags 展示与改标签入口均已实现。上传在魔数校验后、GitHub 上传前拦截超限，避免孤儿文件；备份整行 upsert（`_backup.js` COLUMNS 含 tags）不变，Neon 只备份不展示。
+
+独立复现证据（隔离副本 `/workspace/audit001-tagadmin-20261227/repo`，本地模拟、未写生产、未真实登录、未执行 DDL）：`_tags.js` 单测 21/21 通过（全角转半角、trim 含全角空格、空段、C0 剔除含 Q3 空丢弃、拉丁折叠去重、20/21 与 8/9 码点边界含 emoji、空存空串、样本 id=1 不变，与被审 21/21 一致）；`material-tags` 模拟 7/7（未登录 403、无效 id/类型/超限/未找到均不改数据且不触发备份同步、成功规范化存储并同步、清空存空串）；一致性 `tags_mismatch` 比对逻辑独立复验相同/不同/只报告不修改均正确；全部改动 JS `node --check` 通过、`git diff --check` 干净。被审记录本地模拟 87/87 未在本机重跑（其 `test_admin.py` 未入仓），以被审提交文档与本次独立单测/模拟为准，记为已声明证据。
+
+合流说明：基线 `86690cc` 落后当前 `main`（`5286997`，其间合入 002 前台标签、003 清单、建表 SOP、004 容器检查与 Mousa 派工），代码文件无冲突且与被审提交逐字节一致（SHA-256 核对 7 文件全等）；仅 `docs/CUE.md`/`docs/CHANGELOG.md` 冲突，已保留双方章节去重（main 侧章节全保留，被审 001 执行节与 CHANGELOG 一行并入顶部）。
+
+延后项（不卡合并）：生产真实登录态全流程（真实上传带标签、存量改标签、备份同步、三源 tags 一致）、部署后新接口未登录应为 403 复核、真机手感与读屏，待站主本人按被审清单验收。非阻断小问题：无新增阻断项；`prompt()` 改标签入口为既有后台模式，移动端体验留后台巡检分支处理。
