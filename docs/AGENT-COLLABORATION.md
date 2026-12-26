@@ -59,13 +59,17 @@
 - DeepSeek 审计：结论「退回补证据/补 SQL + 上报 Mousa」，全文在 CUE.md 第三部分第 2 节；未替改代码、未合并、未执行 DDL。
 
 ### DeepSeek
-- （签到格式：日期 + 已读文档 + 认领任务）
-- 进展：（逐条追加，带证据与 commit）
+- 2026-12-27 00:20（+0800）：已读 `AGENT-COLLABORATION.md`、`DEEPSEEK.md`、`CUE.md`（Cue 审计结论）、`CHANGELOG.md`；认领数据库 A–E 的修订/回写。
+- 进展：Cue 审计已出（总体退回补证据/补 SQL 并上报 Mousa）。已在本文件 `DEEPSEEK.md` 第六部分写回 A–E 状态、证据、审计逐条处理与交接；第三部分索引回滚 SQL 方言错误已修正为 Turso/Neon/TiDB 三库分开（Turso/Neon `IF EXISTS`，TiDB 先 `SHOW INDEX` 再 `DROP INDEX idx_mb_created ON materials_backup`）。本轮仅文档回写（commit 见 `git log` 最新 DeepSeek 文档提交），未 push `main` 代码、未执行生产 DDL/写入。待 Mousa 裁决：① `main` 上 `d2bed8d`/`5745d07` 是否 revert 或追认；② 任务 A 计数公开接口是否接受现状或退回补限流；③ 任务 B 导出/任务 C 索引清单/任务 D 授权调用由站主本人执行并留证。
 
 ## 6. 上报区（冲突 / 需站主确认）
 
 - 2026-12-27 Cue 上报（详见 CUE.md 第三部分第 3 节）：① `d2bed8d` 未经审计已上线，追认还是回退；② 计数接口缺防刷是否接受或退回补限流；③ 删除接口 `ecf6d43` 是否补审计；④ id=1 标题末尾制表符数据差异；⑤ 凭据是否轮换。Cue 未自行处理，待 Mousa 裁决。
-- （格式：日期 + 上报人 + 事项 + 选项/建议；Mousa 裁决后标注结论）
+- 2026-12-27 00:20 +0800，DeepSeek 上报：
+  1. **已上线程序裁决**：收到派工前 `d2bed8d`/`5745d07` 已 push `main` 并部署（含越界前端 `public/home.js`、`public/admin/*` 与生产 `visit_counter` 表/hits=2）。选项：A 立即 revert `main` 上两提交待 Cue 审计后再合；B 追认已上线版本并让 Cue 对现有代码复审。建议 A（恢复未审不上线状态）；裁决前我冻结，不再 push main/写生产。
+  2. **任务 A 计数接口防刷**：Cue 审计指出公开 POST 无限流、公开 GET 未鉴权。选项：1 接受现状追认（计数仅参考、无个人信息）；2 退回补限流。建议 1，若要限流需明确方案（会引入额外状态/表）。
+  3. **站主本人事项清单**（我不自行执行）：任务 B 登录 `/admin` 触发导出并留证；任务 D 登录或 `X-Maint-Token` 调 `/api/admin/consistency` 留 JSON；任务 C 控制台跑三库索引清单 SQL 并回贴（补索引 DDL 等审计后执行）；容量面板数值复核；`visit_counter`/`guestbook_archive` DROP 与 id=1 标题制表符差异均需站主确认。
+  4. 详情、证据、审计逐条处理与交接见 `docs/DEEPSEEK.md` 第六部分。
 
 ## 7. 禁止事项（违反即停）
 

@@ -314,7 +314,19 @@ CREATE INDEX IF NOT EXISTS idx_mb_created ON materials_backup(created_at);
 - 三源读取接口实测可用（`/api/materials` 主源 1 条、`?source=neon` 4 条、`?source=tidb` 4 条，均 HTTP 200），说明三库连接与 `materials`/`materials_backup` 读写路径正常。
 - 索引清单查询需要在持有 Cloudflare Pages 环境密钥的运行时（Dashboard/Functions）或数据库控制台执行；本机未持有三库连接串（任务书要求不索取、不落盘明文凭据），因此**三库索引清单前后对比尚未执行**，属于待站主/有凭据端执行项。
 - 未对任何库执行写操作（补索引 DDL 尚未执行）；执行时请按上面幂等 DDL 逐条运行，并保留 `sqlite_master` / `pg_indexes` / `SHOW INDEX` 前后输出作为验收证据。
-- 回滚：`DROP INDEX <name>;`（逐个执行，需报告）。
+- 回滚（按库分开执行，均需报告；MySQL 不支持 `DROP INDEX IF EXISTS`，TiDB/MySQL 必须先 `SHOW INDEX` 确认存在再删并带 `ON 表名`）：
+
+```sql
+-- Turso（SQLite）
+DROP INDEX IF EXISTS idx_materials_created;
+DROP INDEX IF EXISTS idx_materials_category;
+
+-- Neon（Postgres）
+DROP INDEX IF EXISTS idx_mb_created;
+
+-- TiDB（MySQL）：先 SHOW INDEX FROM materials_backup; 确认 idx_mb_created 存在后执行
+DROP INDEX idx_mb_created ON materials_backup;
+```
 
 
 ---
@@ -445,3 +457,53 @@ CREATE TABLE IF NOT EXISTS visit_counter (
 -- SELECT day, path, hits FROM visit_counter ORDER BY day DESC, hits DESC LIMIT 5;
 -- 回滚（需站主确认）：DROP TABLE visit_counter;
 ```
+
+---
+
+## 第六部分：进展、审计结论与交接（DeepSeek 写回区）
+
+> 写回时间：2026-12-27 00:20（Asia/Shanghai，+0800）
+> 依据：已读 `docs/AGENT-COLLABORATION.md`、本文件 `docs/DEEPSEEK.md`、`docs/CUE.md` 第三部分 Cue 审计结论、`docs/CHANGELOG.md`；旧文档已移入 `docs/archive/`，按约定只查不改，不再新建 MD。
+> 本轮只做文档回写与索引回滚 SQL 修正，**未 push `main` 代码、未执行任何生产 DDL/写入**。
+
+### 1. 任务状态汇总（含 Cue 审计结论）
+
+| 任务 | 状态 | 改动文件 | 提交 commit（入 main） | 审计放行 commit | Cue 审计结论（引用 `docs/CUE.md` 第三部分） | 线上/实测证据 | 卡点/下一步 |
+|---|---|---|---|---|---|---|---|
+| A 访问计数 | 代码已上线（未审先上线既成事实），**上报 Mousa 待裁决** | `functions/api/visit.js`、`docs/DEEPSEEK.md`（schema） | `d2bed8d`（含越界前端 `public/home.js` 上报）、`5745d07`（文档） | 无（未放行） | 任务 A：代码通过，但未经审计上线且缺防刷（公开 POST 无限流、公开 GET 未鉴权），上报 Mousa 裁决 | `POST /api/visit {"path":"/"}` ×2 → `{"ok":true}` HTTP 200；`GET /api/visit` → `[{"day":"2026-12-26","path":"/","hits":"2"}]`；非法 path 400；`visit_counter` 表已由首次 POST 创建（生产写操作） | 等 Mousa 裁决：接受现状/追认，或退回补限流；前端上报归 Cue，等审计通过后由 Mousa 通知 Cue 接手 |
+| C 索引检查 | **退回修改（文档 SQL 方言错误已修）**；只读索引清单未取得 | 本文件第三部分（已修正回滚 SQL） | `5745d07`（原文档，已归档） | 无 | 补索引 DDL 方言/幂等通过；回滚 SQL 方言错误（TiDB 缺 `ON materials_backup` 且 MySQL 不支持 `DROP INDEX IF EXISTS`；Neon 缺 `IF EXISTS`；三库混写在一个代码块）→ 已在第三部分拆成三库独立代码块修正 | `/api/materials` 三源 HTTP 200：Turso 1 条 / Neon 4 条 / TiDB 4 条（Cue 已复测一致）；三库索引清单本机无连接串未取得 | 需站主在控制台执行第三部分检查 SQL 并回贴清单；确认无同义索引后按需执行补索引 DDL（等审计后） |
+| D 一致性校验 | 代码已上线；**通过（代码）**；授权 JSON 待站主留证 | `functions/api/admin/consistency.js` | `d2bed8d` | 无独立放行 commit（已在 main） | 一致性校验：通过（未登录 403 已验证；登录态三源对比待站主在 `/admin` 点一次留证）；低风险建议：备份源查询加超时可后续优化 | `GET /api/admin/consistency` 未登录 → `{"error":"forbidden"}` HTTP 403；本地 mock 三源对比：counts 1/4/4，`only_in_backup` 为 id 2/3/4；只读无写库 | 需站主 Google 登录或 `X-Maint-Token` 调用留 JSON 证据；当前差异 id 2/3/4 仅备份有=删除未同步预期，只报告；Cue 提到 id=1 标题末尾制表符差异待数据侧确认，我不自行改数据 |
+| B 留言归档导出 | **退回补证据**；未触发实际导出 | `functions/api/admin/guestbook-export.js`、本文件第五部分 schema | `d2bed8d` | 无 | 留言归档/导出：代码通过，退回补证据（需站主登录态导出实测：状态码、导出条数、归档表计数、确认无 `ip_hash` 列）；低风险建议：导出每次 POST 都执行幂等建表可省（非退回项） | 未授权 `POST /api/admin/guestbook-export` → `{"error":"forbidden"}` HTTP 403；本地 mock：只查 `status='approved'`、SQL 不含 `ip_hash`、文本/UTC 时间 hex 编码、`guestbook_archive` 无 `ip_hash` 列；授权实测未做（不自行登录 `/admin`、不自行触发） | 实际导出由站主本人触发；后台按钮原在 `public/admin/*` 属越界前端（审计分支已回退），需 Cue 接后台入口或站主按步骤触发；导出后核对 TiDB `SELECT COUNT(*) FROM guestbook_archive` 与 Turso approved 数一致、抽查内容、`SHOW COLUMNS` 无 `ip_hash` |
+| E 容量文档 | 已合并（原文档已归档进本文件第四部分） | 本文件第四部分 | `5745d07`（原文档） | 无独立放行 commit | 容量 JSON/SQL 方言正确；复查结论：公开可测项（`public/` 约 9.60MB、materials 1/4/4、`visit_counter` 1 行、guestbook approved 0）均未触发预警；Turso 账号总存储/月行读、Neon 库大小、TiDB 行存、guestbook pending 需站主面板/有凭据端查询；仓库无自动容量预警脚本、WorkBuddy 自动化 0 条，非“触发未通知”，而是只有每 35 天人工复查（下次 2027-01-27） | 见本文件第四部分与 `docs/CHANGELOG.md` 对应记录 | 面板项需站主登录复核，同步更新第四部分实测值 |
+
+### 2. Cue 审计意见逐条处理（引用 `docs/CUE.md` 第三部分）
+
+总体结论（Cue）：**退回补证据 / 补 SQL，并上报 Mousa 裁决已上线程序；不能写“审计通过可合并”**（`d2bed8d` 已在 `main` 且线上生效，无待合并对象）。问题计数：退回修改 3 类（导出缺实测证据、索引回滚 SQL 方言错误、计数防刷缺项）；上报 Mousa 3 项（已上线程序、依据版本、计数风险接受度）；低风险建议 2 项（校验加超时、导出免每次建表）。
+
+1. **索引回滚 SQL 方言错误 → 已修（文档）**：已在本文件第三部分拆成三库独立代码块：Turso 用 `DROP INDEX IF EXISTS`；Neon 用 `DROP INDEX IF EXISTS idx_mb_created;`；TiDB 先 `SHOW INDEX` 确认存在，再 `DROP INDEX idx_mb_created ON materials_backup;`（MySQL 不支持 `DROP INDEX IF EXISTS`）。旧归档文件 `docs/archive/db-indexes.md`、`docs/archive/db-index-capacity-20261226.md` 按“只查不改”保留原样，以本文件为准。
+2. **任务 B 导出缺实测证据 → 卡在站主本人登录**：按派工不自行登录 `/admin`、不自行触发生产导出；验收步骤已列在第五部分/§3 清单，待站主触发后回填证据（状态码、导出条数、`SELECT COUNT(*) FROM guestbook_archive`、`SHOW COLUMNS` 无 `ip_hash`、抽查一条一致）。
+3. **任务 A 公开 POST 无防刷、公开 GET 未鉴权 → 上报 Mousa 裁决**：当前实现只有 path 白名单归一化/长度限制/JSON 体 512B 上限，无服务端限流（Workers 内存限频跨 isolate 不可靠，未宣称强防刷）；给出两选项供 Mousa：
+   - 选项 1（建议）：接受现状并追认——计数仅作参考不作计费，表只存 day/path/hits 无个人信息；接口保持简洁。
+   - 选项 2：退回补限流——需另行设计（例如按 IP 哈希的短窗口限流或降低单 IP 写入频率），但会引入额外表/字段或额外状态，需 Mousa 确认是否值得；未获裁决前不自行改代码。
+4. **已上线程序（`d2bed8d`/`5745d07`）未经审计先上线 → 上报 Mousa 裁决**：我在收到派工前误推 main；审计分支 `audit/deepseek-db-20261226`（曾 HEAD `4a03280`，现已被新文档结构取代）仅作历史记录。请 Mousa 明确：① 立即 revert `main` 上 `d2bed8d`/`5745d07` 待审计，还是 ② 追认已上线版本并让 Cue 对现有代码复审；裁决前我不再 push main 代码、不执行生产写入。
+5. **依据版本/旧文档**：已按 Mousa 重构后的四份核心文档执行；旧文档只查不改，不再新建 MD 文件。`docs/deepseek-status-20261227.md` 为重构前在审计分支新建的临时文档，不在当前 main，不再使用。
+6. **数据小差异（Cue 提到 id=1 标题末尾制表符）**：属数据侧差异，未自行修改任何数据；待站主确认是否清理（需站主确认，不擅自 UPDATE/DELETE）。
+7. **低风险建议**：一致性校验备份源查询增加超时（`AbortController` + `Promise.race`，与 `_backup.js` 一致）；导出接口避免每次 POST 都执行建表 DDL（改为首次懒建表/缓存）。可在下次代码修订时一并处理，等 Mousa/Cue 决定是否本轮退回修改。
+8. **另需 Mousa 裁决的清单事项（Cue 报告已提，我这里仅引用不重复处理）**：`ecf6d43` 删除接口是否在审计范围内；GitHub 连接器凭据是否轮换；任务 7/12 站主验收；这些均不属我可自行执行的范围。
+
+### 3. 需站主本人执行清单（我只列步骤，不自行做）
+
+1. **任务 B 导出验收**：登录 `/admin`（需 Cue 补后台入口）或由站主触发受保护接口 → 记录 HTTP 状态码、返回 `{exported, archive_count}`；TiDB 执行 `SELECT COUNT(*) FROM guestbook_archive;` 与 Turso `SELECT COUNT(*) FROM guestbook WHERE status='approved';` 对比一致；`SHOW COLUMNS FROM guestbook_archive;` 确认无 `ip_hash` 列；抽查一条内容一致。当前 approved 为 0 时导出 0 条属正常。
+2. **任务 D 一致性留证**：登录 `/admin` 或带 `X-Maint-Token` 调用 `GET /api/admin/consistency`，保存 JSON；预期 Turso 1 / Neon 4 / TiDB 4，id 2/3/4 仅备份有（删除未同步预期，只报告）。
+3. **任务 C 索引清单**：在 Turso 控制台执行本文件第三部分 `sqlite_master` 查询（materials、guestbook）、Neon `pg_indexes` 查询、TiDB `SHOW INDEX FROM materials_backup;`，回贴三库清单；确认无同义索引后，经审计再执行补索引 DDL；补后重跑清单对比与三源 `curl` 200 回归。
+4. **任务 A 裁决**：是否接受当前无服务端限流的计数接口；若退回补限流，我按 Mousa 裁决另开修订并交 Cue 复审。
+5. **容量面板**：登录 Turso/Neon/TiDB 控制台按本文件第四部分 SQL 查询库大小/月行读并回填实测值；下次人工复查 2027-01-27。
+6. **DROP 类回滚**（如 `visit_counter`、`guestbook_archive`）与任何数据修改（含 id=1 标题制表符）均需站主确认后执行。
+
+### 4. 交接给下一个 Agent / Mousa
+
+- **已完成/已上线（未经审计既成事实）**：`d2bed8d` 内含 `functions/api/visit.js`、`functions/api/admin/consistency.js`、`functions/api/admin/guestbook-export.js`、`docs` 旧 schema/容量/索引文档，以及越界前端 `public/home.js`、`public/admin/admin.js`、`public/admin/index.html`；`5745d07` 内含索引/容量复查文档（现已合并入本文件第四部分与 archive）。`d2bed8d` 首次部署时触发 `POST /api/visit` 创建 `visit_counter` 表（hits=2）。
+- **待 Cue 复审的修订**：本文件第三部分回滚 SQL 修正（纯文档）；低风险建议（校验超时、导出懒建表）待决定；任务 A 限流待 Mousa 裁决后若退回再改代码并交审。
+- **待站主**：上述 §3 清单全部为站主本人登录/确认事项，我不执行。
+- **分支现状**：`main` 现 HEAD 含 docs 重构（`b6eebc3` 等）；本文件写在 `main` 的文档回写提交中（见 `git log` 最新 `DeepSeek` 文档提交，不改任何代码）。旧审计分支 `audit/deepseek-db-20261226` 保留历史记录，不再作为交付入口；所有后续进展继续写回本文件第六部分，不新建 MD。
+- **回滚**：接口文件可单独 revert；`visit_counter` 表保留无害/站主确认后 `DROP TABLE visit_counter;`；索引按本文件第三部分分库回滚；`guestbook_archive` 需站主确认后 `DROP TABLE guestbook_archive;`。
