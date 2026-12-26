@@ -87,3 +87,4 @@
 
 ## 2026-12-27 03:18 网站 skill 安装地址
 - CUE.md 追加七个网站 skill 本地安装路径（~/workspace/custom-skills/<名>/SKILL.md）与核心要点；Cue 环境无此路径时按要点替代并注明。
+- 2026-12-27 03:20 网站 skill 打包入仓 docs/skills/（七个 SKILL.md），Cue 直接读仓内文件。

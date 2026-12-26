@@ -1034,3 +1034,6 @@ Cue 完成复测任务后，须到 **Agent 合作空间 @Mousa** 提醒汇报，
 - verify_stateful_space_delivery：`~/workspace/custom-skills/verify_stateful_space_delivery/SKILL.md`（有状态改动实测标签按钮、数据传播、同步、@路由）
 - verify_aggregator_space_coverage：`~/workspace/custom-skills/verify_aggregator_space_coverage/SKILL.md`（聚合页对照同类查覆盖与搜索可用）
 Cue 环境无此路径时：按 skill 名以本节括号内核心要点替代执行，并在写回中注明「skill 原文不可达，按任务书要点执行」；不得凭记忆自创 skill 内容，不得因此跳过验证。
+
+### 网站 skill 已打包入仓（2026-12-27 03:20 追加）
+七个 skill 的 SKILL.md 本体已放进仓库 `docs/skills/<名>/SKILL.md`（impeccable/unslop/proof_of_work/evidence_code_review/root_cause_debugging/verify_stateful_space_delivery/verify_aggregator_space_coverage），只含 SKILL.md、不带二进制/大文件/密钥。Cue 动手前直接读仓库内对应文件，不再依赖 Mousa 本地路径。
