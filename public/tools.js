@@ -82,12 +82,14 @@ if (typeof document !== 'undefined') {
   // 大文本防抖：输入停顿 120ms 后再统计，避免逐字输入时反复全量计算卡死。
   function debounce(fn, wait) {
     let timer = null;
-    return function () {
+    function debounced() {
       const args = arguments;
       const self = this;
       clearTimeout(timer);
       timer = setTimeout(function () { fn.apply(self, args); }, wait);
-    };
+    }
+    debounced.cancel = function () { clearTimeout(timer); timer = null; };
+    return debounced;
   }
 
   // 一键复制：优先 navigator.clipboard，失败时退回选中复制；按钮短暂回显“已复制”。
@@ -118,7 +120,7 @@ if (typeof document !== 'undefined') {
     });
   }
 
-  function bindClear(buttonId, targetIds) {
+  function bindClear(buttonId, targetIds, onClear) {
     const btn = document.getElementById(buttonId);
     if (!btn) return;
     btn.addEventListener('click', () => {
@@ -126,12 +128,14 @@ if (typeof document !== 'undefined') {
         const el = document.getElementById(id);
         if (el) el.value = '';
       });
+      if (typeof onClear === 'function') onClear();
       const first = document.getElementById(targetIds[0]);
       if (first) first.focus();
     });
   }
 
   const wcInput = document.getElementById('wcInput');
+  let debouncedRefresh = null;
   if (wcInput) {
     const statIds = {
       total: 'wcTotal',
@@ -148,10 +152,14 @@ if (typeof document !== 'undefined') {
         if (node) node.textContent = String(counts[key]);
       });
     };
-    wcInput.addEventListener('input', debounce(refreshCounts, 120));
+    debouncedRefresh = debounce(refreshCounts, 120);
+    wcInput.addEventListener('input', debouncedRefresh);
     refreshCounts();
+    bindClear('wcClear', ['wcInput'], () => {
+      if (debouncedRefresh) debouncedRefresh.cancel();
+      refreshCounts();
+    });
   }
-  bindClear('wcClear', ['wcInput']);
 
   const codecRun = document.getElementById('codecRun');
   if (codecRun) {
@@ -180,7 +188,10 @@ if (typeof document !== 'undefined') {
     });
   }
   bindCopy('codecCopy', 'codecOutput');
-  bindClear('codecClear', ['codecInput', 'codecOutput']);
+  bindClear('codecClear', ['codecInput', 'codecOutput'], () => {
+    const error = document.getElementById('codecError');
+    if (error) error.textContent = '';
+  });
 
   const runJSON = (formatter) => {
     const inputEl = document.getElementById('jsonInput');
@@ -204,7 +215,10 @@ if (typeof document !== 'undefined') {
   if (jsonFormat) jsonFormat.addEventListener('click', () => runJSON(formatJSON));
   if (jsonMinify) jsonMinify.addEventListener('click', () => runJSON(minifyJSON));
   bindCopy('jsonCopy', 'jsonOutput');
-  bindClear('jsonClear', ['jsonInput', 'jsonOutput']);
+  bindClear('jsonClear', ['jsonInput', 'jsonOutput'], () => {
+    const error = document.getElementById('jsonError');
+    if (error) error.textContent = '';
+  });
 }
 
 if (typeof module !== 'undefined' && module.exports) {
