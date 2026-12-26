@@ -329,12 +329,36 @@ function xhrUpload(fd, onProgress) {
         e.duplicateTitle = typeof body.duplicate === 'string' ? body.duplicate : '';
         reject(e);
       }
-      else reject(new Error(typeof body.error === 'string' ? body.error : `请求失败（${xhr.status}）`));
+      else {
+        const e = new Error(typeof body.error === 'string' ? body.error : `请求失败（${xhr.status}）`);
+        e.status = xhr.status;
+        reject(e);
+      }
     };
-    xhr.onerror = () => reject(new Error('网络错误，上传失败'));
-    xhr.onabort = () => reject(new Error('上传已取消'));
+    xhr.onerror = () => { const e = new Error('网络错误，上传失败'); e.isNetwork = true; reject(e); };
+    xhr.onabort = () => { const e = new Error('上传已取消'); e.isNetwork = true; reject(e); };
     xhr.send(fd);
   });
+}
+
+// 上传失败分型（仅前端映射，不改服务端校验）：格式/大小被拒→换文件；重复→确认后可再传；传输失败→可直接重试且保留已填。
+function uploadErrorText(e) {
+  const msg = (e && e.message) || '';
+  const status = e && e.status;
+  if (e && e.isDuplicate) return `资料已存在（${e.duplicateTitle || '已有资料'}），本次未重复上传。如确需再传一份，请再次点击「上传」直接上传。`;
+  if (msg.includes('file too large')) return '文件超过 25MB 上限，本次未上传。请换一个更小的文件后重新选择上传；标题和分类已保留，可直接改标题后重传。';
+  if (msg.includes('storage quota exceeded')) return '存储空间已满，本次未上传。请先在资料列表删除不再需要的旧资料，或等站主扩容后再传；标题和分类已保留。';
+  if (msg.includes('type not allowed')) return '该文件格式不被支持（仅支持 pdf / epub / 图片 / txt / md / csv / Office / zip），本次未上传。请换一个符合要求的文件后重新选择上传；标题和分类已保留。';
+  if (msg.includes('invalid file name')) return '文件名不合法（不能包含路径分隔符等字符），本次未上传。请把文件改名后重新选择上传；标题和分类已保留。';
+  if (msg.includes('missing file')) return '还没有选择文件。请先点「选择文件」选好文件再上传；标题和分类已保留。';
+  if (msg.includes('file is empty')) return '所选文件是空文件，本次未上传。请换一个有内容的文件后重新选择上传；标题和分类已保留。';
+  if (msg.includes('invalid form data')) return '上传数据不完整，本次未上传。请重新选择文件后再上传；标题和分类已保留。';
+  if (e && e.isNetwork) return '网络传输中断，本次未上传完成。标题和分类已保留，请检查网络后直接再次点击「上传」重试，无需重新填写。';
+  if (status === 403) return '登录已过期或无权访问，无法上传。请刷新页面重新登录后再传；标题和分类已保留。';
+  if (status === 409) return '资料已存在，本次未重复上传。如确需再传一份，请再次点击「上传」直接上传。';
+  if (status && status >= 500) return `服务器处理失败（HTTP ${status}：${msg}），本次未上传完成。标题和分类已保留，请稍后直接再次点击「上传」重试；如反复失败，把这行文案发给 Cue 排查。`;
+  if (status) return `上传被拒（HTTP ${status}：${msg}），本次未上传。标题和分类已保留，请按上提示调整后重新上传。`;
+  return `上传失败：${msg}。标题和分类已保留，请调整后重新上传。`;
 }
 
 async function up() {
@@ -383,11 +407,12 @@ async function up() {
   } catch (e) {
     if (e && e.isDuplicate) {
       confirmedDuplicate = true;
-      dupWarn.textContent = `检测到同名同大小资料已存在（${e.duplicateTitle || '已有资料'}），本次未上传。如确需再传一份，请再次点击「上传」直接上传。`;
+      dupWarn.textContent = `检测到同名同大小资料已存在（${e.duplicateTitle || '已有资料'}），本次未上传。` + uploadErrorText(e);
       dupWarn.hidden = false;
-      setUploadUi(false, '已取消：资料已存在，未重复上传。');
+      setUploadUi(false, '已取消：' + uploadErrorText(e));
     } else {
-      setUploadUi(false, '上传失败：' + e.message);
+      wrap.hidden = true;
+      setUploadUi(false, uploadErrorText(e));
     }
   } finally {
     uploading = false;
