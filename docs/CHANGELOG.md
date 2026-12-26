@@ -186,3 +186,5 @@
 - 首页加底部 Cookie 横幅（接受/拒绝，选择只存本地、清数据重问）；接受后才发访客 Cookie（后端 `sw_visitor`，001 分支）并上报粗粒度设备档，字段/枚举已对齐 001 定版（consent/device/width/dpr/touch/theme/lang）；停留粗档 stay 与浏览器大类 browser 前端已按语义准备、待后端补定版后对齐。拒绝不发不报、不影响浏览留言切主题。隐私页 Cookie 一节收口为两类用途（记住主题偏好、回访与汇总统计改进体验）。详见 `docs/CUE.md`「Cookie 可拒绝横幅」节。
 ## 2026-12-27 stay/browser 对齐 001 补定版 + 保留期文案改 90 天（frontend/privacy-20261227，待 Cue 审计）
 - 前端上报 stay 改后端三档枚举（lt10|10to60|gt60）、browser 改六类枚举（chrome|safari|firefox|edge|samsung|other），与 001 补定版 c3379f8 一致；隐私页访客 Cookie 有效期文案由 180 天改为 90 天（以 001 的 90 天新版为准）。详见 `docs/CUE.md`「Cookie 可拒绝横幅」节更新。
+## 2026-12-27 隐私页第一节小标题去重（frontend/privacy-20261227，待 Cue 审计）
+- 第一节小标题「隐私政策」改为「访客信息说明」，页首大标题保留，锚点与目录跳转不变；确认保留期文案为 90 天、无 180 天残留。详见 `docs/CUE.md`「隐私页第一节小标题去重」节。
