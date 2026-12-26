@@ -24,7 +24,7 @@
 
   function applyGbCollapsed() {
     if (!toggleBtn || !wrapEl || !innerEl) return;
-    toggleBtn.hidden = !gbHasItems;
+    toggleBtn.hidden = false; // 同时控制留言表单，空列表时也可收起
     toggleBtn.setAttribute("aria-expanded", gbExpanded ? "true" : "false");
     var label = gbExpanded ? "收起留言" : "展开留言";
     toggleBtn.setAttribute("aria-label", label);

@@ -1,5 +1,6 @@
 (function(){
   "use strict";
+  window.__swHomeReady = true;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- 实时时钟 ---------- */
@@ -13,64 +14,94 @@
     var now = new Date();
     var hms = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
     var dateStr = (now.getMonth() + 1) + "月" + now.getDate() + "日 " + WEEK[now.getDay()];
-    navClock.textContent = hms;
-    navDate.textContent = dateStr;
-    heroClock.textContent = hms;
-    heroClock.setAttribute("datetime", now.toISOString());
-    heroDate.textContent = dateStr;
+    if (navClock) navClock.textContent = hms;
+    if (navDate) navDate.textContent = dateStr;
+    if (heroClock) { heroClock.textContent = hms; heroClock.setAttribute("datetime", now.toISOString()); }
+    if (heroDate) heroDate.textContent = dateStr;
   }
   tick();
   setInterval(tick, 1000);
 
-  /* ---------- 烛光浮尘（确定性分布，避免每次刷新跳动） ---------- */
-  var moteBox = document.getElementById("motes");
-  var seed = 20261226;
-  function rand(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
-  for (var i = 0; i < 38; i++){
-    var s = document.createElement("span");
-    var size = 1.5 + rand() * 2.5;
-    s.style.width = size + "px";
-    s.style.height = size + "px";
-    s.style.left = (rand() * 100) + "%";
-    s.style.top = (rand() * 100) + "%";
-    s.style.opacity = (0.08 + rand() * 0.26).toFixed(2);
-    moteBox.appendChild(s);
+  /* ---------- 主题切换（浅/深，默认跟随系统，手动后记住） ---------- */
+  var rootEl = document.documentElement;
+  var sysDark = window.matchMedia("(prefers-color-scheme: dark)");
+  var themeAnimTimer = null;
+  function currentTheme(){
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem("sw-theme"); } catch (e) {}
+    if (savedTheme === "dark" || savedTheme === "light") return savedTheme;
+    return sysDark.matches ? "dark" : "light";
   }
-
-  /* ---------- 吸顶导航状态 + 视差 + 羽毛进度 ---------- */
-  var nav = document.getElementById("nav");
-  var hero = document.getElementById("hero");
-  var layers = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
-  var featherFill = document.getElementById("featherFill");
-  var featherRider = document.getElementById("featherRider");
-  var ticking = false;
-
-  function onScroll(){
-    var y = window.scrollY || window.pageYOffset;
-    nav.classList.toggle("scrolled", y > 8);
-
-    var doc = document.documentElement;
-    var max = doc.scrollHeight - window.innerHeight;
-    var progress = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
-    featherFill.style.transform = "scaleY(" + progress + ")";
-    featherRider.style.top = (progress * 100) + "%";
-
-    if (!reduceMotion && y < hero.offsetHeight + 200){
-      layers.forEach(function(el){
-        var speed = parseFloat(el.getAttribute("data-parallax")) || 0;
-        el.style.transform = "translateY(" + (y * speed).toFixed(1) + "px)";
-      });
+  function applyPictureTheme(theme){
+    document.querySelectorAll("picture[data-theme-picture]").forEach(function(pic){
+      var kind = pic.getAttribute("data-theme-picture");
+      var source = pic.querySelector("source");
+      var img = pic.querySelector("img");
+      if (!source || !img || !kind) return;
+      if (kind === "hero") {
+        source.setAttribute("srcset", "/assets/img/hero-" + theme + "-mobile-800.webp 800w, /assets/img/hero-" + theme + "-desktop-1600.webp 1600w, /assets/img/hero-" + theme + "-hidpi-3200.webp 3200w");
+        img.setAttribute("src", "/assets/img/hero-" + theme + "-desktop-1600.jpg");
+        img.setAttribute("srcset", "/assets/img/hero-" + theme + "-mobile-800.jpg 800w, /assets/img/hero-" + theme + "-desktop-1600.jpg 1600w, /assets/img/hero-" + theme + "-hidpi-3200.jpg 3200w");
+        img.setAttribute("alt", theme === "dark" ? "主视觉插画：夜晚窗边，台灯下戴耳机的人影与窗外城市灯火" : "主视觉插画：浅色海岸浪花");
+      } else if (kind.indexOf("card-") === 0) {
+        source.setAttribute("srcset", "/assets/img/" + kind + "-" + theme + "-mobile-600.webp 600w, /assets/img/" + kind + "-" + theme + "-desktop-900.webp 900w, /assets/img/" + kind + "-" + theme + "-hidpi-1800.webp 1800w");
+        img.setAttribute("src", "/assets/img/" + kind + "-" + theme + "-desktop-900.jpg");
+        img.setAttribute("srcset", "/assets/img/" + kind + "-" + theme + "-mobile-600.jpg 600w, /assets/img/" + kind + "-" + theme + "-desktop-900.jpg 900w, /assets/img/" + kind + "-" + theme + "-hidpi-1800.jpg 1800w");
+      }
+      img.classList.remove("loaded");
+      if (img.complete && img.naturalWidth > 0) img.classList.add("loaded");
+    });
+  }
+  function syncThemeButtons(theme){
+    var bl = document.getElementById("btnLight");
+    var bd = document.getElementById("btnDark");
+    if (bl) bl.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
+    if (bd) bd.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+  }
+  function applyTheme(theme, animate){
+    if (theme === "dark") rootEl.setAttribute("data-theme", "dark");
+    else rootEl.removeAttribute("data-theme");
+    rootEl.setAttribute("data-theme-resolved", theme);
+    if (animate && !reduceMotion) {
+      rootEl.classList.add("theme-anim");
+      if (themeAnimTimer) clearTimeout(themeAnimTimer);
+      themeAnimTimer = setTimeout(function(){ rootEl.classList.remove("theme-anim"); }, 260);
     }
-    ticking = false;
+    applyPictureTheme(theme);
+    syncThemeButtons(theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0A141F" : "#F5F5F7");
   }
-  window.addEventListener("scroll", function(){
-    if (!ticking){ ticking = true; window.requestAnimationFrame(onScroll); }
-  }, { passive: true });
-  window.addEventListener("resize", onScroll);
-  onScroll();
+  var btnLightEl = document.getElementById("btnLight");
+  var btnDarkEl = document.getElementById("btnDark");
+  if (btnLightEl) btnLightEl.addEventListener("click", function(){
+    try { localStorage.setItem("sw-theme", "light"); } catch (e) {}
+    applyTheme("light", true);
+  });
+  if (btnDarkEl) btnDarkEl.addEventListener("click", function(){
+    try { localStorage.setItem("sw-theme", "dark"); } catch (e) {}
+    applyTheme("dark", true);
+  });
+  if (sysDark && sysDark.addEventListener) {
+    sysDark.addEventListener("change", function(){
+      var savedTheme = null;
+      try { savedTheme = localStorage.getItem("sw-theme"); } catch (e) {}
+      if (savedTheme !== "dark" && savedTheme !== "light") applyTheme(currentTheme(), true);
+    });
+  }
+  applyTheme(currentTheme(), false);
+  /* ---------- 图片淡入 ---------- */
+  document.querySelectorAll(".art img, .card img.thumb").forEach(function(img){
+    if (img.complete && img.naturalWidth > 0) img.classList.add("loaded");
+    img.addEventListener("load", function(){ img.classList.add("loaded"); });
+    img.addEventListener("error", function(){ img.classList.add("loaded"); });
+  });
+  setTimeout(function(){
+    document.querySelectorAll(".art img, .card img.thumb").forEach(function(img){ img.classList.add("loaded"); });
+  }, 1200);
 
   /* ---------- 滚动渐显 + 背景逐段变沉 ---------- */
-  var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll(".rv"));
   function revealAll(){ revealEls.forEach(function(el){ el.classList.add("in"); }); }
   if ("IntersectionObserver" in window && !reduceMotion){
     var revealIO = new IntersectionObserver(function(entries){
@@ -86,23 +117,6 @@
     revealAll();
   }
 
-  var depthSections = document.querySelectorAll("[data-depth-section]");
-  if ("IntersectionObserver" in window){
-    var depthIO = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.isIntersecting){
-          document.documentElement.setAttribute("data-depth", entry.target.getAttribute("data-depth-section"));
-        }
-      });
-    }, { rootMargin: "-45% 0px -45% 0px" });
-    depthSections.forEach(function(el){ depthIO.observe(el); });
-    var heroIO = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.isIntersecting) document.documentElement.removeAttribute("data-depth");
-      });
-    }, { rootMargin: "-45% 0px -45% 0px" });
-    heroIO.observe(hero);
-  }
 
 	  /* ---------- 学习资料（Turso via /api/materials） ---------- */
 	  /*__filterMaterials_start__*/
