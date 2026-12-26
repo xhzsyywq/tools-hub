@@ -36,3 +36,5 @@ export async function onRequestPost({ env, request }) {
   try { out.tidb_deleted = await tidbDelete(env, ids); } catch (e) { out.tidb = String(e.message || e); }
   return jsonResponse(out);
 }
+
+// maint v2
