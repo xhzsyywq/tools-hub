@@ -128,6 +128,29 @@ async function up() {
   }
 }
 
+async function exportGuestbook() {
+  const out = document.getElementById('ops-out');
+  out.textContent = '导出中…';
+  try {
+    const r = await api('/api/admin/guestbook-export', { method: 'POST' });
+    out.textContent = JSON.stringify(r, null, 2);
+    loadGuestbook();
+  } catch (e) {
+    out.textContent = '导出失败：' + e.message;
+  }
+}
+
+async function checkConsistency() {
+  const out = document.getElementById('ops-out');
+  out.textContent = '检查中…';
+  try {
+    const r = await api('/api/admin/consistency');
+    out.textContent = JSON.stringify(r, null, 2);
+  } catch (e) {
+    out.textContent = '检查失败：' + e.message;
+  }
+}
+
 function initG() {
   google.accounts.id.initialize({
     client_id: '967120186435-fnmn21ima3bqfeutr64oabsvno7bhu0d.apps.googleusercontent.com',
@@ -141,6 +164,8 @@ function initG() {
 
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btn-up').addEventListener('click', up);
+  document.getElementById('btn-gb-export').addEventListener('click', exportGuestbook);
+  document.getElementById('btn-consistency').addEventListener('click', checkConsistency);
   // 动态引入 GSI，避免依赖内联 onload 属性（便于开启严格 CSP）
   const s = document.createElement('script');
   s.src = 'https://accounts.google.com/gsi/client';
