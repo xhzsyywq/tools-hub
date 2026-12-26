@@ -424,13 +424,82 @@
     loadMaterials(false);
   }
 
-  /* ---------- 访问计数：同源上报一次页面加载，失败静默 ---------- */
-  try {
-    fetch("/api/visit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ path: window.location.pathname }),
-      keepalive: true
-    }).catch(function(){});
-  } catch (e) {}
+  /* ---------- Cookie 选择与访问计数 ----------
+     首次打开显示底部横幅（接受/拒绝）；选择只存本地 localStorage 键 sw-cookie（accepted/rejected），
+     清掉浏览器数据后重新询问。未选择或拒绝：不发访客 Cookie、不上传设备档，浏览/留言/切主题不受影响。
+     接受后才上报粗粒度设备档（device/screen/dpr/touch/theme/lang，字段名为前端暂定语义命名，
+     待与 001 后端分支最终接口对齐；后端就绪前多余字段会被忽略，计数照常）。
+     只报档位，不报完整 UA/精确 IP/型号/指纹。失败静默。 */
+  var CK_KEY = "sw-cookie";
+  function ckStored() { try { return localStorage.getItem(CK_KEY); } catch (e) { return null; } }
+  /* 字段与枚举对齐 001 后端定版（feat/visitor-cookie-20261227）：consent 仅 "accepted" 算同意，
+     后端据此发 sw_visitor Cookie（180天/HttpOnly/Secure/SameSite=Lax）并按设备档汇总；
+     stay/browser 为前端拟报字段（停留粗档、浏览器大类），待 001 后端补定版后对齐，
+     后端未接收前多带会被忽略，不影响计数。 */
+  function stayBucket(ms) {
+    var sec = ms / 1000;
+    return sec < 10 ? "lt10s" : (sec < 60 ? "10to60s" : (sec < 300 ? "1to5min" : "gt5min"));
+  }
+  function browserClass() {
+    var ua = navigator.userAgent || "";
+    if (/Edg\//.test(ua)) return "edge";
+    if (/OPR\/|Opera/.test(ua)) return "other";
+    if (/Chrome\//.test(ua) || /CriOS\//.test(ua)) return "chrome";
+    if (/Firefox\/|FxiOS\//.test(ua)) return "firefox";
+    if (/Safari\//.test(ua)) return "safari";
+    return "other";
+  }
+  function reportVisit(stayMs) {
+    try {
+      var _w = window.innerWidth || 0;
+      var _dpr = window.devicePixelRatio || 1;
+      var _lang = (navigator.language || "").toLowerCase();
+      fetch("/api/visit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({
+          path: window.location.pathname,
+          consent: "accepted",
+          device: _w <= 760 ? "mobile" : (_w <= 1100 ? "tablet" : "desktop"),
+          width: _w <= 480 ? "le480" : (_w <= 768 ? "le768" : (_w <= 1024 ? "le1024" : "gt1024")),
+          dpr: _dpr <= 1 ? "le1" : (_dpr <= 2 ? "le2" : "gt2"),
+          touch: (("ontouchstart" in window) || (navigator.maxTouchPoints > 0)) ? "touch" : "notouch",
+          theme: document.documentElement.getAttribute("data-theme") || "light",
+          lang: _lang.indexOf("zh") === 0 ? "zh" : (_lang.indexOf("en") === 0 ? "en" : (_lang.indexOf("ja") === 0 ? "ja" : (_lang.indexOf("ko") === 0 ? "ko" : "other"))),
+          stay: stayBucket(stayMs || 0),
+          browser: browserClass()
+        }),
+        keepalive: true
+      }).catch(function(){});
+    } catch (e) {}
+  }
+  var _visitStart = Date.now();
+  var _staySent = false;
+  function reportStayOnce() {
+    if (_staySent) return; _staySent = true;
+    if (ckStored() === "accepted") reportVisit(Date.now() - _visitStart);
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") reportStayOnce(); });
+  window.addEventListener("pagehide", reportStayOnce);
+  var _ck = ckStored();
+  if (_ck === "accepted") {
+    reportVisit(0);
+  } else if (_ck !== "rejected") {
+    var banner = document.getElementById("ckBanner");
+    if (banner) {
+      banner.classList.add("show");
+      var acceptBtn = document.getElementById("ckAccept");
+      var rejectBtn = document.getElementById("ckReject");
+      if (acceptBtn) acceptBtn.addEventListener("click", function () {
+        try { localStorage.setItem(CK_KEY, "accepted"); } catch (e) {}
+        banner.classList.remove("show");
+        reportVisit(0);
+      });
+      if (rejectBtn) rejectBtn.addEventListener("click", function () {
+        try { localStorage.setItem(CK_KEY, "rejected"); } catch (e) {}
+        banner.classList.remove("show");
+      });
+    }
+  }
 })();

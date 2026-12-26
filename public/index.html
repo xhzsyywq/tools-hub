@@ -275,6 +275,17 @@
     .navlinks{gap:2px}
     .navlinks a{padding:10px 6px;font-size:13px;min-width:44px;min-height:44px}
   }
+  .ck-banner{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:14px 16px;display:none}
+  .ck-banner.show{display:block}
+  .ck-banner p{margin:0 0 10px;font-size:15px;line-height:1.6;color:var(--sub)}
+  .ck-banner p a{color:var(--accent-text);text-decoration:underline;text-underline-offset:3px}
+  .ck-actions{display:flex;gap:10px}
+  .ck-actions button{flex:1;min-height:44px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--surface2);color:var(--text);transition:background-color .18s ease,border-color .18s ease,transform .1s ease}
+  .ck-actions button.primary{background:var(--accent);border-color:transparent;color:var(--accent-ink)}
+  .ck-actions button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  @media (hover:hover) and (pointer:fine){.ck-actions button:hover{border-color:var(--accent-text)}.ck-actions button.primary:hover{border-color:transparent}}
+  .ck-actions button:active{transform:translateY(1px) scale(.99)}
+  @media (min-width:760px){.ck-banner{left:auto;right:20px;bottom:20px;width:400px;max-width:calc(100vw - 40px)}}
 </style>
 </head>
 <body>
@@ -500,6 +511,13 @@
     </section>
   </div>
 </main>
+<div class="ck-banner" id="ckBanner" role="region" aria-label="Cookie 与访问统计说明">
+  <p>本站会用访客 Cookie 和粗粒度设备信息汇总记录访问，用于改进网站体验；不做广告追踪。详见<a href="/privacy.html#cookie">隐私政策</a>。</p>
+  <div class="ck-actions">
+    <button type="button" id="ckReject">拒绝</button>
+    <button type="button" id="ckAccept" class="primary">接受</button>
+  </div>
+</div>
 
 <footer>
   <div class="wrap footer-inner">

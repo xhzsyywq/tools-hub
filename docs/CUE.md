@@ -2174,3 +2174,11 @@ Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 
 - **页脚高度小修并入同分支**：隐私页页脚「隐私政策」「回到门口」两链接加 `display:inline-flex;align-items:center;min-height:44px;padding:10px 4px`，实测高 47px（1280 与 375 均然，原 24px），版式观感不变。本地曾开的 `frontend/privacy-footer-tap-20261227` 未推送，已废弃删除，补丁并入本分支。
 - **验证（本地 Playwright，127.0.0.1:18931，API 本地 mock）**：桌面/375/390 三锚点均落 `top=110`、横向溢出 0、页面错误为空；页脚两链接高 47px 达标；无 JS 时主题按钮隐藏、正文全文可见（docTextLen 1311）；首页页脚隐私链接 1 处、留言表单内隐私链接 2 处未受影响；`node --check public/privacy.js` 通过；`public/_headers` 与基线 `e264acc` cmp 逐字节一致，`git diff --check` 通过。证据帧已刷新（含页脚近景 `privacy-footer-tap.jpg`）。
 - **范围外登记**：003 的 `SELFCHECK.md` 本地改动仍在 stash，未纳入本分支提交。
+
+## 2026-12-27 Cookie 可拒绝横幅 + 粗粒度设备档上报（frontend/privacy-20261227，待 Cue 审计，不合 main）
+- **横幅（前端）**：首页底部同站内横幅 `#ckBanner`，只有「接受」「拒绝」两按钮（高 44px，深浅色跟随主题变量，手机全宽、桌面右下 400px，不遮留言提交区为固定底部条、选择后即消失），无外部脚本/请求；无 JS 时横幅不出现（`display:none` 默认），页面照常。
+- **同意门控**：选择只存本地 `localStorage` 键 `sw-cookie`（accepted/rejected），清浏览器数据后重新询问；未选择不弹第二次上报，拒绝零上报，浏览/留言/切主题不受影响；接受（及已接受状态刷新）才上报。实测（Playwright 本地 mock）：375 接受后 1 次上报、刷新再报 1 次且横幅不再弹、清数据后重弹；桌面深色拒绝后 0 上报、刷新仍不弹；390 未选择时横幅在、0 上报；三端按钮高 44px、横向溢出 0、无页面错误、无外部请求。
+- **字段对齐 001 定版**（后端分支 `feat/visitor-cookie-20261227`，已 fetch 核对 `functions/api/visit.js`）：前端严格用 `consent="accepted"`（仅接受时带）、`device=mobile|tablet|desktop`、`width=le480|le768|le1024|gt1024`、`dpr=le1|le2|gt2`、`touch=touch|notouch`、`theme=light|dark`、`lang=zh|en|ja|ko|other`；访客 Cookie 名 `sw_visitor` 由后端在同意时下发（180天/HttpOnly/Secure/SameSite=Lax/Path=/），前端 `credentials:same-origin` 携带。实测载荷示例：`{"path":"/","consent":"accepted","device":"mobile","width":"le480","dpr":"le1","touch":"notouch","theme":"light","lang":"en",...}`。
+- **待 001 后端补定版项（前端已按语义实现上报，后端未接收前会被忽略，不假装已接收）**：`stay` 停留粗档（`lt10s|10to60s|1to5min|gt5min`，页面隐藏/离开时补报一次，接受状态才报）、`browser` 浏览器大类（`chrome|safari|firefox|edge|other`，仅由 UA 特征判大类、从不上传完整 UA 字符串）。隐私页文案只写已实际落地记录项（页面/日期/次数/粗粒度设备档），stay/browser 定版后再销账更新文案。
+- **隐私页 Cookie 一节（收口版）**：只写两类用途——①记住深浅主题等偏好（本地存储，非 Cookie）；②接受后才发访客 Cookie 认回访、汇总匿名记录页面/日期/次数/粗粒度设备档用于改进网站体验与适配不同设备；写明如何拒绝、拒绝不影响使用、不做广告追踪、不出售营销、清数据可重置并重新询问。仍不写后台会话/登录/退出按钮等站长内容，不替第三方下结论。访问计数单列项已同步为「接受后才上报」。
+- **硬约束**：`public/_headers` 与基线逐字节一致、无外部资源、未改接口防刷参数（仅复用现有 `/api/visit` 同源通道）、关 JS 全文可读、375/390 无横溢。证据帧新增 `cookie-banner-375.jpg`。前后端一起合（后端在 001 分支，本分支只含前端与隐私页）。
