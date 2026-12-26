@@ -4,9 +4,39 @@ let sessionRenewalPending = null;
 let uploading = false;
 let matBusy = false;
 let cachedMaterials = [];
+let lastAutoTitle = '';
+let matListExpanded = true;
 
 function setMsg(text) {
   document.getElementById('msg').textContent = text;
+}
+
+function applyMatListCollapsed() {
+  const ul = document.getElementById('list');
+  const btn = document.getElementById('btn-mat-toggle');
+  if (!ul || !btn) return;
+  ul.hidden = !matListExpanded;
+  btn.setAttribute('aria-expanded', matListExpanded ? 'true' : 'false');
+  btn.textContent = matListExpanded ? '收起资料列表' : '展开资料列表';
+}
+
+function titleFromFileName(name) {
+  const base = String(name || '').split(/[\\/]/).pop() || '';
+  return base.replace(/\.[^.]*$/, '').trim();
+}
+
+function syncTitleFromFile() {
+  const fileInput = document.getElementById('f');
+  const titleInput = document.getElementById('title');
+  const file = fileInput && fileInput.files && fileInput.files[0];
+  if (!file || !titleInput) return;
+  const current = titleInput.value.trim();
+  // 仅当标题为空、或仍是上一次自动填充的值时才更新，不覆盖手动编辑
+  if (current && current !== lastAutoTitle) return;
+  const next = titleFromFileName(file.name);
+  if (!next) return;
+  titleInput.value = next;
+  lastAutoTitle = next;
 }
 
 function renewSessionAfterActivity() {
@@ -39,6 +69,7 @@ function renderList(items) {
     const li = document.createElement('li');
     li.textContent = '暂无';
     ul.appendChild(li);
+    applyMatListCollapsed();
     return;
   }
   for (const x of items) {
@@ -59,6 +90,7 @@ function renderList(items) {
     li.appendChild(actions);
     ul.appendChild(li);
   }
+  applyMatListCollapsed();
 }
 
 async function matDelete(item) {
@@ -348,6 +380,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('btn-up').addEventListener('click', up);
   document.getElementById('btn-gb-export').addEventListener('click', exportGuestbook);
   document.getElementById('btn-consistency').addEventListener('click', checkConsistency);
+  document.getElementById('btn-mat-toggle').addEventListener('click', () => {
+    matListExpanded = !matListExpanded;
+    applyMatListCollapsed();
+  });
+  document.getElementById('f').addEventListener('change', syncTitleFromFile);
+  applyMatListCollapsed();
   // 动态引入 GSI，避免依赖内联 onload 属性（便于开启严格 CSP）
   const s = document.createElement('script');
   s.src = 'https://accounts.google.com/gsi/client';

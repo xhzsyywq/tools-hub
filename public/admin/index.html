@@ -23,10 +23,10 @@
           <h2 id="upload-heading">上传资料</h2>
           <div class="upload-fields">
             <label>选择文件<input type="file" id="f" accept=".pdf,.epub,.png,.jpg,.jpeg,.gif,.webp,.txt,.md,.csv,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,application/pdf,application/epub+zip"></label>
-            <label>标题<input id="title" placeholder="留空使用文件名"></label>
+            <label>标题<input id="title" placeholder="选择文件后自动填入，可修改"></label>
             <label>分类<input id="cat" placeholder="分类" value="行测"></label>
             <button id="btn-up" type="button">上传</button>
-            <p class="hint">支持 pdf / epub / 图片 / txt / md / csv / Office / zip，单文件 ≤25MB。</p>
+            <p class="hint">支持 pdf / epub / 图片 / txt / md / csv / Office / zip，单文件 ≤25MB。选择文件后标题会自动填入文件名（去掉扩展名），可再修改；手动改过标题后换文件不会覆盖。</p>
             <p id="up-status" role="status" aria-live="polite"></p>
             <div id="up-progress-wrap" hidden>
               <progress id="up-progress" max="100" value="0" aria-label="上传进度"></progress>
@@ -36,8 +36,11 @@
           </div>
         </section>
         <section class="card" aria-labelledby="list-heading">
-          <h2 id="list-heading">资料列表</h2>
-          <p class="hint">删除资料会同步删除三库记录并删除文件本体，删除后不可恢复，请先确认标题无误。</p>
+          <div class="mat-head">
+            <h2 id="list-heading">资料列表</h2>
+            <button id="btn-mat-toggle" type="button" aria-expanded="true" aria-controls="list">收起资料列表</button>
+          </div>
+          <p class="hint">删除资料会同步删除三库记录并删除文件本体，删除后不可恢复，请先确认标题无误。可点上方按钮折叠或展开列表。</p>
           <p id="mat-msg" role="status" aria-live="polite"></p>
           <ul id="list" class="item-list"></ul>
         </section>
