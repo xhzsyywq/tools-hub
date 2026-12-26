@@ -619,8 +619,8 @@
       </ul></div></div>
       <form class="gb-form rise d2" id="guestbookForm" novalidate>
         <input type="text" id="guestbookNickname" placeholder="昵称（选填）" maxlength="20" autocomplete="off" aria-label="昵称（选填）" />
-        <p class="gb-hint">昵称选填，不填将显示为“匿名访客”；正文最多 500 字。</p>
-        <textarea id="guestbookContent" placeholder="说点什么…" maxlength="500" aria-label="留言内容"></textarea>
+        <p class="gb-hint" id="guestbookHint">昵称选填，不填将显示为“匿名访客”；正文最多 500 个 Unicode 码点，组合 emoji 可能计为多个。</p>
+        <textarea id="guestbookContent" placeholder="说点什么…" aria-label="留言内容" aria-describedby="guestbookHint guestbookCount"></textarea>
         <div class="gb-honey" aria-hidden="true">
           <label>网站<input type="text" id="guestbookWebsite" tabindex="-1" autocomplete="off" /></label>
         </div>
