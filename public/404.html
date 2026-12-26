@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="light dark" />
 <meta name="robots" content="noindex" />
 <title>页面不存在 · sleepywhale</title>
 <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -11,22 +11,32 @@
 <link rel="icon" type="image/png" sizes="512x512" href="/deepsleep-512.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
-<meta name="theme-color" content="#191310" />
+<meta name="theme-color" content="#F5F5F7" />
+<script src="/js-init.js"></script>
 <style>
   :root{
-    --bg:#191310; --surface:#221a15; --line:rgba(233,214,191,.16);
-    --ink:#f2e9da; --ink-2:#cdbca7; --ink-3:#a38e75; --accent:#d9a441; --accent-hover:#e6b558;
-    --serif:"Noto Serif SC","Songti SC","STSong",serif;
-    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --bg:#F5F5F7; --surface:#FFFFFF; --surface2:#FBFBFD; --text:#1D1D1F; --sub:#6E6E73; --faint:#86868B;
+    --line:#E3E3E6; --accent:#0E7C86; --accent-text:#0A6E78; --card:#FFFFFF; --navbg:rgba(251,251,253,.88);
+    --input-border:#6E7278; --input-bg:#FFFFFF; --focus-ring:#0F6FA8; --btn-hover:#1A6390; --btn-active:#145274; --glass-sh:rgba(21,36,58,.10);
+    --ink:#1D1D1F; --ink-2:#6E6E73; --ink-3:#86868B; --raise:#FBFBFD; --line-strong:#C9CDD3; --accent-hover:#1A6390; --accent-ink:#FFFFFF;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --ease:cubic-bezier(.16,1,.3,1);
+    --nav-h:64px;
+  }
+  html[data-theme="dark"]{
+    --bg:#0A141F; --surface:#122434; --surface2:#0D1D2E; --text:#EAF6FB; --sub:#A8C5D4; --faint:#7E9BB0;
+    --line:#263449; --accent:#2273A5; --accent-text:#7FD4F2; --card:#122434; --navbg:rgba(10,20,31,.72);
+    --input-border:#5A6B84; --input-bg:#101827; --focus-ring:#7FD4F2; --btn-hover:#1A6390; --btn-active:#145274; --glass-sh:rgba(0,0,0,.35);
+    --ink:#EAF6FB; --ink-2:#A8C5D4; --ink-3:#7E9BB0; --raise:#1B344D; --line-strong:#3A5578; --accent-hover:#1A6390; --accent-ink:#FFFFFF;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
     min-height:100svh; background:var(--bg); color:var(--ink);
-    font-family:var(--sans); display:flex; align-items:center; justify-content:center;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; display:flex; align-items:center; justify-content:center;
     padding:24px 20px;
-    background-image:radial-gradient(900px 520px at 78% -10%, rgba(217,164,65,.12), transparent 60%),
-                     radial-gradient(700px 480px at 8% 108%, rgba(217,164,65,.07), transparent 60%);
+    background-image:radial-gradient(900px 520px at 78% -10%, rgba(14,124,134,.10), transparent 60%),
+                     radial-gradient(700px 480px at 8% 108%, rgba(14,124,134,.06), transparent 60%);
   }
   .card{
     width:100%; max-width:560px; text-align:center;
@@ -34,21 +44,24 @@
     padding:44px 28px 36px;
   }
   .eyebrow{font-size:12px; letter-spacing:.28em; color:var(--accent); font-weight:600}
-  .code{font-family:var(--serif); font-size:84px; line-height:1; margin:16px 0 6px; color:var(--ink)}
-  h1{font-family:var(--serif); font-size:26px; margin:10px 0 10px; font-weight:700}
+  .code{font-weight:700; font-size:84px; letter-spacing:-.02em; line-height:1; margin:16px 0 6px; color:var(--ink)}
+  h1{font-size:26px; margin:10px 0 10px; font-weight:700}
   p{color:var(--ink-2); line-height:1.7; margin:0 0 6px; font-size:15px}
   .feather{color:var(--accent); font-size:20px; margin:14px 0 4px}
   .actions{margin-top:26px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
   .btn{
-    display:inline-block; text-decoration:none; border-radius:999px;
+    display:inline-flex; align-items:center; justify-content:center; min-height:44px; text-decoration:none; border-radius:999px;
     padding:12px 26px; font-size:15px; font-weight:600;
   }
-  .btn-primary{background:var(--accent); color:#211503}
-  .btn-primary:hover{background:var(--accent-hover)}
+  .btn-primary{background:var(--accent); color:#fff}
+  .btn-primary:hover{background:var(--btn-hover)}
+  .btn:active{transform:translateY(1px) scale(.99);transition-duration:100ms}
   .btn-ghost{border:1px solid var(--line); color:var(--ink-2)}
-  .btn-ghost:hover{color:var(--ink); border-color:rgba(233,214,191,.35)}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms !important;animation-delay:0ms !important;transition-duration:.01ms !important;transition-delay:0ms !important}}
+  .btn-ghost:hover{color:var(--ink); border-color:var(--line-strong)}
+  :focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+  html.theme-anim body{transition:background-color .18s ease,color .18s ease}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms !important;animation-delay:0ms !important;transition-duration:.01ms !important;transition-delay:0ms !important}.btn:active{transform:none !important}}
+  html[data-theme="dark"] body{background:linear-gradient(165deg,#132A40 0%,var(--bg) 52%,#08111C 100%);background-attachment:fixed}
   .foot{margin-top:26px; font-size:13px; color:var(--ink-3)}
 </style>
 </head>
