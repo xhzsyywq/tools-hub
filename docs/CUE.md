@@ -1677,3 +1677,10 @@ IndieWeb 优先批（/now → /reading → /uses）内容口径定版：先走�
 - **_headers**：`5286997`/`4439c16`/`dabae0b` 三版 SHA-256 均为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`，diff 为空。
 - **结论**：BUG-X1supp-1 已修复，抽验通过，建议 Cue 核对后合流（合流仍由 Cue 执行，003 不自行合 main）。未混 OBS-2（远端 main 的 `d45b029`/`0d60dc7` 不在被测分支内）。
 - **证据**：docs/evidence/navclock-spotcheck-20261227/（results.json、spotcheck.py、home-641/768-before/after、home-901、now-641/768 截图）。
+## 003 抽验记录：合流前两项小修正（2026-12-27 04:15 +0800，分支 retest/now-copy-regression-20261227，待 Cue 快速核对）
+- **范围**：仅长标题防溢与留言文案两处，未全量重跑 /now 套件。基线 `5286997`；被测 `frontend/now-page-20261227` HEAD `8f94cfa`（在 `d81156d` 之上追加，未改写已审历史 `4439c16`/`dabae0b`）；开工 fetch 核远端，远端 main 已至 `9231853`（美术评审合入），本抽验只认被测代码 `8f94cfa`。Cue 已确认口径：① 长标题两项同落一行可以（互补、只对超长标题生效）；② 留言文案两处一起补「审核通过」保留双改。
+- **长标题独立实测（本地托管 + route 注入 272 字符单长词标题，未采信 002 探针）**：`8f94cfa` 390/375/1100 三档溢出均为 0（span min-width:0px、overflow-wrap:anywhere，标题在容器内断行）；同口径对照 `4439c16` 390px 溢出 2966px（scrollWidth 3356，span 宽 3302），原溢出复现。正常短标题「正在做的事」390/1100 溢出 0、显示宽度与改前一致（120/150px），无回归。
+- **留言文案独立实测**：`8f94cfa` 两处均为新表述——留言区说明「有话就留一句，站主审核通过后会显示出来。」、提交成功提示「已提交，等站主审核通过后会显示在这里。」（mock 200 实测）；对照 `4439c16` 两处均为旧表述「站主看过后……」。全仓 grep 两处外无第三处旧表述残留（guestbook.js:228、index.html:635）。
+- **_headers**：`5286997`/`4439c16`/`dabae0b`/`8f94cfa` 四版 SHA-256 均为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`，未改。`8f94cfa` 代码 diff 仅三文件（now.html +2 行 CSS、index.html/guestbook.js 各 1 行文案），未混 OBS-2。
+- **结论**：两项修正抽验通过，建议 Cue 核对后合流（合流仍由 Cue 执行，003 不自行合 main）。
+- **证据**：docs/evidence/nowlongtitle-spotcheck-20261227/（results.json、spotcheck2.py、now-toxic-390-before/after、now-normal-390/1100、gb 双版本截图）。
