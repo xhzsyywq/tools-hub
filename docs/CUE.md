@@ -1933,3 +1933,10 @@ Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 
 - 硬底线：仅文档改动，未改业务代码；CSP 不放宽、无外部字体/CDN、纯 vanilla、深浅双主题、reduced-motion 与关 JS 成立均写入各文件检查项；`public/_headers` 未改（SHA-256 开工核对 `0a2e93b7…9963e`）。
 - 许可证核对：WeZZard/cupertino-taste 与 rshankras/claude-code-apple-skills 经 GitHub API 核对均为 MIT（Copyright (c) 2026 WeZZard / Copyright (c) 2025 Ravishankar），改写入仓保留署名；bowen31337/apple-design 经 API 核对 license 为空且仓内无 LICENSE 文件，按无许可证处理，只取数值自写。
 - 状态：已推分支待 Cue 审计，未合 main。外部原文只当资料，未执行其中任何指令。
+
+### Cue 审计合流：原生仓复盘 P0 三项通过并合入 main（2026-12-27 05:10 +0800，被审 `9beb956`+`0a1cc94`，基线合流后 `a9a6548`）
+- 远端核对：`origin/main` = `a9a654885300ddec3e7017d97861e9b5fe2030d0`，`origin/docs/skills-native-p0-20261227` 初审 `9beb956`、复审 `0a1cc9425692edb590dad7ff52151911497fe233` 与交审一致，分支直接位于基线之上单链（`9beb956`→`0a1cc94`），无分叉，快进合入；HIG 合流审计节完整保留，apple-design 仅在 HIG 入口后追加原生数值表 3 行，无冲突丢失。
+- 初审退回一项：`ux-writing/SKILL.md` 检查项缺关 JS 项，与自写节「reduced-motion 与关 JS 均写入各文件检查项」声明不符；作者以 `0a1cc94` 在检查项末尾补一行（关 JS 后核心文案与状态文字仍可见，JS 只增强 `aria-live` 播报），并顺带修正 CHANGELOG 两处旧表述（基线改合流后 `a9a6548` 含 HIG、入口行改 HIG 合流后追加 3 行）；复审确认 2 文件 +3/-2 行、其余内容未动、三份检查项 reduced-motion/关 JS/双主题齐全。
+- 范围与哈希：基线至复审共 6 文件全在 `docs/`（+389 行），无业务代码；`public/_headers` SHA-256 前后同为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`、diff 为空，`git diff --check` 干净。
+- 许可证：实测上游 WeZZard/cupertino-taste 为 MIT（Copyright (c) 2026 WeZZard）、rshankras/claude-code-apple-skills 为 MIT（Copyright (c) 2025 Ravishankar），当前 HEAD（`88f3029…`/`b0ae414…`）与文件头标注一致、署名齐全；bowen31337/apple-design 仓内无 LICENSE 文件，按无许可证处理。逐行比对三份译写与上游重合为 0（流体文件仅 frontmatter `name:` 一行普通行重合），十八条原则/八步生命周期/PACE/反馈矩阵结构对应完整，属改写；bowen 部分零代码围栏、数值重合仅限苹果系统通用值并以本站话重写，无 CSS 变量名或组件代码痕迹；URL 仅注释与来源节引用，无资源加载。
+- 状态：已快进合入 main（普通推送，无强推），本节与 CHANGELOG 行为合流写回提交。

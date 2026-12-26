@@ -147,3 +147,5 @@
 - 评估 dickwu/apple-design-skill 的 references/hig/ 七份（dark-mode/accessibility/buttons/color/typography/layout/gestures）：六份原则可译、一份部分可译，译写版入 `docs/skills/apple-design/references/hig-web/`（README 含许可证边界与统一换算表 + 七份逐条译法与不译原因）。Apple HIG 原文不在上游 MIT 覆盖内（上游 NOTICE.md），只学原理用本站话写、未复制原文；保留来源仓 URL、上游 commit 1a49b22 与 MIT 署名。CSP 未放宽、无外部字体/CDN、reduced-motion 与关 JS 检查保留；仅新增文档，未改站点代码，待 Cue 审计合流。
 ## 2026-12-27 原生仓复盘 P0 三项补入(待Cue审计合流,基线合流后a9a6548含HIG)
 - 新增 `docs/skills/design-fluid-interface/SKILL.md`(WeZZard/cupertino-taste MIT改写:流体18原则+八步生命周期Web译法)、`docs/skills/ux-writing/SKILL.md`(rshankras MIT改写:PACE/删填充词/警报结构/空状态/反馈矩阵Web译法)、`docs/skills/apple-design/references/native-values/README.md`(bowen31337无许可证只取数值自写:字号/字距/行高/栅格/缓动/玻璃厚度/弹簧值+Web换算);apple-design 入口行在 HIG 合流后追加原生数值表3行,_headers 哈希不变。详见 `docs/CUE.md`「原生仓复盘 P0 三项补入」节。
+## 2026-12-27 Cue 审计合流：原生仓复盘 P0 三项入仓（docs/skills-native-p0-20261227，基线合流后 a9a6548 含 HIG）
+- 复审通过合入 main（被审 9beb956+0a1cc94）：流体交互十八原则+八步生命周期（WeZZard MIT 改写）、UX 写作 PACE 与反馈矩阵（rshankras MIT 改写）、原生数值表（bowen 无许可证只取数值自写）三份入仓；初审退回 ux-writing 缺关 JS 检查项，作者补一行并修正 CHANGELOG 两处旧表述后复审通过。_headers 哈希不变（0a2e93b7…9963e）、无业务代码。详见 `docs/CUE.md`「Cue 审计合流：原生仓复盘 P0 三项通过并合入 main」节。
