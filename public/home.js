@@ -433,7 +433,7 @@
   var CK_KEY = "sw-cookie";
   function ckStored() { try { return localStorage.getItem(CK_KEY); } catch (e) { return null; } }
   /* 字段与枚举对齐 001 后端定版（feat/visitor-cookie-20261227）：consent 仅 "accepted" 算同意，
-     后端据此发 sw_visitor Cookie（180天/HttpOnly/Secure/SameSite=Lax）并按设备档汇总；
+     后端据此发 sw_visitor Cookie（90天/HttpOnly/Secure/SameSite=Lax）并按设备档汇总；
      stay/browser 已对齐 001 补定版（stay=lt10|10to60|gt60，browser=chrome|safari|firefox|edge|samsung|other）。 */
   function stayBucket(ms) {
     var sec = ms / 1000;
@@ -474,17 +474,16 @@
       }).catch(function(){});
     } catch (e) {}
   }
-  var _visitStart = Date.now();
-  var _staySent = false;
-  function reportStayOnce() {
-    if (_staySent) return; _staySent = true;
-    if (ckStored() === "accepted") reportVisit(Date.now() - _visitStart);
+  /* 单次访问只上报一次：打开（已接受状态）或点接受时报 1 次，stay 按上报时刻确定为 lt10；
+     离开时不再补报，避免后端双计。_visitReported 去重保留，防重复触发（如接受点击与刷新叠加）。 */
+  var _visitReported = false;
+  function reportVisitOnce(stayMs) {
+    if (_visitReported) return; _visitReported = true;
+    reportVisit(stayMs || 0);
   }
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") reportStayOnce(); });
-  window.addEventListener("pagehide", reportStayOnce);
   var _ck = ckStored();
   if (_ck === "accepted") {
-    reportVisit(0);
+    reportVisitOnce(0);
   } else if (_ck !== "rejected") {
     var banner = document.getElementById("ckBanner");
     if (banner) {
@@ -494,7 +493,7 @@
       if (acceptBtn) acceptBtn.addEventListener("click", function () {
         try { localStorage.setItem(CK_KEY, "accepted"); } catch (e) {}
         banner.classList.remove("show");
-        reportVisit(0);
+        reportVisitOnce(0);
       });
       if (rejectBtn) rejectBtn.addEventListener("click", function () {
         try { localStorage.setItem(CK_KEY, "rejected"); } catch (e) {}
