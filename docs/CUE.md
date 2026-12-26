@@ -2312,3 +2312,12 @@ Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 
 - **复测（本地 HTTP 渲染，浅深 × 320/360/375/390/500/768/1024/1280）**：横向溢出均为 0、无页面错误；入口高 44px（桌面 72×44、手机 57×44），与深浅 pill 同行且在其左侧；五项导航每项 ≥44×44 未挤压；页脚隐私政策与回到首页两链接高 44px；≤760px 页头两行高 122px（320 不增高）、桌面 79px；#tools/#materials/#guestbook/#about 四锚点落点均在吸顶页头之下；关 JS 入口与页脚链接可见可点。证据在审计副本 `/workspace/work/login-redesign-b-20261227/audit002/`。
 - **合入**：基于换肤版 main `409bee56` 普通 merge（无 --ff、无强推），合并提交 `1aefae5892f4c46df4be97ec979ea15574a4fb10`；业务文件 `public/index.html` 无冲突自动合入，`docs/CHANGELOG.md`/`docs/CUE.md` 文档追加冲突保留双方去标记。本节与 CHANGELOG 首条为合入写回，随后推送 main。
 - **待验**：合入后首页「控制台」入口跳转到登录页的真机衔接由站主验收（001 登录页当时尚未合入，见 001 定点量测回报）。
+
+## 2026-12-27 07:08 站内留言数据库改动报告入仓（分支 docs/guestbook-internal-report-20261227，基线 origin/main 50085e0，报告已入仓待 Cue 确认、未落码、未建表）
+- **状态**：本单只写报告文档入仓交 Mousa 确认设置口径，未写业务代码、未建表、未写数据库、未合 main。报告文件：`docs/GUESTBOOK-INTERNAL-DB-REPORT-20261227.md`。
+- **背景与定版**：现有留言框加一行勾选「仅站长可见，不公开」，站内留言另设新表（方案 B，Cue 已定版），只有站长登录控制台能看能删，公开列表永不显示；每 IP 每天一条只限制站内留言。落码在报告经 Cue 确认后另行派工。
+- **现有三库核查结论（报告第 2 节）**：Turso 主表 `guestbook` 现有列与状态口径不变（`id/nickname/content/ip_hash/status/created_at` 加运行时幂等补列 `client_ip/geo_country/geo_region/geo_city`，公开只读 `approved` 行的城市级字段）；TiDB 仅 `guestbook_archive` 归档表，只归已通过公开留言五字段、不含 IP 哈希与地理列；Neon 只备资料库与留言无关。本次只动 Turso、不改现有 `guestbook` 表任何列。
+- **新表最终口径（报告第 3、4 节）**：`guestbook_internal` 全部列 `id INTEGER PRIMARY KEY AUTOINCREMENT`、`nickname TEXT NOT NULL DEFAULT '匿名访客'`、`content TEXT NOT NULL`、`ip_hash TEXT NOT NULL`、`client_ip TEXT`、`geo_country/geo_region/geo_city TEXT`、`sent_day TEXT NOT NULL`、`created_at TEXT NOT NULL DEFAULT (datetime('now'))`；`UNIQUE(ip_hash, sent_day)` 数据库层强制每 IP 每天一条、并发只成一条；`created_at` 倒序索引；与现有表无外键完全独立。`ip_hash` 复用 `guestbook.js` 的 `ipHash()`（SHA-256 前 32 位十六进制），`sent_day` 复用 `visit.js` 的 `shanghaiDay()`（Asia/Shanghai 自然日），`created_at` 与现有表同口径 UTC 文本，两者并存分工已在报告说明。定版四点：按上海自然日午夜翻篇；存 IP 明文与地理仅后台鉴权可见；无状态列、处理完真删、暂不设自动过期；不进 TiDB/Neon、不进任何备份。
+- **建表与回滚（报告第 5、6 节）**：首次站内提交时代码触发 `CREATE TABLE/INDEX IF NOT EXISTS` 幂等建表（与访客统计表同一规范），本报告不是要 Mousa 手工执行 SQL；附完整可执行 SQL 一份与代码内建表语句逐字一致、只增新表。回滚为 `DROP TABLE guestbook_internal`，须站主确认后才执行、本轮不执行，现有留言表与数据零影响。
+- **后续落码预告（只列不做，报告第 7 节）**：提交入口仅严格 `internal===true` 算站内、缺省/非法按公开；后台只读口与删除；前端勾选行由 002 做；公开列表与导出一行不改。
+- **2026-12-27 07:12 审计修正（仅超限文案对齐一处）**：报告正文唯一约束说明与第 7 节落码预告中，超限提示文案由原「落码时再定」对齐为定版文案「今日已发送，明日再试」；除此一处文案外，报告结构、表结构、SQL 与回滚说明一律不变，未写业务代码、未建表、未合 main。状态：报告已入仓待 Cue 确认（文案已对齐定版）、未落码、未建表。
