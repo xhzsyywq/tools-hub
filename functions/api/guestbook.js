@@ -17,23 +17,7 @@ const BLOCK_WORDS = [
   'casino', 'betting', 'porn', 'sex', 'viagra',
 ];
 
-// 幂等建表（与 docs/guestbook-schema.sql 一致）；执行前不动 materials 表。
-const CREATE_TABLE_SQL = `CREATE TABLE IF NOT EXISTS guestbook (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  nickname TEXT NOT NULL DEFAULT '匿名访客',
-  content TEXT NOT NULL,
-  ip_hash TEXT NOT NULL,
-  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','approved','rejected')),
-  created_at TEXT NOT NULL DEFAULT (datetime('now'))
-)`;
-const CREATE_INDEX_1 = 'CREATE INDEX IF NOT EXISTS idx_gb_status_created ON guestbook(status, created_at DESC)';
-const CREATE_INDEX_2 = 'CREATE INDEX IF NOT EXISTS idx_gb_ip_created ON guestbook(ip_hash, created_at DESC)';
-
-async function ensureTable(env) {
-  await turso(env, CREATE_TABLE_SQL);
-  await turso(env, CREATE_INDEX_1);
-  await turso(env, CREATE_INDEX_2);
-}
+// guestbook 表与索引的初始化 SQL 见 docs/guestbook-schema.sql。
 
 // 取客户端 IP：优先 Cloudflare 边缘头，其次 x-forwarded-for 首段；取不到用固定串（限流退化为全局粗限）。
 function clientIp(request) {
@@ -55,7 +39,8 @@ async function ipHash(request) {
 // 清洗：去控制字符与零宽字符、剥 HTML 标签片段、折叠空白。
 function cleanText(s) {
   return String(s == null ? '' : s)
-    .replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\ufeff]/g, ' ')
+    .replace(/[\u200b-\u200f\u202a-\u202e\ufeff]/g, '')
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
     .replace(/<[^>]*>/g, '')
     .replace(/\s+/g, ' ')
     .trim();
@@ -91,7 +76,6 @@ function hasLongRepeat(s) {
 // 公开读：只返回已审核通过的留言，字段不含 ip_hash/status。
 export async function onRequestGet({ request, env }) {
   try {
-    await ensureTable(env);
     const rows = await turso(
       env,
       "SELECT id, nickname, content, created_at FROM guestbook WHERE status = 'approved' ORDER BY created_at DESC, id DESC LIMIT 50"
@@ -113,23 +97,37 @@ export async function onRequestPost({ request, env }) {
 
     let body;
     try {
-      const text = await request.text();
-      if (new TextEncoder().encode(text).length > MAX_BODY_BYTES) {
-        return jsonResponse({ error: '请求内容过大' }, 400);
+      // 分块读取，既防没有 Content-Length 的请求绕过上限，也避免缓冲超大请求。
+      if (!request.body) return jsonResponse({ error: '请求格式不正确' }, 400);
+      const reader = request.body.getReader();
+      const chunks = [];
+      let size = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > MAX_BODY_BYTES) {
+          await reader.cancel();
+          return jsonResponse({ error: '请求内容过大' }, 400);
+        }
+        chunks.push(value);
       }
-      body = JSON.parse(text);
+      const bytes = new Uint8Array(size);
+      let offset = 0;
+      for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+      body = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
     } catch (e) {
       return jsonResponse({ error: '请求格式不正确' }, 400);
     }
-    if (!body || typeof body !== 'object') {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return jsonResponse({ error: '请求格式不正确' }, 400);
     }
 
     // 蜜罐 + 时间陷阱：静默丢弃假成功（200），不入库，机器人无感。
     const honey = typeof body.website === 'string' ? body.website.trim() : '';
     if (honey) return jsonResponse({ ok: true });
-    const ts = Number(body.ts);
-    if (Number.isFinite(ts) && ts > 0 && Date.now() - ts < MIN_FILL_MS) {
+    const ts = body.ts;
+    if (typeof ts !== 'number' || !Number.isFinite(ts) || ts <= 0 || Date.now() - ts < MIN_FILL_MS) {
       return jsonResponse({ ok: true });
     }
 
@@ -161,7 +159,6 @@ export async function onRequestPost({ request, env }) {
       return jsonResponse({ error: '留言含不允许的内容' }, 400);
     }
 
-    await ensureTable(env);
     const hash = await ipHash(request);
 
     // 重复内容：同 IP 近 10 分钟内正文完全相同则拦截。
@@ -180,7 +177,7 @@ export async function onRequestPost({ request, env }) {
       env,
       "SELECT (SELECT COUNT(*) FROM guestbook WHERE ip_hash = ? AND created_at > datetime('now','-10 minutes')) AS c10, " +
         "(SELECT COUNT(*) FROM guestbook WHERE ip_hash = ? AND created_at > datetime('now','-1 day')) AS c24, " +
-        "(SELECT COUNT(*) FROM guestbook WHERE created_at > datetime('now','start of day')) AS cday",
+        "(SELECT COUNT(*) FROM guestbook WHERE created_at >= datetime('now','start of day')) AS cday",
       [hash, hash]
     );
     const c = cnt[0] || {};
@@ -195,11 +192,16 @@ export async function onRequestPost({ request, env }) {
         "SELECT ?, ?, ? " +
         "WHERE (SELECT COUNT(*) FROM guestbook WHERE ip_hash = ? AND created_at > datetime('now','-10 minutes')) < ? " +
         "AND (SELECT COUNT(*) FROM guestbook WHERE ip_hash = ? AND created_at > datetime('now','-1 day')) < ? " +
-        "AND (SELECT COUNT(*) FROM guestbook WHERE created_at > datetime('now','start of day')) < ? " +
+        "AND (SELECT COUNT(*) FROM guestbook WHERE created_at >= datetime('now','start of day')) < ? " +
+        "AND NOT EXISTS (SELECT 1 FROM guestbook WHERE ip_hash = ? AND content = ? AND created_at > datetime('now','-10 minutes')) " +
         'RETURNING id',
-      [nickname, content, hash, hash, RATE_10MIN, hash, RATE_24H, GLOBAL_DAY]
+      [nickname, content, hash, hash, RATE_10MIN, hash, RATE_24H, GLOBAL_DAY, hash, content]
     );
     if (!inserted.length) {
+      const duplicate = await turso(env,
+        "SELECT id FROM guestbook WHERE ip_hash = ? AND content = ? AND created_at > datetime('now','-10 minutes') LIMIT 1",
+        [hash, content]);
+      if (duplicate.length) return jsonResponse({ error: '留言含不允许的内容' }, 400);
       return jsonResponse({ error: '提交太频繁了，请稍后再试' }, 429);
     }
 

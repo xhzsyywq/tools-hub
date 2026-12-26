@@ -1,5 +1,5 @@
 -- 留言板表结构（Turso，SQLite 方言）
--- 与 functions/api/guestbook.js 中的 ensureTable 一字对应；幂等执行，不动 materials 表。
+-- 幂等执行，不动 materials 表；接口不在每次请求中建表。
 -- 留言不进入 Neon/TiDB 的 materials_backup（那是资料库专用备份）。
 
 CREATE TABLE IF NOT EXISTS guestbook (
