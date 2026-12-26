@@ -1,3 +1,5 @@
+## 2026-12-27 07:12 站内留言数据库改动报告审计修正（仅对齐超限文案，分支 docs/guestbook-internal-report-20261227，待 Cue 确认、未落码未建表）
+- 仅将报告超限提示文案对齐定版「今日已发送，明日再试」（报告正文唯一约束说明与落码预告节）；其余报告结构、表结构、SQL、回滚说明不变，未写业务代码、未建表、未合 main。详见 docs/CUE.md「站内留言数据库改动报告入仓」节后修正记录。
 ## 2026-12-27 07:08 站内留言数据库改动报告入仓（分支 docs/guestbook-internal-report-20261227，基线 origin/main 50085e0，待 Cue 确认、未落码未建表）
 - 仅新增报告文档 `docs/GUESTBOOK-INTERNAL-DB-REPORT-20261227.md` 交 Mousa 确认口径：方案 B 新表 `guestbook_internal`（Turso，只增不改现有 `guestbook` 表；TiDB 仅归已通过公开留言、Neon 与留言无关）；`UNIQUE(ip_hash, sent_day)` 按上海自然日强制每 IP 每天一条，`ip_hash` 复用现有 SHA-256 前 32 位派生、`sent_day` 复用 `shanghaiDay()`、`created_at` 与现有表同口径 UTC 文本；存 IP 明文与地理仅后台可见、无状态列处理完真删暂不自动过期、不进 TiDB/Neon 与任何备份；首次站内提交幂等建表（附完整 SQL 只增新表）、回滚 `DROP TABLE` 须站主确认后执行；未写业务代码、未建表、未写数据库、未合 main，落码待 Cue 确认报告后另行派工。详见 docs/CUE.md「站内留言数据库改动报告入仓」节。
 ## 2026-12-27 Cue 合入main并推送: 首页右上角控制台入口(被审frontend/home-console-entry-20261227 ad40b73,基线main 114a009,普通merge 1aefae5892f4c46df4be97ec979ea15574a4fb10,基于换肤版main 409bee56)
