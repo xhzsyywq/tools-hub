@@ -1,9 +1,10 @@
 // 访问计数（按日聚合，Turso）：只存聚合行，不存访客明细、不存完整 UA、不落盘精确 IP。
 // 结构（均为 CREATE TABLE IF NOT EXISTS 幂等建表，不改旧表、不删旧行）：
 //   visit_counter(day, path, hits) —— 既有总量口径不变（历史行继续累计）。
-//   visit_device_counter(day, path, device, width, dpr, touch, theme, lang, returning, hits)
+//   visit_device_counter(day, path, device, width, dpr, touch, theme, lang, stay, browser, returning, hits)
 //     —— 新增设备维度聚合；主键为上述维度全列，hits 为该组合当日次数。
-//   visit_seen(visitor_hash) —— 仅存访客标识的 SHA-256 哈希（截断），用于识别回访；不存明文标识。
+//   visit_seen(visitor_hash, last_seen_day) —— 仅存访客标识的 SHA-256 哈希（截断）与最后见到日期，用于识别回访并过期清理；不存明文标识。
+//     过期口径：last_seen_day 早于「今天-180天」(与访客 Cookie Max-Age 对齐) 的行在同意写入时顺带删除；只删过期哈希行，不删汇总计数。
 // 表结构见 docs/DEEPSEEK.md 任务 A；首次请求时幂等建表。
 import { jsonResponse, turso } from './admin/_auth.js';
 
@@ -14,6 +15,8 @@ const MAX_PATH_LEN = 64;
 // 访客 Cookie（Cue 定版）：本站自有随机标识，180 天；再次访问只认回访，不建个人档案。
 export const VISITOR_COOKIE = 'sw_visitor';
 export const VISITOR_MAX_AGE = 180 * 24 * 60 * 60; // 180 天（秒）
+// 回访哈希保留天数：与访客 Cookie 有效期对齐（180 天），过期哈希在同意写入时顺带清理，不只进不出。
+export const VISITOR_SEEN_RETENTION_DAYS = 180;
 const VISITOR_ID_RE = /^[0-9a-f]{32}$/;
 
 // 同意门控（Cue 补充定版，覆盖无门控写法）：只有前端明确同意才发 Cookie 并存设备档。
@@ -31,6 +34,10 @@ export const DPR_VALUES = new Set(['le1', 'le2', 'gt2', 'unknown']);
 export const TOUCH_VALUES = new Set(['touch', 'notouch', 'unknown']);
 export const THEME_VALUES = new Set(['light', 'dark', 'unknown']);
 export const LANG_VALUES = new Set(['zh', 'en', 'ja', 'ko', 'other', 'unknown']);
+// 停留粗档（定版，仅分段不报精确秒数）：lt10=<10秒，10to60=10–60秒，gt60=>60秒。
+export const STAY_VALUES = new Set(['lt10', '10to60', 'gt60', 'unknown']);
+// 浏览器大类（定版，仅大类不报完整 UA 字符串）：chrome/safari/firefox/edge/samsung/other/unknown。
+export const BROWSER_VALUES = new Set(['chrome', 'safari', 'firefox', 'edge', 'samsung', 'other', 'unknown']);
 
 let schemaReady = null;
 
@@ -58,19 +65,28 @@ function ensureSchema(env) {
           'touch TEXT NOT NULL, ' +
           'theme TEXT NOT NULL, ' +
           'lang TEXT NOT NULL, ' +
+          'stay TEXT NOT NULL DEFAULT \'unknown\', ' +
+          'browser TEXT NOT NULL DEFAULT \'unknown\', ' +
           'returning INTEGER NOT NULL DEFAULT 0, ' +
           'hits INTEGER NOT NULL DEFAULT 0, ' +
-          'PRIMARY KEY (day, path, device, width, dpr, touch, theme, lang, returning)' +
+          'PRIMARY KEY (day, path, device, width, dpr, touch, theme, lang, stay, browser, returning)' +
           ')',
         []
       );
       await turso(
         env,
         'CREATE TABLE IF NOT EXISTS visit_seen (' +
-          'visitor_hash TEXT PRIMARY KEY' +
+          'visitor_hash TEXT PRIMARY KEY, ' +
+          'last_seen_day TEXT NOT NULL DEFAULT \'\'' +
           ')',
         []
       );
+      // 兼容先前已建的无日期列旧表（功能未上线前无生产行）：补列；列已存在时报错忽略。
+      try {
+        await turso(env, 'ALTER TABLE visit_seen ADD COLUMN last_seen_day TEXT NOT NULL DEFAULT \'\'', []);
+      } catch (e) {
+        // 列已存在等情形：忽略，保持幂等。
+      }
     })().catch((e) => {
       schemaReady = null;
       throw e;
@@ -95,6 +111,12 @@ export function normalizePath(input) {
 // 按 Asia/Shanghai（UTC+8）取日期 YYYY-MM-DD，不依赖运行环境时区。
 export function shanghaiDay(date = new Date()) {
   return new Date(date.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+// 在 YYYY-MM-DD 上加减天数（按 UTC 日历计算，结果仍为日期字符串），供过期阈值使用。
+export function dayOffset(dayStr, deltaDays) {
+  const [y, m, d] = String(dayStr).split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d) + deltaDays * 86400 * 1000).toISOString().slice(0, 10);
 }
 
 // 枚举归一：值必须为字符串且在允许集合内，否则归一为 unknown（不因设备字段非法拒绝整条计数）。
@@ -176,6 +198,8 @@ async function readJsonBody(request) {
 //   touch   可选枚举 touch|notouch|unknown（是否触控，仅同意时记录）
 //   theme   可选枚举 light|dark|unknown（深浅主题，仅同意时记录）
 //   lang    可选枚举 zh|en|ja|ko|other|unknown（语言大类，仅同意时记录）
+//   stay    可选枚举 lt10|10to60|gt60|unknown（停留粗档：<10秒/10–60秒/>60秒，仅同意时记录；精确秒数一律归 unknown 不落盘）
+//   browser 可选枚举 chrome|safari|firefox|edge|samsung|other|unknown（浏览器大类，仅同意时记录；完整 UA 字符串一律归 unknown 不落盘）
 // 设备字段可缺省/可为 unknown/可非法：同意时缺失或非法归一为 unknown（兼容旧前端仅报 path 的总量计数不变）。
 const ipHits = new Map();
 export async function onRequestPost({ request, env }) {
@@ -199,6 +223,8 @@ export async function onRequestPost({ request, env }) {
   const touch = normalizeEnum(body.touch, TOUCH_VALUES);
   const theme = normalizeEnum(body.theme, THEME_VALUES);
   const lang = normalizeEnum(body.lang, LANG_VALUES);
+  const stay = normalizeEnum(body.stay, STAY_VALUES);
+  const browser = normalizeEnum(body.browser, BROWSER_VALUES);
 
   // 访客识别（仅同意时）：无合法 Cookie → 新发标识，本次计为首次（returning=0）；已有合法标识 → 查哈希表判定回访。
   // 未同意：不读 Cookie 做回访、不发 Cookie、不登记哈希、不存设备档。
@@ -210,22 +236,27 @@ export async function onRequestPost({ request, env }) {
     if (!env.TURSO_DATABASE_URL || !env.TURSO_AUTH_TOKEN) throw new Error('unconfigured');
     await ensureSchema(env);
 
+    const day = shanghaiDay();
     let returning = 0;
     if (consented) {
+      // 回访登记：有合法入站标识查哈希判回访并刷新最后见到日期；无标识登记新哈希。明文不入库。
+      const seenHash = incomingId ? await visitorHash(incomingId) : await visitorHash(visitorId);
       if (incomingId) {
-        const hash = await visitorHash(incomingId);
-        const seen = await turso(env, 'SELECT visitor_hash FROM visit_seen WHERE visitor_hash = ? LIMIT 1', [hash]);
+        const seen = await turso(env, 'SELECT visitor_hash, last_seen_day FROM visit_seen WHERE visitor_hash = ? LIMIT 1', [seenHash]);
         returning = seen.length ? 1 : 0;
-        if (!returning) {
-          // 首次见到该标识（例如旧 Cookie 清空后重发、或哈希表刚建）：登记后本次仍计首次。
-          await turso(env, 'INSERT OR IGNORE INTO visit_seen (visitor_hash) VALUES (?)', [hash]);
-        }
-      } else {
-        await turso(env, 'INSERT OR IGNORE INTO visit_seen (visitor_hash) VALUES (?)', [await visitorHash(visitorId)]);
       }
+      await turso(
+        env,
+        'INSERT INTO visit_seen (visitor_hash, last_seen_day) VALUES (?, ?) ' +
+          'ON CONFLICT(visitor_hash) DO UPDATE SET last_seen_day = excluded.last_seen_day',
+        [seenHash, day]
+      );
+      // 过期清理（写入时顺带，不另设定时器）：删最后见到早于「今天-180天」的哈希行（恰好 180 天当天保留）；
+      // 只删 visit_seen 过期行，不清空 visit_counter / visit_device_counter 汇总，不改旧表结构。
+      // 无日期的历史行（last_seen_day='') 不在此删：下次回访会补上日期；功能上线前无生产行。
+      const cutoff = dayOffset(day, -VISITOR_SEEN_RETENTION_DAYS);
+      await turso(env, 'DELETE FROM visit_seen WHERE last_seen_day <> ? AND last_seen_day < ?', ['', cutoff]);
     }
-
-    const day = shanghaiDay();
     await turso(
       env,
       'INSERT INTO visit_counter (day, path, hits) VALUES (?, ?, 1) ' +
@@ -235,10 +266,10 @@ export async function onRequestPost({ request, env }) {
     if (consented) {
       await turso(
         env,
-        'INSERT INTO visit_device_counter (day, path, device, width, dpr, touch, theme, lang, returning, hits) ' +
-          'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1) ' +
-          'ON CONFLICT(day, path, device, width, dpr, touch, theme, lang, returning) DO UPDATE SET hits = hits + 1',
-        [day, path, device, width, dpr, touch, theme, lang, returning]
+        'INSERT INTO visit_device_counter (day, path, device, width, dpr, touch, theme, lang, stay, browser, returning, hits) ' +
+          'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1) ' +
+          'ON CONFLICT(day, path, device, width, dpr, touch, theme, lang, stay, browser, returning) DO UPDATE SET hits = hits + 1',
+        [day, path, device, width, dpr, touch, theme, lang, stay, browser, returning]
       );
     }
     return withVisitorCookie(jsonResponse({ ok: true, consented, returning: consented ? Boolean(returning) : false }), visitorId, shouldSetCookie);
@@ -262,7 +293,7 @@ export async function onRequestGet({ env }) {
     try {
       devices = await turso(
         env,
-        'SELECT day, path, device, width, dpr, touch, theme, lang, returning, hits ' +
+        'SELECT day, path, device, width, dpr, touch, theme, lang, stay, browser, returning, hits ' +
           'FROM visit_device_counter ORDER BY day DESC, hits DESC LIMIT 200',
         []
       );
