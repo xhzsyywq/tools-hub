@@ -1,3 +1,5 @@
+## 2026-12-27 04:55 设计 skill 增补入仓: apple-design/animate/accessibility-engineering(待Cue审计合流)
+- 老板 04:51 同意装上: emilkowalski/skills 的 apple-design+animate(MIT)、addyosmani/agent-skills 的 accessibility-engineering(MIT) SKILL.md 入 `docs/skills/`(仅本体, 文件头来源+许可证+上游HEAD), React/Motion/CDN 示例按硬底线裁剪并追加本仓检查项(reduced-motion/关JS成立), CSP 未改、无外部资源。vercel web-design-guidelines 无LICENSE不原文入仓、gsap-skills暂缓。详见 `docs/CUE.md`「设计 skill 增补入仓」节。
 ## 2026-12-27 04:44 Cue 合流审计: 001 后台体验巡检U1-U8+U5小修代码线合入main(被审5c354f5/40f6a26, 基线5e7ac53/合流基线66a0116), 逐个重放代码3提交+摘003抽验72db0c6纯文档证据, _headers哈希不变
 - 合流重放代码 `343b66e`+`5c354f5` CSS 1 行+`40f6a26`（新哈希见本提交链），`index.html` 一处冲突保留双方（main 标签行+001 autocomplete/datalist）；003 抽验 `72db0c6` 纯文档证据逐字节摘入，BUG-A10-1 关闭；合后三文件与审定版逐字节一致、`_headers` SHA-256 `0a2e93b7…9963e` 不变、`node --check` 全过。真实登录验收只列清单不执行。详见 `docs/CUE.md`「Cue 合流审计：001 后台体验巡检代码线合入 main」节。
 ## 2026-12-27 04:20 Cue 合流审计第二步: 002 /now与文案代码线合入main(被审5352224/1875e6e/8d8a947/dabae0b/8f94cfa, 基线5286997/合流基线2f6bd2a), 逐个cherry-pick重放5提交, _headers哈希不变
