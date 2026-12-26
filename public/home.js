@@ -216,17 +216,7 @@
 	      renderFilters();
 	      renderMaterials();
 	    }).catch(function(){
-      mStatus.textContent = "加载失败 — 请刷新重试";
-    });
-  }
-
-  /* ---------- 访问计数：同源上报一次页面加载，失败静默 ---------- */
-  try {
-    fetch("/api/visit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ path: window.location.pathname }),
-      keepalive: true
-    }).catch(function(){});
-  } catch (e) {}
+	      mStatus.textContent = "加载失败 — 请刷新重试";
+	    });
+	  }
 })();
