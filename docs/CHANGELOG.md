@@ -1,6 +1,7 @@
 # 改动文档（CHANGELOG）
 
 > 历次改动记录，新改动往上加（日期 + commit + 要点 + 证据）。只记已上线/已入仓的。
+- 001 标签系统后台三项（2026-12-27 03:46 +0800，分支 `fix/tag-system-admin-20261227`，基线 `86690cc`，已推远端待 Cue 审计、未合 main）：新建共享规范化 `_tags.js`（全角转半角/trim/去空/拉丁小写折叠去重/控制字符剔除，单≤20 码点、每条≤8 个、整串≤200 码点超限报错不存不截断、空存空串）；上传魔数后、GitHub 前校验并存规范化 tags（备份整行 upsert 不变）；新增独立小接口 `POST /api/admin/material-tags` 改存量标签（未登录 403、错误不改数据、成功同步备份）；一致性三源增比对 tags（`tags_mismatch` 只报告）；后台表单加标签输入提示、列表展示标签与改标签入口、上传三组超限分型文案。仅改 `functions/api/admin/*`+后台 `public/admin/*`，零 DDL、CSP md5 `39b37fc0…` 不变、无外部资源；服务端单测 21/21、本地模拟 87/87（既有回归+tags 新增），线上只读未登录 403、CSP 原值，新接口未部署 404 符合预期；真实登录验收清单见 CUE.md 03:46 节，只列不执行。已读仓内 skills（proof_of_work/evidence_code_review/unslop/root_cause_debugging/impeccable/frontend-design/ui-ux-pro-max/taste-skill/hallmark）并注明。
 
 ## 2026-12-27
 - 002 前台标签系统审计通过并合入 main（2026-12-27 03:40 +0800，本地合并，被审代码 `d69bbfe`+写回 `eba7623`/`366676b` 于分支 `frontend/tag-system-front-20261227`，基线 `836616f`，合入前远端 `main` 已至 `9868e0a` 故先快进再合并，文档冲突保留双方章节）：仅前台 `public/home.js`+`public/index.html` 由现有 `/api/materials` 派生标签单选筛选（叠加分类/关键词、拉丁小写折叠、全角逗号容错、C0 剔除去重、textContent 安全展示、无标签整区隐藏），零新增读接口/零 DDL，`public/_headers` 零改动 CSP SHA-256 `0a2e93b7…9963e` 不变，无 admin/functions 改动；隔离副本独立复跑纯函数 10 项+浏览器汇总 28 项 FAIL 0 及 7 项审计探针全过。真机/部署后真实 tags/读屏/与 001 联调待站主验收。详见 `docs/CUE.md`「002 前台标签系统审计」节。

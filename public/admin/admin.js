@@ -108,10 +108,17 @@ function renderList(items) {
     // 全部走 textContent，避免 title/category 中的恶意 HTML 被执行
     const label = document.createElement('span');
     label.className = 'mat-label';
-    label.textContent = `${x.title ?? ''}（${x.category ?? ''} · ${Number(x.size_kb) || 0}KB）`;
+    const tagsText = String(x.tags ?? '').trim();
+    label.textContent = `${x.title ?? ''}（${x.category ?? ''} · ${Number(x.size_kb) || 0}KB${tagsText ? ' · 标签：' + tagsText : ''}）`;
     li.appendChild(label);
     const actions = document.createElement('div');
     actions.className = 'mat-actions';
+    const tagsBtn = document.createElement('button');
+    tagsBtn.type = 'button';
+    tagsBtn.className = 'btn-edit-tags';
+    tagsBtn.textContent = '改标签';
+    tagsBtn.addEventListener('click', () => matEditTags(x, tagsBtn));
+    actions.appendChild(tagsBtn);
     const delBtn = document.createElement('button');
     delBtn.type = 'button';
     delBtn.className = 'btn-del-mat';
@@ -122,6 +129,38 @@ function renderList(items) {
     ul.appendChild(li);
   }
   applyMatListCollapsed();
+}
+
+// 改存量标签：独立小接口 POST /api/admin/material-tags，服务端规范化为准；失败保留输入不清空。
+async function matEditTags(item, btn) {
+  if (matBusy) return;
+  const id = Number(item && item.id);
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    document.getElementById('mat-msg').textContent = '操作失败：无效的资料 ID';
+    return;
+  }
+  const current = String(item.tags ?? '');
+  const input = prompt(`修改资料「${String(item.title ?? '')}」的标签（多个用半角逗号分隔，可留空；单个≤20字、最多8个）：`, current);
+  if (input === null) return;
+  const msg = document.getElementById('mat-msg');
+  matBusy = true;
+  if (btn) btn.disabled = true;
+  msg.textContent = '保存标签中…';
+  try {
+    const result = await api('/api/admin/material-tags', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, tags: input }),
+    });
+    msg.textContent = result && result.tags ? `标签已保存：${result.tags}` : '标签已保存。';
+    await load();
+    msg.textContent = result && result.tags ? `标签已保存：${result.tags}` : '标签已保存。';
+  } catch (e) {
+    msg.textContent = '保存标签失败：' + uploadErrorText(e);
+  } finally {
+    matBusy = false;
+    if (btn) btn.disabled = false;
+  }
 }
 
 async function matDelete(item) {
@@ -353,6 +392,9 @@ function uploadErrorText(e) {
   if (msg.includes('missing file')) return '还没有选择文件。请先点「选择文件」选好文件再上传；标题和分类已保留。';
   if (msg.includes('file is empty')) return '所选文件是空文件，本次未上传。请换一个有内容的文件后重新选择上传；标题和分类已保留。';
   if (msg.includes('invalid form data')) return '上传数据不完整，本次未上传。请重新选择文件后再上传；标题和分类已保留。';
+  if (msg.includes('tag too long')) return '有标签超过 20 字，本次未保存。请把超长标签删短后重新提交；标题、分类和标签已保留。';
+  if (msg.includes('too many tags')) return '标签超过 8 个，本次未保存。请删减到 8 个以内后重新提交；标题、分类和标签已保留。';
+  if (msg.includes('tags too long')) return '标签总长度超过 200 字，本次未保存。请删减标签后重新提交；标题、分类和标签已保留。';
   if (e && e.isNetwork) return '网络传输中断，本次未上传完成。标题和分类已保留，请检查网络后直接再次点击「上传」重试，无需重新填写。';
   if (status === 403) return '登录已过期或无权访问，无法上传。请刷新页面重新登录后再传；标题和分类已保留。';
   if (status === 409) return '资料已存在，本次未重复上传。如确需再传一份，请再次点击「上传」直接上传。';
@@ -381,6 +423,8 @@ async function up() {
   fd.append('file', file);
   fd.append('title', document.getElementById('title').value || file.name);
   fd.append('category', document.getElementById('cat').value);
+  const tagsInput = document.getElementById('tags');
+  fd.append('tags', tagsInput ? tagsInput.value : '');
   if (confirmedDuplicate) fd.append('force', 'true');
   uploading = true;
   setUploadUi(true, '上传中…');
@@ -440,10 +484,12 @@ function opsDiffLines(label, diff, mainName, backupName) {
   const onlyMain = Array.isArray(diff && diff.only_in_main) ? diff.only_in_main : [];
   const onlyBackup = Array.isArray(diff && diff.only_in_backup) ? diff.only_in_backup : [];
   const mismatch = Array.isArray(diff && diff.title_mismatch) ? diff.title_mismatch : [];
-  lines.push(`${label}：仅在${mainName}有 ${onlyMain.length} 条，仅在${backupName}有 ${onlyBackup.length} 条，标题不一致 ${mismatch.length} 条`);
+  const tagsMismatch = Array.isArray(diff && diff.tags_mismatch) ? diff.tags_mismatch : [];
+  lines.push(`${label}：仅在${mainName}有 ${onlyMain.length} 条，仅在${backupName}有 ${onlyBackup.length} 条，标题不一致 ${mismatch.length} 条，标签不一致 ${tagsMismatch.length} 条`);
   for (const d of onlyMain) lines.push(`· 仅${mainName}有（${backupName}缺失）：id ${d.id}《${d.title}》`);
   for (const d of onlyBackup) lines.push(`· 仅${backupName}有（${mainName}缺失）：id ${d.id}《${d.title}》`);
   for (const d of mismatch) lines.push(`· 标题不一致：id ${d.id}，${mainName}《${d.turso}》≠ ${backupName}《${d.backup}》`);
+  for (const d of tagsMismatch) lines.push(`· 标签不一致：id ${d.id}，${mainName}「${d.main || '（空）'}」≠ ${backupName}「${d.backup || '（空）'}」`);
   return lines;
 }
 
@@ -460,7 +506,7 @@ function formatConsistencySummary(r) {
   if (diffs.neon) lines.push(...opsDiffLines('Turso 与 Neon 备份比对', diffs.neon, 'Turso 主库', 'Neon 备份'));
   if (diffs.tidb) lines.push(...opsDiffLines('Turso 与 TiDB 备份比对', diffs.tidb, 'Turso 主库', 'TiDB 备份'));
   if (diffs.neon_vs_tidb) lines.push(...opsDiffLines('Neon 与 TiDB 备份互比', diffs.neon_vs_tidb, 'Neon 备份', 'TiDB 备份'));
-  const totalDiff = [diffs.neon, diffs.tidb, diffs.neon_vs_tidb].reduce((sum, d) => sum + (d ? (d.only_in_main || []).length + (d.only_in_backup || []).length + (d.title_mismatch || []).length : 0), 0);
+  const totalDiff = [diffs.neon, diffs.tidb, diffs.neon_vs_tidb].reduce((sum, d) => sum + (d ? (d.only_in_main || []).length + (d.only_in_backup || []).length + (d.title_mismatch || []).length + (d.tags_mismatch || []).length : 0), 0);
   const failedCount = ['turso', 'neon', 'tidb'].filter((k) => !(sources[k] && sources[k].ok)).length;
   const anySourceFailed = failedCount > 0;
   if (totalDiff === 0 && !anySourceFailed) lines.push('结论：三源条数与标题一致，未发现差异。');
