@@ -1,162 +1,88 @@
-// 资料备份同步：主库（Turso）写入成功后，把同一行 upsert 到 Neon / TiDB 的
-// materials_backup 镜像表，供 /api/materials 的 fallback 读取。
-//
-// 约束（任务 7 方案 A）：
-// - 只增改不删：仅 INSERT ... ON CONFLICT / ON DUPLICATE KEY UPDATE，绝不删除镜像行。
-//   删除同步需站主确认后另行实现，本模块不提供任何删除路径。
-// - 同步失败不能拖垮主上传：本模块永不抛错，失败仅 console.error 记录
-//   （来源 + 主库 id + 错误信息，不记录连接串等密钥），调用方照常返回成功。
-// - 密钥只从 Cloudflare 环境变量读取（NEON_DATABASE_URL / TIDB_DATABASE_URL），不硬编码。
-// - Neon 走 HTTP 参数绑定（params）；TiDB Serverless HTTP 驱动无服务端绑定，
-//   驱动本身也是客户端格式化后发送 {query}，故按其官方转义规则逐值转义拼接，
-//   所有外部文本（标题/分类/路径等）都经 mysqlLiteral() 处理，数字经数值校验。
+// Only mirror successful primary uploads. Never delete backup records here.
+const TIMEOUT_MS = 5000;
+const COLUMNS = ['id', 'title', 'category', 'type', 'file_url', 'tags', 'size_kb', 'created_at'];
 
-function toInt(value) {
-  const n = Number(value);
-  return Number.isFinite(n) ? Math.trunc(n) : null;
+function normalize(row) {
+  const id = String(row?.id ?? '');
+  if (!/^[1-9][0-9]*$/.test(id)) throw new Error('invalid id');
+  const size = Number(row.size_kb);
+  if (!Number.isSafeInteger(size) || size < 0) throw new Error('invalid size');
+  if (!row.created_at) throw new Error('missing created_at');
+  return [id, row.title, row.category, row.type, row.file_url, row.tags ?? '', size, row.created_at];
 }
 
-function textOrNull(value) {
-  if (value === null || value === undefined) return null;
-  return String(value);
-}
-
-// 与 TiDB serverless 驱动 format.ts 相同的转义规则（MySQL 字符串字面量）。
-function mysqlQuote(text) {
-  const escaped = String(text).replace(/[\0\b\n\r\t\x1a\\"']/g, (ch) => {
-    switch (ch) {
-      case '"': return '\\"';
-      case "'": return "\\'";
-      case '\n': return '\\n';
-      case '\r': return '\\r';
-      case '\t': return '\\t';
-      case '\\': return '\\\\';
-      case '\0': return '\\0';
-      case '\b': return '\\b';
-      case '\x1a': return '\\Z';
-      default: return '';
-    }
-  });
-  return "'" + escaped + "'";
-}
-
-function mysqlLiteral(value) {
+// Encode text as UTF-8 hex rather than SQL string literals, which also works
+// when the MySQL session has NO_BACKSLASH_ESCAPES enabled.
+function mysqlText(value) {
   if (value === null || value === undefined) return 'NULL';
-  if (typeof value === 'number') {
-    if (!Number.isFinite(value)) throw new Error('non-finite numeric value');
-    return String(value);
-  }
-  return mysqlQuote(String(value));
+  const bytes = new TextEncoder().encode(String(value));
+  const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+  return `CONVERT(X'${hex}' USING utf8mb4)`;
 }
 
-// 归一化一行主库记录；created_at 缺失时不写该列，让镜像表默认值生效。
-function normalizeRow(row) {
-  const id = toInt(row && row.id);
-  if (id === null) throw new Error('backup row missing id');
-  const sizeKb = toInt(row.size_kb);
-  const createdAt = textOrNull(row.created_at);
-  const normalized = {
-    id,
-    title: textOrNull(row.title),
-    category: textOrNull(row.category),
-    type: textOrNull(row.type),
-    file_url: textOrNull(row.file_url),
-    tags: textOrNull(row.tags) ?? '',
-    size_kb: sizeKb,
-    hasCreatedAt: createdAt !== null && createdAt !== '',
-    created_at: createdAt,
-  };
-  return normalized;
-}
-
-async function neonUpsert(env, row) {
+async function neonUpsert(env, values, signal) {
+  if (!env.NEON_DATABASE_URL) throw new Error('unconfigured');
   const conn = env.NEON_DATABASE_URL;
-  if (!conn) throw new Error('neon unconfigured');
   const host = new URL(conn).hostname.replace('-pooler', '');
-  const cols = ['id', 'title', 'category', 'type', 'file_url', 'tags', 'size_kb'];
-  const params = [row.id, row.title, row.category, row.type, row.file_url, row.tags, row.size_kb];
-  if (row.hasCreatedAt) {
-    cols.push('created_at');
-    params.push(row.created_at);
-  }
-  const placeholders = cols.map((_, i) => '$' + (i + 1)).join(',');
-  const updates = cols
-    .filter((c) => c !== 'id')
-    .map((c) => `${c}=EXCLUDED.${c}`)
-    .join(',');
-  const query =
-    `INSERT INTO materials_backup(${cols.join(',')}) VALUES(${placeholders}) ` +
+  const placeholders = COLUMNS.map((_, i) => `$${i + 1}`).join(',');
+  const updates = COLUMNS.slice(1).map(c => `${c}=EXCLUDED.${c}`).join(',');
+  const query = `INSERT INTO materials_backup(${COLUMNS.join(',')}) VALUES(${placeholders}) ` +
     `ON CONFLICT (id) DO UPDATE SET ${updates} RETURNING id`;
-  const res = await fetch(`https://${host}/sql`, {
-    method: 'POST',
+  const response = await fetch(`https://${host}/sql`, {
+    method: 'POST', signal,
     headers: { 'Neon-Connection-String': conn, 'content-type': 'application/json' },
-    body: JSON.stringify({ query, params }),
+    body: JSON.stringify({ query, params: values }),
   });
-  if (!res.ok) throw new Error('neon ' + res.status);
-  const data = await res.json().catch(() => null);
-  if (!data || !Array.isArray(data.rows) || data.rows.length !== 1) {
-    throw new Error('neon shape');
-  }
+  if (!response.ok) throw new Error('request failed');
+  const data = await response.json();
+  if (!Array.isArray(data.rows) || data.rows.length !== 1) throw new Error('unexpected response');
 }
 
-async function tidbUpsert(env, row) {
-  const conn = env.TIDB_DATABASE_URL;
-  if (!conn) throw new Error('tidb unconfigured');
-  const u = new URL(conn);
-  const db = (u.pathname || '/test').slice(1) || 'test';
+async function tidbUpsert(env, values, signal) {
+  if (!env.TIDB_DATABASE_URL) throw new Error('unconfigured');
+  const u = new URL(env.TIDB_DATABASE_URL);
+  const db = decodeURIComponent(u.pathname.slice(1) || 'test');
   const auth = btoa(decodeURIComponent(u.username) + ':' + decodeURIComponent(u.password));
-  const cols = ['id', 'title', 'category', 'type', 'file_url', 'tags', 'size_kb'];
-  const values = [row.id, row.title, row.category, row.type, row.file_url, row.tags, row.size_kb];
-  if (row.hasCreatedAt) {
-    cols.push('created_at');
-    values.push(row.created_at);
-  }
-  const updates = cols
-    .filter((c) => c !== 'id')
-    .map((c) => `${c}=VALUES(${c})`)
-    .join(',');
-  const query =
-    `INSERT INTO materials_backup(${cols.join(',')}) VALUES(${values.map(mysqlLiteral).join(',')}) ` +
+  // id is validated decimal digits, size is a safe integer; all text is UTF-8 hex.
+  const literals = values.map((v, i) => i === 0 || i === 6 ? String(v) : mysqlText(v));
+  const updates = COLUMNS.slice(1).map(c => `${c}=VALUES(${c})`).join(',');
+  const query = `INSERT INTO materials_backup(${COLUMNS.join(',')}) VALUES(${literals.join(',')}) ` +
     `ON DUPLICATE KEY UPDATE ${updates}`;
-  const res = await fetch(`https://http-${u.hostname}/v1beta/sql`, {
-    method: 'POST',
-    headers: {
-      authorization: 'Basic ' + auth,
-      'content-type': 'application/json',
-      'TiDB-Database': db,
-    },
+  const response = await fetch(`https://http-${u.hostname}/v1beta/sql`, {
+    method: 'POST', signal,
+    headers: { authorization: 'Basic ' + auth, 'content-type': 'application/json', 'TiDB-Database': db },
     body: JSON.stringify({ database: db, query }),
   });
-  if (!res.ok) throw new Error('tidb ' + res.status);
+  if (!response.ok) throw new Error('request failed');
+  const data = await response.json();
+  if (!data || typeof data !== 'object' || !('rowsAffected' in data)) throw new Error('unexpected response');
 }
 
-// 主上传成功后调用：并行同步两个备份源。永不抛错，失败只记录日志。
-// 返回简要结果供调用方日志/测试使用，调用方不得因失败改变给访客的响应。
-export async function syncMaterialBackup(env, row) {
-  const summary = { neon: 'skipped', tidb: 'skipped' };
-  let normalized;
+async function attempt(source, fn, env, values) {
+  const controller = new AbortController();
+  let timer;
   try {
-    normalized = normalizeRow(row || {});
-  } catch (e) {
-    console.error('backup sync skipped: invalid row ' + (e && e.message ? e.message : 'unknown'));
-    return summary;
+    // Race as well as abort: an uncooperative network operation must not delay upload.
+    await Promise.race([
+      fn(env, values, controller.signal),
+      new Promise((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(new Error('timeout')); }, TIMEOUT_MS); }),
+    ]);
+  } catch (_) {
+    // Never log request errors: they may contain connection strings or credentials.
+    console.error(`materials backup sync failed source=${source} id=${values[0]}`);
+  } finally {
+    clearTimeout(timer);
   }
-  const jobs = [];
-  if (env && env.NEON_DATABASE_URL) jobs.push(['neon', neonUpsert(env, normalized)]);
-  else console.error(`backup sync skipped source=neon id=${normalized.id} err=unconfigured`);
-  if (env && env.TIDB_DATABASE_URL) jobs.push(['tidb', tidbUpsert(env, normalized)]);
-  else console.error(`backup sync skipped source=tidb id=${normalized.id} err=unconfigured`);
+}
 
-  const results = await Promise.allSettled(jobs.map(([, p]) => p));
-  results.forEach((result, i) => {
-    const source = jobs[i][0];
-    if (result.status === 'fulfilled') {
-      summary[source] = 'ok';
-    } else {
-      summary[source] = 'failed';
-      const msg = result.reason && result.reason.message ? result.reason.message : 'unknown';
-      console.error(`backup sync failed source=${source} id=${normalized.id} err=${msg}`);
-    }
-  });
-  return summary;
+export async function syncMaterialBackup(env, row) {
+  try {
+    const values = normalize(row);
+    await Promise.all([
+      attempt('neon', neonUpsert, env, values),
+      attempt('tidb', tidbUpsert, env, values),
+    ]);
+  } catch (_) {
+    console.error('materials backup sync failed: invalid primary row');
+  }
 }

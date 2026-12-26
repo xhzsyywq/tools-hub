@@ -215,9 +215,7 @@ export async function onRequestPost({ request, env }) {
 
     // 任务 7 方案 A：主库写入成功后同步 upsert 到 Neon/TiDB 备份（只增改不删）。
     // 同步失败只记录不报错给访客，绝不回滚主上传结果；见 _backup.js。
-    await syncMaterialBackup(env, insertedRow || {
-      title, category: cat, type: ext, file_url: '/materials/' + name, tags: '', size_kb: sizeKb,
-    });
+    await syncMaterialBackup(env, insertedRow);
 
     return jsonResponse({ ok: true, file_url: '/materials/' + name });
   } catch (e) {
