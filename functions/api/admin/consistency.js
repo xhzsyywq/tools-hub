@@ -80,7 +80,7 @@ function compare(mainRows, backupRows) {
 
 export async function onRequestGet({ request, env }) {
   try {
-  if (!(await requireOwner(request, env))) return deny();
+    if (!(await requireOwner(request, env))) return deny();
 
     const out = {
       generated_at: new Date().toISOString(),
@@ -105,6 +105,7 @@ export async function onRequestGet({ request, env }) {
         out.counts[name] = r.value.length;
       } else {
         rows[name] = null;
+        // 错误统一脱敏：只返回固定字面量，不暴露内部异常 message/堆栈/连接信息。
         out.sources[name] = { ok: false, error: 'query failed' };
         out.counts[name] = null;
       }
