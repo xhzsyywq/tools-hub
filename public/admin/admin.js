@@ -40,6 +40,16 @@ function syncThemeSwitchUi() {
   if (darkBtn) darkBtn.setAttribute('aria-checked', dark ? 'true' : 'false');
 }
 
+// 设置菜单：只控制面板显隐；深浅按钮仍走原 js-init 主题键与 GSI 重渲接线。
+function setSettingsOpen(open) {
+  const btn = document.getElementById('settings-btn');
+  const panel = document.getElementById('settings-panel');
+  if (!btn || !panel) return;
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btn.setAttribute('aria-label', open ? '收起设置' : '打开设置');
+  panel.hidden = !open;
+}
+
 function renderGsiButton() {
   const g = document.getElementById('g');
   if (!g || !window.google || !window.google.accounts || !window.google.accounts.id) return false;
@@ -961,6 +971,24 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('title').addEventListener('input', () => { confirmedDuplicate = false; });
   applyMatListCollapsed();
   applyGbListCollapsed();
+  const settingsBtn = document.getElementById('settings-btn');
+  if (settingsBtn) settingsBtn.addEventListener('click', () => {
+    const panel = document.getElementById('settings-panel');
+    setSettingsOpen(!(panel && !panel.hidden));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const panel = document.getElementById('settings-panel');
+    if (panel && !panel.hidden) {
+      setSettingsOpen(false);
+      if (settingsBtn) settingsBtn.focus();
+    }
+  });
+  document.addEventListener('pointerdown', (e) => {
+    const menu = document.querySelector('.settings-menu');
+    const panel = document.getElementById('settings-panel');
+    if (menu && panel && !panel.hidden && !menu.contains(e.target)) setSettingsOpen(false);
+  });
   // 主题开关：浅/深实色开关（高44px），点击经 js-init 定主题并重渲 GSI
   syncThemeSwitchUi();
   const lightBtn = document.getElementById('theme-light-btn');

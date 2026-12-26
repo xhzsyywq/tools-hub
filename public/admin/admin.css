@@ -52,6 +52,19 @@ html.theme-anim body,html.theme-anim .card,html.theme-anim .login-card,html.them
 h1{margin:0;font-size:clamp(2rem,5vw,2.8rem);line-height:1.2}h2{margin:0 0 var(--space-2);font-size:var(--font-md)}
 p{margin:0}.intro,.hint{color:var(--sub)}.intro{margin-top:8px}
 .account{flex:none;max-width:100%;display:flex;flex-direction:column;align-items:flex-end;gap:var(--space-2)}
+/* 右上角设置：按钮常驻且不随登录态隐藏；面板只放外观选择，复用现有令牌与实色开关 */
+.settings-menu{position:relative;display:flex;flex-direction:column;align-items:flex-end;max-width:100%}
+.settings-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:9px 14px;border:1px solid var(--line-strong);border-radius:999px;background:var(--btn-ghost-bg);color:var(--accent-text);cursor:pointer;transition:transform var(--return-ms) ease,background-color var(--return-ms) ease,border-color var(--return-ms) ease,box-shadow var(--return-ms) ease}
+.settings-btn:not(:disabled):active{transform:translateY(1px) scale(.99);transition-duration:var(--press-ms)}
+.settings-icon{flex:none}
+.settings-chevron{flex:none;transition:transform var(--return-ms) ease}
+.settings-btn[aria-expanded="true"] .settings-chevron{transform:rotate(180deg)}
+@media (hover:hover) and (pointer:fine){.settings-btn:not(:disabled):hover{background:var(--btn-ghost-hover);border-color:var(--accent-text)}}
+.settings-panel{margin-top:var(--space-1);width:min(320px,calc(100vw - 32px));max-width:100%;padding:var(--space-3);border:1px solid var(--login-border);border-radius:var(--radius-login);background:var(--login-bg);color:var(--login-text)}
+.settings-panel[hidden]{display:none}
+.settings-title{margin:0 0 var(--space-2);font-size:var(--font-sm);font-weight:700}
+.settings-panel .theme-switch{justify-content:flex-start}
+.settings-panel .switch{flex:1 1 0;justify-content:center;min-width:0}
 /* 登录卡（干净页唯一卡）：外宽320（小屏100%-32px、最小280）、内边距20px 15px 16px、内宽288、圆角16、1px边框；正式卡不做悬浮晃动，只留边框强调 */
 .login-card{margin-inline:auto;width:320px;max-width:calc(100vw - 32px);min-width:280px;padding:20px 15px 16px;border:1px solid var(--login-border);border-radius:var(--radius-login);background:var(--login-bg);color:var(--login-text)}
 .login-card h2{margin:0 0 4px;font-size:15px}
@@ -64,6 +77,11 @@ p{margin:0}.intro,.hint{color:var(--sub)}.intro{margin-top:8px}
 #msg.is-ok{color:var(--ok)}
 #msg:not(.is-error):not(.is-ok){color:var(--sub)}
 .theme-switch{display:flex;gap:var(--space-1);flex-wrap:wrap;justify-content:flex-end}
+.site-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-4);margin-top:var(--space-5);padding-top:var(--space-3);border-top:1px solid var(--line)}
+.footer-brand{margin:0;color:var(--sub);font-size:var(--font-sm);font-weight:700}
+.footer-links{display:flex;flex-wrap:wrap;gap:4px var(--space-3)}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-text);text-decoration:none}
+.footer-links a:hover{text-decoration:underline}
 .card{min-width:0;margin-top:18px;padding:22px;border:1px solid var(--line);border-radius:var(--radius-card);background:var(--card)}
 .upload-fields{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.5fr) minmax(0,1fr) auto;align-items:end;gap:var(--space-2)}
 label{display:grid;gap:6px;min-width:0;color:var(--sub);font-size:.9rem}
@@ -136,7 +154,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,.switch:focus-visible{o
 .collapse-inner{overflow:hidden;min-height:0;min-width:0}
 .collapse-inner[aria-hidden="true"]{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.collapse-wrap{transition:none}.collapse-chevron{transition:none}button,.switch,.tag-pill{transition:background-color 120ms ease,color 120ms ease,border-color 120ms ease}button:not(:disabled):active,.switch:not(:disabled):active,.tag-pill:not(:disabled):active{transform:none}}
-@media(max-width:680px){.shell{width:calc(100% - 32px);padding-top:16px}.page-head{align-items:flex-start;flex-direction:column;gap:20px}.account{align-items:stretch}.theme-switch{justify-content:flex-start}.card{padding:18px}.upload-fields{grid-template-columns:minmax(0,1fr)}.upload-fields button{width:100%}.gb-actions button,.actions button,.mat-actions button{flex:1 1 100%}}
+@media(max-width:680px){.shell{width:calc(100% - 32px);padding-top:16px}.page-head{align-items:flex-start;flex-direction:column;gap:20px}.account{align-items:stretch}.settings-menu{align-items:stretch}.settings-panel{width:100%}.theme-switch{justify-content:flex-start}.site-footer{justify-content:flex-start}.card{padding:18px}.upload-fields{grid-template-columns:minmax(0,1fr)}.upload-fields button{width:100%}.gb-actions button,.actions button,.mat-actions button{flex:1 1 100%}}
 .ops-summary{display:block;white-space:pre-wrap;overflow-wrap:anywhere}.ops-raw-toggle{margin-top:10px}.ops-raw{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;margin:10px 0 0;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--sub);font-size:var(--font-sm)}
 .item-list li{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 14px}.item-list .mat-label,.item-list .gb-main{flex:1 1 260px;min-width:0}.mat-actions,.gb-actions{flex:0 0 auto;margin-top:0}.gb-meta{display:block;margin-top:4px;color:var(--sub);font-size:var(--font-sm);overflow-wrap:anywhere}
 #mat-msg.is-error,#gb-msg.is-error,#up-status.is-error{color:var(--err)}
