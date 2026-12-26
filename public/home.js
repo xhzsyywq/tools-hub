@@ -449,41 +449,52 @@
     if (/Safari\//.test(ua)) return "safari";
     return "other";
   }
-  function reportVisit(stayMs) {
+  /* 同一次访问只在离开或切到后台时上报一次，带真实停留粗档；sendBeacon 优先（页面隐藏时可靠发送），
+     不支持时回退 fetch keepalive。去重保留：再次触发不双计。崩溃/强杀报不上可接受，不为它双计。 */
+  var _visitStart = Date.now();
+  var _visitReported = false;
+  function reportVisitOnLeave() {
+    if (_visitReported) return;
+    if (ckStored() !== "accepted") return;
+    _visitReported = true;
     try {
       var _w = window.innerWidth || 0;
       var _dpr = window.devicePixelRatio || 1;
       var _lang = (navigator.language || "").toLowerCase();
-      fetch("/api/visit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "same-origin",
-        body: JSON.stringify({
-          path: window.location.pathname,
-          consent: "accepted",
-          device: _w <= 760 ? "mobile" : (_w <= 1100 ? "tablet" : "desktop"),
-          width: _w <= 480 ? "le480" : (_w <= 768 ? "le768" : (_w <= 1024 ? "le1024" : "gt1024")),
-          dpr: _dpr <= 1 ? "le1" : (_dpr <= 2 ? "le2" : "gt2"),
-          touch: (("ontouchstart" in window) || (navigator.maxTouchPoints > 0)) ? "touch" : "notouch",
-          theme: document.documentElement.getAttribute("data-theme") || "light",
-          lang: _lang.indexOf("zh") === 0 ? "zh" : (_lang.indexOf("en") === 0 ? "en" : (_lang.indexOf("ja") === 0 ? "ja" : (_lang.indexOf("ko") === 0 ? "ko" : "other"))),
-          stay: stayBucket(stayMs || 0),
-          browser: browserClass()
-        }),
-        keepalive: true
-      }).catch(function(){});
+      var payload = JSON.stringify({
+        path: window.location.pathname,
+        consent: "accepted",
+        device: _w <= 760 ? "mobile" : (_w <= 1100 ? "tablet" : "desktop"),
+        width: _w <= 480 ? "le480" : (_w <= 768 ? "le768" : (_w <= 1024 ? "le1024" : "gt1024")),
+        dpr: _dpr <= 1 ? "le1" : (_dpr <= 2 ? "le2" : "gt2"),
+        touch: (("ontouchstart" in window) || (navigator.maxTouchPoints > 0)) ? "touch" : "notouch",
+        theme: document.documentElement.getAttribute("data-theme") || "light",
+        lang: _lang.indexOf("zh") === 0 ? "zh" : (_lang.indexOf("en") === 0 ? "en" : (_lang.indexOf("ja") === 0 ? "ja" : (_lang.indexOf("ko") === 0 ? "ko" : "other"))),
+        stay: stayBucket(Date.now() - _visitStart),
+        browser: browserClass()
+      });
+      var sent = false;
+      try {
+        if (navigator.sendBeacon) sent = navigator.sendBeacon("/api/visit", new Blob([payload], { type: "application/json" }));
+      } catch (e) { sent = false; }
+      if (!sent) {
+        fetch("/api/visit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: payload,
+          keepalive: true
+        }).catch(function(){});
+      }
     } catch (e) {}
   }
-  /* 单次访问只上报一次：打开（已接受状态）或点接受时报 1 次，stay 按上报时刻确定为 lt10；
-     离开时不再补报，避免后端双计。_visitReported 去重保留，防重复触发（如接受点击与刷新叠加）。 */
-  var _visitReported = false;
-  function reportVisitOnce(stayMs) {
-    if (_visitReported) return; _visitReported = true;
-    reportVisit(stayMs || 0);
-  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") reportVisitOnLeave();
+  });
+  window.addEventListener("pagehide", reportVisitOnLeave);
   var _ck = ckStored();
   if (_ck === "accepted") {
-    reportVisitOnce(0);
+    /* 已接受：等离开时报一次（带真实停留粗档），此处不立即上报。 */
   } else if (_ck !== "rejected") {
     var banner = document.getElementById("ckBanner");
     if (banner) {
@@ -493,7 +504,7 @@
       if (acceptBtn) acceptBtn.addEventListener("click", function () {
         try { localStorage.setItem(CK_KEY, "accepted"); } catch (e) {}
         banner.classList.remove("show");
-        reportVisitOnce(0);
+        /* 接受后不在此处立即上报，等离开/切后台时报一次（带真实停留粗档）。 */
       });
       if (rejectBtn) rejectBtn.addEventListener("click", function () {
         try { localStorage.setItem(CK_KEY, "rejected"); } catch (e) {}
