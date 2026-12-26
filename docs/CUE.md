@@ -1133,3 +1133,56 @@ Cue 环境无此路径时：按 skill 名以本节括号内核心要点替代执
 - `docs/skills/ui-ux-pro-max/SKILL.md` — nextlevelbuilder/ui-ux-pro-max-skill（MIT），配色/字体/UX 规则库
 - `docs/skills/hallmark/SKILL.md` — Nutlope/hallmark（MIT），克制诚实风
 用法：做页面前按需读对应 SKILL.md，与已入仓 impeccable/unslop 配合；不许偷懒三件套仍最高优先级。仅 SKILL.md 本体，无脚本/二进制。
+
+### 标签系统调研与 schema/接口口径提案（2026-12-27 03:26 +0800，仅调研提案，待 Mousa 定版）
+
+本节为 Mousa 新功能任务书（03:10 节，顺序第 1 项）开工前的只读调研与口径提案：只调研、不写业务代码、不建表、不改接口、不合 main。基线为远端 `main` `51129c1020e1903060cd03016a1d3c48ab1181a9`（`51129c1`，打包设计 skill 入仓；本轮隔离克隆核对 `origin/main` 与远端一致，工作目录 `/workspace/work/tools-hub-tag-proposal-20261227`，分支 `docs/tag-system-proposal-20261227`）。执行口径：已实际读取仓内 `docs/skills/proof_of_work/SKILL.md` 与 `docs/skills/evidence_code_review/SKILL.md` 原文——按 proof_of_work「先定义完成与证明、只对已改部分声称完成、证据为命令输出/diff/读回文件、本轮仅文档变更故以 diff 与只读实测为证明」与 evidence_code_review「先读 diff 与调用方、每条结论带文件行号或实测、按后果排序、明确未审范围」执行。本轮为数据口径任务，不涉及页面设计：未通读 `frontend-design`/`taste-skill`/`ui-ux-pro-max`/`hallmark` 四个设计 skill（仅核对文件头来源与许可证），后续前台开工时再按需读对应 SKILL.md，本节不展开设计。队列口径：本提案经 Mousa 定版后，再派 002 前台、001 后台开工；本轮未连数据库、未读密钥、未登录生产后台、未写生产数据。
+
+#### 调研证据（逐项留证）
+
+**1. 现有字段与三库同构性。** Turso 主表 `materials` 的 `tags` 列在公开读路径中恒为文本值：共享读代码 `functions/_materials.js:3` 定义 `COLS = 'id,title,category,type,file_url,tags,size_kb,created_at'`，三源同用该列清单——Turso 查 `materials`（`functions/_materials.js:14`）、Neon 查 `materials_backup`（`:37`）、TiDB 查 `materials_backup`（`:54`），`loadMaterials` 按 Turso→Neon→TiDB fallback（`:71-72`）。仓内无 `materials`/`materials_backup` 的建表 DDL（`docs/archive/*.sql` 仅 guestbook/visit 相关，`grep CREATE TABLE` 无资料表），故 `tags` 的物理列类型（TEXT/VARCHAR 等）无法从仓内证实，下述类型结论仅限「经接口观察为字符串」。公开接口 `GET /api/materials`（`functions/api/materials.js:15-19`，支持 `?source=` 强制单源、响应头 `X-Materials-Source`、`Cache-Control: no-store`）只读实测（2026-12-27 03:24 +0800，`https://tools.sleepywhale.loc.cc`）：默认、turso、neon、tidb 四次均为 HTTP 200、各 2 条，字段集恒为 `id/title/category/type/file_url/tags/size_kb/created_at`，样本：id=7《文革简论》（政治/pdf）`tags=''`（空字符串）、id=1 花生600题（行测/pdf）`tags='片段阅读,花生'`（ASCII 半角逗号 `U+002C` 分隔、无空格）。三源样本值一致；一处与 tags 无关的既有差异：Turso 源 id=1 标题尾带制表符 `\t`、Neon/TiDB 源无（标题字段存量脏数据，本轮仅登记见下）。备份同步原样复制 tags：`functions/api/admin/_backup.js:3` 列清单含 `tags`，`:11` 以 `row.tags ?? ''` 取值（null 时落空字符串），Neon 以 `ON CONFLICT (id) DO UPDATE SET ...tags=EXCLUDED.tags...`（`:27-30`）、TiDB 以 `ON DUPLICATE KEY UPDATE ...tags=VALUES(tags)...`（`:47-50`）整行 upsert 覆盖，同步失败只记日志不回滚主上传（`:61-88`，调用点 `functions/api/admin/upload.js:270-272`）。更新资料时是否覆盖 tags：仓内无资料编辑/更新路径（`grep UPDATE materials` 无命中；`functions/api/admin/` 仅 upload/delete/list/consistency/quota/guestbook 相关），故不存在「编辑时覆盖 tags」的现行逻辑——tags 只能在新建时写入（见第 2 项），存量行无改 tags 的入口。
+
+**2. 写入路径（现状为恒空）。** 后台上传表单只有文件/标题/分类三项：`public/admin/index.html:25-27`（文件 `#f`、标题 `#title`、分类 `#cat` 默认「行测」），无 tags 输入控件、无分隔符说明、无必填/长度提示；`public/admin/admin.js:380-384` 提交 `FormData` 仅 append `file/title/category`（及重复确认时 `force`），从不发送 `tags`。服务端 `functions/api/admin/upload.js` 全程不读 `fd.get('tags')`（对比标题 `:236-240`、分类 `:241-244` 均有 trim、去控制字符、截断逻辑，tags 无对应处理），插入时硬编码空字符串：`:251-255` 的参数数组为 `[title, cat, ext, '/materials/'+name, '', sizeKb, sizeKb, QUOTA_KB]`，第五位即 `tags=''`。即：经现行后台上传的每条资料 tags 恒为空；id=1 的 `片段阅读,花生` 为历史存量（非现行上传路径产生），是当前唯一非空样本。后台资料列表亦不展示 tags：`functions/api/admin/list.js:8` 的查询列清单不含 `tags`（仅 `id,title,category,type,file_url,size_kb,created_at`），`public/admin/admin.js:111` 列表文案仅标题+分类+大小。鉴权现状（供接口口径引用）：写接口均先 `requireOwner` 再处理，未登录 403（`functions/api/admin/_auth.js:45-74`，`deny()` 返回 `{"error":"forbidden"}`）；本轮实测未登录 GET `/api/admin/session|quota|list|consistency` 均为 403。
+
+**3. 读取路径（前台仅搜索顺带命中、无标签筛选/标签聚合）。** 前台 `public/home.js:109-119` 的 `filterMaterials` 仅有「分类精确匹配 + 关键词子串」两维：分类来自分类按钮（`:162-185` 由已加载行派生分类清单，含「全部」），关键词在 `:115` 对 `[title, category, tags, type]` 做小写子串匹配——tags 仅作为搜索文本被顺带命中，无按单个标签精确筛选、无标签清单、无标签计数。展示现状：资料行元信息在 `:234` 以 `textContent` 拼接 `分类 · TYPE · tags原文`（tags 整串原样显示，如 `片段阅读,花生`），搜索框占位文案在 `public/index.html:564` 为「搜索标题、分类或标签」、分类筛选组在 `:567`（`aria-label="按分类筛选资料"`）；RSS 同样原样拼接：`functions/feed.xml.js:47-50` 将 `tags` 并入 description 并经 XML 转义。一致性校验不比对 tags：`functions/api/admin/consistency.js:16/27/44` 三源仅查 `id,title`，`:65-79` 仅比对 id 集合与标题（`only_in_main/only_in_backup/title_mismatch`），tags 不在比对范围（即备份 tags 与主库不一致时校验不会发现）。
+
+**4. 存量脏数据登记（只登记清单，本轮不改库）。** 以公开 GET 样本（三源各 2 条）计：① 空标签：id=7 `tags=''`（合法空值，但与「未维护」不可区分）；② 唯一非空样本 id=1 `片段阅读,花生` 本身规范（半角逗号分隔、无首尾空格、无重复、无大小写问题），可直接被新规范化规则解析；③ 制表符问题不在 tags 而在标题：Turso 源 id=1 标题尾 `\t`（Neon/TiDB 源无），属既有标题脏数据，建议后续单独登记处理、本轮不改；④ 样本量仅 2 条，空串/重复/全角逗号/首尾空格等其余脏形态无法从公开样本枚举，完整清单需站主登录后台或在控制台只读查询后回贴（本轮不连库）。
+
+#### 推荐方案（零 DDL，复用现有 tags 文本字段）
+
+一句话：不建表、不加列，定版 tags 为「半角逗号分隔的规范化文本」，上传与新增编辑入口共用同一套服务端规范化，前台由已返回的 materials 数据派生标签清单做筛选，后台补 tags 输入与列表展示。
+
+规范化规则（写入时执行，读取时仅解析不改写存量）：① 分隔符只认半角逗号 `,`（`U+002C`）；中文输入法常见的全角逗号 `，` 在写入规范化时一并转为半角（作为输入容错，存储只留半角）。② 每段 trim 首尾空白（含全角空格），丢弃空段（连续逗号、首尾逗号产生的空段直接去掉）。③ 去重：同标签重复出现只保留首次（大小写折叠后比较，见下）。④ 大小写：拉丁字母按小写折叠存（如 `PDF`→`pdf`），中文原样保留；前台匹配同样按小写折叠比较，避免大小写各成一个标签。⑤ 单标签长度上限建议 20 个 Unicode 码点，超长截断并在后台给出提示（不静默吞）；⑥ 标签个数上限建议每条 8 个，超限时后台明确报错要求删减（不静默截断，防误以为已保存全部）；⑦ 整串上限建议 200 码点；⑧ 剔除控制字符（与现行标题/分类一致地去除 `U+0000–001F`、`U+007F`，含制表符），标签内空格保留但不允许以分隔符本身入标签。⑨ 空值处理：无标签存空字符串 `''`（与现行硬编码及备份 `?? ''` 一致），不存 null、不存占位词；前台标签清单跳过空值。以上数字（20/8/200）为提案值，待 Mousa 定版第 1 项确认。
+
+写入路径改造口径（后续开工，本轮不实施）：后台上传表单在分类下新增「标签」输入框，提示文案如「可选，多个标签用半角逗号分隔，如 片段阅读,花生；单个标签不超过 20 字，最多 8 个」；前端仅做即时长度提示、最终以服务端规范化为准（服务端为唯一裁决方，防绕过）；`functions/api/admin/upload.js` 读取 `fd.get('tags')`，套用与标题/分类相同的清洗基线（trim、去控制字符）后再按上列规则规范化，替换现硬编码 `''`；超限走明确错误响应（比照现行 type/quota 的 400 文案风格）而非静默截断。存量资料的 tags 维护需新增编辑入口（现行无 UPDATE 路径）：建议在后台资料列表每行加「编辑标签」小入口，复用同一规范化函数，后续派工时再定是独立小接口还是并入编辑接口（见接口口径）。前台筛选做法：不新增接口——`home.js` 已在加载后持有全部行（`allRows`），由其按规范化解析派生标签清单（去重、按出现频次或字典序排序、附计数），渲染为与分类筛选同级的标签按钮组（建议单选，与分类、关键词三维叠加筛选；具体交互与视觉后续开工时再读设计 skill 定版）；筛选匹配为「解析后的标签集合包含所选标签」的精确匹配（小写折叠），不再依赖整串子串碰运气；计数文案沿用现行「当前数 / 总数 份」口径。后台输入提示做法：输入框下常驻一行说明（分隔符、上限、示例）+ 输入时即时计数（几个标签/单标签是否超长），提交失败时保留已填内容并指出哪一段超限（沿用现行上传失败保留标题/分类的做法）。
+
+#### 备选方案（规范化建表）与为何不推荐
+
+备选：新增 `tags`（id、name 唯一）与 `material_tags`（material_id、tag_id 复合主键）两表，Turso 主写、Neon/TiDB 各建同构备份表，`_backup.js` 扩展为多表同步。复杂度评估：三库 DDL 需三套方言各写一份（SQLite/PostgreSQL/MySQL，含 TiDB 的 `IF NOT EXISTS` 与回滚差异，须先只读确认三库现状再定版）；同步从单表 upsert 变为三表级联（标签先行、关联后行、失败重试与孤儿清理），`loadMaterials` 与前台需新增标签聚合查询或接口；fallback 时三源标签口径不一致的对账、删除资料时的关联清理、回滚（删表/删列）均需额外脚本；存量两条中仅一条有 tags，迁移本身很简单但验真成本不变。当前资料量级（个位数到数十条）下，零 DDL 方案在筛选、去重、计数上的能力与建表等价，唯一短板是「标签改名/合并需逐行更新」——在小数据量下可接受，且后续若量级跃升仍可由文本字段平滑迁入关联表（规范化后的文本即迁移源）。结论：除非 Mousa 定版认为未来要做标签改名、标签页聚合统计等强规范需求，否则不推荐建表；本节仅留口径备查，本轮不执行任何 DDL。
+
+#### 接口口径（提案，待定版）
+
+是否新增接口：推荐零新增读接口。公开读继续走 `GET /api/materials`（字段集不变，tags 仍为规范化后的半角逗号文本，前台解析派生），`?source=` 强制单源与 `X-Materials-Source` 头不变，`Cache-Control: no-store` 不变。理由：资料全量已一次返回（上限 100 条），标签清单可纯前端派生，零新增接口即零新增攻击面。写接口仅两处改动：① 现有 `POST /api/admin/upload` 增加可选字段 `tags`（表单字段，字符串），响应形状不变（仍 `{"ok":true,"file_url":...}`）；② 存量编辑 tags 需新增一个管理写接口（路径待定版，建议 `POST /api/admin/material-tags`，请求 `{"id":123,"tags":"片段阅读,花生"}`，响应 `{"ok":true,"id":123,"tags":"规范化后的值"}`），供后台列表「编辑标签」调用，成功后须同步触发 `_backup.js` 同款 upsert 到 Neon/TiDB（整行覆盖，tags 随行更新）。鉴权：公开读接口保持免鉴权只读；一切写接口必须经 `requireOwner`（会话或站主 Google 令牌），未登录一律 403 `{"error":"forbidden"}`（与现行 `deny()` 一致，本轮实测四管理接口均 403），不引入新的免鉴权写路径、不恢复任何令牌后门。公开字段口径：`/api/materials` 返回字段集不变，不新增任何敏感字段（无密钥、无连接信息、无内部计数）；错误响应维持固定文案、不透传异常细节（沿用现行脱敏）。一致性校验建议（可选，随后台开工）：`consistency.js` 增比对三库同 id 行的 tags 是否一致（仍只报告不自动修复），列入待定版第 6 项。
+
+#### 三库口径
+
+Turso 主写：`materials.tags` 为唯一事实源，写入只经 upload 与新增编辑接口（均服务端规范化后落库）。Neon/TiDB 同步方式不变：继续由 `_backup.js` 在主写成功后整行 upsert 到 `materials_backup`（Neon `ON CONFLICT`、TiDB `ON DUPLICATE KEY UPDATE` 均含 tags 列），失败只记日志不回滚主写；新增编辑接口成功后同样触发该同步。Neon 只备份不展示不变（quota 不查询/不返回 Neon、后台不展示 Neon 用量，本轮不改）。存量迁移需求：预计无需迁移——id=1 现有 `片段阅读,花生` 已合规范化规则、id=7 空串合法保留；规范化只约束新写入，读取解析对存量天然兼容（旧值若含全角逗号/空格，解析时同样 trim 与折叠，不回写存量、不批量改库）。若后续发现存量脏形态（见登记第 4 项），另行报 Mousa 定版后逐条处理，不在本方案内自动清洗。
+
+#### 验收标准草案（后续开工复测用，本轮未实施故未验）
+
+前台：① 按标签筛选——点选标签后仅显示含该标签的资料，计数与行数一致，与分类、关键词叠加筛选正确，清除筛选恢复全量；② 标签清单由数据派生，无标签资料不产生空按钮，标签大小写变体合并为一；③ 375/390/桌面三档无横溢、输入 16px、触控 ≥44px、折叠与 reduced-motion 不回归；④ tags 展示仍走 `textContent`（构造含 `<script>` 字样的标签时原文显示、无真实脚本节点）。后台：⑤ 上传时填 tags 保存后前台可筛到、列表可见；不填 tags 时存空串且行为同现行；⑥ 编辑存量标签后前台即时可筛、刷新后仍在；⑦ 规范化边界用例——全角逗号转半角、首尾空格 trim、重复标签去重、大小写折叠、空段丢弃、单标签超 20 字提示、超 8 个报错、控制字符剔除、整串超 200 码点拦截；⑧ 三源 `?source=` 各查 tags 一致（同步生效），未登录调写接口 403，`public/_headers` 零改动（CSP SHA-256 仍为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`）、无新增外部资源。
+
+#### 风险与禁止（本轮已遵守，后续开工同样适用）
+
+CSP 不放宽（`public/_headers` 原值，SHA-256 同上；本轮实测线上 CSP 头与仓内原值一致）、无外部资源/字体/CDN、不删真实数据、不展示 Neon、密钥不进仓、不连数据库写操作、不登录生产后台；存量 tags 脏数据只登记清单不自行改库；新增写接口须先鉴权后处理、错误脱敏、公开字段不含敏感信息。未审范围：未审留言/工具页代码（与 tags 无关）、未查三库物理列类型与索引（无连接串、按约束不连库）、未验真实登录态上传/编辑（本轮禁止登录后台）、未做前台视觉设计（后续开工再读设计 skill）。
+
+#### 待 Mousa 定版项清单
+
+1. 规范化数值：单标签上限 20 码点、每条上限 8 个、整串上限 200 码点——采纳提案值或调整。
+2. 全角逗号容错：写入时 `，`→`,` 是否采纳（存储只留半角）。
+3. 大小写折叠：拉丁字母小写存储 + 匹配折叠 是否采纳（影响存量样本展示，样本 id=1 为中文不受影响）。
+4. 前台筛选形态：标签按钮组单选（与分类、关键词叠加）是否采纳；是否需要多选（全部命中/任一命中）。
+5. 存量编辑入口：新增 `POST /api/admin/material-tags` 独立小接口，还是并入后续资料编辑接口统一派工。
+6. 一致性校验：是否同步在本轮增比对三库 tags（只报告不修复）。
+7. 超限策略：单标签超限截断+提示、个数超限报错不保存——是否采纳（备选为全部静默截断，不推荐）。
+定版后队列：002 前台（标签清单派生、筛选、展示）与 001 后台（上传 tags 字段、编辑入口、列表展示、备份同步）开工，Cue 审计复测，再报 Mousa 验收；未定版前不开工。
