@@ -3,11 +3,14 @@ let lastSessionRenewal = 0;
 let sessionRenewalPending = null;
 let uploading = false;
 let matBusy = false;
+let opsBusy = false;
 let cachedMaterials = [];
 let lastAutoTitle = '';
 let matListExpanded = true;
 let gbListExpanded = true;
+let matListHasItems = false;
 let gbListHasItems = false;
+let confirmedDuplicate = false;
 
 function setMsg(text) {
   document.getElementById('msg').textContent = text;
@@ -28,6 +31,8 @@ function setCollapseUi(btnId, wrapId, innerId, expanded, labelExpanded, labelCol
 }
 
 function applyMatListCollapsed() {
+  const btn = document.getElementById('btn-mat-toggle');
+  if (btn) btn.hidden = !matListHasItems;
   setCollapseUi('btn-mat-toggle', 'mat-collapse-wrap', 'mat-collapse-inner', matListExpanded, '收起资料列表', '展开资料列表');
 }
 
@@ -69,11 +74,17 @@ async function api(p, o = {}) {
   const r = await fetch(p, o);
   if (!r.ok) {
     let msg = '请求失败（' + r.status + '）';
-    try {
-      const d = await r.json();
-      if (d && typeof d.error === 'string') msg = d.error;
-    } catch (e) {}
-    throw new Error(msg);
+    if (r.status === 403) {
+      msg = '登录已过期或无权访问，请刷新页面重新登录';
+    } else {
+      try {
+        const d = await r.json();
+        if (d && typeof d.error === 'string') msg = d.error;
+      } catch (e) {}
+    }
+    const err = new Error(msg);
+    err.status = r.status;
+    throw err;
   }
   renewSessionAfterActivity();
   return r.json();
@@ -83,9 +94,11 @@ function renderList(items) {
   cachedMaterials = Array.isArray(items) ? items : [];
   const ul = document.getElementById('list');
   ul.replaceChildren();
+  matListHasItems = Array.isArray(items) && items.length > 0;
+  if (!matListHasItems) matListExpanded = true;
   if (!Array.isArray(items) || !items.length) {
     const li = document.createElement('li');
-    li.textContent = '暂无';
+    li.textContent = '暂无资料';
     ul.appendChild(li);
     applyMatListCollapsed();
     return;
@@ -146,13 +159,25 @@ async function matDelete(item) {
 }
 
 async function load() {
+  // 存储用量与列表/留言解耦：quota 失败（非 403）只影响存储区文案，
+  // 不能把已登录会话误判为未登录而隐藏整个面板；仅 403 才判定无权访问。
+  let q = null;
+  let quotaErr = null;
   try {
-    const q = await api('/api/admin/quota');
-    document.getElementById('panel').style.display = 'block';
-    document.getElementById('gb-panel').style.display = 'block';
-    setMsg('已登录');
-    const quotaEl = document.getElementById('quota');
-    quotaEl.replaceChildren();
+    q = await api('/api/admin/quota');
+  } catch (e) {
+    quotaErr = e;
+  }
+  if (quotaErr && quotaErr.status === 403) {
+    setMsg('无权访问');
+    return;
+  }
+  document.getElementById('panel').style.display = 'block';
+  document.getElementById('gb-panel').style.display = 'block';
+  setMsg('已登录');
+  const quotaEl = document.getElementById('quota');
+  quotaEl.replaceChildren();
+  if (q) {
     const dbs = Array.isArray(q.databases) ? q.databases : [{ name: 'Turso 主库', status: 'ok', count: q.count, used_mb: q.used_mb, limit_mb: q.limit_mb }];
     for (const db of dbs) {
       const line = document.createElement('div');
@@ -162,11 +187,17 @@ async function load() {
       quotaEl.appendChild(line);
     }
     if (q.note) { const n = document.createElement('div'); n.textContent = q.note; quotaEl.appendChild(n); }
-    renderList(await api('/api/admin/list'));
-    loadGuestbook();
-  } catch (e) {
-    setMsg('无权访问');
+  } else {
+    const line = document.createElement('div');
+    line.textContent = '存储用量加载失败，资料与留言列表不受影响，可稍后刷新页面重试。';
+    quotaEl.appendChild(line);
   }
+  try {
+    renderList(await api('/api/admin/list'));
+  } catch (e) {
+    document.getElementById('mat-msg').textContent = '资料列表加载失败：' + e.message;
+  }
+  loadGuestbook();
 }
 
 function renderGuestbook(items) {
@@ -298,12 +329,36 @@ function xhrUpload(fd, onProgress) {
         e.duplicateTitle = typeof body.duplicate === 'string' ? body.duplicate : '';
         reject(e);
       }
-      else reject(new Error(typeof body.error === 'string' ? body.error : `请求失败（${xhr.status}）`));
+      else {
+        const e = new Error(typeof body.error === 'string' ? body.error : `请求失败（${xhr.status}）`);
+        e.status = xhr.status;
+        reject(e);
+      }
     };
-    xhr.onerror = () => reject(new Error('网络错误，上传失败'));
-    xhr.onabort = () => reject(new Error('上传已取消'));
+    xhr.onerror = () => { const e = new Error('网络错误，上传失败'); e.isNetwork = true; reject(e); };
+    xhr.onabort = () => { const e = new Error('上传已取消'); e.isNetwork = true; reject(e); };
     xhr.send(fd);
   });
+}
+
+// 上传失败分型（仅前端映射，不改服务端校验）：格式/大小被拒→换文件；重复→确认后可再传；传输失败→可直接重试且保留已填。
+function uploadErrorText(e) {
+  const msg = (e && e.message) || '';
+  const status = e && e.status;
+  if (e && e.isDuplicate) return `资料已存在（${e.duplicateTitle || '已有资料'}），本次未重复上传。如确需再传一份，请再次点击「上传」直接上传。`;
+  if (msg.includes('file too large')) return '文件超过 25MB 上限，本次未上传。请换一个更小的文件后重新选择上传；标题和分类已保留，可直接改标题后重传。';
+  if (msg.includes('storage quota exceeded')) return '存储空间已满，本次未上传。请先在资料列表删除不再需要的旧资料，或等站主扩容后再传；标题和分类已保留。';
+  if (msg.includes('type not allowed')) return '该文件格式不被支持（仅支持 pdf / epub / 图片 / txt / md / csv / Office / zip），本次未上传。请换一个符合要求的文件后重新选择上传；标题和分类已保留。';
+  if (msg.includes('invalid file name')) return '文件名不合法（不能包含路径分隔符等字符），本次未上传。请把文件改名后重新选择上传；标题和分类已保留。';
+  if (msg.includes('missing file')) return '还没有选择文件。请先点「选择文件」选好文件再上传；标题和分类已保留。';
+  if (msg.includes('file is empty')) return '所选文件是空文件，本次未上传。请换一个有内容的文件后重新选择上传；标题和分类已保留。';
+  if (msg.includes('invalid form data')) return '上传数据不完整，本次未上传。请重新选择文件后再上传；标题和分类已保留。';
+  if (e && e.isNetwork) return '网络传输中断，本次未上传完成。标题和分类已保留，请检查网络后直接再次点击「上传」重试，无需重新填写。';
+  if (status === 403) return '登录已过期或无权访问，无法上传。请刷新页面重新登录后再传；标题和分类已保留。';
+  if (status === 409) return '资料已存在，本次未重复上传。如确需再传一份，请再次点击「上传」直接上传。';
+  if (status && status >= 500) return `服务器处理失败（HTTP ${status}：${msg}），本次未上传完成。标题和分类已保留，请稍后直接再次点击「上传」重试；如反复失败，把这行文案发给 Cue 排查。`;
+  if (status) return `上传被拒（HTTP ${status}：${msg}），本次未上传。标题和分类已保留，请按上提示调整后重新上传。`;
+  return `上传失败：${msg}。标题和分类已保留，请调整后重新上传。`;
 }
 
 async function up() {
@@ -315,14 +370,18 @@ async function up() {
   dupWarn.textContent = '';
   if (!file) { setUploadUi(false, '请先选择文件'); return; }
   const dup = findDuplicate(file, document.getElementById('title').value);
-  if (dup.length && !confirm(`资料列表中已有同名同大小的资料（${dup.map((x) => String(x.title ?? '')).join('；')}），仍要再上传一份吗？`)) {
-    setUploadUi(false, '已取消上传（检测到同名同大小资料已存在）。');
-    return;
+  if (dup.length && !confirmedDuplicate) {
+    if (!confirm(`资料列表中已有同名同大小的资料（${dup.map((x) => String(x.title ?? '')).join('；')}），仍要再上传一份吗？`)) {
+      setUploadUi(false, '已取消上传（检测到同名同大小资料已存在）。');
+      return;
+    }
+    confirmedDuplicate = true;
   }
   const fd = new FormData();
   fd.append('file', file);
   fd.append('title', document.getElementById('title').value || file.name);
   fd.append('category', document.getElementById('cat').value);
+  if (confirmedDuplicate) fd.append('force', 'true');
   uploading = true;
   setUploadUi(true, '上传中…');
   const wrap = document.getElementById('up-progress-wrap');
@@ -339,6 +398,7 @@ async function up() {
       document.getElementById('up-status').textContent = `上传中… ${pct}%`;
     });
     renewSessionAfterActivity();
+    confirmedDuplicate = false;
     bar.value = 100;
     text.textContent = `100%（${formatBytes(file.size)} / ${formatBytes(file.size)}）`;
     setUploadUi(false, '上传成功。');
@@ -346,37 +406,142 @@ async function up() {
     await load();
   } catch (e) {
     if (e && e.isDuplicate) {
-      dupWarn.textContent = `检测到同名同大小资料已存在（${e.duplicateTitle || '已有资料'}），已取消本次重复上传。如确需再传一份，请再次点击上传并确认。`;
+      confirmedDuplicate = true;
+      dupWarn.textContent = `检测到同名同大小资料已存在（${e.duplicateTitle || '已有资料'}），本次未上传。` + uploadErrorText(e);
       dupWarn.hidden = false;
-      setUploadUi(false, '已取消：资料已存在，未重复上传。');
+      setUploadUi(false, '已取消：' + uploadErrorText(e));
     } else {
-      setUploadUi(false, '上传失败：' + e.message);
+      wrap.hidden = true;
+      setUploadUi(false, uploadErrorText(e));
     }
   } finally {
     uploading = false;
   }
 }
 
-async function exportGuestbook() {
+function setOpsBusy(busy) {
+  document.getElementById('btn-gb-export').disabled = busy;
+  document.getElementById('btn-consistency').disabled = busy;
+}
+
+// 维护区失败文案翻译：403 用统一登录提示，其余带状态码原文便于排查；网络异常单独说明。
+function opsErrorText(e) {
+  if (e && e.status === 403) return '登录已过期或无权访问，请刷新页面重新登录';
+  if (e && e.status) return `${e.message}（HTTP ${e.status}）`;
+  return (e && e.message) || '未知错误';
+}
+
+function opsCountText(v) {
+  return v === null || v === undefined ? '读取失败' : `${v} 条`;
+}
+
+function opsDiffLines(label, diff, mainName, backupName) {
+  const lines = [];
+  const onlyMain = Array.isArray(diff && diff.only_in_main) ? diff.only_in_main : [];
+  const onlyBackup = Array.isArray(diff && diff.only_in_backup) ? diff.only_in_backup : [];
+  const mismatch = Array.isArray(diff && diff.title_mismatch) ? diff.title_mismatch : [];
+  lines.push(`${label}：仅在${mainName}有 ${onlyMain.length} 条，仅在${backupName}有 ${onlyBackup.length} 条，标题不一致 ${mismatch.length} 条`);
+  for (const d of onlyMain) lines.push(`· 仅${mainName}有（${backupName}缺失）：id ${d.id}《${d.title}》`);
+  for (const d of onlyBackup) lines.push(`· 仅${backupName}有（${mainName}缺失）：id ${d.id}《${d.title}》`);
+  for (const d of mismatch) lines.push(`· 标题不一致：id ${d.id}，${mainName}《${d.turso}》≠ ${backupName}《${d.backup}》`);
+  return lines;
+}
+
+function formatConsistencySummary(r) {
+  const counts = (r && r.counts) || {};
+  const sources = (r && r.sources) || {};
+  const lines = ['一致性检查结果：'];
+  for (const [key, name] of [['turso', 'Turso 主库'], ['neon', 'Neon 备份'], ['tidb', 'TiDB 备份']]) {
+    const s = sources[key];
+    if (s && s.ok) lines.push(`${name}：${opsCountText(s.count != null ? s.count : counts[key])}，读取正常`);
+    else lines.push(`${name}：读取失败（${opsCountText(counts[key])}），本项无法比对`);
+  }
+  const diffs = (r && r.differences) || {};
+  if (diffs.neon) lines.push(...opsDiffLines('Turso 与 Neon 备份比对', diffs.neon, 'Turso 主库', 'Neon 备份'));
+  if (diffs.tidb) lines.push(...opsDiffLines('Turso 与 TiDB 备份比对', diffs.tidb, 'Turso 主库', 'TiDB 备份'));
+  if (diffs.neon_vs_tidb) lines.push(...opsDiffLines('Neon 与 TiDB 备份互比', diffs.neon_vs_tidb, 'Neon 备份', 'TiDB 备份'));
+  const totalDiff = [diffs.neon, diffs.tidb, diffs.neon_vs_tidb].reduce((sum, d) => sum + (d ? (d.only_in_main || []).length + (d.only_in_backup || []).length + (d.title_mismatch || []).length : 0), 0);
+  const anySourceFailed = ['turso', 'neon', 'tidb'].some((k) => !(sources[k] && sources[k].ok));
+  if (totalDiff === 0 && !anySourceFailed) lines.push('结论：三源条数与标题一致，未发现差异。');
+  else if (totalDiff === 0) lines.push('结论：已成功比对的库之间未发现差异；但有库读取失败，完整结论待该库恢复后重查。');
+  else lines.push(`结论：发现差异共 ${totalDiff} 项（明细见上）；备份里仅有而主库没有的记录也可能是已删未同步，需人工确认，本检查不自动删改任何数据。`);
+  if (r && r.note) lines.push(`说明：${r.note}`);
+  return lines.join('\n');
+}
+
+function formatExportSummary(r) {
+  const lines = ['导出结果：'];
+  if (r && r.ok) lines.push('状态：成功');
+  else lines.push(`状态：${r && r.error ? r.error : '未知'}`);
+  lines.push(`Turso 主库已通过留言：${opsCountText(r && r.turso_approved)}`);
+  lines.push(`本次写入 TiDB 归档：${opsCountText(r && r.exported)}`);
+  lines.push(`TiDB 归档表现有：${opsCountText(r && r.archive_count)}`);
+  lines.push('只导出已通过留言，不含 IP 哈希；未改动现有留言。');
+  return lines.join('\n');
+}
+
+// 维护区输出：默认中文摘要（textContent 渲染），有原始数据时附「查看原始」按钮展开原始 JSON。
+function setOpsOut(text, raw) {
   const out = document.getElementById('ops-out');
-  out.textContent = '导出中…';
+  if (!out) return;
+  out.replaceChildren();
+  const summary = document.createElement('span');
+  summary.className = 'ops-summary';
+  summary.textContent = text;
+  out.appendChild(summary);
+  if (raw != null) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ops-raw-toggle';
+    btn.textContent = '查看原始';
+    btn.setAttribute('aria-expanded', 'false');
+    const pre = document.createElement('pre');
+    pre.className = 'ops-raw';
+    pre.hidden = true;
+    pre.textContent = JSON.stringify(raw, null, 2);
+    btn.addEventListener('click', () => {
+      const open = pre.hidden;
+      pre.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '收起原始' : '查看原始';
+    });
+    out.appendChild(btn);
+    out.appendChild(pre);
+  }
+}
+
+async function exportGuestbook() {
+  if (opsBusy) return;
+  opsBusy = true;
+  setOpsBusy(true);
+  const out = document.getElementById('ops-out');
+  setOpsOut('导出中…', null);
   try {
     const r = await api('/api/admin/guestbook-export', { method: 'POST' });
-    out.textContent = JSON.stringify(r, null, 2);
+    setOpsOut(formatExportSummary(r), r);
     loadGuestbook();
   } catch (e) {
-    out.textContent = '导出失败：' + e.message;
+    setOpsOut('导出失败：' + opsErrorText(e) + '。请稍后重试；如仍失败，把这行文案发给 Cue 排查（已通过留言仍在 Turso 主库，未丢失）。', null);
+  } finally {
+    opsBusy = false;
+    setOpsBusy(false);
   }
 }
 
 async function checkConsistency() {
+  if (opsBusy) return;
+  opsBusy = true;
+  setOpsBusy(true);
   const out = document.getElementById('ops-out');
-  out.textContent = '检查中…';
+  setOpsOut('检查中…', null);
   try {
     const r = await api('/api/admin/consistency');
-    out.textContent = JSON.stringify(r, null, 2);
+    setOpsOut(formatConsistencySummary(r), r);
   } catch (e) {
-    out.textContent = '检查失败：' + e.message;
+    setOpsOut('检查失败：' + opsErrorText(e) + '。请稍后重试；如仍失败，把这行文案发给 Cue 排查。检查只读、未改动任何数据。', null);
+  } finally {
+    opsBusy = false;
+    setOpsBusy(false);
   }
 }
 
@@ -410,7 +575,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     gbListExpanded = !gbListExpanded;
     applyGbListCollapsed();
   });
-  document.getElementById('f').addEventListener('change', syncTitleFromFile);
+  document.getElementById('f').addEventListener('change', () => {
+    confirmedDuplicate = false;
+    syncTitleFromFile();
+  });
+  document.getElementById('title').addEventListener('input', () => { confirmedDuplicate = false; });
   applyMatListCollapsed();
   applyGbListCollapsed();
   // 动态引入 GSI，避免依赖内联 onload 属性（便于开启严格 CSP）
@@ -419,5 +588,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   s.async = true;
   s.defer = true;
   s.onload = initG;
+  s.onerror = () => setMsg('登录组件加载失败，请检查网络后刷新页面重试');
   document.head.appendChild(s);
 });
