@@ -1680,3 +1680,11 @@ IndieWeb 优先批（/now → /reading → /uses）内容口径定版：先走�
 - **待站主真机/登录态验收（R 项只列不测，与清单第 5 节对齐）**：R1 真实 Google 登录全流程（登录→各区→过期收面板→重登，含 GSI 按钮隐藏真实登录态确认）；R2 真实上传（成功/409 force/EPUB/三源同步）；R3 30 分钟滑动续期真实时长手感；R4 真实留言审批全流程与后台详细地理真实可见性；R5 真机触控/输入法（375/390、组合输入、16px 不缩放）；R6 真机读屏（VoiceOver/TalkBack）；R9 真实登录改标签维护手感（细项归标签线）。R7 部署后线上只读复核待被测合入部署后由站主/Cue 执行（本轮线上仅证现网 403/CSP 基线）。
 - **需 Cue 裁决疑问**：① GSI 未登录按钮官方主题（`filled_blue`）是否调整及取向（仅登记交美术评审，本轮不判退回）；② BUG-A10-1 是否接受轻微延后随 001 随手修复、或本轮必修后复测。无其他阻塞疑问。
 - **证据与提交状态**：证据目录 `docs/evidence/regression-adminux-20261227/`（截图 27 张含 GSI 三档登录前后与三档布局、脚本 4 份 `run-browser.py`/`run-gsi.py`/`run-auth.mjs`/`run-probe.py` + `finalize-results.py`、原始输出 `raw-auth-out.json`/`raw-probe-out.txt`、`results.json` 41 条）。本节与 CHANGELOG 一行、证据目录随分支 `retest/adminux-regression-20261227` 提交并推送，交 Cue 审计；未合 main、未建 PR，未改业务代码/`_headers`/接口/数据库，未写生产数据（线上仅只读 GET）。commit 以该分支 `git log` 为准，见 `docs/CHANGELOG.md` 顶部对应条。
+
+## 003 抽验记录：合流前两项小修正（2026-12-27 04:15 +0800，分支 retest/now-copy-regression-20261227，待 Cue 快速核对）
+- **范围**：仅长标题防溢与留言文案两处，未全量重跑 /now 套件。基线 `5286997`；被测 `frontend/now-page-20261227` HEAD `8f94cfa`（在 `d81156d` 之上追加，未改写已审历史 `4439c16`/`dabae0b`）；开工 fetch 核远端，远端 main 已至 `9231853`（美术评审合入），本抽验只认被测代码 `8f94cfa`。Cue 已确认口径：① 长标题两项同落一行可以（互补、只对超长标题生效）；② 留言文案两处一起补「审核通过」保留双改。
+- **长标题独立实测（本地托管 + route 注入 272 字符单长词标题，未采信 002 探针）**：`8f94cfa` 390/375/1100 三档溢出均为 0（span min-width:0px、overflow-wrap:anywhere，标题在容器内断行）；同口径对照 `4439c16` 390px 溢出 2966px（scrollWidth 3356，span 宽 3302），原溢出复现。正常短标题「正在做的事」390/1100 溢出 0、显示宽度与改前一致（120/150px），无回归。
+- **留言文案独立实测**：`8f94cfa` 两处均为新表述——留言区说明「有话就留一句，站主审核通过后会显示出来。」、提交成功提示「已提交，等站主审核通过后会显示在这里。」（mock 200 实测）；对照 `4439c16` 两处均为旧表述「站主看过后……」。全仓 grep 两处外无第三处旧表述残留（guestbook.js:228、index.html:635）。
+- **_headers**：`5286997`/`4439c16`/`dabae0b`/`8f94cfa` 四版 SHA-256 均为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`，未改。`8f94cfa` 代码 diff 仅三文件（now.html +2 行 CSS、index.html/guestbook.js 各 1 行文案），未混 OBS-2。
+- **结论**：两项修正抽验通过，建议 Cue 核对后合流（合流仍由 Cue 执行，003 不自行合 main）。
+- **证据**：docs/evidence/nowlongtitle-spotcheck-20261227/（results.json、spotcheck2.py、now-toxic-390-before/after、now-normal-390/1100、gb 双版本截图）。
