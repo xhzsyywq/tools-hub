@@ -74,7 +74,7 @@ export async function onRequestPost({ request, env }) {
     // 只读 Turso：仅 approved，且不查询 ip_hash 列。
     const rows = await turso(
       env,
-      "SELECT id, nickname, content, status, created_at FROM guestbook WHERE status = 'approved' ORDER BY id",
+      "SELECT id, nickname, content, status, created_at FROM guestbook WHERE status = 'approved' ORDER BY id LIMIT 500",
       []
     );
 

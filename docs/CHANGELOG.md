@@ -3,6 +3,7 @@
 > 历次改动记录，新改动往上加（日期 + commit + 要点 + 证据）。只记已上线/已入仓的。
 
 ## 2026-12-27
+- Mousa 总指挥合并与修复：无开放 PR；task5/task6 已在 main；audit 分支退回不合并（会回退前端）；删 delete/consistency 的 MAINT_TOKEN 后门分支只留站主校验、delete 错误脱敏、visit 同 IP 限频、guestbook-export LIMIT 500。
 - Cue 逐分支审计与合并处理（2026-12-27 00:26 +0800）：`task5-tools`（`e3c3b68`）、`task6-filter`（`8ae5aa0`）已在 `main` 历史中，追溯审计通过，无需合并、无 PR；`audit/deepseek-db-20261226`（`2ba8894`、`4a03280`）审计退回不合并——模拟合并会回退已上线的 `/api/visit` 上报与后台数据维护区，数据库代码已在 `main`（`d2bed8d`），回滚 SQL 已由 `099ed5a` 修正关闭。线上只读复测：materials/visit 200、consistency 未登录 403、CSP 原值。详见 `docs/CUE.md` 第四部分。仅文档改动，未改代码、未执行 DDL、未删数据。
 - Cue 按新结构写回 CUE.md 第四部分并同步本看板（2026-12-27 00:17 +0800）：§3.3 完成（545dca7、99daf24）、§3.1/§3.2 未完成验收待 Mousa 裁决后修复（6f4a0ad）、DeepSeek 审计退回+上报（被审 d2bed8d、5745d07）。本条随本次文档提交入仓，commit 以本次提交为准。
 - DeepSeek 回写进展/审计处理/交接至 `docs/DEEPSEEK.md` 第六部分与 `docs/AGENT-COLLABORATION.md`（§5 签到、§6 上报区）：修正索引回滚 SQL 方言（Turso/Neon `DROP INDEX IF EXISTS`，TiDB `SHOW INDEX` 确认后 `DROP INDEX idx_mb_created ON materials_backup`）；记录 Cue 审计退回项、任务 A 限流待裁决、任务 B 导出/任务 C 索引清单/任务 D 授权留证待站主执行；仅文档改动，未新建 MD、未 push main 代码、未执行生产 DDL/写入（本文件所在 docs 回写提交）。

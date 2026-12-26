@@ -1,5 +1,5 @@
 // 访问计数（按日聚合，Turso）：只存 day/path/hits，不存访客明细、不存 IP。
-// 表结构与 DDL 见 docs/visit-counter-schema.sql；首次请求时幂等建表。
+// 表结构与 DDL 见 docs/DEEPSEEK.md；首次请求时幂等建表。
 import { jsonResponse, turso } from './admin/_auth.js';
 
 const ALLOWED_PATHS = new Set(['/', '/tools.html']);
@@ -76,7 +76,14 @@ async function readJsonBody(request) {
 }
 
 // 同源 POST 上报一次页面加载；计数失败静默，不影响页面。
+const ipHits = new Map();
 export async function onRequestPost({ request, env }) {
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  const now = Date.now();
+  const rec = ipHits.get(ip);
+  if (rec && now - rec.t < 60000 && rec.n >= 30) return jsonResponse({ ok: false }, 429);
+  ipHits.set(ip, rec && now - rec.t < 60000 ? { t: rec.t, n: rec.n + 1 } : { t: now, n: 1 });
+  if (ipHits.size > 5000) ipHits.clear();
   const body = await readJsonBody(request);
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return jsonResponse({ error: 'bad request' }, 400);

@@ -1,4 +1,4 @@
-// POST /api/admin/delete {ids:[2,3,4]} — 站主 Google 登录或一次性维护令牌
+// POST /api/admin/delete {ids:[2,3,4]} — 站主 Google 登录
 import { requireOwner, deny, jsonResponse, turso } from './_auth.js';
 
 async function neonDelete(env, ids) {
@@ -23,18 +23,16 @@ async function tidbDelete(env, ids) {
   return d.rowsAffected ?? -1;
 }
 export async function onRequestPost({ env, request }) {
-  const maint = env.MAINT_TOKEN && request.headers.get('X-Maint-Token') === env.MAINT_TOKEN;
-  if (!maint && !(await requireOwner(request, env))) return deny();
+  if (!(await requireOwner(request, env))) return deny();
   let ids;
   try { ids = (await request.json()).ids; } catch { return jsonResponse({ error: 'bad json' }, 400); }
   if (!Array.isArray(ids) || !ids.length || ids.length > 50 || !ids.every(i => Number.isSafeInteger(i) && i > 0))
     return jsonResponse({ error: 'bad ids' }, 400);
   const out = {};
   try { await turso(env, `DELETE FROM materials WHERE id IN (${ids.join(',')})`); out.turso = 'ok'; }
-  catch (e) { out.turso = String(e.message || e); }
-  try { out.neon_deleted = await neonDelete(env, ids); } catch (e) { out.neon = String(e.message || e); }
-  try { out.tidb_deleted = await tidbDelete(env, ids); } catch (e) { out.tidb = String(e.message || e); }
+  catch (e) { out.turso = 'error'; }
+  try { out.neon_deleted = await neonDelete(env, ids); } catch (e) { out.neon = 'error'; }
+  try { out.tidb_deleted = await tidbDelete(env, ids); } catch (e) { out.tidb = 'error'; }
   return jsonResponse(out);
 }
 
-// maint v2

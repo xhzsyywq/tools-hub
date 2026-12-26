@@ -80,8 +80,7 @@ function compare(mainRows, backupRows) {
 
 export async function onRequestGet({ request, env }) {
   try {
-    const maint = env.MAINT_TOKEN && request.headers.get('X-Maint-Token') === env.MAINT_TOKEN;
-    if (!maint && !(await requireOwner(request, env))) return deny();
+  if (!(await requireOwner(request, env))) return deny();
 
     const out = {
       generated_at: new Date().toISOString(),
