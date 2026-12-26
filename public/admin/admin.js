@@ -42,8 +42,17 @@ async function load() {
     document.getElementById('panel').style.display = 'block';
     document.getElementById('gb-panel').style.display = 'block';
     setMsg('已登录');
-    document.getElementById('quota').textContent =
-      `已用 ${q.used_mb} MB / 限额 ${q.limit_mb} MB（${q.count} 个文件）`;
+    const quotaEl = document.getElementById('quota');
+    quotaEl.replaceChildren();
+    const dbs = Array.isArray(q.databases) ? q.databases : [{ name: 'Turso 主库', status: 'ok', count: q.count, used_mb: q.used_mb, limit_mb: q.limit_mb }];
+    for (const db of dbs) {
+      const line = document.createElement('div');
+      line.textContent = db.status === 'ok'
+        ? `${db.name}：已用约 ${db.used_mb} MB / 容量 ${db.limit_mb} MB（${db.count} 条）`
+        : `${db.name}：${db.status === 'unconfigured' ? '未配置' : '查询失败'}`;
+      quotaEl.appendChild(line);
+    }
+    if (q.note) { const n = document.createElement('div'); n.textContent = q.note; quotaEl.appendChild(n); }
     renderList(await api('/api/admin/list'));
     loadGuestbook();
   } catch (e) {
