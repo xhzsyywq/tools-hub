@@ -1,14 +1,50 @@
-<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>sleepywhale 控制台</title>
-<script src="/admin/admin.js" defer></script></head>
-<body style="font-family:sans-serif;background:#0b1e3a;color:#eaf2ff;padding:24px">
-<h1>🐳 sleepywhale 控制台</h1><div id="g"></div><p id="msg">请用本人谷歌账号登录</p>
-<div id="panel" style="display:none">
-<h2>存储限额</h2><p id="quota">加载中…</p>
-<h2>上传资料</h2><input type="file" id="f"><input id="title" placeholder="标题"><input id="cat" placeholder="分类" value="行测"><button id="btn-up">上传</button>
-<h2>资料列表</h2><ul id="list"></ul></div>
-<div id="gb-panel" style="display:none">
-<h2>留言管理 <span id="gb-pending-count"></span></h2><p id="gb-msg"></p><ul id="gb-list"></ul>
-<h2>数据维护</h2>
-<p><button id="btn-gb-export" type="button">导出已通过留言到 TiDB 归档</button> <button id="btn-consistency" type="button">备份一致性检查</button></p>
-<pre id="ops-out" style="white-space:pre-wrap"></pre></div>
-</body></html>
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>sleepywhale 控制台</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="page-head">
+      <div><a class="back-link" href="/">← 返回网站</a><p class="eyebrow">SLEEPYWHALE · 管理后台</p><h1>控制台</h1><p class="intro">整理资料与审核留言的地方。</p></div>
+      <div class="account"><div id="g"></div><p id="msg" role="status">请用本人谷歌账号登录</p></div>
+    </header>
+    <main>
+      <div id="panel" style="display:none">
+        <section class="card" aria-labelledby="quota-heading">
+          <h2 id="quota-heading">存储限额</h2><p id="quota">加载中…</p>
+        </section>
+        <section class="card" aria-labelledby="upload-heading">
+          <h2 id="upload-heading">上传资料</h2>
+          <div class="upload-fields">
+            <label>选择文件<input type="file" id="f"></label>
+            <label>标题<input id="title" placeholder="留空使用文件名"></label>
+            <label>分类<input id="cat" placeholder="分类" value="行测"></label>
+            <button id="btn-up" type="button">上传</button>
+          </div>
+        </section>
+        <section class="card" aria-labelledby="list-heading">
+          <h2 id="list-heading">资料列表</h2><ul id="list" class="item-list"></ul>
+        </section>
+      </div>
+      <div id="gb-panel" style="display:none">
+        <section class="card" aria-labelledby="gb-heading">
+          <h2 id="gb-heading">留言管理 <span id="gb-pending-count"></span></h2>
+          <p class="hint">待审留言通过后会公开显示；拒绝会下架，硬删不可恢复。</p>
+          <p id="gb-msg" role="status" aria-live="polite"></p><ul id="gb-list" class="item-list"></ul>
+        </section>
+        <section class="card" aria-labelledby="ops-heading">
+          <h2 id="ops-heading">数据维护</h2>
+          <div class="actions"><button id="btn-gb-export" type="button">导出已通过留言到 TiDB 归档</button><button id="btn-consistency" type="button">备份一致性检查</button></div>
+          <pre id="ops-out" aria-live="polite"></pre>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

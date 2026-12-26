@@ -14,6 +14,7 @@
   var MAX_NICK = 20;
   var submitBtn = formEl.querySelector('button[type="submit"]');
   var submitting = false;
+  var loadSequence = 0;
 
   function formatTime(s) {
     // 服务端 created_at 为 UTC 的 "YYYY-MM-DD HH:mm:ss"，按 UTC 格式化为 "YYYY-MM-DD HH:mm"。
@@ -93,16 +94,18 @@
   }
 
   function load() {
-    return fetch("/api/guestbook")
+    var sequence = ++loadSequence;
+    return fetch("/api/guestbook", { cache: "no-store" })
       .then(function (r) {
         if (!r.ok) throw new Error(r.status);
         return r.json();
       })
       .then(function (rows) {
-        render(rows);
+        if (!Array.isArray(rows)) throw new Error("invalid response");
+        if (sequence === loadSequence) render(rows);
       })
       .catch(function () {
-        renderLoadFailed();
+        if (sequence === loadSequence) renderLoadFailed();
       });
   }
 
@@ -171,4 +174,14 @@
   });
 
   load();
+  // 已打开的页面在站主审核后也应更新；仅可见时定期复查，恢复页面时立即复查。
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") load();
+  });
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) load();
+  });
+  window.setInterval(function () {
+    if (document.visibilityState === "visible") load();
+  }, 30000);
 })();

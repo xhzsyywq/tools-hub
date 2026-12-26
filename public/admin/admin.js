@@ -1,4 +1,5 @@
 let token = '';
+let gbBusy = false;
 
 function setMsg(text) {
   document.getElementById('msg').textContent = text;
@@ -66,8 +67,12 @@ function renderGuestbook(items) {
     const li = document.createElement('li');
     // 全部走 textContent，避免留言正文中的恶意 HTML 被执行
     const label = document.createElement('span');
-    label.textContent = `${x.nickname ?? ''}：${x.content ?? ''}（${x.status ?? ''} · ${x.created_at ?? ''} · IP ${x.ip_hash_masked ?? ''}） `;
+    label.className = 'gb-label';
+    const statusText = { pending: '待审核', approved: '已通过', rejected: '已拒绝' }[x.status] || x.status || '';
+    label.textContent = `${x.nickname ?? ''}：${x.content ?? ''}（${statusText} · ${x.created_at ?? ''} · IP ${x.ip_hash_masked ?? ''}）`;
     li.appendChild(label);
+    const actions = document.createElement('div');
+    actions.className = 'gb-actions';
     const mkBtn = (text, action) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -76,14 +81,13 @@ function renderGuestbook(items) {
       return b;
     };
     if (x.status === 'pending') {
-      li.appendChild(mkBtn('通过（公开显示）', 'approve'));
-      li.appendChild(document.createTextNode(' '));
+      actions.appendChild(mkBtn('通过（公开显示）', 'approve'));
     }
     if (x.status !== 'rejected') {
-      li.appendChild(mkBtn(x.status === 'approved' ? '拒绝（下架，不再公开显示）' : '拒绝（不公开）', 'reject'));
-      li.appendChild(document.createTextNode(' '));
+      actions.appendChild(mkBtn(x.status === 'approved' ? '拒绝（下架，不再公开显示）' : '拒绝（不公开）', 'reject'));
     }
-    li.appendChild(mkBtn('硬删（永久删除）', 'delete'));
+    actions.appendChild(mkBtn('硬删（永久删除）', 'delete'));
+    li.appendChild(actions);
     ul.appendChild(li);
   }
 }
@@ -91,24 +95,37 @@ function renderGuestbook(items) {
 async function loadGuestbook() {
   try {
     renderGuestbook(await api('/api/admin/guestbook'));
+    return true;
   } catch (e) {
     document.getElementById('gb-msg').textContent = '留言加载失败：' + e.message;
+    return false;
   }
 }
 
 async function gbAction(id, action) {
+  if (gbBusy) return;
   if (action === 'delete' && !confirm('硬删除这条留言？将永久删除，不可恢复，确认继续？')) return;
+  const msg = document.getElementById('gb-msg');
+  gbBusy = true;
+  document.querySelectorAll('#gb-list button').forEach((b) => { b.disabled = true; });
+  msg.textContent = '处理中…';
   try {
     const numericId = Number(id);
     if (!Number.isSafeInteger(numericId) || numericId <= 0) throw new Error('无效的留言 ID');
-    await api('/api/admin/guestbook/' + action, {
+    const result = await api('/api/admin/guestbook/' + action, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: numericId }),
     });
-    loadGuestbook();
+    if (!result || result.ok !== true) throw new Error('服务器未确认操作');
+    const refreshed = await loadGuestbook();
+    const label = { approve: '已通过', reject: '已拒绝', delete: '已硬删' }[action] || '已处理';
+    msg.textContent = refreshed ? label + '。' : label + '，但列表刷新失败，请重新加载页面。';
   } catch (e) {
-    document.getElementById('gb-msg').textContent = '操作失败：' + e.message;
+    msg.textContent = '操作失败：' + e.message;
+  } finally {
+    gbBusy = false;
+    document.querySelectorAll('#gb-list button').forEach((b) => { b.disabled = false; });
   }
 }
 
