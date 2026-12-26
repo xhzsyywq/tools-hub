@@ -1,124 +1,502 @@
 {
-  "375": {
-    "scrollW": 375,
-    "clientW": 375,
+  "1280": {
+    "viewport": "1280x800",
     "overflow": 0,
     "nav": [
       {
         "t": "首页",
+        "w": 54,
         "h": 44,
-        "w": 52
+        "top": 8,
+        "bottom": 52
       },
       {
         "t": "现在",
+        "w": 54,
         "h": 44,
-        "w": 52
+        "top": 8,
+        "bottom": 52
       },
       {
         "t": "工具",
+        "w": 54,
         "h": 44,
-        "w": 52
+        "top": 8,
+        "bottom": 52
       },
       {
         "t": "资料",
+        "w": 54,
         "h": 44,
-        "w": 52
+        "top": 8,
+        "bottom": 52
       },
       {
         "t": "留言",
+        "w": 54,
         "h": 44,
-        "w": 52
+        "top": 8,
+        "bottom": 52
       },
       {
         "t": "控制台",
+        "w": 69,
         "h": 44,
-        "w": 66
+        "top": 8,
+        "bottom": 52
       }
     ],
-    "btns": [
+    "themeButtons": [
+      {
+        "t": "☀ 浅色",
+        "w": 76,
+        "h": 44,
+        "top": 8,
+        "bottom": 52
+      },
+      {
+        "t": "🌙 深色",
+        "w": 79,
+        "h": 44,
+        "top": 8,
+        "bottom": 52
+      }
+    ],
+    "heroButtons": [
       {
         "t": "看看工具",
+        "w": 118,
         "h": 50,
-        "w": 343,
-        "top": 254
+        "top": 224,
+        "bottom": 274
       },
       {
         "t": "去留言板坐坐 ›",
+        "w": 160,
         "h": 50,
-        "w": 343,
-        "top": 314
+        "top": 224,
+        "bottom": 274
       }
     ],
+    "heroArt": {
+      "w": 918,
+      "h": 104,
+      "top": 293,
+      "bottom": 397
+    },
     "chev": {
       "w": 44,
-      "h": 44
+      "h": 44,
+      "top": 993,
+      "bottom": 1037
+    },
+    "collapseRow": {
+      "w": 1078,
+      "h": 68,
+      "top": 981,
+      "bottom": 1049
+    },
+    "guest": {
+      "name": {
+        "w": 1038,
+        "h": 48,
+        "top": 1084,
+        "bottom": 1132
+      },
+      "msg": {
+        "w": 1038,
+        "h": 96,
+        "top": 1180,
+        "bottom": 1276
+      },
+      "submit": {
+        "w": 112,
+        "h": 48,
+        "top": 1335,
+        "bottom": 1383
+      }
     },
     "firstCard": {
-      "top": 555,
-      "bottom": 802,
-      "vh": 844,
-      "fullyInFirstFold": true
+      "w": 348,
+      "h": 285,
+      "top": 500,
+      "bottom": 786,
+      "fully": true
+    },
+    "loginLightBox": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(229, 229, 224)",
+      "borderRadius": "14px",
+      "padding": "16px",
+      "minWidth": "280px"
+    },
+    "loginDarkBox": {
+      "bg": "rgb(22, 22, 26)",
+      "border": "rgb(44, 44, 49)"
+    },
+    "gsiLight": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(116, 119, 117)",
+      "color": "rgb(31, 31, 31)",
+      "maxWidth": "320px",
+      "height": 44
     }
   },
   "390": {
-    "scrollW": 390,
-    "clientW": 390,
+    "viewport": "390x844",
     "overflow": 0,
     "nav": [
       {
         "t": "首页",
+        "w": 52,
         "h": 44,
-        "w": 52
+        "top": 61,
+        "bottom": 105
       },
       {
         "t": "现在",
+        "w": 52,
         "h": 44,
-        "w": 52
+        "top": 61,
+        "bottom": 105
       },
       {
         "t": "工具",
+        "w": 52,
         "h": 44,
-        "w": 52
+        "top": 61,
+        "bottom": 105
       },
       {
         "t": "资料",
+        "w": 52,
         "h": 44,
-        "w": 52
+        "top": 61,
+        "bottom": 105
       },
       {
         "t": "留言",
+        "w": 52,
         "h": 44,
-        "w": 52
+        "top": 61,
+        "bottom": 105
       },
       {
         "t": "控制台",
+        "w": 66,
         "h": 44,
-        "w": 66
+        "top": 61,
+        "bottom": 105
       }
     ],
-    "btns": [
+    "themeButtons": [
+      {
+        "t": "☀ 浅色",
+        "w": 69,
+        "h": 44,
+        "top": 8,
+        "bottom": 52
+      },
+      {
+        "t": "🌙 深色",
+        "w": 72,
+        "h": 44,
+        "top": 8,
+        "bottom": 52
+      }
+    ],
+    "heroButtons": [
       {
         "t": "看看工具",
-        "h": 50,
         "w": 358,
-        "top": 254
+        "h": 50,
+        "top": 254,
+        "bottom": 304
       },
       {
         "t": "去留言板坐坐 ›",
-        "h": 50,
         "w": 358,
-        "top": 314
+        "h": 50,
+        "top": 314,
+        "bottom": 364
       }
     ],
+    "heroArt": {
+      "w": 356,
+      "h": 92,
+      "top": 381,
+      "bottom": 473
+    },
     "chev": {
       "w": 44,
-      "h": 44
+      "h": 44,
+      "top": 1540,
+      "bottom": 1584
+    },
+    "collapseRow": {
+      "w": 364,
+      "h": 68,
+      "top": 1528,
+      "bottom": 1596
+    },
+    "guest": {
+      "name": {
+        "w": 324,
+        "h": 48,
+        "top": 1632,
+        "bottom": 1680
+      },
+      "msg": {
+        "w": 324,
+        "h": 96,
+        "top": 1728,
+        "bottom": 1824
+      },
+      "submit": {
+        "w": 112,
+        "h": 48,
+        "top": 1883,
+        "bottom": 1931
+      }
     },
     "firstCard": {
+      "w": 366,
+      "h": 247,
       "top": 555,
       "bottom": 802,
-      "vh": 844,
-      "fullyInFirstFold": true
+      "fully": true
+    },
+    "loginLightBox": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(229, 229, 224)",
+      "borderRadius": "14px",
+      "padding": "16px",
+      "minWidth": "280px"
+    },
+    "loginDarkBox": {
+      "bg": "rgb(22, 22, 26)",
+      "border": "rgb(44, 44, 49)"
+    },
+    "gsiLight": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(116, 119, 117)",
+      "color": "rgb(31, 31, 31)",
+      "maxWidth": "320px",
+      "height": 44
     }
+  },
+  "375": {
+    "viewport": "375x812",
+    "overflow": 0,
+    "nav": [
+      {
+        "t": "首页",
+        "w": 52,
+        "h": 44,
+        "top": 61,
+        "bottom": 105
+      },
+      {
+        "t": "现在",
+        "w": 52,
+        "h": 44,
+        "top": 61,
+        "bottom": 105
+      },
+      {
+        "t": "工具",
+        "w": 52,
+        "h": 44,
+        "top": 61,
+        "bottom": 105
+      },
+      {
+        "t": "资料",
+        "w": 52,
+        "h": 44,
+        "top": 61,
+        "bottom": 105
+      },
+      {
+        "t": "留言",
+        "w": 52,
+        "h": 44,
+        "top": 61,
+        "bottom": 105
+      },
+      {
+        "t": "控制台",
+        "w": 66,
+        "h": 44,
+        "top": 61,
+        "bottom": 105
+      }
+    ],
+    "themeButtons": [
+      {
+        "t": "☀ 浅色",
+        "w": 69,
+        "h": 44,
+        "top": 8,
+        "bottom": 52
+      },
+      {
+        "t": "🌙 深色",
+        "w": 72,
+        "h": 44,
+        "top": 8,
+        "bottom": 52
+      }
+    ],
+    "heroButtons": [
+      {
+        "t": "看看工具",
+        "w": 343,
+        "h": 50,
+        "top": 254,
+        "bottom": 304
+      },
+      {
+        "t": "去留言板坐坐 ›",
+        "w": 343,
+        "h": 50,
+        "top": 314,
+        "bottom": 364
+      }
+    ],
+    "heroArt": {
+      "w": 341,
+      "h": 92,
+      "top": 381,
+      "bottom": 473
+    },
+    "chev": {
+      "w": 44,
+      "h": 44,
+      "top": 1540,
+      "bottom": 1584
+    },
+    "collapseRow": {
+      "w": 349,
+      "h": 68,
+      "top": 1528,
+      "bottom": 1596
+    },
+    "guest": {
+      "name": {
+        "w": 309,
+        "h": 48,
+        "top": 1632,
+        "bottom": 1680
+      },
+      "msg": {
+        "w": 309,
+        "h": 96,
+        "top": 1728,
+        "bottom": 1824
+      },
+      "submit": {
+        "w": 112,
+        "h": 48,
+        "top": 1883,
+        "bottom": 1931
+      }
+    },
+    "firstCard": {
+      "w": 351,
+      "h": 247,
+      "top": 555,
+      "bottom": 802,
+      "fully": true
+    },
+    "loginLightBox": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(229, 229, 224)",
+      "borderRadius": "14px",
+      "padding": "16px",
+      "minWidth": "280px"
+    },
+    "loginDarkBox": {
+      "bg": "rgb(22, 22, 26)",
+      "border": "rgb(44, 44, 49)"
+    },
+    "gsiLight": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(116, 119, 117)",
+      "color": "rgb(31, 31, 31)",
+      "maxWidth": "320px",
+      "height": 44
+    }
+  },
+  "cardStates": {
+    "normal": [
+      {
+        "opacity": "1",
+        "transform": "none",
+        "top": 500,
+        "bottom": 786,
+        "inView": true
+      },
+      {
+        "opacity": "1",
+        "transform": "none",
+        "top": 500,
+        "bottom": 786,
+        "inView": true
+      },
+      {
+        "opacity": "1",
+        "transform": "none",
+        "top": 500,
+        "bottom": 786,
+        "inView": true
+      }
+    ],
+    "reduced": [
+      {
+        "opacity": "1",
+        "transform": "none",
+        "top": 500,
+        "bottom": 786,
+        "inView": true
+      },
+      {
+        "opacity": "1",
+        "transform": "none",
+        "top": 500,
+        "bottom": 786,
+        "inView": true
+      },
+      {
+        "opacity": "1",
+        "transform": "none",
+        "top": 500,
+        "bottom": 786,
+        "inView": true
+      }
+    ],
+    "nojs": [
+      {
+        "opacity": "1",
+        "transform": "none",
+        "top": 500,
+        "bottom": 786,
+        "inView": true
+      },
+      {
+        "opacity": "1",
+        "transform": "none",
+        "top": 500,
+        "bottom": 786,
+        "inView": true
+      },
+      {
+        "opacity": "1",
+        "transform": "none",
+        "top": 500,
+        "bottom": 786,
+        "inView": true
+      }
+    ]
   }
 }
