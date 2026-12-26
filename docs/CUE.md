@@ -2312,7 +2312,6 @@ Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 
 - **复测（本地 HTTP 渲染，浅深 × 320/360/375/390/500/768/1024/1280）**：横向溢出均为 0、无页面错误；入口高 44px（桌面 72×44、手机 57×44），与深浅 pill 同行且在其左侧；五项导航每项 ≥44×44 未挤压；页脚隐私政策与回到首页两链接高 44px；≤760px 页头两行高 122px（320 不增高）、桌面 79px；#tools/#materials/#guestbook/#about 四锚点落点均在吸顶页头之下；关 JS 入口与页脚链接可见可点。证据在审计副本 `/workspace/work/login-redesign-b-20261227/audit002/`。
 - **合入**：基于换肤版 main `409bee56` 普通 merge（无 --ff、无强推），合并提交 `1aefae5892f4c46df4be97ec979ea15574a4fb10`；业务文件 `public/index.html` 无冲突自动合入，`docs/CHANGELOG.md`/`docs/CUE.md` 文档追加冲突保留双方去标记。本节与 CHANGELOG 首条为合入写回，随后推送 main。
 - **待验**：合入后首页「控制台」入口跳转到登录页的真机衔接由站主验收（001 登录页当时尚未合入，见 001 定点量测回报）。
-
 ## 2026-12-27 07:08 站内留言数据库改动报告入仓（分支 docs/guestbook-internal-report-20261227，基线 origin/main 50085e0，报告已入仓待 Cue 确认、未落码、未建表）
 - **状态**：本单只写报告文档入仓交 Mousa 确认设置口径，未写业务代码、未建表、未写数据库、未合 main。报告文件：`docs/GUESTBOOK-INTERNAL-DB-REPORT-20261227.md`。
 - **背景与定版**：现有留言框加一行勾选「仅站长可见，不公开」，站内留言另设新表（方案 B，Cue 已定版），只有站长登录控制台能看能删，公开列表永不显示；每 IP 每天一条只限制站内留言。落码在报告经 Cue 确认后另行派工。
@@ -2327,3 +2326,9 @@ Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 
 - **补改范围核对**：相对上一轮 HEAD 的 diff 仅 3 文件（`docs/GUESTBOOK-INTERNAL-DB-REPORT-20261227.md`、`docs/CUE.md`、`docs/CHANGELOG.md`），报告正文唯一约束说明与第 7 节落码预告、以及 CUE/CHANGELOG 对应记录三处均明确写定版文案「今日已发送，明日再试」；全分支 `git grep` 该文案命中 4 处（报告 2 处、CUE 修正行 1 处、CHANGELOG 首条 1 处），报告内无「落码时决定/落码时再定/待定」残留（CUE 修正行中「落码时再定」仅为历史原表述引用，非现行口径）。
 - **零业务 diff 与卫生**：`functions/`、`public/`（含 `public/_headers`）相对上一轮 HEAD 与相对 origin/main 均为零 diff；`public/_headers` SHA-256 仍为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`；补改 diff 与报告全文无密钥写入。分支相对 main 仅改上述 3 个 docs 文件（2 个提交：报告入仓 + 文案补改），无 `admin.css` 等登录页样式或业务文件混入，工作区异常报备核对通过。
 - **合入**：基于最新远端 main `50085e0` 在隔离副本普通 merge（无冲突），合并提交 `cb9dcb9584cc71e3483dbf481772a039361d720b`；本节与 CHANGELOG 首条为合入写回，随后推送 main。报告仍为待 Mousa 确认口径、未落码、未建表状态不变。
+## 2026-12-27 首页设置连点5次隐藏入口（frontend/home-settings-hidden-entry-20261227，基线 main 50085e0，待 Cue 审计，不合 main）
+- **定版**：老板要求前台任何页面不露控制台入口，只有连续点右上角「设置」5 次才弹出「登录控制台」。上一轮首页常驻「控制台」链接（ad40b73 已合入）改为同位置同款 44px「设置」按钮（`#settingsBtn`，不再直跳 `/admin/`），默认看不到任何控制台入口、不加文字提示；「登录控制台」按钮（44px，跳 `/admin/`）默认隐藏，短时间连点第 5 次才以浮层弹出（绝对定位贴右上角工具区，不占文档流）。计数逻辑在 `public/home.js`：每次点击距上次 2 秒内累加、超时清零，仅内存计数不写持久存储；弹出后本次停留保持可见，刷新重新隐藏；单击「设置」走站内 active 按压反馈（translateY(1px) scale(.99)）。同步 bump `home.js` 缓存版本号为 `20261227-settings1`。
+- **全站排查**：逐页 grep 并实测渲染——首页为唯一原有可见入口（页头 pill 左侧，已按上改设置+隐藏触发；页脚无控制台链接，仅站点名/隐私政策/回到首页）；`/now`、`public/tools.html`、`public/404.html`、`public/privacy.html` 零命中、渲染后无任何指向控制台的可见链接或按钮，四页未改动。其他页不新增常驻设置按钮，连点触发只做在首页右上角。
+- **实测（本地 Playwright，浅深 × 320/375/390/768/1280）**：默认登录按钮 `display:none`；连点 1–4 次不出现，第 5 次出现（44px 高）且点击跳 `/admin/`；间隔超时验证：4 次快点后等 2.3 秒再点 1 次仍隐藏（计数已清零），再连点 4 次凑满 5 次才出现；刷新后重新隐藏；设置按钮按下态 transform 实测下沉微缩生效；弹出前后页头高度不变（桌面 79px、手机 122px）、pill 与五项导航位置不变、每项 ≥44px；五档宽度浅深横向溢出均为 0、无页面错误。关 JS 时「设置」可见但点击无任何弹出（计数逻辑在 home.js，关 JS 不执行），登录按钮保持隐藏、全站无控制台入口。证据帧：`settings-1280-light.jpg`、`settings-1280-open.jpg`、`settings-375-light.jpg`、`settings-375-open.jpg`、`settings-320-open.jpg`。
+- **范围**：只改 `public/index.html` 与 `public/home.js` 及两份文档与证据帧；`_headers` 与基线 cmp 逐字节一致，未碰后台页、访问面板与其他页面。等 Cue 审计，未合 main。
+- **审计补改（版式）**：Cue 复审指出 ≤760px 时按钮包进 `.top-tools` 后 `.admin-link` 的 `margin-left:auto` 在内层失效、右侧组贴左（375 主题组右缘 286 vs 基线 363）。本轮只补这一处：`@media(max-width:760px)` 给 `.top-tools` 加 `margin-left:auto`，去掉 `.admin-link` 那条失效边距；连点逻辑、文案、`_headers` 不动。复测：320 右缘 308、375 右缘 363、390 右缘 378 均贴边与基线对齐，1280 回归正常；连点 5 次仍弹出（44px）、刷新重藏、页头高度不变（手机 122px/桌面 79px）、无横溢无页面错误。证据帧 `settings-375-fixed.jpg`。
