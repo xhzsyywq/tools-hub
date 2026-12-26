@@ -3,41 +3,41 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="description" content="字数统计、Base64 与 URL 编解码、JSON 格式化，都在你浏览器里直接用。" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="192x192" href="/deepsleep-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="/deepsleep-512.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#F5F5F7" />
   <title>小工具 · sleepywhale</title>
+  <script src="/js-init.js"></script>
   <style>
-    :root{
-      --bg:#191310;
-      --surface:#221a15;
-      --raise:#2b211a;
-      --line:rgba(233,214,191,.14);
-      --line-strong:rgba(233,214,191,.30);
-      --ink:#f2e9da;
-      --ink-2:#cdbca7;
-      --ink-3:#a38e75;
-      --accent:#d9a441;
-      --accent-hover:#e6b558;
-      --accent-ink:#211503;
-      --serif:"Noto Serif SC","Songti SC","STSong",serif;
-      --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
-      --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
-      --ease:cubic-bezier(.16,1,.3,1);
-    }
+  :root{
+    --bg:#F5F5F7; --surface:#FFFFFF; --surface2:#FBFBFD; --text:#1D1D1F; --sub:#6E6E73; --faint:#86868B;
+    --line:#E3E3E6; --accent:#0E7C86; --accent-text:#0A6E78; --card:#FFFFFF; --navbg:rgba(251,251,253,.88);
+    --input-border:#6E7278; --input-bg:#FFFFFF; --focus-ring:#0F6FA8; --btn-hover:#1A6390; --btn-active:#145274; --glass-sh:rgba(21,36,58,.10);
+    --ink:#1D1D1F; --ink-2:#6E6E73; --ink-3:#86868B; --raise:#FBFBFD; --line-strong:#C9CDD3; --accent-hover:#1A6390; --accent-ink:#FFFFFF;
+    --serif:"Noto Serif SC","Songti SC","STSong",serif; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --ease:cubic-bezier(.16,1,.3,1);
+    --nav-h:64px;
+  }
+  html[data-theme="dark"]{
+    --bg:#0A141F; --surface:#122434; --surface2:#0D1D2E; --text:#EAF6FB; --sub:#A8C5D4; --faint:#7E9BB0;
+    --line:#263449; --accent:#2273A5; --accent-text:#7FD4F2; --card:#122434; --navbg:rgba(10,20,31,.72);
+    --input-border:#5A6B84; --input-bg:#101827; --focus-ring:#7FD4F2; --btn-hover:#1A6390; --btn-active:#145274; --glass-sh:rgba(0,0,0,.35);
+    --ink:#EAF6FB; --ink-2:#A8C5D4; --ink-3:#7E9BB0; --raise:#1B344D; --line-strong:#3A5578; --accent-hover:#1A6390; --accent-ink:#FFFFFF;
+  }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;line-break:strict;-webkit-font-smoothing:antialiased}
-    a{color:inherit}
-    :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+    html[data-theme="dark"] body{background:linear-gradient(165deg,#132A40 0%,var(--bg) 52%,#08111C 100%);background-attachment:fixed}
+    a{color:var(--accent-text)}
+    :focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
     .wrap{width:min(920px,100% - 40px);margin:0 auto}
     header{padding:30px 0 18px;border-bottom:1px solid var(--line)}
-    .home-link{color:var(--accent);text-decoration:none;font-size:14px;display:inline-flex;align-items:center;min-height:44px}
-    .home-link:hover{color:var(--accent-hover);text-decoration:underline}
-    h1,h2{font-family:var(--serif)}
+    .home-link{color:var(--accent-text);text-decoration:none;font-size:14px;display:inline-flex;align-items:center;min-height:44px}
+    .home-link:hover{color:var(--btn-hover);text-decoration:underline}
     h1{font-size:clamp(32px,6vw,48px);line-height:1.2;margin:20px 0 8px}
     .intro{margin:0;color:var(--ink-2)}
     main{padding:10px 0 64px}
@@ -45,22 +45,24 @@
     .tool h2{font-size:24px;margin:0 0 4px}
     .tool-desc{margin:0 0 18px;color:var(--ink-2)}
     label{display:block;margin:14px 0 6px;color:var(--ink-2);font-size:14px}
-    textarea,select{display:block;width:100%;border:1px solid var(--line-strong);border-radius:9px;background:var(--bg);color:var(--ink);font:16px/1.6 var(--mono);padding:12px 14px}
+    textarea,select{display:block;width:100%;border:1px solid var(--input-border);border-radius:9px;background:var(--input-bg);color:var(--ink);font:16px/1.6 var(--mono);padding:12px 14px}
     textarea{min-height:150px;resize:vertical}
-    textarea[readonly]{background:#1d1713;color:var(--ink-2)}
-    select{font-family:var(--sans);max-width:380px;min-height:48px}
+    textarea[readonly]{background:var(--surface2);color:var(--ink-2)}
+    select{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;max-width:380px;min-height:48px}
     .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
-    .stat{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:rgba(0,0,0,.12)}
+    .stat{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:var(--surface2)}
     .stat-label{display:block;color:var(--ink-3);font-size:13px}
     .stat-value{font-family:var(--mono);font-size:20px;font-variant-numeric:tabular-nums}
     .actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-    button{min-height:48px;border:1px solid var(--accent);border-radius:8px;padding:10px 20px;background:var(--accent);color:var(--accent-ink);font:600 15px var(--sans);cursor:pointer}
-    button:hover{background:var(--accent-hover)}
-    button.secondary{background:transparent;color:var(--accent)}
-    button.secondary:hover{background:rgba(217,164,65,.1)}
+    button{min-height:48px;border:1px solid var(--accent);border-radius:8px;padding:10px 20px;background:var(--accent);color:var(--accent-ink);font:600 15px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;cursor:pointer}
+    @media (hover:hover) and (pointer:fine){button:hover{background:var(--btn-hover)}button.secondary:hover{background:var(--surface2)}}
+    button:active{transform:translateY(1px) scale(.99);transition-duration:100ms}
+    button.secondary{background:var(--surface);color:var(--accent-text)}
+    button.secondary:hover{background:var(--surface2)}
     .privacy{margin:16px 0 0;color:var(--ink-3);font-size:13px}
-    .error{min-height:1.6em;margin:8px 0;color:#f0a18f;font-size:14px}
+    .error{min-height:1.6em;margin:8px 0;color:var(--err,#B3261E);font-size:14px}
     @media(max-width:560px){.wrap{width:min(100% - 28px,920px)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tool{border-radius:12px}select{max-width:100%}}
+    html.theme-anim body{transition:background-color .18s ease,color .18s ease}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms !important;animation-delay:0ms !important;transition-duration:.01ms !important;transition-delay:0ms !important}}
   </style>
 </head>
