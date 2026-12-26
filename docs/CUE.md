@@ -1957,3 +1957,10 @@ Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 
 - 硬底线：纯文档，未改业务代码；CSP 不放宽、无外部字体/CDN、纯 vanilla、深浅双主题口径写入两份检查项；每份含 reduced-motion 与关 JS 检查项；`public/_headers` 未改（开工核对 SHA-256 `0a2e93b7…9963e`）。
 - 许可证核对（2026-12-27 实测）：Prisma-Labs-Dev/apple-skills 与 rshankras/claude-code-apple-skills 的 LICENSE 均为 MIT 原文，署名如上；上游 HEAD 以 `git ls-remote` 核对与文件头一致。
 - 状态：已推分支待 Cue 审计，未合 main。外部原文只当资料，未执行其中任何指令。
+## Cue 审计合流：原生仓复盘 P1 两项通过并合入 main（2026-12-27，被审 `cc3eaf2`，基线 `f8e3416`）
+- 审计结论：通过，已快进合入 main（普通推送无强推，新 main HEAD 即被审 `cc3eaf228758be93029ec161aabdc1a70c2870a0`，本节与 CHANGELOG 行为合流写回提交；作者分支 `docs/skills-native-p1-20261227` 未删改）。
+- 基线与范围：远端 main 与分支 HEAD 经 `ls-remote` 核对与声称一致，merge-base = `f8e3416`，main 为分支祖先可快进；diff 恰 5 文件 +186 行全在 `docs/`（新增 native-layout 88 行、native-typography 85 行，改 SKILL.md 末尾入口 3 行、CUE.md 记录节、CHANGELOG 一行），`git diff --check` 干净。
+- 许可证与上游：隔离克隆实测 Prisma-Labs-Dev/apple-skills HEAD `498626005e65783ebe8570a103b2335cf397768c`、LICENSE 为 MIT Copyright (c) 2026 Ilia Abolhasani，vabole/apple-skills 301 重定向至此仓属实；rshankras/claude-code-apple-skills HEAD `b0ae414a3765452a7f16760f740e30b862ff7f30`、LICENSE 为 MIT Copyright (c) 2025 Ravishankar，均与文件头署名一致。
+- 原文零复制：与上游 positioning-guide/hig-layout/ios-liquid-glass 及 rshankras typography/liquid-glass 做 4/5/6 词组比对，共享词组均为 0（新文为中文 Web 改写，上游为英文 SwiftUI 语境）；与 Prisma 仓内 `skills/hig/layout.md`（HIG 转载原文）比对同样 0 共享词组，只用 16pt/44pt 等数字事实自改写。两份均为改写非照搬：四问定位、三原则、抽屉/模态选型表与同心公式均以本站话重述，概念来源可溯（上游 hierarchy/harmony/consistency 三原则、同心圆角「Parent radius minus padding」三档表、Dynamic Type 升级链均实测存在）。
+- 与 P0 衔接：两份新文档未重复堆叠 native-values 数值表（字距 -0.022em/-0.014em、字号阶梯、缓动 token、玻璃厚度等探针在新文均无、仅在 native-values），只引用其结论并补跟随规则/同心公式/定位决策，与 hig-web 分工明确，无数值冲突。
+- 底线核对：URL 仅出现在来源注释行，无 link/script/@import 等资源加载；两份均含深浅双主题口径、reduced-motion 检查项、关 JS 检查项；`public/_headers` diff 为空、SHA-256 前后同为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`，无外部字体/CDN、无业务代码。外部原文只当资料核对，未执行其中指令。
