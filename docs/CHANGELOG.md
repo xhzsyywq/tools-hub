@@ -1,3 +1,5 @@
+## 2026-12-27 Cue 审计通过并合入main: 003 SELFCHECK按下位移修复测+001隐私口径存档(被审f998390/c540037,基线e264acc,快进+普通merge fa7e9cd)
+- 远端三HEAD复核一致后隔离副本依次合入(未快进第二条改普通merge,两分支HEAD保持不动); SELFCHECK仅1文件纯追加15行(前372行逐行一致,桌面浅深真下沉微缩/松手回弹/390鼠标正常/减动效只变色,真机触摸待验不冒充); 隐私存档仅新增64行(30分钟会话Cookie脚本读不到/无退出按钮随过期结束,本地仅主题偏好,留言IP哈希与地理仅后台审核公开仅昵称内容城市时间,Google与Cloudflare未确认不下结论,无追踪统计与外部字体CDN,计数只报路径存日期路径次数,无真实IP邮箱密钥); _headers SHA-256 0a2e93b7…9963e不变; 002隐私页分支未合。详见 `docs/CUE.md`「Cue 审计通过并合入 main：003 SELFCHECK 按下位移修复测 + 001 隐私口径存档」节。
 ## 2026-12-27 Cue 审计通过并合入main: 002主按钮按下位移小修(被审f7dbec9,基线75cfdad,普通merge a5ddcc9)
 - 合入时远端main已前进至47f1a77(003 SELFCHECK先行合入,仅docs),隔离副本普通merge合入被审分支,docs/CUE.md冲突按并集保留双方、CHANGELOG自动合流; diff恰5文件(index.html CSS两行+docs写回+浅深证据帧),无JS/js-init/_headers/functions改动; 隔离实测细指针hover+按下matrix(0.99,0,0,0.99,0,1)/100ms、松开回hover、浅深一致、触摸按下同值、横溢0、无transition:all、reduced-motion下transform none不恶化; _headers SHA-256 0a2e93b7…9963e不变; 真机触摸:active仍待003复测销账。详见 `docs/CUE.md`「Cue 审计通过并合入 main：002 主按钮按下位移小修」节。
 ## 2026-12-27 Cue 审计通过并合入main: 003 SELFCHECK文档入仓(被审97303e2,基线75cfdad,快进合入+写回)
