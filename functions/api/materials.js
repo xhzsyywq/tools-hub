@@ -52,5 +52,5 @@ export async function onRequestGet({env,request}){
   for(const [name,fn] of chain){
     try{ return json(await fn(env),200,name); }catch(e){ lastErr=e; }
   }
-  return json({error:'Internal server error',detail:String(lastErr&&lastErr.message||lastErr)},500,forced||'none');
+  return json({error:'Internal server error'},500,forced||'none');
 }
