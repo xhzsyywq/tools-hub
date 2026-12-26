@@ -104,39 +104,119 @@
     heroIO.observe(hero);
   }
 
-  /* ---------- 学习资料（Turso via /api/materials） ---------- */
-  var mList = document.getElementById("materialsList");
-  var mStatus = document.getElementById("materialsStatus");
-  var mCount = document.getElementById("materialsCount");
-  if (mList) {
-    fetch("/api/materials").then(function(r){
-      if (!r.ok) throw new Error(r.status);
-      return r.json();
-    }).then(function(rows){
-      mList.innerHTML = "";
-      if (!rows.length) {
-        mStatus.innerHTML = "<b>暂无资料</b> — 添加后会自动出现在这里";
-        return;
-      }
-      mStatus.innerHTML = "<b>已加载</b> — 点击标题打开资料";
-      mCount.textContent = rows.length + " 份";
-      rows.forEach(function(row){
-        var li = document.createElement("li");
-        var a = document.createElement("a");
-        a.href = row.file_url; a.target = "_blank"; a.rel = "noopener";
-        a.className = "type-name"; a.textContent = (row.title || "未命名").trim();
-        var meta = document.createElement("span");
-        meta.className = "type-desc";
-        meta.textContent = [row.category, row.type && row.type.toUpperCase(), row.tags].filter(Boolean).join(" · ");
-        var size = document.createElement("span");
-        size.className = "type-count";
-        var kb = parseInt(row.size_kb, 10);
-        size.textContent = kb ? (kb >= 1024 ? (kb/1024).toFixed(1) + " MB" : kb + " KB") : "";
-        li.appendChild(a); li.appendChild(meta); li.appendChild(size);
-        mList.appendChild(li);
-      });
-    }).catch(function(){
-      mStatus.innerHTML = "<b>加载失败</b> — 请刷新重试";
-    });
-  }
+	  /* ---------- 学习资料（Turso via /api/materials） ---------- */
+	  /*__filterMaterials_start__*/
+	  function filterMaterials(rows, query, category){
+	    var normalizedQuery = String(query || "").trim().toLowerCase();
+	    var selectedCategory = category || "全部";
+	    return rows.filter(function(row){
+	      if (selectedCategory !== "全部" && row.category !== selectedCategory) return false;
+	      if (!normalizedQuery) return true;
+	      return [row.title, row.category, row.tags, row.type].some(function(value){
+	        return String(value == null ? "" : value).toLowerCase().indexOf(normalizedQuery) !== -1;
+	      });
+	    });
+	  }
+	  /*__filterMaterials_end__*/
+	  var mList = document.getElementById("materialsList");
+	  var mStatus = document.getElementById("materialsStatus");
+	  var mCount = document.getElementById("materialsCount");
+	  var mSearch = document.getElementById("materialsSearch");
+	  var mClear = document.getElementById("materialsClear");
+	  var mFilters = document.getElementById("materialsFilters");
+	  if (mList) {
+	    var allRows = [];
+	    var activeCategory = "全部";
+	    function setFilterButtonState(){
+	      if (!mFilters) return;
+	      Array.prototype.forEach.call(mFilters.querySelectorAll(".mat-filter-btn"), function(button){
+	        var active = button.getAttribute("data-category") === activeCategory;
+	        button.classList.toggle("active", active);
+	        button.setAttribute("aria-pressed", active ? "true" : "false");
+	      });
+	    }
+	    function renderFilters(){
+	      if (!mFilters) return;
+	      while (mFilters.firstChild) mFilters.removeChild(mFilters.firstChild);
+	      var categories = [];
+	      allRows.forEach(function(row){
+	        var name = String(row.category == null ? "" : row.category).trim();
+	        if (name && categories.indexOf(name) === -1) categories.push(name);
+	      });
+	      ["全部"].concat(categories).forEach(function(category){
+	        var button = document.createElement("button");
+	        button.type = "button";
+	        button.className = "mat-filter-btn";
+	        button.setAttribute("data-category", category);
+	        button.textContent = category;
+	        button.addEventListener("click", function(){
+	          activeCategory = category;
+	          setFilterButtonState();
+	          renderMaterials();
+	        });
+	        mFilters.appendChild(button);
+	      });
+	      setFilterButtonState();
+	    }
+	    function renderMaterials(){
+	      while (mList.firstChild) mList.removeChild(mList.firstChild);
+	      if (!allRows.length){
+	        mCount.textContent = "";
+	        return;
+	      }
+	      var query = mSearch ? mSearch.value : "";
+	      var filteredRows = filterMaterials(allRows, query, activeCategory);
+	      var hasFilter = String(query || "").trim() !== "" || activeCategory !== "全部";
+	      mCount.textContent = hasFilter ? filteredRows.length + " / " + allRows.length + " 份" : allRows.length + " 份";
+	      if (!filteredRows.length){
+	        var empty = document.createElement("li");
+	        empty.className = "mat-empty";
+	        empty.textContent = "没有找到匹配的资料，换个关键词或分类试试。";
+	        mList.appendChild(empty);
+	        return;
+	      }
+	      filteredRows.forEach(function(row){
+	        var li = document.createElement("li");
+	        var a = document.createElement("a");
+	        var rawHref = row.file_url;
+	        a.href = typeof rawHref === "string" && /^\/materials\/[A-Za-z0-9._\-%\u4e00-\u9fa5【】]+$/.test(rawHref) ? rawHref : "#";
+	        a.target = "_blank"; a.rel = "noopener";
+	        a.className = "type-name"; a.textContent = String(row.title || "未命名").trim();
+	        var meta = document.createElement("span");
+	        meta.className = "type-desc";
+	        meta.textContent = [row.category, row.type && String(row.type).toUpperCase(), row.tags].filter(Boolean).join(" · ");
+	        var size = document.createElement("span");
+	        size.className = "type-count";
+	        var kb = parseInt(row.size_kb, 10);
+	        size.textContent = kb ? (kb >= 1024 ? (kb/1024).toFixed(1) + " MB" : kb + " KB") : "";
+	        li.appendChild(a); li.appendChild(meta); li.appendChild(size);
+	        mList.appendChild(li);
+	      });
+	    }
+	    if (mSearch) mSearch.addEventListener("input", renderMaterials);
+	    if (mClear) mClear.addEventListener("click", function(){
+	      if (mSearch) mSearch.value = "";
+	      activeCategory = "全部";
+	      setFilterButtonState();
+	      renderMaterials();
+	    });
+	    fetch("/api/materials").then(function(r){
+	      if (!r.ok) throw new Error(r.status);
+	      return r.json();
+	    }).then(function(rows){
+	      allRows = Array.isArray(rows) ? rows : [];
+	      if (!allRows.length){
+	        mList.textContent = "";
+	        mStatus.textContent = "暂无资料 — 添加后会自动出现在这里";
+	        mCount.textContent = "";
+	        renderFilters();
+	        return;
+	      }
+	      mStatus.textContent = "已加载 — 点击标题打开资料";
+	      renderFilters();
+	      renderMaterials();
+	    }).catch(function(){
+	      mStatus.textContent = "加载失败 — 请刷新重试";
+	    });
+	  }
 })();
