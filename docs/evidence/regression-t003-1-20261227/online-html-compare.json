@@ -1,0 +1,37 @@
+{
+  "ts": "2026-12-27T03:02:26.947455+08:00",
+  "pages": {
+    "home": {
+      "http": "200 (curl -f)",
+      "local_sha256": "4a3a5e7f0b10a6002f3573d6bab6f31164a830bbd39ede42dbaad8e1b69c30f8",
+      "online_sha256": "597ff867d19cd7044704570dc773a93b9b7e1d9063732c8cd1c452e9570fc14a",
+      "local_bytes": 36635,
+      "online_bytes": 37749,
+      "prefix_bytes": 36620,
+      "suffix_bytes": 15,
+      "local_changed_bytes": 0,
+      "online_insert_bytes": 1114,
+      "local_equals_online_after_removing_insertion": true,
+      "insertion_contains_inline_script": true,
+      "insertion_contains_cf_challenge_marker": true,
+      "insertion_references_same_origin_cdn_cgi": true,
+      "note": "不保存动态挑战脚本原文或参数；此比较不能证明完整部署commit。"
+    },
+    "tools": {
+      "http": "200 (curl -f)",
+      "local_sha256": "09f72daaa3a4c7c84e7c12b12f0ec83aef0ef10e5c0d38a1fb3a0d7b0e28df38",
+      "online_sha256": "5862a5f1ea38835223ba9135307ef24af97e04fe8d2eb416680cdfb4fef7bcf6",
+      "local_bytes": 8204,
+      "online_bytes": 9318,
+      "prefix_bytes": 8189,
+      "suffix_bytes": 15,
+      "local_changed_bytes": 0,
+      "online_insert_bytes": 1114,
+      "local_equals_online_after_removing_insertion": true,
+      "insertion_contains_inline_script": true,
+      "insertion_contains_cf_challenge_marker": true,
+      "insertion_references_same_origin_cdn_cgi": true,
+      "note": "不保存动态挑战脚本原文或参数；此比较不能证明完整部署commit。"
+    }
+  }
+}

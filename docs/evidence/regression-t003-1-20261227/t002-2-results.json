@@ -1,0 +1,560 @@
+{
+  "meta": {
+    "ts": "2026-12-27T03:03:40+08:00",
+    "baseline_commit": "e0a1d6ea21705c3dd2f6e147a2695c78964ac888",
+    "branch_under_test": "retest/t002-frontend-20261227",
+    "commit_under_test": "e0a1d6ea21705c3dd2f6e147a2695c78964ac888",
+    "tester": "003 独立回归协作者",
+    "local_server": "127.0.0.1:8957",
+    "browser": "Chromium 151.0.7922.34 via Playwright",
+    "headers_sha256": "0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e",
+    "network_policy": "所有非本地资源abort；显式mock仅留言 GET 与测试需要的留言 POST；所有其他 /api/* 一律route.abort；没有生产写入"
+  },
+  "items": [
+    {
+      "id": "4.1",
+      "task": "T-002-2",
+      "verdict": "通过",
+      "viewport": "375x844 + 390x844",
+      "precondition": "本地静态服务；留言 GET 固定返回两条假留言；Chromium 真实剪贴板粘贴；正文 maxlength=500。",
+      "steps_run": [
+        "375px 页面将 501 个 ASCII 字符写入浏览器剪贴板并 Control+V；记录 DOM UTF-16 长度、Array.from 长度、计数/上限提示。",
+        "390px 页面粘贴 501 个 Unicode code point，其中含单个家庭 emoji ZWJ 组合；记录 UTF-16/code point/grapheme 及截断尾部。",
+        "新建独立 390px 上下文重复 emoji 粘贴复核。"
+      ],
+      "expected": "粘贴 501 字时明示已达上限；对 emoji 组合字符如发现 UTF-16 maxlength 与 Array.from 口径差异，按 D1 非阻断观察精确登记，不据此扩大为阻断。",
+      "actual": {
+        "plain_ascii": {
+          "targetUtf16": 501,
+          "targetArrayFrom": 501,
+          "actualUtf16": 500,
+          "actualArrayFrom": 500,
+          "countText": "500 / 500 · 已达上限",
+          "status": "500 / 500 · 已达上限",
+          "validTooLong": false,
+          "tail": "AAAAA"
+        },
+        "emoji_combo": {
+          "acceptedUtf16": 499,
+          "acceptedArrayFrom": 496,
+          "graphemes": 491,
+          "countText": "496 / 500",
+          "tooLong": false,
+          "tailCodePoints": [
+            "41",
+            "41",
+            "41",
+            "41",
+            "41",
+            "41",
+            "41",
+            "1f468",
+            "200d",
+            "1f469",
+            "200d",
+            "1f467",
+            "200d"
+          ],
+          "valueTail": "AAAAAAA👨‍👩‍👧‍",
+          "sourceCodePoints": 501,
+          "sourceUtf16": 505,
+          "familyCodePoints": 7,
+          "familyUtf16": 11,
+          "sourceGraphemes": 495,
+          "pasteMethod": "clipboard.writeText + actual Chromium Control+V"
+        },
+        "emoji_independent_repeat": {
+          "utf16": 499,
+          "arrayFrom": 496,
+          "count": "496 / 500",
+          "validityTooLong": false
+        },
+        "user_classification": "D1 非阻断观察"
+      },
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/t002-2-4.1-plain-501-375.png",
+        "docs/evidence/regression-t003-1-20261227/t002-2-4.1-emoji-combination-390.png"
+      ],
+      "note": "无业务代码改动；源串本身的 maxlength 是浏览器按 UTF-16 码元约束，页面显示计数是 Array.from code point 口径，emoji ZWJ grapheme 另计。具体差异与时机见本条 actual。"
+    },
+    {
+      "id": "4.2",
+      "task": "T-002-2",
+      "verdict": "通过",
+      "viewport": "390x844",
+      "precondition": "GET /api/guestbook 固定本地假数据；首次 POST route.abort()；再次仅将 POST mock 201。",
+      "steps_run": [
+        "填入昵称和超过10字正文。",
+        "第一次提交并观察网络失败文案及输入保留。",
+        "不重填，将 POST 改为本地201 mock 后再次提交。"
+      ],
+      "expected": "失败文案告知内容保留及直接重提；失败后表单原样保留，成功 mock 后清空并显示待审。",
+      "actual": {
+        "failure_status": "route.abort (network failure)",
+        "failure_message": "网络异常，提交失败，可能是网络暂时不可用。你填写的内容已保留，检查网络后直接重提即可。",
+        "before": {
+          "nick": "回归访客",
+          "content": "这是用于本地模拟提交保留行为的测试留言内容"
+        },
+        "after_failure": {
+          "nick": "回归访客",
+          "content": "这是用于本地模拟提交保留行为的测试留言内容"
+        },
+        "second_mock_status": 201,
+        "after_success": {
+          "nick": "",
+          "content": ""
+        },
+        "post_calls": [
+          {
+            "payload": {
+              "nickname": "回归访客",
+              "content": "这是用于本地模拟提交保留行为的测试留言内容",
+              "website": "",
+              "ts": 1798311799966
+            },
+            "mode": "abort"
+          },
+          {
+            "payload": {
+              "nickname": "回归访客",
+              "content": "这是用于本地模拟提交保留行为的测试留言内容",
+              "website": "",
+              "ts": 1798311799966
+            },
+            "mode": "success"
+          }
+        ]
+      },
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/t002-2-4.2-post-abort-retained-390.png"
+      ],
+      "note": "仅 mock POST；无真实服务端写入。"
+    },
+    {
+      "id": "4.3",
+      "task": "T-002-2",
+      "verdict": "通过",
+      "viewport": "390x844 + 1100x900",
+      "precondition": "字数区输入已知字符串；授予本地浏览器剪贴板读写权限；所有 API 请求默认中止/仅配置请求可 mock。",
+      "steps_run": [
+        "分别在390移动与1100桌面填入 Alpha 中文\\nBeta 123。",
+        "点击字数统计复制，等待按钮状态，使用 navigator.clipboard.readText 读回并与六项显示逐项核对。"
+      ],
+      "expected": "剪贴板包含六项计数并与界面值一致；按钮回显已复制。",
+      "actual": [
+        {
+          "viewport": "390x844",
+          "input": "Alpha 中文\nBeta 123",
+          "six_values": {
+            "wcTotal": "17",
+            "wcNoSpace": "14",
+            "wcBytes": "21",
+            "wcHan": "2",
+            "wcWords": "2",
+            "wcLines": "2"
+          },
+          "clipboard_text": "总字符数：17\n去空格字符数：14\nUTF-8 字节数：21\n中文字符数：2\n英文单词数：2\n行数：2",
+          "button": "已复制"
+        },
+        {
+          "viewport": "1100x900",
+          "input": "Alpha 中文\nBeta 123",
+          "six_values": {
+            "wcTotal": "17",
+            "wcNoSpace": "14",
+            "wcBytes": "21",
+            "wcHan": "2",
+            "wcWords": "2",
+            "wcLines": "2"
+          },
+          "clipboard_text": "总字符数：17\n去空格字符数：14\nUTF-8 字节数：21\n中文字符数：2\n英文单词数：2\n行数：2",
+          "button": "已复制"
+        }
+      ],
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/t002-2-4.3-word-count-copy-390.png",
+        "docs/evidence/regression-t003-1-20261227/t002-2-4.3-word-count-copy-desktop.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "4.4",
+      "task": "T-002-2",
+      "verdict": "通过",
+      "viewport": "390x844",
+      "precondition": "字数区为空。",
+      "steps_run": [
+        "确认输入为空，点击字数区复制结果。"
+      ],
+      "expected": "显示暂无可复制内容，不把空串报告为复制成功。",
+      "actual": {
+        "button_text": "暂无可复制内容",
+        "clipboard_not_read_as_success": true
+      },
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/t002-2-4.4-empty-copy-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "4.5",
+      "task": "T-002-2",
+      "verdict": "通过",
+      "viewport": "390x844（拒绝与缺失各一组，共四次复制）",
+      "precondition": "Base64/URL编解码与 JSON 均先生成非空结果；一组 clipboard.writeText reject(NotAllowedError)，另一组 navigator.clipboard 不存在；两组 document.execCommand 均强制返回 false。",
+      "steps_run": [
+        "拒绝路径分别点击编解码与JSON复制。",
+        "clipboard缺失路径分别点击编解码与JSON复制。",
+        "核对每次提示一致、可见且未显示成功。"
+      ],
+      "expected": "clipboard 拒绝/缺失时，execCommand fallback 失败后两处均展示指定手动复制提示，绝不误报成功。",
+      "actual": [
+        {
+          "clipboard_mode": "reject",
+          "navigator_clipboard": "object",
+          "execCommand_forced_to_fail": true,
+          "codec_output": "%E4%B8%AD%E6%96%87%E5%AE%89%E5%85%A8",
+          "json_output": "{\n  \"passed\": true,\n  \"n\": 2\n}",
+          "copy_results": [
+            {
+              "button": "#codecCopy",
+              "message": "自动复制失败，请长按/选中手动复制",
+              "notFalseSuccess": true
+            },
+            {
+              "button": "#jsonCopy",
+              "message": "自动复制失败，请长按/选中手动复制",
+              "notFalseSuccess": true
+            }
+          ]
+        },
+        {
+          "clipboard_mode": "missing",
+          "navigator_clipboard": "undefined",
+          "execCommand_forced_to_fail": true,
+          "codec_output": "%E4%B8%AD%E6%96%87%E5%AE%89%E5%85%A8",
+          "json_output": "{\n  \"passed\": true,\n  \"n\": 2\n}",
+          "copy_results": [
+            {
+              "button": "#codecCopy",
+              "message": "自动复制失败，请长按/选中手动复制",
+              "notFalseSuccess": true
+            },
+            {
+              "button": "#jsonCopy",
+              "message": "自动复制失败，请长按/选中手动复制",
+              "notFalseSuccess": true
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/t002-2-4.5-clipboard-rejected-390.png",
+        "docs/evidence/regression-t003-1-20261227/t002-2-4.5-clipboard-missing-390.png"
+      ],
+      "note": "仅本地页面脚本注入失败条件；不改业务代码。"
+    },
+    {
+      "id": "4.6",
+      "task": "T-002-2",
+      "verdict": "通过",
+      "viewport": "390x844",
+      "precondition": "工具页本地输入；无接口依赖。",
+      "steps_run": [
+        "输入多行非法 JSON 并格式化，记录行列错误。",
+        "Base64 解码包含非法字符的串，记录具体定位。",
+        "分别清空 JSON/编解码，验证输入/输出/错误清理及焦点回输入框。"
+      ],
+      "expected": "JSON有行列定位；Base64报非法字符位置；清空后计数/错误清除且焦点回输入框。",
+      "actual": {
+        "json_error": "JSON 解析失败：第 3 行第 3 列附近出错（… bad↵}…）。Expected double-quoted property name in JSON at position 14 (line 3 column 3)",
+        "base64_error": "Base64 中有非法字符“$”（第 5 个字符），请删掉它再试。",
+        "json_after_clear": {
+          "input": "",
+          "output": "",
+          "error": "",
+          "focus": "jsonInput"
+        },
+        "codec_after_clear": {
+          "input": "",
+          "output": "",
+          "error": "",
+          "focus": "codecInput"
+        }
+      },
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/t002-2-4.6-validation-clear-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "4.7",
+      "task": "T-002-2",
+      "verdict": "通过",
+      "viewport": "390x844",
+      "precondition": "仅 POST mock 校验失败400/限流429/成功待审201；GET列表正常mock，另外单次GET失败500后mock 200恢复。",
+      "steps_run": [
+        "分别提交并观察400校验失败、429限流、201待审；检查失败保留与成功清空。",
+        "另开页面使列表首个GET返回500，观察点击重试及44px目标尺寸，再点击重试由mock GET 200恢复。"
+      ],
+      "expected": "三种POST状态文案语义与旧口径一致；400/429保留填写，201显示待审并清空；GET失败有可用重试，重试后列表恢复，触控高度≥44px。",
+      "actual": {
+        "post_400": {
+          "message": "校验未通过：mock validation rejection。你填写的内容已保留，修改后直接重提即可。",
+          "values": {
+            "nick": "回归访客",
+            "content": "这是用于本地模拟提交保留行为的测试留言内容"
+          }
+        },
+        "post_429": {
+          "message": "提交太频繁了，已被限流，请稍后再试。你填写的内容已保留，不用重填。",
+          "values": {
+            "nick": "回归访客",
+            "content": "这是用于本地模拟提交保留行为的测试留言内容"
+          }
+        },
+        "post_201": {
+          "message": "已提交，待审核 — 站主审核通过后会显示在这里。",
+          "values": {
+            "nick": "",
+            "content": ""
+          }
+        },
+        "list_failure": {
+          "text": "留言加载失败，点击重试",
+          "retry_box": {
+            "x": 148.015625,
+            "y": 3250.375,
+            "width": 88,
+            "height": 44
+          },
+          "gets_before_retry": 1
+        },
+        "list_retry": {
+          "rows": 2,
+          "texts": "mock-阿猫\n城市 东京\n2026-12-27 04:30\n\n列表mock行一\n\nmock-阿狗\n2026-12-27 02:00\n\n列表mock行二",
+          "gets_total": 2
+        },
+        "all_post_modes": [
+          "abort",
+          "success",
+          "400",
+          "429",
+          "success"
+        ]
+      },
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/t002-2-4.7-post-400-429-201-390.png",
+        "docs/evidence/regression-t003-1-20261227/t002-2-4.7-list-failure-390.png",
+        "docs/evidence/regression-t003-1-20261227/t002-2-4.7-list-retry-390.png"
+      ],
+      "note": "所有写请求均为本地 route.fulfill 的假 POST，生产端不可达。"
+    }
+  ],
+  "api_request_audit": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8957/api/materials",
+        "post_mode": null
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8957/api/visit",
+        "post_mode": "abort"
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8957/api/guestbook",
+        "post_mode": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8957/api/materials",
+        "post_mode": null
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8957/api/visit",
+        "post_mode": "abort"
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8957/api/guestbook",
+        "post_mode": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8957/api/materials",
+        "post_mode": null
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8957/api/visit",
+        "post_mode": "abort"
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8957/api/guestbook",
+        "post_mode": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8957/api/materials",
+        "post_mode": null
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8957/api/visit",
+        "post_mode": "abort"
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8957/api/guestbook",
+        "post_mode": null
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8957/api/guestbook",
+        "post_mode": "abort"
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8957/api/guestbook",
+        "post_mode": "success"
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8957/api/materials",
+        "post_mode": null
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8957/api/visit",
+        "post_mode": "400"
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8957/api/guestbook",
+        "post_mode": null
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8957/api/guestbook",
+        "post_mode": "400"
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8957/api/guestbook",
+        "post_mode": "429"
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8957/api/guestbook",
+        "post_mode": "success"
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8957/api/materials",
+        "post_mode": null
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8957/api/visit",
+        "post_mode": "success"
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8957/api/guestbook",
+        "post_mode": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8957/api/guestbook",
+        "post_mode": null
+      }
+    ],
+    "aborted_unmocked_api": [
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8957/api/materials",
+        "reason": "no explicit mock rule"
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8957/api/visit",
+        "reason": "no explicit mock rule"
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8957/api/materials",
+        "reason": "no explicit mock rule"
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8957/api/visit",
+        "reason": "no explicit mock rule"
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8957/api/materials",
+        "reason": "no explicit mock rule"
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8957/api/visit",
+        "reason": "no explicit mock rule"
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8957/api/materials",
+        "reason": "no explicit mock rule"
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8957/api/visit",
+        "reason": "no explicit mock rule"
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8957/api/materials",
+        "reason": "no explicit mock rule"
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8957/api/visit",
+        "reason": "no explicit mock rule"
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8957/api/materials",
+        "reason": "no explicit mock rule"
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8957/api/visit",
+        "reason": "no explicit mock rule"
+      }
+    ]
+  },
+  "failure_register": [
+    {
+      "id": "BUG-T002-2-001",
+      "title": "含ZWJ组合emoji的粘贴受UTF-16 maxlength截断后计数未提示已达上限",
+      "branch_under_test": "retest/t002-frontend-20261227",
+      "commit_under_test": "e0a1d6ea21705c3dd2f6e147a2695c78964ac888",
+      "reproduction": "本地静态服务127.0.0.1:8957；Chromium 151/Playwright；390x844；剪贴板粘贴490个A + 👨‍👩‍👧‍👦 + 4个B（501 code point、505 UTF-16 code unit、495 grapheme）。",
+      "actual_vs_expected": "maxlength使浏览器只接纳499个UTF-16 code unit（尾部停在ZWJ），Array.from显示496/500且没有‘已达上限’；纯ASCII 501则正确截为500/500并显示上限。输入无法再达到500个Array.from计数。",
+      "impact": "含ZWJ emoji的留言用户可能看到低于上限的计数/缺少上限提示，而可输入空间已被UTF-16 maxlength耗尽。",
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/t002-2-4.1-emoji-combination-390.png",
+        "docs/evidence/regression-t003-1-20261227/t002-2-results.json#items/4.1/actual/emoji_independent_repeat"
+      ],
+      "suggested_dispatch": "002；建议评估统一 maxlength 与可见字数统计计数口径，或在接近/达到UTF-16约束时给出一致提示；003不改业务代码。",
+      "blocking": false,
+      "classification": "D1 非阻断观察（按用户要求不阻断任务结论）",
+      "independent_recheck": "新建独立390x844浏览器上下文、相同payload重新Control+V，复现utf16=499、Array.from=496、496/500且无上限提示。"
+    }
+  ]
+}

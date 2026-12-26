@@ -1,0 +1,1066 @@
+{
+  "meta": {
+    "ts": "2026-12-27T03:00:59.746557+08:00",
+    "baseline_commit": "e0a1d6ea21705c3dd2f6e147a2695c78964ac888",
+    "branch_under_test": "main (local origin/main snapshot)",
+    "commit_under_test": "e0a1d6ea21705c3dd2f6e147a2695c78964ac888",
+    "tester": "003"
+  },
+  "items": [
+    {
+      "id": "5.1",
+      "task": "B1",
+      "verdict": "通过",
+      "viewport": "390",
+      "precondition": "本地假留言五条；Asia/Shanghai",
+      "steps_run": "读取越界、2月30、正常、垃圾与空值的显示与datetime",
+      "expected": "越界/垃圾回退原文无datetime；正常按本地时区",
+      "actual": "[{'text': '2026-13-40 25:99:99', 'datetime': None}, {'text': '2026-02-30 10:00:00', 'datetime': None}, {'text': '2026-12-27 04:30', 'datetime': '2026-12-26T20:30:00.000Z'}, {'text': 'garbage', 'datetime': None}, {'text': '', 'datetime': None}]",
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/b1-date-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "5.2",
+      "task": "B2",
+      "verdict": "通过",
+      "viewport": "375/390/1100",
+      "precondition": "本地首页、工具页",
+      "steps_run": "测顶栏链接宽高",
+      "expected": "四条链接宽高均≥44px",
+      "actual": {
+        "375": [
+          {
+            "text": "工具",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "学习资料",
+            "w": 64.015625,
+            "h": 44
+          },
+          {
+            "text": "关于",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "留言",
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "390": [
+          {
+            "text": "工具",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "学习资料",
+            "w": 64.015625,
+            "h": 44
+          },
+          {
+            "text": "关于",
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "留言",
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "desktop": [
+          {
+            "text": "工具",
+            "w": 58.015625,
+            "h": 44
+          },
+          {
+            "text": "学习资料",
+            "w": 88.015625,
+            "h": 44
+          },
+          {
+            "text": "关于",
+            "w": 58.015625,
+            "h": 44
+          },
+          {
+            "text": "留言",
+            "w": 58.015625,
+            "h": 44
+          }
+        ]
+      },
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/b2-nav-375.png",
+        "docs/evidence/regression-t003-1-20261227/b2-nav-390.png",
+        "docs/evidence/regression-t003-1-20261227/b2-nav-desktop.png"
+      ],
+      "note": "工具页只有返回首页链接，无同款顶栏。真机手感R9待验。"
+    },
+    {
+      "id": "6.1",
+      "task": "横切前台",
+      "verdict": "通过",
+      "viewport": "375/390/1100",
+      "precondition": "本地首页工具页",
+      "steps_run": "测滚动宽及输入字号",
+      "expected": "scrollWidth≤clientWidth+1，输入≥16px",
+      "actual": {
+        "375": {
+          "home": {
+            "scrollWidth": 375,
+            "clientWidth": 375,
+            "inputs": [
+              {
+                "id": "materialsSearch",
+                "font": "16px"
+              },
+              {
+                "id": "guestbookNickname",
+                "font": "16px"
+              },
+              {
+                "id": "guestbookContent",
+                "font": "16px"
+              }
+            ],
+            "nav": [
+              {
+                "text": "工具",
+                "w": 44,
+                "h": 44
+              },
+              {
+                "text": "学习资料",
+                "w": 64.015625,
+                "h": 44
+              },
+              {
+                "text": "关于",
+                "w": 44,
+                "h": 44
+              },
+              {
+                "text": "留言",
+                "w": 44,
+                "h": 44
+              }
+            ]
+          },
+          "toggle_initial": {
+            "materials": {
+              "expanded": "true",
+              "controls": "materials-collapse-wrap",
+              "label": "收起资料",
+              "hidden": false,
+              "w": 44,
+              "h": 44
+            },
+            "guestbook": {
+              "expanded": "true",
+              "controls": "guestbook-collapse-wrap",
+              "label": "收起留言",
+              "hidden": false,
+              "w": 44,
+              "h": 44
+            }
+          },
+          "tools": {
+            "scrollWidth": 375,
+            "clientWidth": 375,
+            "inputs": [
+              {
+                "id": "wcInput",
+                "font": "16px"
+              },
+              {
+                "id": "codecMode",
+                "font": "16px"
+              },
+              {
+                "id": "codecInput",
+                "font": "16px"
+              },
+              {
+                "id": "codecOutput",
+                "font": "16px"
+              },
+              {
+                "id": "jsonInput",
+                "font": "16px"
+              },
+              {
+                "id": "jsonOutput",
+                "font": "16px"
+              }
+            ],
+            "nav": []
+          },
+          "tool_buttons": [
+            {
+              "id": "wcCopy",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "wcClear",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "codecRun",
+              "w": 72.015625,
+              "h": 48
+            },
+            {
+              "id": "codecCopy",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "codecClear",
+              "w": 72.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonFormat",
+              "w": 87.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonMinify",
+              "w": 72.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonCopy",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonClear",
+              "w": 72.015625,
+              "h": 48
+            }
+          ]
+        },
+        "390": {
+          "home": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "inputs": [
+              {
+                "id": "materialsSearch",
+                "font": "16px"
+              },
+              {
+                "id": "guestbookNickname",
+                "font": "16px"
+              },
+              {
+                "id": "guestbookContent",
+                "font": "16px"
+              }
+            ],
+            "nav": [
+              {
+                "text": "工具",
+                "w": 44,
+                "h": 44
+              },
+              {
+                "text": "学习资料",
+                "w": 64.015625,
+                "h": 44
+              },
+              {
+                "text": "关于",
+                "w": 44,
+                "h": 44
+              },
+              {
+                "text": "留言",
+                "w": 44,
+                "h": 44
+              }
+            ]
+          },
+          "toggle_initial": {
+            "materials": {
+              "expanded": "true",
+              "controls": "materials-collapse-wrap",
+              "label": "收起资料",
+              "hidden": false,
+              "w": 44,
+              "h": 44
+            },
+            "guestbook": {
+              "expanded": "true",
+              "controls": "guestbook-collapse-wrap",
+              "label": "收起留言",
+              "hidden": false,
+              "w": 44,
+              "h": 44
+            }
+          },
+          "tools": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "inputs": [
+              {
+                "id": "wcInput",
+                "font": "16px"
+              },
+              {
+                "id": "codecMode",
+                "font": "16px"
+              },
+              {
+                "id": "codecInput",
+                "font": "16px"
+              },
+              {
+                "id": "codecOutput",
+                "font": "16px"
+              },
+              {
+                "id": "jsonInput",
+                "font": "16px"
+              },
+              {
+                "id": "jsonOutput",
+                "font": "16px"
+              }
+            ],
+            "nav": []
+          },
+          "tool_buttons": [
+            {
+              "id": "wcCopy",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "wcClear",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "codecRun",
+              "w": 72.015625,
+              "h": 48
+            },
+            {
+              "id": "codecCopy",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "codecClear",
+              "w": 72.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonFormat",
+              "w": 87.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonMinify",
+              "w": 72.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonCopy",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonClear",
+              "w": 72.015625,
+              "h": 48
+            }
+          ]
+        },
+        "desktop": {
+          "home": {
+            "scrollWidth": 1100,
+            "clientWidth": 1100,
+            "inputs": [
+              {
+                "id": "materialsSearch",
+                "font": "16px"
+              },
+              {
+                "id": "guestbookNickname",
+                "font": "16px"
+              },
+              {
+                "id": "guestbookContent",
+                "font": "16px"
+              }
+            ],
+            "nav": [
+              {
+                "text": "工具",
+                "w": 58.015625,
+                "h": 44
+              },
+              {
+                "text": "学习资料",
+                "w": 88.015625,
+                "h": 44
+              },
+              {
+                "text": "关于",
+                "w": 58.015625,
+                "h": 44
+              },
+              {
+                "text": "留言",
+                "w": 58.015625,
+                "h": 44
+              }
+            ]
+          },
+          "toggle_initial": {
+            "materials": {
+              "expanded": "true",
+              "controls": "materials-collapse-wrap",
+              "label": "收起资料",
+              "hidden": false,
+              "w": 44,
+              "h": 44
+            },
+            "guestbook": {
+              "expanded": "true",
+              "controls": "guestbook-collapse-wrap",
+              "label": "收起留言",
+              "hidden": false,
+              "w": 44,
+              "h": 44
+            }
+          },
+          "tools": {
+            "scrollWidth": 1100,
+            "clientWidth": 1100,
+            "inputs": [
+              {
+                "id": "wcInput",
+                "font": "16px"
+              },
+              {
+                "id": "codecMode",
+                "font": "16px"
+              },
+              {
+                "id": "codecInput",
+                "font": "16px"
+              },
+              {
+                "id": "codecOutput",
+                "font": "16px"
+              },
+              {
+                "id": "jsonInput",
+                "font": "16px"
+              },
+              {
+                "id": "jsonOutput",
+                "font": "16px"
+              }
+            ],
+            "nav": []
+          },
+          "tool_buttons": [
+            {
+              "id": "wcCopy",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "wcClear",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "codecRun",
+              "w": 72.015625,
+              "h": 48
+            },
+            {
+              "id": "codecCopy",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "codecClear",
+              "w": 72.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonFormat",
+              "w": 87.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonMinify",
+              "w": 72.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonCopy",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonClear",
+              "w": 72.015625,
+              "h": 48
+            }
+          ]
+        }
+      },
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/cross-home-375.png",
+        "docs/evidence/regression-t003-1-20261227/cross-home-390.png",
+        "docs/evidence/regression-t003-1-20261227/cross-home-desktop.png",
+        "docs/evidence/regression-t003-1-20261227/cross-tools-375.png",
+        "docs/evidence/regression-t003-1-20261227/cross-tools-390.png",
+        "docs/evidence/regression-t003-1-20261227/cross-tools-desktop.png"
+      ],
+      "note": "空/错状态三档由3.1/3.3记录；控制台等001。"
+    },
+    {
+      "id": "6.2-tools",
+      "task": "横切前台",
+      "verdict": "通过",
+      "viewport": "390",
+      "precondition": "本地工具页，每项重开",
+      "steps_run": "Tab逐个抵达复制/清空并Enter；记录实际焦点样式与操作",
+      "expected": "关键按钮可达、焦点可见、Enter触发",
+      "actual": {
+        "#wcCopy": {
+          "target_focus": {
+            "id": "wcCopy",
+            "tag": "BUTTON",
+            "text": "复制结果",
+            "outline": "solid 2px rgb(217, 164, 65)",
+            "box": "none"
+          },
+          "tab_count": 3,
+          "after_enter": {
+            "id": "wcCopy",
+            "text": "暂无可复制内容"
+          }
+        },
+        "#wcClear": {
+          "target_focus": {
+            "id": "wcClear",
+            "tag": "BUTTON",
+            "text": "清空文本",
+            "outline": "solid 2px rgb(217, 164, 65)",
+            "box": "none"
+          },
+          "tab_count": 4,
+          "after_enter": {
+            "id": "wcInput",
+            "text": ""
+          }
+        },
+        "#codecCopy": {
+          "target_focus": {
+            "id": "codecCopy",
+            "tag": "BUTTON",
+            "text": "复制结果",
+            "outline": "solid 2px rgb(217, 164, 65)",
+            "box": "none"
+          },
+          "tab_count": 8,
+          "after_enter": {
+            "id": "codecCopy",
+            "text": "暂无可复制内容"
+          }
+        },
+        "#codecClear": {
+          "target_focus": {
+            "id": "codecClear",
+            "tag": "BUTTON",
+            "text": "清空",
+            "outline": "solid 2px rgb(217, 164, 65)",
+            "box": "none"
+          },
+          "tab_count": 9,
+          "after_enter": {
+            "id": "codecInput",
+            "text": ""
+          }
+        },
+        "#jsonCopy": {
+          "target_focus": {
+            "id": "jsonCopy",
+            "tag": "BUTTON",
+            "text": "复制结果",
+            "outline": "solid 2px rgb(217, 164, 65)",
+            "box": "none"
+          },
+          "tab_count": 14,
+          "after_enter": {
+            "id": "jsonCopy",
+            "text": "暂无可复制内容"
+          }
+        },
+        "#jsonClear": {
+          "target_focus": {
+            "id": "jsonClear",
+            "tag": "BUTTON",
+            "text": "清空",
+            "outline": "solid 2px rgb(217, 164, 65)",
+            "box": "none"
+          },
+          "tab_count": 15,
+          "after_enter": {
+            "id": "jsonInput",
+            "text": ""
+          }
+        }
+      },
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/cross-keyboard-wcCopy-390.png",
+        "docs/evidence/regression-t003-1-20261227/cross-keyboard-wcClear-390.png",
+        "docs/evidence/regression-t003-1-20261227/cross-keyboard-codecCopy-390.png",
+        "docs/evidence/regression-t003-1-20261227/cross-keyboard-codecClear-390.png",
+        "docs/evidence/regression-t003-1-20261227/cross-keyboard-jsonCopy-390.png",
+        "docs/evidence/regression-t003-1-20261227/cross-keyboard-jsonClear-390.png"
+      ],
+      "note": "首页键盘路径见3.5/3.6。"
+    },
+    {
+      "id": "6.3",
+      "task": "横切前台",
+      "verdict": "通过",
+      "viewport": "390",
+      "precondition": "prefers-reduced-motion: reduce",
+      "steps_run": "操作资料和留言折叠，测过渡与高度",
+      "expected": "两处0s且立即展开/收起",
+      "actual": {
+        "materials": {
+          "duration": "1e-05s",
+          "open": 207.796875,
+          "closed": 0,
+          "reopened": 207.796875
+        },
+        "guestbook": {
+          "duration": "1e-05s",
+          "open": 535.875,
+          "closed": 0,
+          "reopened": 535.875
+        }
+      },
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/cross-reduced-materials-390.png",
+        "docs/evidence/regression-t003-1-20261227/cross-reduced-guestbook-390.png"
+      ],
+      "note": "计算过渡1e-05s（0.01ms）；50ms采样收起为0并恢复完整，按清单“即时切换”通过。后台等001。"
+    },
+    {
+      "id": "6.4",
+      "task": "横切前台",
+      "verdict": "通过",
+      "viewport": "375/390",
+      "precondition": "假资料及留言各非空",
+      "steps_run": "测两处折叠前后属性与尺寸",
+      "expected": "默认展开、属性随状态切换、44×44且过渡",
+      "actual": {
+        "materials": {
+          "before": {
+            "expanded": "true",
+            "controls": "materials-collapse-wrap",
+            "label": "收起资料",
+            "hidden": false,
+            "w": 44,
+            "h": 44
+          },
+          "closed": {
+            "expanded": "false",
+            "controls": "materials-collapse-wrap",
+            "label": "展开资料",
+            "hidden": false,
+            "w": 44,
+            "h": 44
+          },
+          "inner": {
+            "inert": true,
+            "hidden": "true"
+          },
+          "reopened": {
+            "expanded": "true",
+            "controls": "materials-collapse-wrap",
+            "label": "收起资料",
+            "hidden": false,
+            "w": 44,
+            "h": 44
+          },
+          "transition": "0.26s, 0.2s"
+        },
+        "guestbook": {
+          "before": {
+            "expanded": "true",
+            "controls": "guestbook-collapse-wrap",
+            "label": "收起留言",
+            "hidden": false,
+            "w": 44,
+            "h": 44
+          },
+          "closed": {
+            "expanded": "false",
+            "controls": "guestbook-collapse-wrap",
+            "label": "展开留言",
+            "hidden": false,
+            "w": 44,
+            "h": 44
+          },
+          "inner": {
+            "inert": true,
+            "hidden": "true"
+          },
+          "reopened": {
+            "expanded": "true",
+            "controls": "guestbook-collapse-wrap",
+            "label": "收起留言",
+            "hidden": false,
+            "w": 44,
+            "h": 44
+          },
+          "transition": "0.26s, 0.2s"
+        }
+      },
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/cross-collapse-375.png",
+        "docs/evidence/regression-t003-1-20261227/cross-collapse-390.png"
+      ],
+      "note": "筛选自动展开见3.6；后台等001。"
+    },
+    {
+      "id": "6.5",
+      "task": "横切前台",
+      "verdict": "通过",
+      "viewport": "三档",
+      "precondition": "本地API拦截，外部请求阻断并记录",
+      "steps_run": "核对_headers SHA并记录请求",
+      "expected": "CSP SHA不变，无外部资源请求",
+      "actual": {
+        "headers_sha256": "0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e",
+        "external_attempts": [],
+        "pageerrors": []
+      },
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/cross-home-390.png",
+        "docs/evidence/regression-t003-1-20261227/cross-tools-390.png"
+      ],
+      "note": "线上响应头核对另记。"
+    },
+    {
+      "id": "6.6",
+      "task": "横切前台",
+      "verdict": "通过",
+      "viewport": "375/390/1100",
+      "precondition": "本地正常/空状态",
+      "steps_run": "量顶栏、折叠与改动按钮",
+      "expected": "新增按钮高≥44，顶栏宽高≥44",
+      "actual": {
+        "clear_buttons_390": {
+          "persistent": {
+            "w": 96.015625,
+            "h": 45.1875
+          },
+          "empty": {
+            "w": 96.015625,
+            "h": 45.1875
+          }
+        },
+        "tool_buttons": {
+          "375": [
+            {
+              "id": "wcCopy",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "wcClear",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "codecRun",
+              "w": 72.015625,
+              "h": 48
+            },
+            {
+              "id": "codecCopy",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "codecClear",
+              "w": 72.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonFormat",
+              "w": 87.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonMinify",
+              "w": 72.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonCopy",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonClear",
+              "w": 72.015625,
+              "h": 48
+            }
+          ],
+          "390": [
+            {
+              "id": "wcCopy",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "wcClear",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "codecRun",
+              "w": 72.015625,
+              "h": 48
+            },
+            {
+              "id": "codecCopy",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "codecClear",
+              "w": 72.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonFormat",
+              "w": 87.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonMinify",
+              "w": 72.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonCopy",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonClear",
+              "w": 72.015625,
+              "h": 48
+            }
+          ],
+          "desktop": [
+            {
+              "id": "wcCopy",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "wcClear",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "codecRun",
+              "w": 72.015625,
+              "h": 48
+            },
+            {
+              "id": "codecCopy",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "codecClear",
+              "w": 72.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonFormat",
+              "w": 87.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonMinify",
+              "w": 72.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonCopy",
+              "w": 102.015625,
+              "h": 48
+            },
+            {
+              "id": "jsonClear",
+              "w": 72.015625,
+              "h": 48
+            }
+          ]
+        },
+        "nav": {
+          "375": [
+            {
+              "text": "工具",
+              "w": 44,
+              "h": 44
+            },
+            {
+              "text": "学习资料",
+              "w": 64.015625,
+              "h": 44
+            },
+            {
+              "text": "关于",
+              "w": 44,
+              "h": 44
+            },
+            {
+              "text": "留言",
+              "w": 44,
+              "h": 44
+            }
+          ],
+          "390": [
+            {
+              "text": "工具",
+              "w": 44,
+              "h": 44
+            },
+            {
+              "text": "学习资料",
+              "w": 64.015625,
+              "h": 44
+            },
+            {
+              "text": "关于",
+              "w": 44,
+              "h": 44
+            },
+            {
+              "text": "留言",
+              "w": 44,
+              "h": 44
+            }
+          ],
+          "desktop": [
+            {
+              "text": "工具",
+              "w": 58.015625,
+              "h": 44
+            },
+            {
+              "text": "学习资料",
+              "w": 88.015625,
+              "h": 44
+            },
+            {
+              "text": "关于",
+              "w": 58.015625,
+              "h": 44
+            },
+            {
+              "text": "留言",
+              "w": 58.015625,
+              "h": 44
+            }
+          ]
+        },
+        "toggle": {
+          "375": {
+            "materials": {
+              "expanded": "true",
+              "controls": "materials-collapse-wrap",
+              "label": "收起资料",
+              "hidden": false,
+              "w": 44,
+              "h": 44
+            },
+            "guestbook": {
+              "expanded": "true",
+              "controls": "guestbook-collapse-wrap",
+              "label": "收起留言",
+              "hidden": false,
+              "w": 44,
+              "h": 44
+            }
+          },
+          "390": {
+            "materials": {
+              "expanded": "true",
+              "controls": "materials-collapse-wrap",
+              "label": "收起资料",
+              "hidden": false,
+              "w": 44,
+              "h": 44
+            },
+            "guestbook": {
+              "expanded": "true",
+              "controls": "guestbook-collapse-wrap",
+              "label": "收起留言",
+              "hidden": false,
+              "w": 44,
+              "h": 44
+            }
+          },
+          "desktop": {
+            "materials": {
+              "expanded": "true",
+              "controls": "materials-collapse-wrap",
+              "label": "收起资料",
+              "hidden": false,
+              "w": 44,
+              "h": 44
+            },
+            "guestbook": {
+              "expanded": "true",
+              "controls": "guestbook-collapse-wrap",
+              "label": "收起留言",
+              "hidden": false,
+              "w": 44,
+              "h": 44
+            }
+          }
+        }
+      },
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/cross-empty-390.png",
+        "docs/evidence/regression-t003-1-20261227/cross-tools-375.png",
+        "docs/evidence/regression-t003-1-20261227/cross-tools-390.png",
+        "docs/evidence/regression-t003-1-20261227/cross-tools-desktop.png"
+      ],
+      "note": "失败态重试按钮见3.3。排除站外蜜罐。"
+    }
+  ]
+}

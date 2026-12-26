@@ -1,0 +1,2617 @@
+{
+  "meta": {
+    "ts": "2026-12-27T03:13:29.088999+08:00",
+    "baseline_commit": "070a9d53fe74c453496acf798e6216640b0ef9c9",
+    "branch_under_test": "current checkout (branch name not recorded)",
+    "commit_under_test": "070a9d53fe74c453496acf798e6216640b0ef9c9",
+    "tester": "003",
+    "local_static_server": "http://127.0.0.1:44069",
+    "browser": "Playwright Python + Chromium 151.0.7922.34",
+    "production_api_requests": 0,
+    "production_writes": 0
+  },
+  "items": [
+    {
+      "id": "6.1-admin",
+      "task": "横切-控制台",
+      "verdict": "退回",
+      "viewport": "375×844 / 390×844 / 1100×900",
+      "precondition": "独立 loopback 静态服务；admin session 与列表接口 mock 已登录，不连接生产",
+      "steps_run": "各档打开 /admin/，记录正常态滚动宽、clientWidth 和可见输入字号；包含登录、上传失败前默认态与两条非空列表",
+      "expected": "scrollWidth≤clientWidth+1，所有可见输入字号≥16px；记录宽度数值",
+      "actual": {
+        "normal_viewports": {
+          "375": {
+            "scrollWidth": 375,
+            "clientWidth": 375,
+            "viewportWidth": 375,
+            "inputs": [
+              {
+                "id": "f",
+                "type": "file",
+                "fontSize": "13.6px",
+                "width": 305,
+                "height": 44,
+                "visible": true
+              },
+              {
+                "id": "title",
+                "type": "text",
+                "fontSize": "16px",
+                "width": 305,
+                "height": 45.59,
+                "visible": true
+              },
+              {
+                "id": "cat",
+                "type": "text",
+                "fontSize": "16px",
+                "width": 305,
+                "height": 45.59,
+                "visible": true
+              }
+            ],
+            "buttons": [
+              {
+                "id": "btn-up",
+                "text": "上传",
+                "width": 305,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": "btn-mat-toggle",
+                "text": "",
+                "width": 44,
+                "height": 44,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "删除资料",
+                "width": 94.02,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "删除资料",
+                "width": 94.02,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": "btn-gb-toggle",
+                "text": "",
+                "width": 44,
+                "height": 44,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "通过（公开显示）",
+                "width": 305,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "拒绝（不公开）",
+                "width": 305,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "硬删（永久删除）",
+                "width": 305,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "拒绝（下架，不再公开显示）",
+                "width": 305,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "硬删（永久删除）",
+                "width": 305,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": "btn-gb-export",
+                "text": "导出已通过留言到 TiDB 归档",
+                "width": 305,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": "btn-consistency",
+                "text": "备份一致性检查",
+                "width": 305,
+                "height": 45.59,
+                "disabled": false
+              }
+            ],
+            "pendingText": "（待审 1）",
+            "expanded": {
+              "materials": "true",
+              "guestbook": "true"
+            }
+          },
+          "390": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "viewportWidth": 390,
+            "inputs": [
+              {
+                "id": "f",
+                "type": "file",
+                "fontSize": "13.6px",
+                "width": 320,
+                "height": 44,
+                "visible": true
+              },
+              {
+                "id": "title",
+                "type": "text",
+                "fontSize": "16px",
+                "width": 320,
+                "height": 45.59,
+                "visible": true
+              },
+              {
+                "id": "cat",
+                "type": "text",
+                "fontSize": "16px",
+                "width": 320,
+                "height": 45.59,
+                "visible": true
+              }
+            ],
+            "buttons": [
+              {
+                "id": "btn-up",
+                "text": "上传",
+                "width": 320,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": "btn-mat-toggle",
+                "text": "",
+                "width": 44,
+                "height": 44,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "删除资料",
+                "width": 94.02,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "删除资料",
+                "width": 94.02,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": "btn-gb-toggle",
+                "text": "",
+                "width": 44,
+                "height": 44,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "通过（公开显示）",
+                "width": 320,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "拒绝（不公开）",
+                "width": 320,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "硬删（永久删除）",
+                "width": 320,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "拒绝（下架，不再公开显示）",
+                "width": 320,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "硬删（永久删除）",
+                "width": 320,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": "btn-gb-export",
+                "text": "导出已通过留言到 TiDB 归档",
+                "width": 320,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": "btn-consistency",
+                "text": "备份一致性检查",
+                "width": 320,
+                "height": 45.59,
+                "disabled": false
+              }
+            ],
+            "pendingText": "（待审 1）",
+            "expanded": {
+              "materials": "true",
+              "guestbook": "true"
+            }
+          },
+          "1100": {
+            "scrollWidth": 1100,
+            "clientWidth": 1100,
+            "viewportWidth": 1100,
+            "inputs": [
+              {
+                "id": "f",
+                "type": "file",
+                "fontSize": "13.6px",
+                "width": 320.98,
+                "height": 44,
+                "visible": true
+              },
+              {
+                "id": "title",
+                "type": "text",
+                "fontSize": "16px",
+                "width": 321,
+                "height": 45.59,
+                "visible": true
+              },
+              {
+                "id": "cat",
+                "type": "text",
+                "fontSize": "16px",
+                "width": 214,
+                "height": 45.59,
+                "visible": true
+              }
+            ],
+            "buttons": [
+              {
+                "id": "btn-up",
+                "text": "上传",
+                "width": 62.02,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": "btn-mat-toggle",
+                "text": "",
+                "width": 44,
+                "height": 44,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "删除资料",
+                "width": 94.02,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "删除资料",
+                "width": 94.02,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": "btn-gb-toggle",
+                "text": "",
+                "width": 44,
+                "height": 44,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "通过（公开显示）",
+                "width": 158.02,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "拒绝（不公开）",
+                "width": 142.02,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "硬删（永久删除）",
+                "width": 158.02,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "拒绝（下架，不再公开显示）",
+                "width": 238.02,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": null,
+                "text": "硬删（永久删除）",
+                "width": 158.02,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": "btn-gb-export",
+                "text": "导出已通过留言到 TiDB 归档",
+                "width": 233.44,
+                "height": 45.59,
+                "disabled": false
+              },
+              {
+                "id": "btn-consistency",
+                "text": "备份一致性检查",
+                "width": 142.02,
+                "height": 45.59,
+                "disabled": false
+              }
+            ],
+            "pendingText": "（待审 1）",
+            "expanded": {
+              "materials": "true",
+              "guestbook": "true"
+            }
+          }
+        },
+        "critical_collapsed_state_scroll_widths": {
+          "375": {
+            "normal": {
+              "scrollWidth": 375,
+              "clientWidth": 375
+            },
+            "collapsed": {
+              "materials": {
+                "scrollWidth": 375,
+                "clientWidth": 375
+              },
+              "guestbook": {
+                "scrollWidth": 375,
+                "clientWidth": 375
+              }
+            }
+          },
+          "390": {
+            "normal": {
+              "scrollWidth": 390,
+              "clientWidth": 390
+            },
+            "collapsed": {
+              "materials": {
+                "scrollWidth": 390,
+                "clientWidth": 390
+              },
+              "guestbook": {
+                "scrollWidth": 390,
+                "clientWidth": 390
+              }
+            }
+          },
+          "1100": {
+            "normal": {
+              "scrollWidth": 1100,
+              "clientWidth": 1100
+            },
+            "collapsed": {
+              "materials": {
+                "scrollWidth": 1100,
+                "clientWidth": 1100
+              },
+              "guestbook": {
+                "scrollWidth": 1100,
+                "clientWidth": 1100
+              }
+            }
+          }
+        },
+        "all_no_overflow_normal_and_collapsed": true,
+        "all_visible_input_font_sizes_at_least_16px": false,
+        "visible_inputs_by_viewport": {
+          "375": [
+            {
+              "id": "f",
+              "type": "file",
+              "fontSize": "13.6px",
+              "width": 305,
+              "height": 44,
+              "visible": true
+            },
+            {
+              "id": "title",
+              "type": "text",
+              "fontSize": "16px",
+              "width": 305,
+              "height": 45.59,
+              "visible": true
+            },
+            {
+              "id": "cat",
+              "type": "text",
+              "fontSize": "16px",
+              "width": 305,
+              "height": 45.59,
+              "visible": true
+            }
+          ],
+          "390": [
+            {
+              "id": "f",
+              "type": "file",
+              "fontSize": "13.6px",
+              "width": 320,
+              "height": 44,
+              "visible": true
+            },
+            {
+              "id": "title",
+              "type": "text",
+              "fontSize": "16px",
+              "width": 320,
+              "height": 45.59,
+              "visible": true
+            },
+            {
+              "id": "cat",
+              "type": "text",
+              "fontSize": "16px",
+              "width": 320,
+              "height": 45.59,
+              "visible": true
+            }
+          ],
+          "1100": [
+            {
+              "id": "f",
+              "type": "file",
+              "fontSize": "13.6px",
+              "width": 320.98,
+              "height": 44,
+              "visible": true
+            },
+            {
+              "id": "title",
+              "type": "text",
+              "fontSize": "16px",
+              "width": 321,
+              "height": 45.59,
+              "visible": true
+            },
+            {
+              "id": "cat",
+              "type": "text",
+              "fontSize": "16px",
+              "width": 214,
+              "height": 45.59,
+              "visible": true
+            }
+          ]
+        }
+      },
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-normal-375.png",
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-normal-390.png",
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-normal-1100.png",
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-collapse-materials-390.png",
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-collapse-guestbook-390.png",
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-collapse-both-375.png",
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-collapse-both-1100.png"
+      ],
+      "note": "若字号失败，按控件列出实际 computed font-size；横溢与字号分别判断。文件选择 input 也纳入字号判据。"
+    },
+    {
+      "id": "6.2-admin",
+      "task": "横切-控制台",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "mock 登录态；全程 Tab/Space，不用鼠标激活控件；所有 API 未覆盖路径 abort",
+      "steps_run": "从页面初始焦点 Tab 到文件输入、上传按钮、资料/留言折叠、导出及一致性维护按钮；记录 focus-visible/outline；Space 仅操作折叠按钮，不执行维护或上传",
+      "expected": "关键控件键盘可达，真实 :focus-visible 焦点环可见；Space 折叠切换",
+      "actual": {
+        "focus_targets": {
+          "file-input": {
+            "selector": "#f",
+            "tab_count": 2,
+            "tab_trace": [
+              {
+                "id": null,
+                "tag": "A",
+                "text": "← 返回网站",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 84.17,
+                "height": 44
+              },
+              {
+                "id": "f",
+                "tag": "INPUT",
+                "text": "",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 44
+              }
+            ],
+            "focused": {
+              "id": "f",
+              "tag": "INPUT",
+              "text": "",
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "2px",
+              "outlineColor": "rgb(224, 180, 94)",
+              "width": 320,
+              "height": 44
+            },
+            "focus_visible": true,
+            "outline": {
+              "outlineStyle": "solid",
+              "outlineWidth": "2px",
+              "outlineColor": "rgb(224, 180, 94)"
+            }
+          },
+          "upload-button": {
+            "selector": "#btn-up",
+            "tab_count": 5,
+            "tab_trace": [
+              {
+                "id": null,
+                "tag": "A",
+                "text": "← 返回网站",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 84.17,
+                "height": 44
+              },
+              {
+                "id": "f",
+                "tag": "INPUT",
+                "text": "",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 44
+              },
+              {
+                "id": "title",
+                "tag": "INPUT",
+                "text": "",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "cat",
+                "tag": "INPUT",
+                "text": "行测",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "btn-up",
+                "tag": "BUTTON",
+                "text": "上传",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              }
+            ],
+            "focused": {
+              "id": "btn-up",
+              "tag": "BUTTON",
+              "text": "上传",
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "2px",
+              "outlineColor": "rgb(224, 180, 94)",
+              "width": 320,
+              "height": 45.59
+            },
+            "focus_visible": true,
+            "outline": {
+              "outlineStyle": "solid",
+              "outlineWidth": "2px",
+              "outlineColor": "rgb(224, 180, 94)"
+            }
+          },
+          "materials-toggle": {
+            "selector": "#btn-mat-toggle",
+            "tab_count": 6,
+            "tab_trace": [
+              {
+                "id": null,
+                "tag": "A",
+                "text": "← 返回网站",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 84.17,
+                "height": 44
+              },
+              {
+                "id": "f",
+                "tag": "INPUT",
+                "text": "",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 44
+              },
+              {
+                "id": "title",
+                "tag": "INPUT",
+                "text": "",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "cat",
+                "tag": "INPUT",
+                "text": "行测",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "btn-up",
+                "tag": "BUTTON",
+                "text": "上传",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "btn-mat-toggle",
+                "tag": "BUTTON",
+                "text": "收起资料列表",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 44,
+                "height": 44
+              }
+            ],
+            "focused": {
+              "id": "btn-mat-toggle",
+              "tag": "BUTTON",
+              "text": "收起资料列表",
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "2px",
+              "outlineColor": "rgb(224, 180, 94)",
+              "width": 44,
+              "height": 44
+            },
+            "focus_visible": true,
+            "outline": {
+              "outlineStyle": "solid",
+              "outlineWidth": "2px",
+              "outlineColor": "rgb(224, 180, 94)"
+            }
+          },
+          "guestbook-toggle": {
+            "selector": "#btn-gb-toggle",
+            "tab_count": 9,
+            "tab_trace": [
+              {
+                "id": null,
+                "tag": "A",
+                "text": "← 返回网站",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 84.17,
+                "height": 44
+              },
+              {
+                "id": "f",
+                "tag": "INPUT",
+                "text": "",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 44
+              },
+              {
+                "id": "title",
+                "tag": "INPUT",
+                "text": "",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "cat",
+                "tag": "INPUT",
+                "text": "行测",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "btn-up",
+                "tag": "BUTTON",
+                "text": "上传",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "btn-mat-toggle",
+                "tag": "BUTTON",
+                "text": "收起资料列表",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 44,
+                "height": 44
+              },
+              {
+                "id": null,
+                "tag": "BUTTON",
+                "text": "删除资料",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 94.02,
+                "height": 45.59
+              },
+              {
+                "id": null,
+                "tag": "BUTTON",
+                "text": "删除资料",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 94.02,
+                "height": 45.59
+              },
+              {
+                "id": "btn-gb-toggle",
+                "tag": "BUTTON",
+                "text": "收起留言管理",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 44,
+                "height": 44
+              }
+            ],
+            "focused": {
+              "id": "btn-gb-toggle",
+              "tag": "BUTTON",
+              "text": "收起留言管理",
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "2px",
+              "outlineColor": "rgb(224, 180, 94)",
+              "width": 44,
+              "height": 44
+            },
+            "focus_visible": true,
+            "outline": {
+              "outlineStyle": "solid",
+              "outlineWidth": "2px",
+              "outlineColor": "rgb(224, 180, 94)"
+            }
+          },
+          "maintenance-export": {
+            "selector": "#btn-gb-export",
+            "tab_count": 15,
+            "tab_trace": [
+              {
+                "id": null,
+                "tag": "A",
+                "text": "← 返回网站",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 84.17,
+                "height": 44
+              },
+              {
+                "id": "f",
+                "tag": "INPUT",
+                "text": "",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 44
+              },
+              {
+                "id": "title",
+                "tag": "INPUT",
+                "text": "",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "cat",
+                "tag": "INPUT",
+                "text": "行测",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "btn-up",
+                "tag": "BUTTON",
+                "text": "上传",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "btn-mat-toggle",
+                "tag": "BUTTON",
+                "text": "收起资料列表",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 44,
+                "height": 44
+              },
+              {
+                "id": null,
+                "tag": "BUTTON",
+                "text": "删除资料",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 94.02,
+                "height": 45.59
+              },
+              {
+                "id": null,
+                "tag": "BUTTON",
+                "text": "删除资料",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 94.02,
+                "height": 45.59
+              },
+              {
+                "id": "btn-gb-toggle",
+                "tag": "BUTTON",
+                "text": "收起留言管理",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 44,
+                "height": 44
+              },
+              {
+                "id": null,
+                "tag": "BUTTON",
+                "text": "通过（公开显示）",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": null,
+                "tag": "BUTTON",
+                "text": "拒绝（不公开）",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": null,
+                "tag": "BUTTON",
+                "text": "硬删（永久删除）",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": null,
+                "tag": "BUTTON",
+                "text": "拒绝（下架，不再公开显示）",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": null,
+                "tag": "BUTTON",
+                "text": "硬删（永久删除）",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "btn-gb-export",
+                "tag": "BUTTON",
+                "text": "导出已通过留言到 TiDB 归档",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              }
+            ],
+            "focused": {
+              "id": "btn-gb-export",
+              "tag": "BUTTON",
+              "text": "导出已通过留言到 TiDB 归档",
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "2px",
+              "outlineColor": "rgb(224, 180, 94)",
+              "width": 320,
+              "height": 45.59
+            },
+            "focus_visible": true,
+            "outline": {
+              "outlineStyle": "solid",
+              "outlineWidth": "2px",
+              "outlineColor": "rgb(224, 180, 94)"
+            }
+          },
+          "maintenance-consistency": {
+            "selector": "#btn-consistency",
+            "tab_count": 16,
+            "tab_trace": [
+              {
+                "id": null,
+                "tag": "A",
+                "text": "← 返回网站",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 84.17,
+                "height": 44
+              },
+              {
+                "id": "f",
+                "tag": "INPUT",
+                "text": "",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 44
+              },
+              {
+                "id": "title",
+                "tag": "INPUT",
+                "text": "",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "cat",
+                "tag": "INPUT",
+                "text": "行测",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "btn-up",
+                "tag": "BUTTON",
+                "text": "上传",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "btn-mat-toggle",
+                "tag": "BUTTON",
+                "text": "收起资料列表",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 44,
+                "height": 44
+              },
+              {
+                "id": null,
+                "tag": "BUTTON",
+                "text": "删除资料",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 94.02,
+                "height": 45.59
+              },
+              {
+                "id": null,
+                "tag": "BUTTON",
+                "text": "删除资料",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 94.02,
+                "height": 45.59
+              },
+              {
+                "id": "btn-gb-toggle",
+                "tag": "BUTTON",
+                "text": "收起留言管理",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 44,
+                "height": 44
+              },
+              {
+                "id": null,
+                "tag": "BUTTON",
+                "text": "通过（公开显示）",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": null,
+                "tag": "BUTTON",
+                "text": "拒绝（不公开）",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": null,
+                "tag": "BUTTON",
+                "text": "硬删（永久删除）",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": null,
+                "tag": "BUTTON",
+                "text": "拒绝（下架，不再公开显示）",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": null,
+                "tag": "BUTTON",
+                "text": "硬删（永久删除）",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "btn-gb-export",
+                "tag": "BUTTON",
+                "text": "导出已通过留言到 TiDB 归档",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "btn-consistency",
+                "tag": "BUTTON",
+                "text": "备份一致性检查",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              }
+            ],
+            "focused": {
+              "id": "btn-consistency",
+              "tag": "BUTTON",
+              "text": "备份一致性检查",
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "2px",
+              "outlineColor": "rgb(224, 180, 94)",
+              "width": 320,
+              "height": 45.59
+            },
+            "focus_visible": true,
+            "outline": {
+              "outlineStyle": "solid",
+              "outlineWidth": "2px",
+              "outlineColor": "rgb(224, 180, 94)"
+            }
+          }
+        },
+        "collapse_keyboard_activation": {
+          "materials": {
+            "before": {
+              "expanded": "true",
+              "controls": "mat-collapse-wrap",
+              "label": "收起资料列表",
+              "box": {
+                "x": 311,
+                "y": 1062.453125,
+                "width": 44,
+                "height": 44
+              }
+            },
+            "focus": {
+              "id": "btn-mat-toggle",
+              "tag": "BUTTON",
+              "text": "收起资料列表",
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "2px",
+              "outlineColor": "rgb(224, 180, 94)",
+              "width": 44,
+              "height": 44
+            },
+            "tab_trace": [
+              {
+                "id": null,
+                "tag": "A",
+                "text": "← 返回网站",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 84.17,
+                "height": 44
+              },
+              {
+                "id": "f",
+                "tag": "INPUT",
+                "text": "",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 44
+              },
+              {
+                "id": "title",
+                "tag": "INPUT",
+                "text": "",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "cat",
+                "tag": "INPUT",
+                "text": "行测",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "btn-up",
+                "tag": "BUTTON",
+                "text": "上传",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "btn-mat-toggle",
+                "tag": "BUTTON",
+                "text": "收起资料列表",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 44,
+                "height": 44
+              }
+            ],
+            "after_space": {
+              "expanded": "false",
+              "controls": "mat-collapse-wrap",
+              "label": "展开资料列表",
+              "box": {
+                "x": 311,
+                "y": 400.453125,
+                "width": 44,
+                "height": 44
+              },
+              "innerAriaHidden": "true",
+              "innerInert": true,
+              "pendingText": "（待审 1）"
+            }
+          },
+          "guestbook": {
+            "before": {
+              "expanded": "true",
+              "controls": "gb-collapse-wrap",
+              "label": "收起留言管理",
+              "box": {
+                "x": 311,
+                "y": 848.609375,
+                "width": 44,
+                "height": 44
+              }
+            },
+            "focus": {
+              "id": "btn-gb-toggle",
+              "tag": "BUTTON",
+              "text": "收起留言管理",
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "2px",
+              "outlineColor": "rgb(224, 180, 94)",
+              "width": 44,
+              "height": 44
+            },
+            "tab_trace": [
+              {
+                "id": null,
+                "tag": "BUTTON",
+                "text": "删除资料",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 94.02,
+                "height": 45.59
+              },
+              {
+                "id": null,
+                "tag": "BUTTON",
+                "text": "删除资料",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 94.02,
+                "height": 45.59
+              },
+              {
+                "id": "btn-gb-toggle",
+                "tag": "BUTTON",
+                "text": "收起留言管理",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 44,
+                "height": 44
+              }
+            ],
+            "after_space": {
+              "expanded": "false",
+              "controls": "gb-collapse-wrap",
+              "label": "展开留言管理",
+              "box": {
+                "x": 311,
+                "y": 405.609375,
+                "width": 44,
+                "height": 44
+              },
+              "innerAriaHidden": "true",
+              "innerInert": true,
+              "pendingText": "（待审 1）"
+            }
+          }
+        },
+        "all_focus_visible": true,
+        "collapse_keyboard_ok": true
+      },
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-focus-file-390.png",
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-focus-upload-390.png",
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-focus-materials-390.png",
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-focus-guestbook-390.png",
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-focus-export-390.png",
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-focus-consistency-390.png",
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-collapse-materials-390.png",
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-collapse-guestbook-390.png"
+      ],
+      "note": "维护导出/上传按钮只验证键盘焦点，不触发任何写操作。"
+    },
+    {
+      "id": "6.3-admin",
+      "task": "横切-控制台",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "浏览器 emulate prefers-reduced-motion: reduce；mock 两列表非空",
+      "steps_run": "读取两处折叠容器 computed transitionDuration；键盘 Space 收起/展开并读取高度",
+      "expected": "过渡为0s/即时切换，无错误",
+      "actual": {
+        "reduced_motion": {
+          "materials": {
+            "transitionDuration": "0s",
+            "openHeight": 195.38,
+            "closedHeight": 0,
+            "reopenedHeight": 195.38,
+            "tabCount": 6,
+            "pendingText": "（待审 1）"
+          },
+          "guestbook": {
+            "transitionDuration": "0s",
+            "openHeight": 432.94,
+            "closedHeight": 0,
+            "reopenedHeight": 432.94,
+            "tabCount": 3,
+            "pendingText": "（待审 1）"
+          }
+        },
+        "page_errors": [],
+        "console_errors": [
+          "Failed to load resource: net::ERR_FAILED",
+          "Failed to load resource: net::ERR_FAILED",
+          "Failed to load resource: net::ERR_FAILED",
+          "Failed to load resource: net::ERR_FAILED",
+          "Failed to load resource: net::ERR_FAILED",
+          "Failed to load resource: net::ERR_FAILED",
+          "Failed to load resource: net::ERR_FAILED",
+          "Failed to load resource: net::ERR_FAILED",
+          "Failed to load resource: net::ERR_FAILED",
+          "Failed to load resource: net::ERR_FAILED"
+        ],
+        "console_error_context": "控制台出现的 net::ERR_FAILED 来自本脚本按隔离要求阻断的 accounts.google.com/gsi/client 请求；pageerror 为空。",
+        "pass": true
+      },
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-reduced-materials-390.png",
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-reduced-guestbook-390.png"
+      ],
+      "note": "浏览器控制台记录到被拦截的 Google 登录脚本网络失败；无页面脚本异常。"
+    },
+    {
+      "id": "6.4-admin",
+      "task": "横切-控制台",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "资料 2 条、留言 1 条待审+1 条已通过 mock；真实数据未触达",
+      "steps_run": "核对默认 aria-expanded/controls/label 和 44×44 热区；键盘 Space 收起后检查 aria-hidden/inert；留言收起时仍读取待审数",
+      "expected": "默认展开、属性同步、44×44、收起后区域隐藏/惰性化，待审数保持可见",
+      "actual": {
+        "collapses": {
+          "materials": {
+            "before": {
+              "expanded": "true",
+              "controls": "mat-collapse-wrap",
+              "label": "收起资料列表",
+              "box": {
+                "x": 311,
+                "y": 1062.453125,
+                "width": 44,
+                "height": 44
+              }
+            },
+            "focus": {
+              "id": "btn-mat-toggle",
+              "tag": "BUTTON",
+              "text": "收起资料列表",
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "2px",
+              "outlineColor": "rgb(224, 180, 94)",
+              "width": 44,
+              "height": 44
+            },
+            "tab_trace": [
+              {
+                "id": null,
+                "tag": "A",
+                "text": "← 返回网站",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 84.17,
+                "height": 44
+              },
+              {
+                "id": "f",
+                "tag": "INPUT",
+                "text": "",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 44
+              },
+              {
+                "id": "title",
+                "tag": "INPUT",
+                "text": "",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "cat",
+                "tag": "INPUT",
+                "text": "行测",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "btn-up",
+                "tag": "BUTTON",
+                "text": "上传",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 320,
+                "height": 45.59
+              },
+              {
+                "id": "btn-mat-toggle",
+                "tag": "BUTTON",
+                "text": "收起资料列表",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 44,
+                "height": 44
+              }
+            ],
+            "after_space": {
+              "expanded": "false",
+              "controls": "mat-collapse-wrap",
+              "label": "展开资料列表",
+              "box": {
+                "x": 311,
+                "y": 400.453125,
+                "width": 44,
+                "height": 44
+              },
+              "innerAriaHidden": "true",
+              "innerInert": true,
+              "pendingText": "（待审 1）"
+            }
+          },
+          "guestbook": {
+            "before": {
+              "expanded": "true",
+              "controls": "gb-collapse-wrap",
+              "label": "收起留言管理",
+              "box": {
+                "x": 311,
+                "y": 848.609375,
+                "width": 44,
+                "height": 44
+              }
+            },
+            "focus": {
+              "id": "btn-gb-toggle",
+              "tag": "BUTTON",
+              "text": "收起留言管理",
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "2px",
+              "outlineColor": "rgb(224, 180, 94)",
+              "width": 44,
+              "height": 44
+            },
+            "tab_trace": [
+              {
+                "id": null,
+                "tag": "BUTTON",
+                "text": "删除资料",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 94.02,
+                "height": 45.59
+              },
+              {
+                "id": null,
+                "tag": "BUTTON",
+                "text": "删除资料",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 94.02,
+                "height": 45.59
+              },
+              {
+                "id": "btn-gb-toggle",
+                "tag": "BUTTON",
+                "text": "收起留言管理",
+                "focusVisible": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(224, 180, 94)",
+                "width": 44,
+                "height": 44
+              }
+            ],
+            "after_space": {
+              "expanded": "false",
+              "controls": "gb-collapse-wrap",
+              "label": "展开留言管理",
+              "box": {
+                "x": 311,
+                "y": 405.609375,
+                "width": 44,
+                "height": 44
+              },
+              "innerAriaHidden": "true",
+              "innerInert": true,
+              "pendingText": "（待审 1）"
+            }
+          }
+        },
+        "expected_pending_badge": "（待审 1）",
+        "pass": true
+      },
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-collapse-materials-390.png",
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-collapse-guestbook-390.png",
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-normal-390.png"
+      ],
+      "note": "前台自动展开/空状态箭头隐藏不在本次控制台范围，记为不适用。"
+    },
+    {
+      "id": "6.5-admin",
+      "task": "横切-控制台",
+      "verdict": "通过",
+      "viewport": "三档",
+      "precondition": "loopback 静态服务；浏览器所有外部资源拦截；API route 明确 mock 或 abort",
+      "steps_run": "SHA-256 核对 public/_headers；记录外部请求和 /api/ 路径；检查 script[src] 来源",
+      "expected": "CSP 源文件 hash 与基线一致；不加载新增外部资源（仅允许 GSI 登录链路请求且被阻断）；未覆盖 API 全 abort；admin JS 站内",
+      "actual": {
+        "headers_sha256": "0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e",
+        "expected_headers_sha256": "0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e",
+        "external_request_attempts_blocked": [
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "resource_type": "script",
+            "action": "abort"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "resource_type": "script",
+            "action": "abort"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "resource_type": "script",
+            "action": "abort"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "resource_type": "script",
+            "action": "abort"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "resource_type": "script",
+            "action": "abort"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "resource_type": "script",
+            "action": "abort"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "resource_type": "script",
+            "action": "abort"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "resource_type": "script",
+            "action": "abort"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "resource_type": "script",
+            "action": "abort"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "resource_type": "script",
+            "action": "abort"
+          }
+        ],
+        "uncovered_api_aborted": [],
+        "api_requests_mocked": [
+          {
+            "path": "/api/admin/session",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/quota",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/list",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/guestbook",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/session",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/quota",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/list",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/guestbook",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/session",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/quota",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/list",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/guestbook",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/session",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/quota",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/list",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/guestbook",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/session",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/quota",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/list",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/guestbook",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/session",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/quota",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/list",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/guestbook",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/session",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/quota",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/list",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/guestbook",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/session",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/quota",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/list",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/guestbook",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/session",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/quota",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/list",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/guestbook",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/session",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/quota",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/list",
+            "method": "GET"
+          },
+          {
+            "path": "/api/admin/guestbook",
+            "method": "GET"
+          }
+        ],
+        "script_sources": [
+          "http://127.0.0.1:44069/admin/admin.js",
+          "https://accounts.google.com/gsi/client"
+        ],
+        "page_errors": [],
+        "console_errors": [
+          "Failed to load resource: net::ERR_FAILED",
+          "Failed to load resource: net::ERR_FAILED",
+          "Failed to load resource: net::ERR_FAILED",
+          "Failed to load resource: net::ERR_FAILED",
+          "Failed to load resource: net::ERR_FAILED",
+          "Failed to load resource: net::ERR_FAILED",
+          "Failed to load resource: net::ERR_FAILED",
+          "Failed to load resource: net::ERR_FAILED",
+          "Failed to load resource: net::ERR_FAILED",
+          "Failed to load resource: net::ERR_FAILED"
+        ],
+        "console_error_context": "10条 net::ERR_FAILED 对应10次被拦截的 accounts.google.com/gsi/client 登录脚本请求；pageerror 为空。"
+      },
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-normal-390.png",
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-static-semantics-390.png"
+      ],
+      "note": "_headers 是静态托管平台规则；本地 Python HTTP 服务不注入该响应头。本项只核对仓库规则文件 hash 与浏览器请求边界。浏览器控制台的网络错误来自按要求阻断的 Google 登录脚本，不是站内 JS 异常。"
+    },
+    {
+      "id": "6.6-admin",
+      "task": "横切-控制台",
+      "verdict": "通过",
+      "viewport": "375×844 / 390×844 / 1100×900",
+      "precondition": "控制台正常态，非空资料和留言列表；不含 guestbookWebsite 蜜罐字段",
+      "steps_run": "量测所有可见 button 的 bounding box 高度，以及可见输入尺寸",
+      "expected": "所有可见控制按钮高度≥44px；数据逐按钮输出",
+      "actual": {
+        "buttons_by_viewport": {
+          "375": [
+            {
+              "id": "btn-up",
+              "text": "上传",
+              "width": 305,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": "btn-mat-toggle",
+              "text": "",
+              "width": 44,
+              "height": 44,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "删除资料",
+              "width": 94.02,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "删除资料",
+              "width": 94.02,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": "btn-gb-toggle",
+              "text": "",
+              "width": 44,
+              "height": 44,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "通过（公开显示）",
+              "width": 305,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "拒绝（不公开）",
+              "width": 305,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "硬删（永久删除）",
+              "width": 305,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "拒绝（下架，不再公开显示）",
+              "width": 305,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "硬删（永久删除）",
+              "width": 305,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": "btn-gb-export",
+              "text": "导出已通过留言到 TiDB 归档",
+              "width": 305,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": "btn-consistency",
+              "text": "备份一致性检查",
+              "width": 305,
+              "height": 45.59,
+              "disabled": false
+            }
+          ],
+          "390": [
+            {
+              "id": "btn-up",
+              "text": "上传",
+              "width": 320,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": "btn-mat-toggle",
+              "text": "",
+              "width": 44,
+              "height": 44,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "删除资料",
+              "width": 94.02,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "删除资料",
+              "width": 94.02,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": "btn-gb-toggle",
+              "text": "",
+              "width": 44,
+              "height": 44,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "通过（公开显示）",
+              "width": 320,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "拒绝（不公开）",
+              "width": 320,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "硬删（永久删除）",
+              "width": 320,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "拒绝（下架，不再公开显示）",
+              "width": 320,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "硬删（永久删除）",
+              "width": 320,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": "btn-gb-export",
+              "text": "导出已通过留言到 TiDB 归档",
+              "width": 320,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": "btn-consistency",
+              "text": "备份一致性检查",
+              "width": 320,
+              "height": 45.59,
+              "disabled": false
+            }
+          ],
+          "1100": [
+            {
+              "id": "btn-up",
+              "text": "上传",
+              "width": 62.02,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": "btn-mat-toggle",
+              "text": "",
+              "width": 44,
+              "height": 44,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "删除资料",
+              "width": 94.02,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "删除资料",
+              "width": 94.02,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": "btn-gb-toggle",
+              "text": "",
+              "width": 44,
+              "height": 44,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "通过（公开显示）",
+              "width": 158.02,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "拒绝（不公开）",
+              "width": 142.02,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "硬删（永久删除）",
+              "width": 158.02,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "拒绝（下架，不再公开显示）",
+              "width": 238.02,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": null,
+              "text": "硬删（永久删除）",
+              "width": 158.02,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": "btn-gb-export",
+              "text": "导出已通过留言到 TiDB 归档",
+              "width": 233.44,
+              "height": 45.59,
+              "disabled": false
+            },
+            {
+              "id": "btn-consistency",
+              "text": "备份一致性检查",
+              "width": 142.02,
+              "height": 45.59,
+              "disabled": false
+            }
+          ]
+        },
+        "all_visible_buttons_at_least_44px": true,
+        "inputs_by_viewport": {
+          "375": [
+            {
+              "id": "f",
+              "type": "file",
+              "fontSize": "13.6px",
+              "width": 305,
+              "height": 44,
+              "visible": true
+            },
+            {
+              "id": "title",
+              "type": "text",
+              "fontSize": "16px",
+              "width": 305,
+              "height": 45.59,
+              "visible": true
+            },
+            {
+              "id": "cat",
+              "type": "text",
+              "fontSize": "16px",
+              "width": 305,
+              "height": 45.59,
+              "visible": true
+            }
+          ],
+          "390": [
+            {
+              "id": "f",
+              "type": "file",
+              "fontSize": "13.6px",
+              "width": 320,
+              "height": 44,
+              "visible": true
+            },
+            {
+              "id": "title",
+              "type": "text",
+              "fontSize": "16px",
+              "width": 320,
+              "height": 45.59,
+              "visible": true
+            },
+            {
+              "id": "cat",
+              "type": "text",
+              "fontSize": "16px",
+              "width": 320,
+              "height": 45.59,
+              "visible": true
+            }
+          ],
+          "1100": [
+            {
+              "id": "f",
+              "type": "file",
+              "fontSize": "13.6px",
+              "width": 320.98,
+              "height": 44,
+              "visible": true
+            },
+            {
+              "id": "title",
+              "type": "text",
+              "fontSize": "16px",
+              "width": 321,
+              "height": 45.59,
+              "visible": true
+            },
+            {
+              "id": "cat",
+              "type": "text",
+              "fontSize": "16px",
+              "width": 214,
+              "height": 45.59,
+              "visible": true
+            }
+          ]
+        }
+      },
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-normal-375.png",
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-normal-390.png",
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-normal-1100.png"
+      ],
+      "note": "静态读屏属性检查另见 2.4-admin-static；不运行真实读屏。"
+    },
+    {
+      "id": "2.4-admin-static",
+      "task": "T-001-2 / 静态读屏属性观察",
+      "verdict": "通过",
+      "viewport": "390×844 / 静态 DOM",
+      "precondition": "本地 mock session，仅检查 admin 上传相关 DOM/属性；未调用读屏软件，也未上传文件",
+      "steps_run": "读取文件选择、标题、分类、上传状态/进度/告警及维护输出的 role/aria-label/aria-live/tabIndex/尺寸；检查脚本 src",
+      "expected": "属性与标签信息完整可复核；不将静态检查冒充读屏验证",
+      "actual": {
+        "elements": [
+          {
+            "id": "f",
+            "tag": "INPUT",
+            "type": "file",
+            "role": null,
+            "ariaLive": null,
+            "ariaAtomic": null,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaControls": null,
+            "labelText": [
+              "选择文件"
+            ],
+            "hidden": false,
+            "tabIndex": 0,
+            "width": 320,
+            "height": 44,
+            "fontSize": "13.6px"
+          },
+          {
+            "id": "title",
+            "tag": "INPUT",
+            "type": "text",
+            "role": null,
+            "ariaLive": null,
+            "ariaAtomic": null,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaControls": null,
+            "labelText": [
+              "标题"
+            ],
+            "hidden": false,
+            "tabIndex": 0,
+            "width": 320,
+            "height": 45.59,
+            "fontSize": "16px"
+          },
+          {
+            "id": "cat",
+            "tag": "INPUT",
+            "type": "text",
+            "role": null,
+            "ariaLive": null,
+            "ariaAtomic": null,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaControls": null,
+            "labelText": [
+              "分类"
+            ],
+            "hidden": false,
+            "tabIndex": 0,
+            "width": 320,
+            "height": 45.59,
+            "fontSize": "16px"
+          },
+          {
+            "id": "btn-up",
+            "tag": "BUTTON",
+            "type": "button",
+            "role": null,
+            "ariaLive": null,
+            "ariaAtomic": null,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaControls": null,
+            "labelText": [],
+            "hidden": false,
+            "tabIndex": 0,
+            "width": 320,
+            "height": 45.59,
+            "fontSize": "16px"
+          },
+          {
+            "id": "up-status",
+            "tag": "P",
+            "type": null,
+            "role": "status",
+            "ariaLive": "polite",
+            "ariaAtomic": null,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaControls": null,
+            "labelText": [],
+            "hidden": false,
+            "tabIndex": -1,
+            "width": 320,
+            "height": 0,
+            "fontSize": "16px"
+          },
+          {
+            "id": "up-progress",
+            "tag": "PROGRESS",
+            "type": null,
+            "role": null,
+            "ariaLive": null,
+            "ariaAtomic": null,
+            "ariaLabel": "上传进度",
+            "ariaExpanded": null,
+            "ariaControls": null,
+            "labelText": [],
+            "hidden": false,
+            "tabIndex": -1,
+            "width": 0,
+            "height": 0,
+            "fontSize": "16px"
+          },
+          {
+            "id": "up-dup-warning",
+            "tag": "P",
+            "type": null,
+            "role": "alert",
+            "ariaLive": null,
+            "ariaAtomic": null,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaControls": null,
+            "labelText": [],
+            "hidden": true,
+            "tabIndex": -1,
+            "width": 0,
+            "height": 0,
+            "fontSize": "16px"
+          },
+          {
+            "id": "btn-mat-toggle",
+            "tag": "BUTTON",
+            "type": "button",
+            "role": null,
+            "ariaLive": null,
+            "ariaAtomic": null,
+            "ariaLabel": "收起资料列表",
+            "ariaExpanded": "true",
+            "ariaControls": "mat-collapse-wrap",
+            "labelText": [],
+            "hidden": false,
+            "tabIndex": 0,
+            "width": 44,
+            "height": 44,
+            "fontSize": "16px"
+          },
+          {
+            "id": "mat-msg",
+            "tag": "P",
+            "type": null,
+            "role": "status",
+            "ariaLive": "polite",
+            "ariaAtomic": null,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaControls": null,
+            "labelText": [],
+            "hidden": false,
+            "tabIndex": -1,
+            "width": 320,
+            "height": 0,
+            "fontSize": "16px"
+          },
+          {
+            "id": "btn-gb-toggle",
+            "tag": "BUTTON",
+            "type": "button",
+            "role": null,
+            "ariaLive": null,
+            "ariaAtomic": null,
+            "ariaLabel": "收起留言管理",
+            "ariaExpanded": "true",
+            "ariaControls": "gb-collapse-wrap",
+            "labelText": [],
+            "hidden": false,
+            "tabIndex": 0,
+            "width": 44,
+            "height": 44,
+            "fontSize": "16px"
+          },
+          {
+            "id": "gb-pending-count",
+            "tag": "SPAN",
+            "type": null,
+            "role": null,
+            "ariaLive": null,
+            "ariaAtomic": null,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaControls": null,
+            "labelText": [],
+            "hidden": false,
+            "tabIndex": -1,
+            "width": 69.55,
+            "height": 19,
+            "fontSize": "14.4px"
+          },
+          {
+            "id": "gb-msg",
+            "tag": "P",
+            "type": null,
+            "role": "status",
+            "ariaLive": "polite",
+            "ariaAtomic": null,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaControls": null,
+            "labelText": [],
+            "hidden": false,
+            "tabIndex": -1,
+            "width": 320,
+            "height": 0,
+            "fontSize": "16px"
+          },
+          {
+            "id": "btn-gb-export",
+            "tag": "BUTTON",
+            "type": "button",
+            "role": null,
+            "ariaLive": null,
+            "ariaAtomic": null,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaControls": null,
+            "labelText": [],
+            "hidden": false,
+            "tabIndex": 0,
+            "width": 320,
+            "height": 45.59,
+            "fontSize": "16px"
+          },
+          {
+            "id": "btn-consistency",
+            "tag": "BUTTON",
+            "type": "button",
+            "role": null,
+            "ariaLive": null,
+            "ariaAtomic": null,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaControls": null,
+            "labelText": [],
+            "hidden": false,
+            "tabIndex": 0,
+            "width": 320,
+            "height": 45.59,
+            "fontSize": "16px"
+          },
+          {
+            "id": "ops-out",
+            "tag": "DIV",
+            "type": null,
+            "role": null,
+            "ariaLive": "polite",
+            "ariaAtomic": null,
+            "ariaLabel": null,
+            "ariaExpanded": null,
+            "ariaControls": null,
+            "labelText": [],
+            "hidden": false,
+            "tabIndex": -1,
+            "width": 320,
+            "height": 0,
+            "fontSize": "16px"
+          }
+        ],
+        "script_sources": [
+          "http://127.0.0.1:44069/admin/admin.js",
+          "https://accounts.google.com/gsi/client"
+        ],
+        "screen_reader_executed": false,
+        "upload_triggered": false,
+        "observation": "#f 由包裹 label『选择文件』命名；#title/#cat 由包裹 label 命名；#up-status role=status aria-live=polite；#up-dup-warning role=alert；progress aria-label=上传进度；上传失败文案的朗读行为未验证。#gb-pending-count 是普通 span、没有单独 aria-live；实际 AT 朗读顺序/时机未测。"
+      },
+      "evidence": [
+        "docs/evidence/regression-t003-1-20261227/t001-cross-admin-static-semantics-390.png"
+      ],
+      "note": "仅静态检查属性；不运行 NVDA/VoiceOver/TalkBack，不验证实际播报、焦点朗读或真实上传失败后的播报。"
+    }
+  ]
+}

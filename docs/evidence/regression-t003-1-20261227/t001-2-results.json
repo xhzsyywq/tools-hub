@@ -1,0 +1,3756 @@
+{
+  "meta": {
+    "ts": "2026-12-27T03:17:25+08:00",
+    "baseline_commit": "a2f2dd0",
+    "branch_under_test": "retest/t002-frontend-20261227",
+    "commit_under_test": "070a9d53fe74c453496acf798e6216640b0ef9c9",
+    "tester": "003 regression agent (local Playwright)",
+    "scope": "T-001-2 2.1–2.6 + 001 merged upload error mapping/409 release; only local mocks; no production writes",
+    "local_server": "http://127.0.0.1:18792",
+    "viewport_profiles": [
+      "375×844",
+      "390×844",
+      "1100×900"
+    ],
+    "public_headers_sha256": "0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e",
+    "expected_headers_sha256": "0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e",
+    "all_api_requests_intercepted": true,
+    "unmatched_api_default": "route.abort()",
+    "external_resources_reached": [],
+    "external_script_policy": "accounts.google.com/gsi/client intercepted and locally fulfilled by test stub; no external request reached network",
+    "page_errors": [],
+    "extra_upload_groups": [
+      "invalid file name",
+      "storage quota exceeded",
+      "missing file UI guard",
+      "file is empty",
+      "invalid form data",
+      "403",
+      "500",
+      "502"
+    ],
+    "server_missing_file_note": "No selected file is blocked by UI; server missing-file response is not reachable through normal UI and was not fabricated."
+  },
+  "items": [
+    {
+      "id": "2.1",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "375×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "该文件格式不被支持（仅支持 pdf / epub / 图片 / txt / md / csv / Office / zip），本次未上传。请换一个符合要求的文件后重新选择上传；标题和分类已保留。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 375,
+          "height": 844,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 305,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.1-375.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.2",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "375×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "文件超过 25MB 上限，本次未上传。请换一个更小的文件后重新选择上传；标题和分类已保留，可直接改标题后重传。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 375,
+          "height": 844,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 305,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.2-375.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.3",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "375×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "已取消：资料已存在（回归手工标题），本次未重复上传。如确需再传一份，请再次点击「上传」直接上传。",
+        "duplicate_warning": "检测到同名同大小资料已存在（回归手工标题），本次未上传。资料已存在（回归手工标题），本次未重复上传。如确需再传一份，请再次点击「上传」直接上传。",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": true,
+            "post_bytes": 497
+          }
+        ],
+        "viewport_metrics": {
+          "width": 375,
+          "height": 844,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 305,
+            "h": 45.59375
+          }
+        },
+        "extra": {
+          "warning": "检测到同名同大小资料已存在（回归手工标题），本次未上传。资料已存在（回归手工标题），本次未重复上传。如确需再传一份，请再次点击「上传」直接上传。",
+          "first_request_force": false,
+          "second_request_force": true,
+          "request_count": 2,
+          "second_click_status": "上传成功。"
+        },
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": true,
+            "post_bytes": 497
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.3-375-first-409.png",
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.3-375-force-success.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.4",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "375×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "网络传输中断，本次未上传完成。标题和分类已保留，请检查网络后直接再次点击「上传」重试，无需重新填写。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-network-abort",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 375,
+          "height": 844,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 305,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-network-abort",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.4-375.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.7-invalid-file-name",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "375×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "文件名不合法（不能包含路径分隔符等字符），本次未上传。请把文件改名后重新选择上传；标题和分类已保留。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 375,
+          "height": 844,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 305,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.7-invalid-file-name-375.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.8-quota",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "375×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "存储空间已满，本次未上传。请先在资料列表删除不再需要的旧资料，或等站主扩容后再传；标题和分类已保留。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 375,
+          "height": 844,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 305,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.8-quota-375.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.9-empty-file",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "375×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "所选文件是空文件，本次未上传。请换一个有内容的文件后重新选择上传；标题和分类已保留。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 375,
+          "height": 844,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 305,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.9-empty-file-375.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.10-invalid-form",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "375×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "上传数据不完整，本次未上传。请重新选择文件后再上传；标题和分类已保留。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 375,
+          "height": 844,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 305,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.10-invalid-form-375.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.11-403",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "375×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "登录已过期或无权访问，无法上传。请刷新页面重新登录后再传；标题和分类已保留。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 375,
+          "height": 844,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 305,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.11-403-375.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.12-500",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "375×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "服务器处理失败（HTTP 500：Internal server error），本次未上传完成。标题和分类已保留，请稍后直接再次点击「上传」重试；如反复失败，把这行文案发给 Cue 排查。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 375,
+          "height": 844,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 305,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.12-500-375.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.13-502",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "375×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "服务器处理失败（HTTP 502：GitHub upstream error），本次未上传完成。标题和分类已保留，请稍后直接再次点击「上传」重试；如反复失败，把这行文案发给 Cue 排查。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 375,
+          "height": 844,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 305,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.13-502-375.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.3-preconfirm",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "375×844",
+      "precondition": "本地 admin/list mock 返回同标题同大小记录；原生 confirm 自动接受；上传接口 200 mock。",
+      "steps_run": "选取文件并填写与已有记录匹配标题；确认提示；观察首个上传请求是否直接携带 force=true。",
+      "expected": "列表预命中后要求二次确认；接受后首个 POST 带 force=true 并成功，不无确认直传。",
+      "actual": {
+        "confirm_dialogs": [
+          "资料列表中已有同名同大小的资料（回归手工标题），仍要再上传一份吗？"
+        ],
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": true,
+            "post_bytes": 485
+          }
+        ],
+        "viewport_metrics": {
+          "width": 375,
+          "height": 844,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 305,
+            "h": 45.59375
+          }
+        },
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": true,
+            "post_bytes": 485
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.3-preconfirm-375.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.5",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "375×844",
+      "precondition": "三个独立本地会话分别 mock type/409/network，标题与分类输入人工值。",
+      "steps_run": "分别提交 type、409、network 三种失败；逐种读取失败前后标题/分类与进度条 hidden。",
+      "expected": "三种失败后标题和分类逐字保留，进度区收起。",
+      "actual": {
+        "checks": [
+          {
+            "failure": "type",
+            "before": {
+              "title": "回归手工标题",
+              "category": "政治"
+            },
+            "after": {
+              "title": "回归手工标题",
+              "category": "政治"
+            },
+            "progress_hidden": true,
+            "status": "该文件格式不被支持（仅支持 pdf / epub / 图片 / txt / md / csv / Office / zip），本次未上传。请换一个符合要求的文件后重新选择上传；标题和分类已保留。"
+          },
+          {
+            "failure": "duplicate",
+            "before": {
+              "title": "回归手工标题",
+              "category": "政治"
+            },
+            "after": {
+              "title": "回归手工标题",
+              "category": "政治"
+            },
+            "progress_hidden": true,
+            "status": "已取消：资料已存在（回归手工标题），本次未重复上传。如确需再传一份，请再次点击「上传」直接上传。"
+          },
+          {
+            "failure": "network",
+            "before": {
+              "title": "回归手工标题",
+              "category": "政治"
+            },
+            "after": {
+              "title": "回归手工标题",
+              "category": "政治"
+            },
+            "progress_hidden": true,
+            "status": "网络传输中断，本次未上传完成。标题和分类已保留，请检查网络后直接再次点击「上传」重试，无需重新填写。"
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.5-375.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.6",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "375×844",
+      "precondition": "本地登录 mock；上传成功 200 mock 延迟 0.8 秒；初始化与刷新 API 均 mock。",
+      "steps_run": "选 PDF mock，设置标题分类；快速双击上传；记录请求数、上传中 disabled 和成功状态。",
+      "expected": "成功提示正常；上传中按钮禁用；快速双击仅产生一次 POST；成功后列表刷新无生产访问。",
+      "actual": {
+        "status_text": "上传成功。",
+        "disabled_during_upload": true,
+        "upload_request_count": 1,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 375,
+          "height": 844,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 305,
+            "h": 45.59375
+          }
+        },
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.6-375.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.14-missing-file-client-block",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "375×844",
+      "precondition": "真实前端表单未选文件；upload 接口配置为无响应（任何意外 POST 均默认 abort）。",
+      "steps_run": "不选文件，填写标题/分类并点上传；验证前端提示及 upload 请求数。",
+      "expected": "提示先选择文件且客户端阻断，不向接口发送请求；故服务端 `missing file` 分支在正常 UI 不可达。",
+      "actual": {
+        "status_text": "请先选择文件",
+        "upload_request_count": 0,
+        "viewport_metrics": {
+          "width": 375,
+          "height": 844,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 305,
+            "h": 45.59375
+          }
+        },
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.14-missing-file-client-block-375.png"
+      ],
+      "note": "服务端 400 missing file 无法由正常表单触发，按前端可达条件验证客户端 guard；额外分型清单之外不伪造该 POST。"
+    },
+    {
+      "id": "2.1",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "该文件格式不被支持（仅支持 pdf / epub / 图片 / txt / md / csv / Office / zip），本次未上传。请换一个符合要求的文件后重新选择上传；标题和分类已保留。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 390,
+          "height": 844,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 320,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.1-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.2",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "文件超过 25MB 上限，本次未上传。请换一个更小的文件后重新选择上传；标题和分类已保留，可直接改标题后重传。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 390,
+          "height": 844,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 320,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.2-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.3",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "已取消：资料已存在（回归手工标题），本次未重复上传。如确需再传一份，请再次点击「上传」直接上传。",
+        "duplicate_warning": "检测到同名同大小资料已存在（回归手工标题），本次未上传。资料已存在（回归手工标题），本次未重复上传。如确需再传一份，请再次点击「上传」直接上传。",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": true,
+            "post_bytes": 497
+          }
+        ],
+        "viewport_metrics": {
+          "width": 390,
+          "height": 844,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 320,
+            "h": 45.59375
+          }
+        },
+        "extra": {
+          "warning": "检测到同名同大小资料已存在（回归手工标题），本次未上传。资料已存在（回归手工标题），本次未重复上传。如确需再传一份，请再次点击「上传」直接上传。",
+          "first_request_force": false,
+          "second_request_force": true,
+          "request_count": 2,
+          "second_click_status": "上传成功。"
+        },
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": true,
+            "post_bytes": 497
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.3-390-first-409.png",
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.3-390-force-success.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.4",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "网络传输中断，本次未上传完成。标题和分类已保留，请检查网络后直接再次点击「上传」重试，无需重新填写。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-network-abort",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 390,
+          "height": 844,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 320,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-network-abort",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.4-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.7-invalid-file-name",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "文件名不合法（不能包含路径分隔符等字符），本次未上传。请把文件改名后重新选择上传；标题和分类已保留。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 390,
+          "height": 844,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 320,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.7-invalid-file-name-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.8-quota",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "存储空间已满，本次未上传。请先在资料列表删除不再需要的旧资料，或等站主扩容后再传；标题和分类已保留。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 390,
+          "height": 844,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 320,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.8-quota-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.9-empty-file",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "所选文件是空文件，本次未上传。请换一个有内容的文件后重新选择上传；标题和分类已保留。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 390,
+          "height": 844,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 320,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.9-empty-file-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.10-invalid-form",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "上传数据不完整，本次未上传。请重新选择文件后再上传；标题和分类已保留。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 390,
+          "height": 844,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 320,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.10-invalid-form-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.11-403",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "登录已过期或无权访问，无法上传。请刷新页面重新登录后再传；标题和分类已保留。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 390,
+          "height": 844,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 320,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.11-403-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.12-500",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "服务器处理失败（HTTP 500：Internal server error），本次未上传完成。标题和分类已保留，请稍后直接再次点击「上传」重试；如反复失败，把这行文案发给 Cue 排查。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 390,
+          "height": 844,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 320,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.12-500-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.13-502",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "服务器处理失败（HTTP 502：GitHub upstream error），本次未上传完成。标题和分类已保留，请稍后直接再次点击「上传」重试；如反复失败，把这行文案发给 Cue 排查。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 390,
+          "height": 844,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 320,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.13-502-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.3-preconfirm",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "本地 admin/list mock 返回同标题同大小记录；原生 confirm 自动接受；上传接口 200 mock。",
+      "steps_run": "选取文件并填写与已有记录匹配标题；确认提示；观察首个上传请求是否直接携带 force=true。",
+      "expected": "列表预命中后要求二次确认；接受后首个 POST 带 force=true 并成功，不无确认直传。",
+      "actual": {
+        "confirm_dialogs": [
+          "资料列表中已有同名同大小的资料（回归手工标题），仍要再上传一份吗？"
+        ],
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": true,
+            "post_bytes": 485
+          }
+        ],
+        "viewport_metrics": {
+          "width": 390,
+          "height": 844,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 320,
+            "h": 45.59375
+          }
+        },
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": true,
+            "post_bytes": 485
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.3-preconfirm-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.5",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "三个独立本地会话分别 mock type/409/network，标题与分类输入人工值。",
+      "steps_run": "分别提交 type、409、network 三种失败；逐种读取失败前后标题/分类与进度条 hidden。",
+      "expected": "三种失败后标题和分类逐字保留，进度区收起。",
+      "actual": {
+        "checks": [
+          {
+            "failure": "type",
+            "before": {
+              "title": "回归手工标题",
+              "category": "政治"
+            },
+            "after": {
+              "title": "回归手工标题",
+              "category": "政治"
+            },
+            "progress_hidden": true,
+            "status": "该文件格式不被支持（仅支持 pdf / epub / 图片 / txt / md / csv / Office / zip），本次未上传。请换一个符合要求的文件后重新选择上传；标题和分类已保留。"
+          },
+          {
+            "failure": "duplicate",
+            "before": {
+              "title": "回归手工标题",
+              "category": "政治"
+            },
+            "after": {
+              "title": "回归手工标题",
+              "category": "政治"
+            },
+            "progress_hidden": true,
+            "status": "已取消：资料已存在（回归手工标题），本次未重复上传。如确需再传一份，请再次点击「上传」直接上传。"
+          },
+          {
+            "failure": "network",
+            "before": {
+              "title": "回归手工标题",
+              "category": "政治"
+            },
+            "after": {
+              "title": "回归手工标题",
+              "category": "政治"
+            },
+            "progress_hidden": true,
+            "status": "网络传输中断，本次未上传完成。标题和分类已保留，请检查网络后直接再次点击「上传」重试，无需重新填写。"
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.5-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.6",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "本地登录 mock；上传成功 200 mock 延迟 0.8 秒；初始化与刷新 API 均 mock。",
+      "steps_run": "选 PDF mock，设置标题分类；快速双击上传；记录请求数、上传中 disabled 和成功状态。",
+      "expected": "成功提示正常；上传中按钮禁用；快速双击仅产生一次 POST；成功后列表刷新无生产访问。",
+      "actual": {
+        "status_text": "上传成功。",
+        "disabled_during_upload": true,
+        "upload_request_count": 1,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 390,
+          "height": 844,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 320,
+            "h": 45.59375
+          }
+        },
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.6-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.14-missing-file-client-block",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "390×844",
+      "precondition": "真实前端表单未选文件；upload 接口配置为无响应（任何意外 POST 均默认 abort）。",
+      "steps_run": "不选文件，填写标题/分类并点上传；验证前端提示及 upload 请求数。",
+      "expected": "提示先选择文件且客户端阻断，不向接口发送请求；故服务端 `missing file` 分支在正常 UI 不可达。",
+      "actual": {
+        "status_text": "请先选择文件",
+        "upload_request_count": 0,
+        "viewport_metrics": {
+          "width": 390,
+          "height": 844,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 320,
+            "h": 45.59375
+          }
+        },
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.14-missing-file-client-block-390.png"
+      ],
+      "note": "服务端 400 missing file 无法由正常表单触发，按前端可达条件验证客户端 guard；额外分型清单之外不伪造该 POST。"
+    },
+    {
+      "id": "2.1",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "1100×900",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "该文件格式不被支持（仅支持 pdf / epub / 图片 / txt / md / csv / Office / zip），本次未上传。请换一个符合要求的文件后重新选择上传；标题和分类已保留。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 1100,
+          "height": 900,
+          "scrollWidth": 1100,
+          "clientWidth": 1100,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 62.015625,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.1-desktop.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.2",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "1100×900",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "文件超过 25MB 上限，本次未上传。请换一个更小的文件后重新选择上传；标题和分类已保留，可直接改标题后重传。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 1100,
+          "height": 900,
+          "scrollWidth": 1100,
+          "clientWidth": 1100,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 62.015625,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.2-desktop.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.3",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "1100×900",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "已取消：资料已存在（回归手工标题），本次未重复上传。如确需再传一份，请再次点击「上传」直接上传。",
+        "duplicate_warning": "检测到同名同大小资料已存在（回归手工标题），本次未上传。资料已存在（回归手工标题），本次未重复上传。如确需再传一份，请再次点击「上传」直接上传。",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": true,
+            "post_bytes": 497
+          }
+        ],
+        "viewport_metrics": {
+          "width": 1100,
+          "height": 900,
+          "scrollWidth": 1100,
+          "clientWidth": 1100,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 62.015625,
+            "h": 45.59375
+          }
+        },
+        "extra": {
+          "warning": "检测到同名同大小资料已存在（回归手工标题），本次未上传。资料已存在（回归手工标题），本次未重复上传。如确需再传一份，请再次点击「上传」直接上传。",
+          "first_request_force": false,
+          "second_request_force": true,
+          "request_count": 2,
+          "second_click_status": "上传成功。"
+        },
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": true,
+            "post_bytes": 497
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.3-desktop-first-409.png",
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.3-desktop-force-success.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.4",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "1100×900",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "网络传输中断，本次未上传完成。标题和分类已保留，请检查网络后直接再次点击「上传」重试，无需重新填写。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-network-abort",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 1100,
+          "height": 900,
+          "scrollWidth": 1100,
+          "clientWidth": 1100,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 62.015625,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-network-abort",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.4-desktop.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.7-invalid-file-name",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "1100×900",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "文件名不合法（不能包含路径分隔符等字符），本次未上传。请把文件改名后重新选择上传；标题和分类已保留。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 1100,
+          "height": 900,
+          "scrollWidth": 1100,
+          "clientWidth": 1100,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 62.015625,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.7-invalid-file-name-desktop.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.8-quota",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "1100×900",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "存储空间已满，本次未上传。请先在资料列表删除不再需要的旧资料，或等站主扩容后再传；标题和分类已保留。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 1100,
+          "height": 900,
+          "scrollWidth": 1100,
+          "clientWidth": 1100,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 62.015625,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.8-quota-desktop.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.9-empty-file",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "1100×900",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "所选文件是空文件，本次未上传。请换一个有内容的文件后重新选择上传；标题和分类已保留。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 1100,
+          "height": 900,
+          "scrollWidth": 1100,
+          "clientWidth": 1100,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 62.015625,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.9-empty-file-desktop.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.10-invalid-form",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "1100×900",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "上传数据不完整，本次未上传。请重新选择文件后再上传；标题和分类已保留。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 1100,
+          "height": 900,
+          "scrollWidth": 1100,
+          "clientWidth": 1100,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 62.015625,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.10-invalid-form-desktop.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.11-403",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "1100×900",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "登录已过期或无权访问，无法上传。请刷新页面重新登录后再传；标题和分类已保留。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 1100,
+          "height": 900,
+          "scrollWidth": 1100,
+          "clientWidth": 1100,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 62.015625,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.11-403-desktop.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.12-500",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "1100×900",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "服务器处理失败（HTTP 500：Internal server error），本次未上传完成。标题和分类已保留，请稍后直接再次点击「上传」重试；如反复失败，把这行文案发给 Cue 排查。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 1100,
+          "height": 900,
+          "scrollWidth": 1100,
+          "clientWidth": 1100,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 62.015625,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.12-500-desktop.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.13-502",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "1100×900",
+      "precondition": "本地 127.0.0.1 静态 /admin；session/quota/list/guestbook mock 登录；upload mock 按 Functions 返回形状；未覆盖 /api/* 一律 abort。",
+      "steps_run": "模拟登录；选取 PDF mock；填写标题/分类；点击上传并检查提示、表单和进度；409 项再二次点击上传。",
+      "expected": "中文错误类别与可执行下一步明确；失败保留标题/分类并收起进度；409 首次无 force、再次点击 force=true 后成功；视口无横溢。",
+      "actual": {
+        "status_text": "服务器处理失败（HTTP 502：GitHub upstream error），本次未上传完成。标题和分类已保留，请稍后直接再次点击「上传」重试；如反复失败，把这行文案发给 Cue 排查。",
+        "duplicate_warning": "",
+        "form_before": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "form_after": {
+          "title": "回归手工标题",
+          "category": "政治"
+        },
+        "progress_hidden_after_first": true,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 1100,
+          "height": 900,
+          "scrollWidth": 1100,
+          "clientWidth": 1100,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 62.015625,
+            "h": 45.59375
+          }
+        },
+        "extra": {},
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.13-502-desktop.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.3-preconfirm",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "1100×900",
+      "precondition": "本地 admin/list mock 返回同标题同大小记录；原生 confirm 自动接受；上传接口 200 mock。",
+      "steps_run": "选取文件并填写与已有记录匹配标题；确认提示；观察首个上传请求是否直接携带 force=true。",
+      "expected": "列表预命中后要求二次确认；接受后首个 POST 带 force=true 并成功，不无确认直传。",
+      "actual": {
+        "confirm_dialogs": [
+          "资料列表中已有同名同大小的资料（回归手工标题），仍要再上传一份吗？"
+        ],
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": true,
+            "post_bytes": 485
+          }
+        ],
+        "viewport_metrics": {
+          "width": 1100,
+          "height": 900,
+          "scrollWidth": 1100,
+          "clientWidth": 1100,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 62.015625,
+            "h": 45.59375
+          }
+        },
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": true,
+            "post_bytes": 485
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.3-preconfirm-desktop.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.5",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "1100×900",
+      "precondition": "三个独立本地会话分别 mock type/409/network，标题与分类输入人工值。",
+      "steps_run": "分别提交 type、409、network 三种失败；逐种读取失败前后标题/分类与进度条 hidden。",
+      "expected": "三种失败后标题和分类逐字保留，进度区收起。",
+      "actual": {
+        "checks": [
+          {
+            "failure": "type",
+            "before": {
+              "title": "回归手工标题",
+              "category": "政治"
+            },
+            "after": {
+              "title": "回归手工标题",
+              "category": "政治"
+            },
+            "progress_hidden": true,
+            "status": "该文件格式不被支持（仅支持 pdf / epub / 图片 / txt / md / csv / Office / zip），本次未上传。请换一个符合要求的文件后重新选择上传；标题和分类已保留。"
+          },
+          {
+            "failure": "duplicate",
+            "before": {
+              "title": "回归手工标题",
+              "category": "政治"
+            },
+            "after": {
+              "title": "回归手工标题",
+              "category": "政治"
+            },
+            "progress_hidden": true,
+            "status": "已取消：资料已存在（回归手工标题），本次未重复上传。如确需再传一份，请再次点击「上传」直接上传。"
+          },
+          {
+            "failure": "network",
+            "before": {
+              "title": "回归手工标题",
+              "category": "政治"
+            },
+            "after": {
+              "title": "回归手工标题",
+              "category": "政治"
+            },
+            "progress_hidden": true,
+            "status": "网络传输中断，本次未上传完成。标题和分类已保留，请检查网络后直接再次点击「上传」重试，无需重新填写。"
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.5-desktop.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.6",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "1100×900",
+      "precondition": "本地登录 mock；上传成功 200 mock 延迟 0.8 秒；初始化与刷新 API 均 mock。",
+      "steps_run": "选 PDF mock，设置标题分类；快速双击上传；记录请求数、上传中 disabled 和成功状态。",
+      "expected": "成功提示正常；上传中按钮禁用；快速双击仅产生一次 POST；成功后列表刷新无生产访问。",
+      "actual": {
+        "status_text": "上传成功。",
+        "disabled_during_upload": true,
+        "upload_request_count": 1,
+        "upload_requests": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          }
+        ],
+        "viewport_metrics": {
+          "width": 1100,
+          "height": 900,
+          "scrollWidth": 1100,
+          "clientWidth": 1100,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 62.015625,
+            "h": 45.59375
+          }
+        },
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/upload",
+            "method": "POST",
+            "outcome": "upload-mock",
+            "force_true": false,
+            "post_bytes": 401
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.6-desktop.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "2.14-missing-file-client-block",
+      "task": "T-001-2",
+      "verdict": "通过",
+      "viewport": "1100×900",
+      "precondition": "真实前端表单未选文件；upload 接口配置为无响应（任何意外 POST 均默认 abort）。",
+      "steps_run": "不选文件，填写标题/分类并点上传；验证前端提示及 upload 请求数。",
+      "expected": "提示先选择文件且客户端阻断，不向接口发送请求；故服务端 `missing file` 分支在正常 UI 不可达。",
+      "actual": {
+        "status_text": "请先选择文件",
+        "upload_request_count": 0,
+        "viewport_metrics": {
+          "width": 1100,
+          "height": 900,
+          "scrollWidth": 1100,
+          "clientWidth": 1100,
+          "overflow": 0,
+          "titleFont": "16px",
+          "categoryFont": "16px",
+          "button": {
+            "w": 62.015625,
+            "h": 45.59375
+          }
+        },
+        "api_calls": [
+          {
+            "url": "http://127.0.0.1:18792/api/admin/session",
+            "method": "GET",
+            "outcome": "mock-authenticated-session"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/quota",
+            "method": "GET",
+            "outcome": "mock-quota"
+          },
+          {
+            "url": "https://accounts.google.com/gsi/client",
+            "method": "GET",
+            "outcome": "local-gsi-stub"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/list",
+            "method": "GET",
+            "outcome": "mock-material-list"
+          },
+          {
+            "url": "http://127.0.0.1:18792/api/admin/guestbook",
+            "method": "GET",
+            "outcome": "mock-empty-guestbook"
+          }
+        ]
+      },
+      "evidence": [
+        "/workspace/work/tools-hub/docs/evidence/regression-t003-1-20261227/t001-2-2.14-missing-file-client-block-desktop.png"
+      ],
+      "note": "服务端 400 missing file 无法由正常表单触发，按前端可达条件验证客户端 guard；额外分型清单之外不伪造该 POST。"
+    }
+  ]
+}
