@@ -87,7 +87,8 @@ function renderGuestbook(items) {
     const label = document.createElement('span');
     label.className = 'gb-label';
     const statusText = { pending: '待审核', approved: '已通过', rejected: '已拒绝' }[x.status] || x.status || '';
-    label.textContent = `${x.nickname ?? ''}：${x.content ?? ''}（${statusText} · ${x.created_at ?? ''} · IP 哈希摘要 ${x.ip_hash_masked ?? ''}）`;
+    const geo = [x.geo_country, x.geo_region, x.geo_city].filter(Boolean).join(' / ') || '未知';
+    label.textContent = `${x.nickname ?? ''}：${x.content ?? ''}（${statusText} · ${x.created_at ?? ''} · IP ${x.client_ip || '未知'} · 地理位置 ${geo}）`;
     li.appendChild(label);
     const actions = document.createElement('div');
     actions.className = 'gb-actions';

@@ -36,6 +36,44 @@ async function ipHash(request) {
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
 }
 
+// 站主 2026-12-27 直接要求：后台鉴权页可见原始 IP 与地理位置；防刷哈希仍保留，公开接口不返回这些字段。
+const ADMIN_GEO_COLUMNS = [
+  ['client_ip', 'TEXT'],
+  ['geo_country', 'TEXT'],
+  ['geo_region', 'TEXT'],
+  ['geo_city', 'TEXT'],
+];
+let adminGeoColumnsReady = null;
+
+function geoValue(value) {
+  const text = String(value || '').trim().replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').slice(0, 80);
+  return text && text !== '--' ? text : null;
+}
+
+export function adminGeoFromRequest(request) {
+  const cf = request.cf || {};
+  return {
+    clientIp: geoValue(clientIp(request)) || 'unknown-ip',
+    country: geoValue(cf.country) || geoValue(request.headers.get('cf-ipcountry')),
+    region: geoValue(cf.region),
+    city: geoValue(cf.city),
+  };
+}
+
+async function ensureAdminGeoColumns(env) {
+  if (!adminGeoColumnsReady) {
+    adminGeoColumnsReady = (async () => {
+      const rows = await turso(env, "SELECT name FROM pragma_table_info('guestbook')");
+      const existing = new Set(rows.map((row) => String(row.name || '')));
+      for (const [name, type] of ADMIN_GEO_COLUMNS) {
+        if (!existing.has(name)) await turso(env, `ALTER TABLE guestbook ADD COLUMN ${name} ${type}`);
+      }
+    })();
+    adminGeoColumnsReady.catch(() => { adminGeoColumnsReady = null; });
+  }
+  return adminGeoColumnsReady;
+}
+
 // 清洗：去控制字符与零宽字符、剥 HTML 标签片段、折叠空白。
 function cleanText(s) {
   return String(s == null ? '' : s)
@@ -160,6 +198,8 @@ export async function onRequestPost({ request, env }) {
     }
 
     const hash = await ipHash(request);
+    const adminGeo = adminGeoFromRequest(request);
+    await ensureAdminGeoColumns(env);
 
     // 重复内容：同 IP 近 10 分钟内正文完全相同则拦截。
     const dup = await turso(
@@ -185,17 +225,17 @@ export async function onRequestPost({ request, env }) {
       return jsonResponse({ error: '提交太频繁了，请稍后再试' }, 429);
     }
 
-    // 原子写入：条件插入，超限时不插入（与 upload.js 相同的防并发写法）。
+    // 原子写入：条件插入，超限时不插入（与 upload.js 相同的防并发写法）。原始 IP/地理字段仅供鉴权后台读取。
     const inserted = await turso(
       env,
-      "INSERT INTO guestbook(nickname, content, ip_hash) " +
-        "SELECT ?, ?, ? " +
+      "INSERT INTO guestbook(nickname, content, ip_hash, client_ip, geo_country, geo_region, geo_city) " +
+        "SELECT ?, ?, ?, ?, ?, ?, ? " +
         "WHERE (SELECT COUNT(*) FROM guestbook WHERE ip_hash = ? AND created_at > datetime('now','-10 minutes')) < ? " +
         "AND (SELECT COUNT(*) FROM guestbook WHERE ip_hash = ? AND created_at > datetime('now','-1 day')) < ? " +
         "AND (SELECT COUNT(*) FROM guestbook WHERE created_at >= datetime('now','start of day')) < ? " +
         "AND NOT EXISTS (SELECT 1 FROM guestbook WHERE ip_hash = ? AND content = ? AND created_at > datetime('now','-10 minutes')) " +
         'RETURNING id',
-      [nickname, content, hash, hash, RATE_10MIN, hash, RATE_24H, GLOBAL_DAY, hash, content]
+      [nickname, content, hash, adminGeo.clientIp, adminGeo.country, adminGeo.region, adminGeo.city, hash, RATE_10MIN, hash, RATE_24H, GLOBAL_DAY, hash, content]
     );
     if (!inserted.length) {
       const duplicate = await turso(env,

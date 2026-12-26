@@ -1,11 +1,12 @@
 import { requireOwner, deny, turso, jsonResponse } from './_auth.js';
 
 // 本表与索引由 docs/DEEPSEEK.md 第五部分 SQL 初始化（归档原文 docs/archive/guestbook-schema.sql），不改资料表或备份。
+// 站主 2026-12-27 直接要求：仅鉴权后台返回原始 IP 与 Cloudflare 地理位置；公开接口不返回这些字段。
 export async function onRequestGet({ request, env }) {
   try {
     if (!(await requireOwner(request, env))) return deny();
     const rows = await turso(env,
-      'SELECT id, nickname, content, substr(ip_hash, 1, 8) AS ip_hash_masked, status, created_at FROM guestbook ORDER BY created_at DESC, id DESC LIMIT 100'
+      'SELECT id, nickname, content, client_ip, geo_country, geo_region, geo_city, status, created_at FROM guestbook ORDER BY created_at DESC, id DESC LIMIT 100'
     );
     return jsonResponse(rows);
   } catch (e) {
