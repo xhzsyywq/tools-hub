@@ -1,6 +1,9 @@
 // POST /api/admin/delete {ids:[2,3,4]} — 站主 Google 登录
 import { requireOwner, deny, jsonResponse, turso } from './_auth.js';
 
+const GH_REPO = 'xhzsyywq/tools-hub';
+const GH_DIR = 'public/materials';
+
 async function neonDelete(env, ids) {
   const conn = env.NEON_DATABASE_URL;
   const host = new URL(conn).hostname.replace('-pooler', '');
@@ -22,6 +25,29 @@ async function tidbDelete(env, ids) {
   const d = await r.json();
   return d.rowsAffected ?? -1;
 }
+
+// 删除 GitHub 上的文件本体（仅 /materials/ 站内路径，文件名取末段防穿越）。
+// 文件不存在（404）视为已删；其它失败返回 false 供前端提示核对，不回滚已删的数据库记录。
+async function deleteGithubFile(env, fileUrl) {
+  const m = String(fileUrl || '').match(/^\/materials\/([^/]+)$/);
+  if (!m || !env.GITHUB_TOKEN) return false;
+  const name = decodeURIComponent(m[1]);
+  const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${GH_DIR}/${encodeURIComponent(name)}`;
+  const authHeaders = { Authorization: 'Bearer ' + env.GITHUB_TOKEN, 'User-Agent': 'sleepywhale' };
+  const g = await fetch(apiUrl, { headers: authHeaders });
+  if (g.status === 404) return true;
+  if (!g.ok) return false;
+  const data = await g.json().catch(() => null);
+  const sha = data && typeof data.sha === 'string' ? data.sha : null;
+  if (!sha) return false;
+  const d = await fetch(apiUrl, {
+    method: 'DELETE',
+    headers: { ...authHeaders, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: '删除资料文件 ' + name, sha }),
+  });
+  return d.ok;
+}
+
 export async function onRequestPost({ env, request }) {
   try {
     if (!(await requireOwner(request, env))) return deny();
@@ -30,9 +56,23 @@ export async function onRequestPost({ env, request }) {
     if (!Array.isArray(ids) || !ids.length || ids.length > 50 || !ids.every(i => Number.isSafeInteger(i) && i > 0))
       return jsonResponse({ error: 'bad ids' }, 400);
     const out = {};
+    // 先查待删行，拿到 file_url 以便主库删成功后同步删文件本体（旧实现只删三库记录、留孤儿文件）。
+    let fileUrls = [];
+    try {
+      const rows = await turso(env, `SELECT id,file_url FROM materials WHERE id IN (${ids.join(',')})`);
+      fileUrls = rows.map((r) => r.file_url).filter(Boolean);
+    } catch (e) { fileUrls = []; }
     // 错误信息统一脱敏：只返回固定字面量，不向客户端透传内部异常 message/堆栈/连接信息。
     try { await turso(env, `DELETE FROM materials WHERE id IN (${ids.join(',')})`); out.turso = 'ok'; }
     catch (e) { out.turso = 'error'; }
+    if (out.turso === 'ok') {
+      let allOk = true;
+      for (const url of fileUrls) {
+        try { if (!(await deleteGithubFile(env, url))) allOk = false; }
+        catch (e) { allOk = false; }
+      }
+      out.file_deleted = allOk;
+    }
     try { out.neon_deleted = await neonDelete(env, ids); } catch (e) { out.neon = 'error'; }
     try { out.tidb_deleted = await tidbDelete(env, ids); } catch (e) { out.tidb = 'error'; }
     return jsonResponse(out);
@@ -40,4 +80,3 @@ export async function onRequestPost({ env, request }) {
     return jsonResponse({ error: 'Internal server error' }, 500);
   }
 }
-

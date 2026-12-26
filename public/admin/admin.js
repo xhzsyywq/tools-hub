@@ -1,6 +1,9 @@
 let gbBusy = false;
 let lastSessionRenewal = 0;
 let sessionRenewalPending = null;
+let uploading = false;
+let matBusy = false;
+let cachedMaterials = [];
 
 function setMsg(text) {
   document.getElementById('msg').textContent = text;
@@ -29,6 +32,7 @@ async function api(p, o = {}) {
 }
 
 function renderList(items) {
+  cachedMaterials = Array.isArray(items) ? items : [];
   const ul = document.getElementById('list');
   ul.replaceChildren();
   if (!Array.isArray(items) || !items.length) {
@@ -40,8 +44,54 @@ function renderList(items) {
   for (const x of items) {
     const li = document.createElement('li');
     // 全部走 textContent，避免 title/category 中的恶意 HTML 被执行
-    li.textContent = `${x.title ?? ''}（${x.category ?? ''} · ${Number(x.size_kb) || 0}KB）`;
+    const label = document.createElement('span');
+    label.className = 'mat-label';
+    label.textContent = `${x.title ?? ''}（${x.category ?? ''} · ${Number(x.size_kb) || 0}KB）`;
+    li.appendChild(label);
+    const actions = document.createElement('div');
+    actions.className = 'mat-actions';
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'btn-del-mat';
+    delBtn.textContent = '删除资料';
+    delBtn.addEventListener('click', () => matDelete(x));
+    actions.appendChild(delBtn);
+    li.appendChild(actions);
     ul.appendChild(li);
+  }
+}
+
+async function matDelete(item) {
+  if (matBusy) return;
+  const id = Number(item && item.id);
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    document.getElementById('mat-msg').textContent = '操作失败：无效的资料 ID';
+    return;
+  }
+  const title = String(item.title ?? '');
+  if (!confirm(`删除资料「${title}」？将同步删除三库记录与文件本体，删除后不可恢复，确认继续？`)) return;
+  const msg = document.getElementById('mat-msg');
+  matBusy = true;
+  document.querySelectorAll('.btn-del-mat').forEach((b) => { b.disabled = true; });
+  msg.textContent = '删除中…';
+  try {
+    const result = await api('/api/admin/delete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ids: [id] }),
+    });
+    if (!result || result.turso !== 'ok') throw new Error('服务器未确认删除（主库未删除）');
+    const fileNote = result.file_deleted === false
+      ? '数据库记录已删除，但文件本体删除未确认，请稍后核对仓库文件。'
+      : '已删除。';
+    msg.textContent = fileNote;
+    await load();
+    msg.textContent = fileNote;
+  } catch (e) {
+    msg.textContent = '删除失败：' + e.message;
+  } finally {
+    matBusy = false;
+    document.querySelectorAll('.btn-del-mat').forEach((b) => { b.disabled = false; });
   }
 }
 
@@ -148,19 +198,108 @@ async function gbAction(id, action) {
   }
 }
 
+function formatBytes(n) {
+  if (!Number.isFinite(n) || n < 1024) return `${Math.round(n || 0)} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function setUploadUi(busy, statusText) {
+  const btn = document.getElementById('btn-up');
+  const status = document.getElementById('up-status');
+  const wrap = document.getElementById('up-progress-wrap');
+  const bar = document.getElementById('up-progress');
+  const text = document.getElementById('up-progress-text');
+  btn.disabled = busy;
+  btn.textContent = busy ? '上传中…' : '上传';
+  if (statusText != null) status.textContent = statusText;
+  if (!busy) { wrap.hidden = true; bar.value = 0; text.textContent = ''; }
+}
+
+function findDuplicate(file, titleVal) {
+  const sizeKb = Math.max(1, Math.ceil(file.size / 1024));
+  const base = file.name.replace(/\.[^.]+$/, '');
+  const names = [file.name, base, String(titleVal || '').trim()].filter(Boolean);
+  return cachedMaterials.filter((x) => {
+    if (Number(x.size_kb) !== sizeKb) return false;
+    const t = String(x.title ?? '');
+    return names.some((n) => t === n || t.endsWith('_' + n));
+  });
+}
+
+function xhrUpload(fd, onProgress) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', '/api/admin/upload', true);
+    xhr.responseType = 'json';
+    xhr.upload.onprogress = (ev) => {
+      if (ev.lengthComputable) onProgress(ev.loaded, ev.total);
+    };
+    xhr.onload = () => {
+      const body = xhr.response || {};
+      if (xhr.status >= 200 && xhr.status < 300 && body.ok === true) resolve(body);
+      else if (body.error === 'duplicate material exists') {
+        const e = new Error('duplicate material exists');
+        e.isDuplicate = true;
+        e.duplicateTitle = typeof body.duplicate === 'string' ? body.duplicate : '';
+        reject(e);
+      }
+      else reject(new Error(typeof body.error === 'string' ? body.error : `请求失败（${xhr.status}）`));
+    };
+    xhr.onerror = () => reject(new Error('网络错误，上传失败'));
+    xhr.onabort = () => reject(new Error('上传已取消'));
+    xhr.send(fd);
+  });
+}
+
 async function up() {
-  const file = document.getElementById('f').files[0];
-  if (!file) return alert('选文件');
+  if (uploading) return;
+  const fileInput = document.getElementById('f');
+  const file = fileInput.files[0];
+  const dupWarn = document.getElementById('up-dup-warning');
+  dupWarn.hidden = true;
+  dupWarn.textContent = '';
+  if (!file) { setUploadUi(false, '请先选择文件'); return; }
+  const dup = findDuplicate(file, document.getElementById('title').value);
+  if (dup.length && !confirm(`资料列表中已有同名同大小的资料（${dup.map((x) => String(x.title ?? '')).join('；')}），仍要再上传一份吗？`)) {
+    setUploadUi(false, '已取消上传（检测到同名同大小资料已存在）。');
+    return;
+  }
   const fd = new FormData();
   fd.append('file', file);
   fd.append('title', document.getElementById('title').value || file.name);
   fd.append('category', document.getElementById('cat').value);
+  uploading = true;
+  setUploadUi(true, '上传中…');
+  const wrap = document.getElementById('up-progress-wrap');
+  const bar = document.getElementById('up-progress');
+  const text = document.getElementById('up-progress-text');
+  wrap.hidden = false;
+  bar.value = 0;
+  text.textContent = `0%（0 B / ${formatBytes(file.size)}）`;
   try {
-    await api('/api/admin/upload', { method: 'POST', body: fd });
-    alert('上传成功');
-    load();
+    await xhrUpload(fd, (loaded, total) => {
+      const pct = total ? Math.round((loaded / total) * 100) : 0;
+      bar.value = pct;
+      text.textContent = `${pct}%（${formatBytes(loaded)} / ${formatBytes(total)}）`;
+      document.getElementById('up-status').textContent = `上传中… ${pct}%`;
+    });
+    renewSessionAfterActivity();
+    bar.value = 100;
+    text.textContent = `100%（${formatBytes(file.size)} / ${formatBytes(file.size)}）`;
+    setUploadUi(false, '上传成功。');
+    wrap.hidden = true;
+    await load();
   } catch (e) {
-    alert('失败：' + e.message);
+    if (e && e.isDuplicate) {
+      dupWarn.textContent = `检测到同名同大小资料已存在（${e.duplicateTitle || '已有资料'}），已取消本次重复上传。如确需再传一份，请再次点击上传并确认。`;
+      dupWarn.hidden = false;
+      setUploadUi(false, '已取消：资料已存在，未重复上传。');
+    } else {
+      setUploadUi(false, '上传失败：' + e.message);
+    }
+  } finally {
+    uploading = false;
   }
 }
 

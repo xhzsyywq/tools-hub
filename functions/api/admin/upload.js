@@ -187,6 +187,23 @@ export async function onRequestPost({ request, env }) {
     const name = `${Date.now()}_${crypto.randomUUID().slice(0, 8)}_${safeBase}.${ext}`;
     const sizeKb = Math.max(1, Math.ceil(file.size / 1024));
 
+    // 服务端去重（第二层）：同名（原始名/清洗基名与既有标题相同或以其结尾）且同大小的资料已存在时，
+    // 未带 force=true 直接拒绝并提示，避免重复点击/重传产生第二份。前端已有确认框，
+    // 站主确认后重发时带上 force=true 放行。已存在资料一律不删除、不改动。
+    const wantForce = String(fd.get('force') || '').toLowerCase() === 'true';
+    if (!wantForce) {
+      const titleForDup = String(fd.get('title') || '').trim().replace(/[\u0000-\u001f\u007f]/g, '');
+      const dupNames = [originalName, safeBase + '.' + ext, safeBase, titleForDup].filter(Boolean);
+      const existing = await turso(env, 'SELECT title FROM materials WHERE size_kb = ? LIMIT 20', [sizeKb]);
+      const hit = existing.find((r) => {
+        const t = String(r.title || '');
+        return dupNames.some((n) => t === n || t.endsWith('_' + n));
+      });
+      if (hit) {
+        return jsonResponse({ error: 'duplicate material exists', duplicate: String(hit.title || '') }, 409);
+      }
+    }
+
     // 快速预检查：已超限时不再上传 GitHub；并发最终由条件 INSERT 保证
     const sum = await turso(env, 'SELECT COALESCE(SUM(size_kb), 0) kb FROM materials');
     const usedKb = Number((sum[0] && sum[0].kb) || 0);
