@@ -1,0 +1,126 @@
+{
+ "meta": {
+  "new": "8f94cfa",
+  "old": "4439c16",
+  "toxic_title_len": 272,
+  "method": "local static serve + mock /api + route-injected now.json, independent rerun"
+ },
+ "rows": [
+  {
+   "innerWidth": 390,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "overflow": 0,
+   "spanMinWidth": "0px",
+   "spanOverflowWrap": "anywhere",
+   "spanRect": {
+    "w": 316,
+    "right": 370
+   },
+   "h2Text": "SupercalifragilisticexpialidociousSupercalifragilisticexpial",
+   "version": "8f94cfa",
+   "path": "/now.html",
+   "width": 390,
+   "toxic": true
+  },
+  {
+   "innerWidth": 375,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "overflow": 0,
+   "spanMinWidth": "0px",
+   "spanOverflowWrap": "anywhere",
+   "spanRect": {
+    "w": 301,
+    "right": 355
+   },
+   "h2Text": "SupercalifragilisticexpialidociousSupercalifragilisticexpial",
+   "version": "8f94cfa",
+   "path": "/now.html",
+   "width": 375,
+   "toxic": true
+  },
+  {
+   "innerWidth": 1100,
+   "scrollWidth": 1100,
+   "clientWidth": 1100,
+   "overflow": 0,
+   "spanMinWidth": "0px",
+   "spanOverflowWrap": "anywhere",
+   "spanRect": {
+    "w": 1002,
+    "right": 1068
+   },
+   "h2Text": "SupercalifragilisticexpialidociousSupercalifragilisticexpial",
+   "version": "8f94cfa",
+   "path": "/now.html",
+   "width": 1100,
+   "toxic": true
+  },
+  {
+   "innerWidth": 390,
+   "scrollWidth": 3356,
+   "clientWidth": 390,
+   "overflow": 2966,
+   "spanMinWidth": "auto",
+   "spanOverflowWrap": "normal",
+   "spanRect": {
+    "w": 3302,
+    "right": 3356
+   },
+   "h2Text": "SupercalifragilisticexpialidociousSupercalifragilisticexpial",
+   "version": "4439c16",
+   "path": "/now.html",
+   "width": 390,
+   "toxic": true
+  },
+  {
+   "innerWidth": 390,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "overflow": 0,
+   "spanMinWidth": "0px",
+   "spanOverflowWrap": "anywhere",
+   "spanRect": {
+    "w": 120,
+    "right": 174
+   },
+   "h2Text": "正在做的事",
+   "version": "8f94cfa",
+   "path": "/now.html",
+   "width": 390,
+   "toxic": false
+  },
+  {
+   "innerWidth": 1100,
+   "scrollWidth": 1100,
+   "clientWidth": 1100,
+   "overflow": 0,
+   "spanMinWidth": "0px",
+   "spanOverflowWrap": "anywhere",
+   "spanRect": {
+    "w": 150,
+    "right": 216
+   },
+   "h2Text": "正在做的事",
+   "version": "8f94cfa",
+   "path": "/now.html",
+   "width": 1100,
+   "toxic": false
+  },
+  {
+   "version": "8f94cfa",
+   "path": "/index.html",
+   "width": 390,
+   "lede": "有话就留一句，站主审核通过后会显示出来。",
+   "submitStatus": "已提交，等站主审核通过后会显示在这里。"
+  },
+  {
+   "version": "4439c16",
+   "path": "/index.html",
+   "width": 390,
+   "lede": "有话就留一句，站主看过后会显示出来。",
+   "submitStatus": "已提交，等站主看过后会显示在这里。"
+  }
+ ]
+}
