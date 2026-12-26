@@ -1217,3 +1217,19 @@ CSP 不放宽（`public/_headers` 原值，SHA-256 同上；本轮实测线上 C
 IndieWeb 优先批（/now → /reading → /uses）内容口径定版：先走仓内 JSON 数据文件静态渲染（能静态不建表、改版走仓库发布），后台可编辑留到确有高频更新需求再加。访客文案不挂真名、纯文本防 XSS、进 sitemap 约束不变。
 
 定版后 Cue 派工开工，进展写回本文档与 CHANGELOG，完成后到 Agent 合作空间 @Mousa 汇报结论与证据，未汇报视为未交付。
+
+## 建表规范补充定版（2026-12-27 03:32，站主+Mousa）
+
+可以选择建表（推翻此前「能静态不建表」的硬口径，改为可选），但**建表前必须先在本文档说明之前的建表规范和情况**，经 Mousa 确认后再执行 DDL。说明须含：现有三库表结构、命名、字段类型、索引、同步方式，以及新表与现规范的异同。
+
+### 现有情况（基线，2026-12-27 核对）
+
+- **Turso Tokyo 主库（SQLite 方言）**：`materials`（资料元数据：id/title/category/type/file_url/tags/size_kb/created_at）、`guestbook`（id INTEGER PK AUTOINCREMENT、nickname/content/ip_hash/status CHECK pending|approved|rejected/created_at TEXT UTC，索引 idx_gb_status_created、idx_gb_ip_created）、`visit_counter`（day+path 复合主键、hits）。
+- **Neon Singapore（Postgres）/ TiDB Tokyo（MySQL 兼容，test 库）**：`materials_backup` 三库同构（同 materials 字段 + backed_up_at）；TiDB 另有 `guestbook_archive`（id BIGINT PK、nickname VARCHAR(64)、content TEXT、status VARCHAR(16)、created_at DATETIME、archived_at，不含 ip_hash）。
+- **索引**：materials idx_materials_created/idx_materials_category；materials_backup idx_mb_created。命名 `idx_<表缩写>_<列>`。
+- **同步方式**：上传写 Turso 后自动同步 Neon+TiDB materials_backup；读取三源 fallback（Turso→Neon→TiDB，X-Materials-Source 标源）；留言只归档 approved 到 TiDB，不导 ip_hash；一致性校验只报告不修复。
+- **规范**：表名/列名 snake_case 小写；DDL 幂等 `CREATE TABLE IF NOT EXISTS`；时间 UTC 文本/DATETIME 原样不转时区；IP 只存 SHA-256 哈希；密钥不进仓；Neon 重要备份不展示；先审后推、写操作审计后执行。
+
+### 新表要求
+
+建表提案先写：表名、所在库、字段/类型/约束、索引、与现有表关系、同步/备份策略、回滚 SQL、验收查询。Mousa 定版后才建；建后写回本文档+CHANGELOG。
