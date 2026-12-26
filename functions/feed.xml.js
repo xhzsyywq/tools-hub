@@ -14,10 +14,20 @@ export function xmlEscape(value) {
 }
 
 function absoluteItemUrl(value) {
+  // 只允许站内路径：相对路径须以 /materials/ 开头（与 public/home.js 的
+  // file_url 白名单正则一致）；绝对 URL 仅同域 SITE 时取其 pathname。
+  // 外站、协议相对、javascript: 等一律回退到首页，避免 feed 链接外跳。
   if (!value) return SITE + '/';
   try {
-    const url = new URL(String(value), SITE + '/');
-    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : SITE + '/';
+    const raw = String(value).trim();
+    if (!raw) return SITE + '/';
+    if (/^\/materials\/[A-Za-z0-9._\-%\u4e00-\u9fa5【】]+$/.test(raw)) {
+      return new URL(raw, SITE + '/').href;
+    }
+    const url = new URL(raw, SITE + '/');
+    if (url.origin !== SITE) return SITE + '/';
+    if (!/^\/materials\/[A-Za-z0-9._\-%\u4e00-\u9fa5【】]+$/.test(url.pathname)) return SITE + '/';
+    return url.href;
   } catch (_) {
     return SITE + '/';
   }

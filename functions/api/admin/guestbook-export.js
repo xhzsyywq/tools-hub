@@ -1,6 +1,6 @@
 // POST /api/admin/guestbook-export — 站主触发：把 Turso guestbook 中已审核通过的留言
 // 按 id upsert 到 TiDB 归档表 guestbook_archive。只导出必要字段，IP 哈希不导出；
-// pending/rejected 不导出；不改动任何现有数据。表结构见 docs/guestbook-archive-schema.sql。
+// pending/rejected 不导出；不改动任何现有数据。表结构见 docs/DEEPSEEK.md 第五部分（归档原文 docs/archive/guestbook-archive-schema.sql）。
 import { requireOwner, deny, turso, jsonResponse } from './_auth.js';
 
 function mysqlText(value) {

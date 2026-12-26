@@ -17,7 +17,7 @@ const BLOCK_WORDS = [
   'casino', 'betting', 'porn', 'sex', 'viagra',
 ];
 
-// guestbook 表与索引的初始化 SQL 见 docs/guestbook-schema.sql。
+// guestbook 表与索引的初始化 SQL 见 docs/DEEPSEEK.md 第五部分（归档原文 docs/archive/guestbook-schema.sql）。
 
 // 取客户端 IP：优先 Cloudflare 边缘头，其次 x-forwarded-for 首段；取不到用固定串（限流退化为全局粗限）。
 function clientIp(request) {

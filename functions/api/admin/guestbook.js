@@ -1,6 +1,6 @@
 import { requireOwner, deny, turso, jsonResponse } from './_auth.js';
 
-// 本表与索引由 docs/guestbook-schema.sql 初始化，不改资料表或备份。
+// 本表与索引由 docs/DEEPSEEK.md 第五部分 SQL 初始化（归档原文 docs/archive/guestbook-schema.sql），不改资料表或备份。
 export async function onRequestGet({ request, env }) {
   try {
     if (!(await requireOwner(request, env))) return deny();
