@@ -1,0 +1,116 @@
+{
+  "home-375": {
+    "sw": 375,
+    "cw": 375,
+    "ow": 0,
+    "clockDisp": "none",
+    "clockW": 0,
+    "maxRight": 635,
+    "worst": "[object SVGAnimatedString]"
+  },
+  "home-390": {
+    "sw": 390,
+    "cw": 390,
+    "ow": 0,
+    "clockDisp": "none",
+    "clockW": 0,
+    "maxRight": 650,
+    "worst": "[object SVGAnimatedString]"
+  },
+  "home-400": {
+    "sw": 400,
+    "cw": 400,
+    "ow": 0,
+    "clockDisp": "none",
+    "clockW": 0,
+    "maxRight": 660,
+    "worst": "[object SVGAnimatedString]"
+  },
+  "home-401": {
+    "sw": 401,
+    "cw": 401,
+    "ow": 0,
+    "clockDisp": "none",
+    "clockW": 0,
+    "maxRight": 661,
+    "worst": "[object SVGAnimatedString]"
+  },
+  "home-640": {
+    "sw": 640,
+    "cw": 640,
+    "ow": 0,
+    "clockDisp": "none",
+    "clockW": 0,
+    "maxRight": 900,
+    "worst": "[object SVGAnimatedString]"
+  },
+  "home-641": {
+    "sw": 641,
+    "cw": 641,
+    "ow": 0,
+    "clockDisp": "none",
+    "clockW": 0,
+    "maxRight": 901,
+    "worst": "[object SVGAnimatedString]"
+  },
+  "home-700": {
+    "sw": 700,
+    "cw": 700,
+    "ow": 0,
+    "clockDisp": "none",
+    "clockW": 0,
+    "maxRight": 960,
+    "worst": "[object SVGAnimatedString]"
+  },
+  "home-768": {
+    "sw": 768,
+    "cw": 768,
+    "ow": 0,
+    "clockDisp": "none",
+    "clockW": 0,
+    "maxRight": 1028,
+    "worst": "[object SVGAnimatedString]"
+  },
+  "home-900": {
+    "sw": 900,
+    "cw": 900,
+    "ow": 0,
+    "clockDisp": "none",
+    "clockW": 0,
+    "maxRight": 1160,
+    "worst": "[object SVGAnimatedString]"
+  },
+  "home-901": {
+    "sw": 901,
+    "cw": 901,
+    "ow": 0,
+    "clockDisp": "block",
+    "clockW": 210.109375,
+    "maxRight": 1021,
+    "worst": "[object SVGAnimatedString]"
+  },
+  "home-1100": {
+    "sw": 1100,
+    "cw": 1100,
+    "ow": 0,
+    "clockDisp": "block",
+    "clockW": 210.109375,
+    "maxRight": 1220,
+    "worst": "[object SVGAnimatedString]"
+  },
+  "now-641": {
+    "sw": 641,
+    "cw": 641,
+    "ow": 0
+  },
+  "now-768": {
+    "sw": 768,
+    "cw": 768,
+    "ow": 0
+  },
+  "now-390": {
+    "sw": 390,
+    "cw": 390,
+    "ow": 0
+  }
+}

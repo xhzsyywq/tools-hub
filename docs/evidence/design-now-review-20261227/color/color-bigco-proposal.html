@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;background:#0B0C0E;color:#F1EDE4;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{padding:22px 28px 24px}h1{margin:0 0 6px;font-size:24px}.sub{color:#B9BFC9;font-size:13px;line-height:1.7;max-width:1300px}
+h2{font-size:16px;margin:22px 0 10px}
+.row{display:flex;gap:14px}.card{flex:1;background:#14161A;border:1px solid #333;border-radius:14px;overflow:hidden}
+.card img{width:100%;height:190px;object-fit:cover;object-position:top;display:block}
+.card .t{padding:10px 14px;font-size:12.5px;line-height:1.7;color:#C9C2B4}.card .t b{color:#fff;font-size:13px}
+.main{width:100%;border-radius:14px;border:1px solid #333;margin-top:6px}
+.note{color:#B9BFC9;font-size:12.5px;line-height:1.9;margin-top:14px;max-width:1400px}.note b{color:#fff}
+code{background:#1C1F24;padding:1px 6px;border-radius:6px}
+</style></head><body><div class="wrap">
+<h1>sleepywhale 配色：看过大公司官网之后（实地截图为据）</h1>
+<div class="sub">2026-12-27 实际打开官网截图（1440px，见下方小图与 <code>bigco/results.json</code> 计算样式采样）。结论不是抄颜色，而是抄做法：白底近黑字、单强调色、卡片靠边框分层、深色用近黑中性底。下面大图仍是咱们三栏：现状暖棕 / 白色浅色湖水青 / 深色深海蓝绿。</div>
+<h2>大公司官网实拍（Stripe / Linear / Notion / Apple）</h2>
+<div class="row">
+<div class="card"><img src="bigco/stripe.png"><div class="t"><b>Stripe</b><br>白底大标题，按钮单色紫 <code>#533AFD</code>，强调色只花一处。</div></div>
+<div class="card"><img src="bigco/linear.png"><div class="t"><b>Linear</b><br>近黑底近白字，强调色藏在小标签，界面靠灰阶分层。</div></div>
+<div class="card"><img src="bigco/notion.png"><div class="t"><b>Notion</b><br>纯白底、近黑标题 <code>rgba(0,0,0,.95)</code>，黑按钮，留白大。</div></div>
+<div class="card"><img src="bigco/apple.png"><div class="t"><b>Apple</b><br>白底 <code>#1D1D1F</code> 字，蓝只作链接/主按钮，导航极简。</div></div>
+</div>
+<h2>落到 sleepywhale（三栏：现状 / 白色浅色 / 深色）</h2>
+<img class="main" src="color-lively-compare.png">
+<div class="note"><b>借鉴点：</b>① 白色版学 Notion/Apple——白底、近黑墨字打底，层次靠浅边框和卡面，不靠满屏彩色；② 强调色学 Stripe/Linear——全站只留一个主青 <code>#0B7A6E</code>，珊瑚 <code>#FF7A59</code> 只做 NEW 徽标；③ 深色学 Linear——近黑中性深海底 <code>#0A2027</code>，亮青 <code>#2DD4BF</code> 只点小标题与按钮。<b>切换：</b>默认跟随系统（prefers-color-scheme），手动开关优先并记忆；GSI 浅色 outline 白底、深色 filled_black 黑底，避 filled_blue。完整色值与对比度见 CUE.md 配色补充节。</div>
+</div></body></html>
