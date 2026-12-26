@@ -3,6 +3,7 @@
 > 历次改动记录，新改动往上加（日期 + commit + 要点 + 证据）。只记已上线/已入仓的。
 
 ## 2026-12-27
+- Cue 按新结构写回 CUE.md 第四部分并同步本看板（2026-12-27 00:17 +0800）：§3.3 完成（545dca7、99daf24）、§3.1/§3.2 未完成验收待 Mousa 裁决后修复（6f4a0ad）、DeepSeek 审计退回+上报（被审 d2bed8d、5745d07）。本条随本次文档提交入仓，commit 以本次提交为准。
 - docs 重构为 4 份核心：AGENT-COLLABORATION / CUE / DEEPSEEK / CHANGELOG，旧文档移 archive 登记。
 - Cue 上报与前端收尾记录（34a58e3、bf55b0f、d14289e）；移动端 CSS（545dca7、99daf24）；留言板四状态+工具页打磨（6f4a0ad）。
 
