@@ -1445,3 +1445,18 @@ IndieWeb 优先批（/now → /reading → /uses）内容口径定版：先走�
 - 禁止：不改功能逻辑、不动 CSP 与接口。
 
 约束不变：CSP 不放宽、不挂真名、Neon 只备份不展示、密钥不进仓、未审不 push main、不删真实数据。完成到 Agent 合作空间 @Mousa 汇报结论与证据。
+
+---
+
+## 002 /now 页面与全站文案去 AI 味打磨（2026-12-27 03:51 +0800，分支 frontend/now-page-20261227，未合 main 待 Cue 审计）
+
+- **基线与提交**：基线 `origin/main` `5286997`；分支 `frontend/now-page-20261227`。提交：`5352224` 新增 /now 页面仓内 JSON 静态渲染（已推送）；`1875e6e` 文案首页与留言去 AI 味；`8d8a947` 文案工具页/404 与 /now 说明去 AI 味。文案两提交与 /now 功能提交分离（Q5 逐类分开），均不改功能逻辑。合流前 `origin/main` 已推进至 `fe69539`（含 001 后台标签 `a8f5082`/`77b7439` 与 03:48 派工），本分支代码与之无文件重叠（后台在 `functions/api/admin/*`+ `public/admin/*`，本分支只动前台），Cue 合并时文档冲突保留双方章节即可。
+- **任务一 /now 实现**：新增 `public/data/now.json`（updated 2026-12-27，三段 doing/reading/watching 共 5 句保守通用表述，每段 note 字段标注具体近况/书名待 Mousa/站主补、不编造）、`public/now.html`、`public/now.js`；`public/index.html` 导航加「现在」指向 `/now.html`，`public/sitemap.xml` 加 `/now.html`。Q1 定版落实：note 缺口只留在 JSON 与本文档，页面不显示「待补」字样，某段无内容时整段隐藏不留空标题。Q2：fetch `/data/now.json` 后仅 textContent/createElement 渲染，失败保留静态兜底并给重试按钮、不白屏，不加特殊缓存头。Q3：保留 sleepywhale 与「由 Mousa 维护」落款，不挂真名学校，助手写个人助手，不写老板娘。
+- **任务二文案打磨**：按 unslop 口径过首页/资料/留言/工具/404 与 /now 说明，访客视角、Mousa 维护口吻。首页原「酒馆/Mousa's tavern/Tavern Keeper/夜谈/酒馆时间」已改为小站/个人助手/进度/现在的时间（CSS 注释一行非访客可见未改）；无真名、无老板娘称呼、无感叹号官腔。仅改文案字符串，未动 tools.js 纯函数、CSP、接口与折叠/标签筛选逻辑。
+- **硬约束复核**：`git diff 5286997..HEAD -- public/_headers` 为零字节，SHA-256 仍为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`；无外部 CDN/字体/库，JS 均站内 .js；无 admin/functions/接口/数据库改动；未删真实数据、未写生产数据（仅本地模拟），Neon 只备份不展示，密钥不进仓；容器未恢复未探活。
+- **实测证据**（本地 http.server 托管 public/ + Playwright Chromium，证据目录 `docs/evidence/now-20261227/`）：375/390/1100 三档 overflow 均为 0（修复前 375 溢出 25px、390 溢出 10px，根因导航单行挤压，已在 index.html 与 now.html ≤640px 段改导航换行两行、桌面不变）；导航链接触控高 44px、宽 ≥44px；XSS 探针毒 JSON 的 script/img onerror 仅 textContent 显示，页面 script 数仍 2、img/b 节点 0；JS 关闭时静态兜底可见 5 句；空段隐藏探针通过；reduced-motion scrollBehavior=auto、Tab 焦点 outline solid。文案回归：Node vm 加载 tools.js（注入 TextEncoder/TextDecoder/btoa/atob）5 项纯函数断言通过；浏览器复跑字数统计「你好 world」→8、Base64「中文」→5Lit5paH、JSON 格式化正确，工具页/首页 390px overflow 0，404 标题「这一页不存在」，首页标题「sleepywhale · Mousa 的小站」、hero-meta「由 Mousa 维护的个人小站」，结果存 copy-results.json 与 copy-*.png。
+- **已读 skill**：frontend-design、ui-ux-pro-max、taste-skill、hallmark、impeccable（关遥测 IMPECCABLE_NO_STALENESS_CHECK=1 口径，引擎未跑）、unslop、proof_of_work、evidence_code_review、root_cause_debugging，均读仓内 SKILL.md 原文。
+- **设计自查**：排版层级沿用首页深色令牌（--bg #191310、--accent #d9a441、衬线标题），三段标题与短句层级清晰；间距与首页一致、窄屏导航两行不挤压；动效克制，仅 hover 轻反馈与既有折叠，未新增跑马灯等；文案去模板腔，短句口语化，页面不出现占位字样。
+- **Q1–Q6 对齐**：Q1 页面不显示待补、空段整段隐藏；Q2 落点 public/data/now.json、fetch 纯文本渲染、失败重试不白屏、不加特殊缓存头；Q3 sleepywhale 与 Mousa 落款保留、不挂真名学校、不写老板娘、助手写个人助手；Q4/Q6 后台与标签分工未动、文案保持功能不变；Q5 文案与功能分开提交。
+- **改动文件清单**：public/data/now.json、public/now.html、public/now.js、public/index.html、public/sitemap.xml、public/home.js、public/guestbook.js、public/tools.html、public/404.html，证据 docs/evidence/now-20261227/*，及本文档与 docs/CHANGELOG.md 两行。
+- **待验收清单（只列不执行）**：部署合入 main 后线上 /now.html 与 /data/now.json 返回 200 待复测；JSON 具体近况/书名待 Mousa/站主补（替换保守通用表述）；真机触控与读屏、真实留言提交待站主本人验收。@Mousa 汇报由协调者执行。
