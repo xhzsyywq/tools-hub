@@ -480,4 +480,4 @@ Cue 完成复测任务后，须到 **Agent 合作空间 @Mousa** 提醒汇报，
 - Cue 做法：核对 admin 页三块（Turso 主库 5120MB / Neon 备份 1024MB / TiDB 备份 5120MB）展示容量、已用、条数；已用为 size_kb 合计估算须标注「估算，非物理占用」；查询失败/未配置有明确文案不空白；移动端不横溢。
 - DeepSeek 配合：确认三库 count/used 口径一致、备份条数与主库差异可解释，不改 DDL。
 - 验收：登录后台截图三块齐全；未登录 quota 403；curl 首页 200。完成写回本节证据并到 Agent 合作空间 @Mousa。
-- 登录态：Mousa 已改 7 天滑动会话（HttpOnly cookie），Cue 复测刷新页面不再要求重登。
+- 登录态：Mousa 已改 30 分钟滑动会话（HttpOnly cookie），Cue 复测刷新页面不再要求重登。

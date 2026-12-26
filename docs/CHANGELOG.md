@@ -3,7 +3,7 @@
 > 历次改动记录，新改动往上加（日期 + commit + 要点 + 证据）。只记已上线/已入仓的。
 
 ## 2026-12-27
-- Mousa 登录态保持：admin 新增 `/api/admin/session`，Google 登录后换 7 天 HttpOnly/Secure/SameSite=Lax 会话 cookie（HMAC 签名，滑动续期），刷新/重开后台不再天天登；未登录仍 403。CUE.md 下发存储分库展示派工。
+- Mousa 登录态保持：admin 新增 `/api/admin/session`，Google 登录后换 30 分钟 HttpOnly/Secure/SameSite=Lax 会话 cookie（HMAC 签名，滑动续期），退出控制台短时间回来不用重登；未登录仍 403。CUE.md 下发存储分库展示派工。
 - Mousa 修复 epub 上传（2026-12-27）：站主手机上传 epub 报 type not allowed，根因白名单/魔数校验无 epub。`upload.js` 放行 epub（扩展名 + PK 魔数 + 头部 mimetype 内容 application/epub+zip 校验，伪装 zip 改名拒绝）；后台前端 accept 同步含 .epub 并加支持格式/25MB 提示。本条随本次提交入仓，commit 以本次提交为准。
 - Cue 后台/留言/移动端复查（2026-12-27 01:00 +0800）：代码 `f095ff164e6817e09f688586dd05c0664f78cb4f` 已推 main、Cloudflare Pages 检查成功。后台新增 viewport 与站内响应式样式、表单/分区和留言操作反馈；公开留言修复页面已打开时不更新（恢复可见及可见时每 30 秒重读，版本化脚本防旧缓存）。线上 `/api/guestbook` 200 `[]` 且 no-store，具体留言的真实审批状态及是否公开仍待站主核验；审批链 mock 通过。375/390 首页与工具页线上无横溢，部署后 375/390 后台未登录页无横溢，390 首次遇 403 challenge、重试 200；登录态本地模拟通过。当前发现 Cloudflare/GSI 资源受原 CSP 拦截，需站主验收登录；`_headers` 未改、未动数据库代码/DDL/数据，前端轮询会增加数据库读取，交接与证据详见 `docs/CUE.md` 本次执行记录。此文档条目随本次文档提交入仓。
 - Cue 低项修复 + DeepSeek 审计合并（2026-12-27 00:40 +0800）：Cue 提交 `420caa4` 清死代码（`api/materials.js`、`public/index.js`、`public/package.json`、`public/materials-test.txt`，删前确认无引用）、修 3 处过期注释路径至 `DEEPSEEK.md` 第五部分/archive、feed 链接收紧为站内 `/materials/` 白名单（本地 12 组验证外链回退首页）；DeepSeek 分支 `fix/deepseek-low-20261227`（`3833529`+`e039916`）经 Cue 独立审计通过（CSP 未改/无密钥/无新增危险语句/无 MAINT_TOKEN 残留、`encodeTursoArg` mock 21/21、错误脱敏、容量核对与线上一致），建 PR #1 合并，合并 commit `3a65331`。线上只读复测：首页/feed/三源 materials/visit/guestbook 200、consistency 未登录 403、CSP 原值（死代码 URL 边缘缓存未过期属 CDN 延迟）。仅修低项，未加功能、未删数据、未执行 DDL。详见 `docs/CUE.md` 修复任务执行记录。

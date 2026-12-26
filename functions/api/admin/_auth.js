@@ -11,7 +11,7 @@ export function jsonResponse(data, status = 200) {
 }
 
 const SESSION_COOKIE = 'admin_session';
-export const SESSION_MAX_AGE = 7 * 24 * 3600; // 7 天滑动过期
+export const SESSION_MAX_AGE = 30 * 60; // 30 分钟滑动过期（≥10分钟，退出短时间回来不重登）
 
 function b64url(bytes){let b='';new Uint8Array(bytes).forEach(c=>b+=String.fromCharCode(c));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function unb64url(str){const b=atob(str.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0));}
