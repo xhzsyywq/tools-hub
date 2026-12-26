@@ -1672,3 +1672,9 @@ IndieWeb 优先批（/now → /reading → /uses）内容口径定版：先走�
 - 独立复现：`node --check public/admin/admin.js` 通过、`git diff --check` 干净；线上只读未登录 `tools.sleepywhale.loc.cc` 的 `quota/list/consistency` 本轮实测均 403，与声明一致。本地模拟 108/108 与服务端单测 21/21 的测试脚本未入仓（仓内无 `test_admin.py`/`test_tags.mjs`），以被审记录为准，本轮未独立复跑该两项，登记为证据边界而非退回理由。真实登录验收清单（GSI 隐藏、403 收面板、整行触控、红字、分类建议、标签衔接）只列不执行，归站主本人。
 - 非阻断小项（登记延后，不卡合并）：① `matEditTags` 标签保存路径仍用裸 `textContent`、未切 `setStatusMsg`，失败红字在此入口不生效（标签线代码、体验一致性问题，建议后续小修）；② CSS `.gb-label` 旧类已无 JS 使用、残留无害，可随后续清理；③ `setUploadUi` 以文案相等判成功着色，文案变更时易碎，建议后续改为显式参数。以上均不影响本轮 U1–U8 结论。
 - 待美术确认项：控制台整体设计语言、桌面/移动端视觉节奏、触控与动效观感是否达标（源码渲染评审对准本分支 `5c354f5`）；技术审计与美术结论都齐后 Cue 再裁决合流，本轮不合 main、不建 PR、不写生产数据、不真实登录、不执行 DDL。
+
+## 001 U5 小修：matEditTags 状态提示改走 setStatusMsg（2026-12-27 04:11 +0800，分支 `fix/admin-ux-inspect-20261227`，基于远端 HEAD `3df4962`，待 003 快速复核、未合 main）
+Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 一处；登录框外层容器与 GSI 主题待老板选定配色后另行定版，本轮不改。
+改动（仅 `public/admin/admin.js` 的 `matEditTags()`，约 164–193 行，其余 U 项与被审主体 `5c354f5` 不改）：无效 ID、保存中、保存成功（`load()` 前后两次）、保存失败四处提示由直写 `textContent` 改走 `setStatusMsg(el, text, isError)`——失败标红 `is-error`，进行中/成功传 `false` 清掉旧红字并恢复金色。成功文案与失败分型文案不变。
+轻量验证（本地定向模拟，未跑重型全量、未写生产、未真实登录）：`node --check public/admin/admin.js` 通过；`git diff --check` 干净；`git diff -- public/_headers` 为零。定向模拟 3/3 通过：改标签失败（mock 400 超 20 字）提示含「保存标签失败/超过 20 字」且 `is-error=true`、色 `rgb(245,196,182)`；随后成功提示「标签已保存：花生」且 `is-error=false`、色恢复 `rgb(224,180,94)`，成败两色不同。真实登录验收仍按 03:48 节清单只列不执行（本轮新增核对：真实登录后改标签失败红字、成功后红字清除）。
+提交：本行所在代码提交 + 本文档提交见分支 `git log`；推送 `fix/admin-ux-inspect-20261227`，不合 main，交 003 只抽验这一处后由 Cue 裁决合流。
