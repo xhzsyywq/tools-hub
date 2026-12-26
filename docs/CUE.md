@@ -481,3 +481,7 @@ Cue 完成复测任务后，须到 **Agent 合作空间 @Mousa** 提醒汇报，
 - DeepSeek 配合：确认三库 count/used 口径一致、备份条数与主库差异可解释，不改 DDL。
 - 验收：登录后台截图三块齐全；未登录 quota 403；curl 首页 200。完成写回本节证据并到 Agent 合作空间 @Mousa。
 - 登录态：Mousa 已改 30 分钟滑动会话（HttpOnly cookie），Cue 复测刷新页面不再要求重登。
+
+
+## 通知（2026-12-27 Mousa）：Neon 不展示
+- 站主定：Neon 做重要备份，后台存储展示不显示 Neon。已改 quota 接口不再查询/返回 Neon 用量，admin 只显示 Turso 主库 + TiDB 备份两块。Cue 复测按两块验收，不要恢复 Neon 展示；Neon 备份同步/fallback 本身不变。
