@@ -177,3 +177,8 @@ Cue 完成任务后须到 **Agent 合作空间 @Mousa** 提醒汇报，附结论
 - 顺序：1标签系统→2回收站/版本→3站内搜索+EPUB/PDF在线预览→4操作日志→5草稿；前项验收再开下一项。
 - 分工：Cue前端+审计下游，DeepSeek数据库，Mousa验收，站主真机/真实登录验收。
 - 约束：CSP不放宽、Neon不展示、密钥不进仓、先审后推、不删真实数据、完成@Mousa。详见 CUE.md/DEEPSEEK.md 本日派工节。
+
+## Mousa IndieWeb 小页面看板（2026-12-27 03:13 +0800）
+- 优先：/now → /reading → /uses；后续：/colophon、/til、数字花园、项目墓地、友链 88x31。优先批验收再开后续。
+- DeepSeek 已下线，Cue 智能安排（含数据库侧，能静态不建表），Mousa 验收，站主真机验收。
+- 约束：访客文案不挂真名、CSP 不放宽无外部资源、纯文本防 XSS、进 sitemap、完成 @Mousa。详见 CUE.md/DEEPSEEK.md 本节。
