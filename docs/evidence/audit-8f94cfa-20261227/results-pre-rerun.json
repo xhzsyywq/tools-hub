@@ -1,0 +1,162 @@
+{
+ "poison-390": {
+  "sw": 987,
+  "cw": 390,
+  "ow": 597,
+  "bodyScrollW": 987,
+  "h2s": [
+   {
+    "h2w": 350,
+    "h2h": 31,
+    "spanW": 933,
+    "spanH": 31,
+    "scrollW": 967,
+    "clientW": 350
+   },
+   {
+    "h2w": 350,
+    "h2h": 156,
+    "spanW": 316,
+    "spanH": 156,
+    "scrollW": 350,
+    "clientW": 350
+   },
+   {
+    "h2w": 350,
+    "h2h": 31,
+    "spanW": 120,
+    "spanH": 31,
+    "scrollW": 350,
+    "clientW": 350
+   }
+  ]
+ },
+ "poison-375": {
+  "sw": 987,
+  "cw": 375,
+  "ow": 612,
+  "bodyScrollW": 987,
+  "h2s": [
+   {
+    "h2w": 335,
+    "h2h": 31,
+    "spanW": 933,
+    "spanH": 31,
+    "scrollW": 967,
+    "clientW": 335
+   },
+   {
+    "h2w": 335,
+    "h2h": 156,
+    "spanW": 301,
+    "spanH": 156,
+    "scrollW": 335,
+    "clientW": 335
+   },
+   {
+    "h2w": 335,
+    "h2h": 31,
+    "spanW": 120,
+    "spanH": 31,
+    "scrollW": 335,
+    "clientW": 335
+   }
+  ]
+ },
+ "poison-1100": {
+  "sw": 1233,
+  "cw": 1100,
+  "ow": 133,
+  "bodyScrollW": 1233,
+  "h2s": [
+   {
+    "h2w": 1036,
+    "h2h": 39,
+    "spanW": 1167,
+    "spanH": 39,
+    "scrollW": 1201,
+    "clientW": 1036
+   },
+   {
+    "h2w": 1036,
+    "h2h": 78,
+    "spanW": 1002,
+    "spanH": 78,
+    "scrollW": 1036,
+    "clientW": 1036
+   },
+   {
+    "h2w": 1036,
+    "h2h": 39,
+    "spanW": 150,
+    "spanH": 39,
+    "scrollW": 1036,
+    "clientW": 1036
+   }
+  ]
+ },
+ "normal-390": {
+  "sw": 390,
+  "cw": 390,
+  "ow": 0,
+  "bodyScrollW": 390,
+  "h2s": [
+   {
+    "h2w": 350,
+    "h2h": 31,
+    "spanW": 120,
+    "spanH": 31,
+    "scrollW": 350,
+    "clientW": 350
+   },
+   {
+    "h2w": 350,
+    "h2h": 31,
+    "spanW": 96,
+    "spanH": 31,
+    "scrollW": 350,
+    "clientW": 350
+   },
+   {
+    "h2w": 350,
+    "h2h": 31,
+    "spanW": 120,
+    "spanH": 31,
+    "scrollW": 350,
+    "clientW": 350
+   }
+  ]
+ },
+ "normal-1100": {
+  "sw": 1100,
+  "cw": 1100,
+  "ow": 0,
+  "bodyScrollW": 1100,
+  "h2s": [
+   {
+    "h2w": 1036,
+    "h2h": 39,
+    "spanW": 150,
+    "spanH": 39,
+    "scrollW": 1036,
+    "clientW": 1036
+   },
+   {
+    "h2w": 1036,
+    "h2h": 39,
+    "spanW": 120,
+    "spanH": 39,
+    "scrollW": 1036,
+    "clientW": 1036
+   },
+   {
+    "h2w": 1036,
+    "h2h": 39,
+    "spanW": 150,
+    "spanH": 39,
+    "scrollW": 1036,
+    "clientW": 1036
+   }
+  ]
+ }
+}
