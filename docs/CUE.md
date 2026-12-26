@@ -2131,3 +2131,11 @@ Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 
 - **体积单列（不写达标）**：WebP 高清超标——主视觉浅 88.6KiB、深 87.1KiB，卡资料浅 51.4KiB、深 51.5KiB（Cue 已裁豁免/接受）；JPEG 高清再压后仍超标——主视觉浅 135.3KiB、深 146.5KiB、卡资料深 58.9KiB、卡留言深 58.0KiB（正式站 WebP 主源命中时不下载 JPEG）。其余各档见美术清单逐张 KiB。
 - **范围外文件**：工作树中 `docs/evidence/design-interaction-materials-20261227/frames-v2/SELFCHECK.md` 的 59 行改动与 `frames-v2/round-console/` 未跟踪帧为 003 任务遗留，本分支未触碰、未纳入提交，仅在此登记。
 - **待验（不冒充已完成）**：真机触摸 `:active` 与机型矩阵独立复测（003）、落码后选图/首屏请求/体积独立核验（004）、资产最终认证（美术 004 口径）、部署上线后闪白与线上请求复核。等 Cue 审计，通过后由上级合 main 上线。
+
+## 2026-12-27 Cue 审计通过并合入 main：002 前台落码（被审 1cb30ea，基线 45f2041，审计任务 h7GQrnjLEmUZdWxYkRzvtf）
+- **合流方式**：合入前 fetch 并核对远端双 HEAD 与审计给定值一致——`main` 为 `cefe3618e5bfbfb248bf1218c77941fb78bad67b`（001 控制台分支快进合入 + 写回）、`frontend/design-landing-20261227` 为 `1cb30eaceaeadc1dc0e06acf21eb696f96b56ba1`（基线 `45f2041a3464e30625134aa77563f303465a57b8`，merge-base 同为基线），与任务口径一致后在隔离副本 `/workspace/merge002-isolated-20261227` 以普通 merge commit 合入（不快进、不强推），合并提交 `bd58da8a7b9cb547ea8e7ad7832efacf67fe0268`（短 `bd58da8`）；002 分支 HEAD 保持 `1cb30ea` 不动。本节与 CHANGELOG 一行随写回提交后普通推送 `main`。
+- **冲突解法（恰 3 文件，取并集禁整文件取一边）**：`docs/CHANGELOG.md`、`docs/CUE.md` 两边均为追加，双方条目全部保留、去重；`public/js-init.js` 以 001 版骨架为底（保留 `.js` 类、`window.sleepywhaleTheme` get/set、`sleepywhale:themechange` 事件，admin 主题切换按钮与 GSI 重渲染依赖），并入 002 版两项（`data-theme-resolved` 属性、`theme-color` meta 同步）；两边同用 localStorage 键 `sw-theme`、同一 `data-theme` 约定，首页与 `/admin/` 均在样式加载前执行 js-init；js-init 只定主题不碰图片，首页空 picture 防预扫描接线在 `index.html`/`home.js` 未受破坏。admin/ 三文件与首页其余文件自动合流。
+- **深色首载例外已销账**：004 已核 48 资产全齐、系统深色首载只下当前主题 4 张成立；「系统深色首载先请求浅色主图」例外自此销账，不再作为已知例外保留。
+- **关 JS 更正口径**：关 JS 时走 noscript 浅色套（4 张浅色 WebP 经 noscript picture 显示，内容全显、主题按钮隐藏），不宣称关 JS 跟随系统深色。
+- **`public/_headers` 不变**：合入前后 SHA-256 均为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`，推送后复核仍一致。
+- **待验清单（合入不关闭，只列不执行）**：①真机触摸 `:active` 手感；②部署后闪白与线上请求复核（样式前主题、首载只下当前主题）；③正式页 pill 实例核验。

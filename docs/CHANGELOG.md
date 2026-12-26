@@ -1,3 +1,5 @@
+## 2026-12-27 Cue 审计通过并合入main: 002前台落码(被审1cb30ea,基线45f2041,审计h7GQrnjLEmUZdWxYkRzvtf,普通merge bd58da8+写回)
+- 远端双HEAD复核一致后隔离副本普通merge合入002(未快进/未强推,002分支保持1cb30ea不动); 3文件冲突按并集解(js-init取001骨架+002的data-theme-resolved/theme-color, CUE/CHANGELOG双方保留去重), admin/三文件与首页其余自动合流; 深色首载例外已销账(004已核48资产全齐只下当前主题4张), 关JS走noscript浅色套; _headers SHA-256 0a2e93b7…9963e不变; 待验: 真机触摸/部署后闪白与线上请求复核/正式页pill实例。详见 `docs/CUE.md`「Cue 审计通过并合入 main：002 前台落码」节。
 ## 2026-12-27 Cue 审计通过并合入main: 001控制台登录落码(被审e4d704f,基线45f2041,审计n5Qufc9cB9IK1CcsbIBIJy,快进合入+写回)
 - 远端双HEAD复核一致后隔离副本快进至e4d704f; 补提交01529ad..e4d704f恰4文件未越界, 默认摘要无Neon行(Turso+TiDB两行), 点查看原始展开的服务端JSON仍含neon键为登记例外; _headers SHA-256 0a2e93b7…9963e不变; 待站主验收: 真机真实谷歌登录/真机触摸/读屏/部署后/admin/闪白复核。详见 `docs/CUE.md`「Cue 审计通过并合入 main：001 控制台登录落码」节。
 ## 2026-12-27 05:50 控制台登录落码追加: 一致性摘要隐藏 Neon 可见行（分支 feat/admin-login-redesign-20261227，Cue 群内裁决，内部比对保留界面不展示）
