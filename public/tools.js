@@ -22,18 +22,23 @@ function base64Encode(text) {
 
 function base64Decode(text) {
   const compact = String(text).replace(/\s/g, '');
+  // 先指出第一个非法字符，方便用户定位，而不是只说“无效”。
+  const badIndex = compact.search(/[^A-Za-z0-9+/=]/);
+  if (badIndex !== -1) {
+    throw new Error('Base64 中有非法字符“' + compact[badIndex] + '”（第 ' + (badIndex + 1) + ' 个字符），请删掉它再试。');
+  }
   let binary;
   try {
     binary = atob(compact);
   } catch (_) {
-    throw new Error('Base64 内容无效，请检查字符和填充格式。');
+    throw new Error('Base64 内容无效，请检查长度和填充（结尾的 =）是否完整。');
   }
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
   try {
     return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
   } catch (_) {
-    throw new Error('Base64 解码结果不是有效的 UTF-8 文本。');
+    throw new Error('Base64 解码结果不是有效的 UTF-8 文本，可能不是文本内容的编码。');
   }
 }
 
@@ -45,7 +50,7 @@ function urlDecode(text) {
   try {
     return decodeURIComponent(String(text));
   } catch (_) {
-    throw new Error('URL 编码内容无效，请检查百分号编码是否完整。');
+    throw new Error('URL 编码内容无效，请检查百分号编码是否完整（例如 %E4%B8%AD）。');
   }
 }
 
@@ -57,7 +62,75 @@ function minifyJSON(text) {
   return JSON.stringify(JSON.parse(String(text)));
 }
 
+// 把浏览器原生的 JSON 错误（含 position）翻成带位置的友好提示。
+function friendlyJSONError(err, text) {
+  const raw = String(text || '');
+  const msg = err && err.message ? String(err.message) : '请检查输入格式。';
+  const posMatch = /position\s+(\d+)/i.exec(msg);
+  if (posMatch) {
+    const pos = Number(posMatch[1]);
+    const before = raw.slice(0, pos);
+    const line = before.split('\n').length;
+    const col = pos - before.lastIndexOf('\n');
+    const near = raw.slice(Math.max(0, pos - 1), pos + 12).replace(/\n/g, '↵');
+    return 'JSON 解析失败：第 ' + line + ' 行第 ' + col + ' 列附近出错（…' + near + '…）。' + msg;
+  }
+  return 'JSON 解析失败：' + msg + ' 请检查括号、引号和逗号是否完整。';
+}
+
 if (typeof document !== 'undefined') {
+  // 大文本防抖：输入停顿 120ms 后再统计，避免逐字输入时反复全量计算卡死。
+  function debounce(fn, wait) {
+    let timer = null;
+    return function () {
+      const args = arguments;
+      const self = this;
+      clearTimeout(timer);
+      timer = setTimeout(function () { fn.apply(self, args); }, wait);
+    };
+  }
+
+  // 一键复制：优先 navigator.clipboard，失败时退回选中复制；按钮短暂回显“已复制”。
+  function bindCopy(buttonId, sourceId) {
+    const btn = document.getElementById(buttonId);
+    const src = document.getElementById(sourceId);
+    if (!btn || !src) return;
+    btn.addEventListener('click', () => {
+      const text = src.value;
+      if (!text) {
+        btn.textContent = '暂无可复制内容';
+        setTimeout(() => { btn.textContent = '复制结果'; }, 1500);
+        return;
+      }
+      const done = () => {
+        btn.textContent = '已复制';
+        setTimeout(() => { btn.textContent = '复制结果'; }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, () => {
+          src.select();
+          try { document.execCommand('copy'); done(); } catch (_) {}
+        });
+      } else {
+        src.select();
+        try { document.execCommand('copy'); done(); } catch (_) {}
+      }
+    });
+  }
+
+  function bindClear(buttonId, targetIds) {
+    const btn = document.getElementById(buttonId);
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      targetIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const first = document.getElementById(targetIds[0]);
+      if (first) first.focus();
+    });
+  }
+
   const wcInput = document.getElementById('wcInput');
   if (wcInput) {
     const statIds = {
@@ -75,9 +148,10 @@ if (typeof document !== 'undefined') {
         if (node) node.textContent = String(counts[key]);
       });
     };
-    wcInput.addEventListener('input', refreshCounts);
+    wcInput.addEventListener('input', debounce(refreshCounts, 120));
     refreshCounts();
   }
+  bindClear('wcClear', ['wcInput']);
 
   const codecRun = document.getElementById('codecRun');
   if (codecRun) {
@@ -88,6 +162,10 @@ if (typeof document !== 'undefined') {
       const error = document.getElementById('codecError');
       output.value = '';
       error.textContent = '';
+      if (!input) {
+        error.textContent = '请先输入要转换的内容。';
+        return;
+      }
       try {
         const actions = {
           'base64-encode': base64Encode,
@@ -101,25 +179,34 @@ if (typeof document !== 'undefined') {
       }
     });
   }
+  bindCopy('codecCopy', 'codecOutput');
+  bindClear('codecClear', ['codecInput', 'codecOutput']);
 
   const runJSON = (formatter) => {
-    const input = document.getElementById('jsonInput').value;
+    const inputEl = document.getElementById('jsonInput');
+    const input = inputEl.value;
     const output = document.getElementById('jsonOutput');
     const error = document.getElementById('jsonError');
     output.value = '';
     error.textContent = '';
+    if (!input.trim()) {
+      error.textContent = '请先输入 JSON 内容。';
+      return;
+    }
     try {
       output.value = formatter(input);
     } catch (err) {
-      error.textContent = `JSON 解析失败：${err && err.message ? err.message : '请检查输入格式。'}`;
+      error.textContent = friendlyJSONError(err, input);
     }
   };
   const jsonFormat = document.getElementById('jsonFormat');
   const jsonMinify = document.getElementById('jsonMinify');
   if (jsonFormat) jsonFormat.addEventListener('click', () => runJSON(formatJSON));
   if (jsonMinify) jsonMinify.addEventListener('click', () => runJSON(minifyJSON));
+  bindCopy('jsonCopy', 'jsonOutput');
+  bindClear('jsonClear', ['jsonInput', 'jsonOutput']);
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = {countText, base64Encode, base64Decode, urlEncode, urlDecode, formatJSON, minifyJSON};
+  module.exports = {countText, base64Encode, base64Decode, urlEncode, urlDecode, formatJSON, minifyJSON, friendlyJSONError};
 }

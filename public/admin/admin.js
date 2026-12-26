@@ -76,14 +76,14 @@ function renderGuestbook(items) {
       return b;
     };
     if (x.status === 'pending') {
-      li.appendChild(mkBtn('通过', 'approve'));
+      li.appendChild(mkBtn('通过（公开显示）', 'approve'));
       li.appendChild(document.createTextNode(' '));
     }
     if (x.status !== 'rejected') {
-      li.appendChild(mkBtn(x.status === 'approved' ? '拒绝（下架）' : '拒绝', 'reject'));
+      li.appendChild(mkBtn(x.status === 'approved' ? '拒绝（下架，不再公开显示）' : '拒绝（不公开）', 'reject'));
       li.appendChild(document.createTextNode(' '));
     }
-    li.appendChild(mkBtn('硬删', 'delete'));
+    li.appendChild(mkBtn('硬删（永久删除）', 'delete'));
     ul.appendChild(li);
   }
 }
@@ -97,7 +97,7 @@ async function loadGuestbook() {
 }
 
 async function gbAction(id, action) {
-  if (action === 'delete' && !confirm('硬删除这条留言？不可恢复。')) return;
+  if (action === 'delete' && !confirm('硬删除这条留言？将永久删除，不可恢复，确认继续？')) return;
   try {
     const numericId = Number(id);
     if (!Number.isSafeInteger(numericId) || numericId <= 0) throw new Error('无效的留言 ID');
