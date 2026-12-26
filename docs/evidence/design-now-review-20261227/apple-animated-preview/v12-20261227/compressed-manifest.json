@@ -287,6 +287,38 @@
   "srcPng": "home390-light.png"
  },
  {
+  "file": "login-clean-375-dark.jpg",
+  "w": 750,
+  "h": 528,
+  "bytes": 32511,
+  "srcPng": "login-clean-375-dark.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "login-clean-375-light.jpg",
+  "w": 750,
+  "h": 528,
+  "bytes": 36745,
+  "srcPng": "login-clean-375-light.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "login-clean-390-dark.jpg",
+  "w": 780,
+  "h": 528,
+  "bytes": 32877,
+  "srcPng": "login-clean-390-dark.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "login-clean-390-light.jpg",
+  "w": 780,
+  "h": 528,
+  "bytes": 37095,
+  "srcPng": "login-clean-390-light.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
   "file": "login390-dark.jpg",
   "w": 390,
   "h": 844,
@@ -299,6 +331,62 @@
   "h": 844,
   "bytes": 69194,
   "srcPng": "login390-light.png"
+ },
+ {
+  "file": "regress-1280dpr2-card1-light.jpg",
+  "w": 712,
+  "h": 222,
+  "bytes": 29583,
+  "srcPng": "regress-1280dpr2-card1-light.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "regress-1920-hero-cards-light.jpg",
+  "w": 800,
+  "h": 375,
+  "bytes": 43197,
+  "srcPng": "regress-1920-hero-cards-light.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "regress-2560dpr2-hero-cards-light.jpg",
+  "w": 800,
+  "h": 562,
+  "bytes": 75685,
+  "srcPng": "regress-2560dpr2-hero-cards-light.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "regress-390-card1-dark.jpg",
+  "w": 800,
+  "h": 652,
+  "bytes": 70494,
+  "srcPng": "regress-390-card1-dark.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "regress-390-card1-light.jpg",
+  "w": 800,
+  "h": 652,
+  "bytes": 70979,
+  "srcPng": "regress-390-card1-light.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "regress-390-hero-cards-dark.jpg",
+  "w": 800,
+  "h": 775,
+  "bytes": 92488,
+  "srcPng": "regress-390-hero-cards-dark.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "regress-390-hero-cards-light.jpg",
+  "w": 800,
+  "h": 775,
+  "bytes": 88753,
+  "srcPng": "regress-390-hero-cards-light.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
  },
  {
   "file": "switch-0ms.jpg",

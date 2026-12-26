@@ -2247,6 +2247,988 @@
    "src": "switch-60ms.png"
   }
  ],
- "note": "v12(补充八)测量汇总: 三档+16宽扫描+高清抽测; 帧源screenshots/v12/(原图)+compressed/(群发压缩); 令牌逐行见token-list-v12.md",
- "selfcheckOpenedFrames": "v12已逐张开图: 390浅深三卡(6)、375浅深三卡(6)、桌面卡区浅深(2)、首页1280/390/375浅深(6)、玻璃normal浅深+onimage浅深(4)、反馈btn-hover/down/tabfocus浅深+card-hover/down浅深(8)、login390浅深(2)、admin浅深(2)、switch0/60/180(3)、fold-closed(1)、glass-normal-light(1)、hidpi1920/2560(2); 结论: 脸/开书/书架/信纸花杯主体完整, 标题图标文字不被盖, 无拉扁; 浅留言花朵上部与信纸下角少量裁去(文件层361:120窗口内, 主体完整)如实记录"
+ "note": "v12(补充八)测量汇总: 三档+16宽扫描+高清抽测; 帧源screenshots/v12/(原图)+compressed/(群发压缩); 令牌逐行见token-list-v12.md | v13增补见v13字段（最终SHA a4a671de2db7…，干净登录四帧、首屏请求、选图抽测、高清再压逐张、旧尺寸grep清零、令牌108/57/51对最终SHA重跑）。",
+ "selfcheckOpenedFrames": "v12已逐张开图: 390浅深三卡(6)、375浅深三卡(6)、桌面卡区浅深(2)、首页1280/390/375浅深(6)、玻璃normal浅深+onimage浅深(4)、反馈btn-hover/down/tabfocus浅深+card-hover/down浅深(8)、login390浅深(2)、admin浅深(2)、switch0/60/180(3)、fold-closed(1)、glass-normal-light(1)、hidpi1920/2560(2); 结论: 脸/开书/书架/信纸花杯主体完整, 标题图标文字不被盖, 无拉扁; 浅留言花朵上部与信纸下角少量裁去(文件层361:120窗口内, 主体完整)如实记录",
+ "v13": {
+  "finalSource": {
+   "path": "/workspace/style-proposal-20261227/apple-animated-preview/index.html",
+   "sha256": "a4a671de2db758f9ed8abdbfc1e1752046cd684118bd4b1afff98ddc97c5371d",
+   "bytes": 58124,
+   "mtime": "2026-12-27T05:27:06+08:00",
+   "oldShaNote": "v12旧SHA计数（104/57/47）作废，本增补只对上行最终SHA有效"
+  },
+  "tokenCountsFinal": {
+   "total6": 108,
+   "definitions": 57,
+   "styleOutside": 14,
+   "bodyOutside": 37,
+   "inlineGSI": 3,
+   "outsideTotal": 51,
+   "rgba": 59,
+   "fff3": 9,
+   "sameTokenStyleOutside": 0,
+   "note": "总数108=定义57+样式表散写14+正文37；正文37=说明34+行内G字母3；与v12差+4为v13收口说明新增引用色（#C9D2DC/#16161A/#2C2C31/#131314），样式表14处行号与处置以token-list-v13.md为准"
+  },
+  "tokenStyleOutsideRowsFinal": [
+   {
+    "line": 38,
+    "selector": ".chip-blue",
+    "value": "#084A7A",
+    "region": "样式表",
+    "isDefinition": false,
+    "sameToken": [],
+    "context": ".chip-blue{color:#084A7A}.chip-teal{color:#064E5E}.chip-coral{color:#7A3208}"
+   },
+   {
+    "line": 38,
+    "selector": ".chip-blue",
+    "value": "#064E5E",
+    "region": "样式表",
+    "isDefinition": false,
+    "sameToken": [],
+    "context": ".chip-blue{color:#084A7A}.chip-teal{color:#064E5E}.chip-coral{color:#7A3208}"
+   },
+   {
+    "line": 38,
+    "selector": ".chip-blue",
+    "value": "#7A3208",
+    "region": "样式表",
+    "isDefinition": false,
+    "sameToken": [],
+    "context": ".chip-blue{color:#084A7A}.chip-teal{color:#064E5E}.chip-coral{color:#7A3208}"
+   },
+   {
+    "line": 39,
+    "selector": "html[data-theme=\"dark\"] .chip-blue",
+    "value": "#8CB8FF",
+    "region": "样式表",
+    "isDefinition": false,
+    "sameToken": [],
+    "context": "html[data-theme=\"dark\"] .chip-blue{color:#8CB8FF}html[data-theme=\"dark\"] .chip-teal{color:var(--tag-text)}html[data-theme=\"dark\"] .chip-coral{color:#FFC79A}"
+   },
+   {
+    "line": 39,
+    "selector": "html[data-theme=\"dark\"] .chip-blue",
+    "value": "#FFC79A",
+    "region": "样式表",
+    "isDefinition": false,
+    "sameToken": [],
+    "context": "html[data-theme=\"dark\"] .chip-blue{color:#8CB8FF}html[data-theme=\"dark\"] .chip-teal{color:var(--tag-text)}html[data-theme=\"dark\"] .chip-coral{color:#FFC79A}"
+   },
+   {
+    "line": 52,
+    "selector": ".glass-demo .gd-word",
+    "value": "#1E3442",
+    "region": "样式表",
+    "isDefinition": false,
+    "sameToken": [],
+    "context": ".glass-demo .gd-word{position:absolute;left:74px;bottom:22px;color:#1E3442;font-weight:700;font-size:17px}"
+   },
+   {
+    "line": 61,
+    "selector": "html[data-theme=\"dark\"] body",
+    "value": "#132A40",
+    "region": "样式表",
+    "isDefinition": false,
+    "sameToken": [],
+    "context": "html[data-theme=\"dark\"] body{background:linear-gradient(165deg,#132A40 0%,var(--bg) 52%,#08111C 100%);background-attachment:fixed}"
+   },
+   {
+    "line": 61,
+    "selector": "html[data-theme=\"dark\"] body",
+    "value": "#08111C",
+    "region": "样式表",
+    "isDefinition": false,
+    "sameToken": [],
+    "context": "html[data-theme=\"dark\"] body{background:linear-gradient(165deg,#132A40 0%,var(--bg) 52%,#08111C 100%);background-attachment:fixed}"
+   },
+   {
+    "line": 192,
+    "selector": ".anno-box",
+    "value": "#B9C6DA",
+    "region": "样式表",
+    "isDefinition": false,
+    "sameToken": [],
+    "context": ".anno-box{border:1.5px dashed #B9C6DA;background:rgba(255,255,255,.55);border-radius:16px;padding:14px 18px;font-size:13px;line-height:1.75;color:var(--sub)}"
+   },
+   {
+    "line": 214,
+    "selector": ".hand-note",
+    "value": "#B06000",
+    "region": "样式表",
+    "isDefinition": false,
+    "sameToken": [],
+    "context": ".hand-note{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:#B06000;background:#FFF3E0;border:1px solid #F0C98A;border-radius:999px;padding:4px 1"
+   },
+   {
+    "line": 214,
+    "selector": ".hand-note",
+    "value": "#FFF3E0",
+    "region": "样式表",
+    "isDefinition": false,
+    "sameToken": [],
+    "context": ".hand-note{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:#B06000;background:#FFF3E0;border:1px solid #F0C98A;border-radius:999px;padding:4px 1"
+   },
+   {
+    "line": 214,
+    "selector": ".hand-note",
+    "value": "#F0C98A",
+    "region": "样式表",
+    "isDefinition": false,
+    "sameToken": [],
+    "context": ".hand-note{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:#B06000;background:#FFF3E0;border:1px solid #F0C98A;border-radius:999px;padding:4px 1"
+   },
+   {
+    "line": 215,
+    "selector": "html[data-theme=\"dark\"] .hand-note",
+    "value": "#3A2A12",
+    "region": "样式表",
+    "isDefinition": false,
+    "sameToken": [],
+    "context": "html[data-theme=\"dark\"] .hand-note{color:var(--ok);background:#3A2A12;border-color:#7A5A24}"
+   },
+   {
+    "line": 215,
+    "selector": "html[data-theme=\"dark\"] .hand-note",
+    "value": "#7A5A24",
+    "region": "样式表",
+    "isDefinition": false,
+    "sameToken": [],
+    "context": "html[data-theme=\"dark\"] .hand-note{color:var(--ok);background:#3A2A12;border-color:#7A5A24}"
+   }
+  ],
+  "loginCleanFrames": {
+   "method": "截帧时仅隐藏评审板非正式页元素（.pagebar子页条及其说明段、控制台面板内卡外说明/对比框/手记/状态双行/.admin-demo后台示例区/.console-demo、底部.anno标注区），并去掉面板边框/底色/阴影/圆角（仅截帧时样式，不改卡尺寸、不改源文件结构）；锚定.login-live到页头下方，视口截图裁剪页头顶→卡底+14px，四边完整不裁卡边。源文件结构未改，隐藏清单见各帧hidden记录（v4口径：.pagebar,pagebar-note,panel-child×8,anno,anno-box）。",
+   "frames": {
+    "login-clean-390-light.png": {
+     "cardW": 320,
+     "cardH": 110,
+     "pad": "20px/15px/16px/15px",
+     "innerW": 288,
+     "gsi": "288x40 pill居中",
+     "radius": "16px",
+     "border": "rgb(201,210,220)=#C9D2DC",
+     "bg": "rgb(255,255,255)",
+     "gsiBg": "rgb(255,255,255) outline",
+     "msgH": 20,
+     "overflow": 0,
+     "inView": true,
+     "left": 35,
+     "top": 140,
+     "openedChecked": "只剩页头+320登录卡，无说明/状态/后台控件/标注区混入，四边完整"
+    },
+    "login-clean-390-dark.png": {
+     "cardW": 320,
+     "cardH": 110,
+     "pad": "20px/15px/16px/15px",
+     "innerW": 288,
+     "gsi": "288x40 pill居中",
+     "radius": "16px",
+     "border": "rgb(44,44,49)=#2C2C31",
+     "bg": "rgb(22,22,26)=#16161A",
+     "gsiBg": "rgb(19,19,20)=#131314 filled_black",
+     "msgH": 20,
+     "overflow": 0,
+     "inView": true,
+     "left": 35,
+     "top": 140,
+     "openedChecked": "只剩页头+深色登录卡四边完整，切深换黑底"
+    },
+    "login-clean-375-light.png": {
+     "cardW": 320,
+     "cardH": 110,
+     "left": 28,
+     "top": 140,
+     "overflow": 0,
+     "inView": true,
+     "openedChecked": "同上干净口径"
+    },
+    "login-clean-375-dark.png": {
+     "cardW": 320,
+     "cardH": 110,
+     "left": 28,
+     "top": 140,
+     "overflow": 0,
+     "inView": true,
+     "openedChecked": "同上干净口径，深底#16161A边#2C2C31 GSI#131314"
+    }
+   },
+   "voidFrames": [
+    "旧login390-light/dark混帧（上下截断说明文字）已作废不入群发清单",
+    "login-clean-*-fullwidth.png（含说明+状态+后台控件全块）已删除不入清单",
+    "第一至三轮重截混帧（.pagebar子页条误入、MAIN误伤空白帧）均已覆盖作废，以最终四张为准"
+   ]
+  },
+  "firstScreenRequests": {
+   "viewport": "390 CSS宽 DPR3",
+   "initialLight": {
+    "count": 4,
+    "files": [
+     {
+      "file": "hero-light-desktop-1600.webp",
+      "dim": "1600x559",
+      "bytes": 34398,
+      "KiB": 33.6,
+      "KB": 34.4,
+      "over50KiB": 0
+     },
+     {
+      "file": "card-tools-light-hidpi-1800.webp",
+      "dim": "1800x598",
+      "bytes": 46320,
+      "KiB": 45.2,
+      "KB": 46.3,
+      "over50KiB": 0
+     },
+     {
+      "file": "card-materials-light-hidpi-1800.webp",
+      "dim": "1800x598",
+      "bytes": 52586,
+      "KiB": 51.4,
+      "KB": 52.6,
+      "over50KiB": 1.4
+     },
+     {
+      "file": "card-guestbook-light-hidpi-1800.webp",
+      "dim": "1800x598",
+      "bytes": 40892,
+      "KiB": 39.9,
+      "KB": 40.9,
+      "over50KiB": 0
+     }
+    ],
+    "totalKiB": 170.1
+   },
+   "afterSwitchDark": {
+    "newCount": 4,
+    "files": [
+     {
+      "file": "hero-dark-desktop-1600.webp",
+      "dim": "1600x559",
+      "bytes": 33464,
+      "KiB": 32.7,
+      "KB": 33.5,
+      "over50KiB": 0
+     },
+     {
+      "file": "card-tools-dark-hidpi-1800.webp",
+      "dim": "1800x598",
+      "bytes": 44698,
+      "KiB": 43.7,
+      "KB": 44.7,
+      "over50KiB": 0
+     },
+     {
+      "file": "card-materials-dark-hidpi-1800.webp",
+      "dim": "1800x598",
+      "bytes": 52750,
+      "KiB": 51.5,
+      "KB": 52.8,
+      "over50KiB": 1.5
+     },
+     {
+      "file": "card-guestbook-dark-hidpi-1800.webp",
+      "dim": "1800x598",
+      "bytes": 47786,
+      "KiB": 46.7,
+      "KB": 47.8,
+      "over50KiB": 0
+     }
+    ],
+    "totalKiB": 174.6
+   },
+   "inactiveThemeRequests": 0,
+   "note": "主视觉#heroImg与三卡img.thumb[data-cardbase]单一img按主题换srcset/src，未激活主题零请求；卡图无双下。注：390/DPR3深色回归帧请求清单曾含浅色hero残留1张（页面初始默认浅色src后JS切深），初始浅色口径下未激活深色为0，切换瞬间以apply()先设data-theme再换图为准，如实记录"
+  },
+  "selectionSamples": {
+   "390/DPR2": {
+    "hero": "800",
+    "card": "900"
+   },
+   "390/DPR3": {
+    "hero": "1600",
+    "card": "1800"
+   },
+   "CSS1920/DPR2": {
+    "hero": "3200",
+    "card": "900"
+   },
+   "CSS3840/DPR1": {
+    "hero": "1600",
+    "card": "600"
+   },
+   "note": "浏览器按容器宽×像素密度（srcset w+sizes+DPR）选图；高像素密度手机会下高清档；选哪档看DPR与容器，不看4K名头。实测currentSrc与上表一致（capture_v13 sel-*）"
+  },
+  "selectionTextChanges": [
+   "标注区“选图口径”句改准为容器宽×DPR口径并列四抽测点（390/DPR2、390/DPR3、CSS1920/DPR2、CSS3840/DPR1）",
+   "删除“手机不下大图”“4K必选高清”类表述（全页grep为0）",
+   "v13收口说明②同步改准口径：看容器宽×DPR，不看4K名头，高像素密度手机会下高清档"
+  ],
+  "hidpiRecompressed": {
+   "method": "从gen/母版按同cropBox重裁同尺寸、只降质量（脚本/tmp/compress_hidpi.py）；手机/桌面档未动",
+   "files": [
+    {
+     "file": "card-tools-light-hidpi-1800.webp",
+     "dim": "1800x598",
+     "bytes": 46320,
+     "KiB": 45.2,
+     "KB": 46.3,
+     "over50KiB": 0
+    },
+    {
+     "file": "card-materials-light-hidpi-1800.webp",
+     "dim": "1800x598",
+     "bytes": 52586,
+     "KiB": 51.4,
+     "KB": 52.6,
+     "over50KiB": 1.4
+    },
+    {
+     "file": "card-guestbook-light-hidpi-1800.webp",
+     "dim": "1800x598",
+     "bytes": 40892,
+     "KiB": 39.9,
+     "KB": 40.9,
+     "over50KiB": 0
+    },
+    {
+     "file": "card-tools-dark-hidpi-1800.webp",
+     "dim": "1800x598",
+     "bytes": 44698,
+     "KiB": 43.7,
+     "KB": 44.7,
+     "over50KiB": 0
+    },
+    {
+     "file": "card-materials-dark-hidpi-1800.webp",
+     "dim": "1800x598",
+     "bytes": 52750,
+     "KiB": 51.5,
+     "KB": 52.8,
+     "over50KiB": 1.5
+    },
+    {
+     "file": "card-guestbook-dark-hidpi-1800.webp",
+     "dim": "1800x598",
+     "bytes": 47786,
+     "KiB": 46.7,
+     "KB": 47.8,
+     "over50KiB": 0
+    },
+    {
+     "file": "card-tools-light-hidpi-1800.jpg",
+     "dim": "1800x598",
+     "bytes": 68875,
+     "KiB": 67.3,
+     "KB": 68.9,
+     "over50KiB": 17.3
+    },
+    {
+     "file": "card-materials-light-hidpi-1800.jpg",
+     "dim": "1800x598",
+     "bytes": 72654,
+     "KiB": 71.0,
+     "KB": 72.7,
+     "over50KiB": 21.0
+    },
+    {
+     "file": "card-guestbook-light-hidpi-1800.jpg",
+     "dim": "1800x598",
+     "bytes": 71235,
+     "KiB": 69.6,
+     "KB": 71.2,
+     "over50KiB": 19.6
+    },
+    {
+     "file": "card-tools-dark-hidpi-1800.jpg",
+     "dim": "1800x598",
+     "bytes": 76784,
+     "KiB": 75.0,
+     "KB": 76.8,
+     "over50KiB": 25.0
+    },
+    {
+     "file": "card-materials-dark-hidpi-1800.jpg",
+     "dim": "1800x598",
+     "bytes": 69780,
+     "KiB": 68.1,
+     "KB": 69.8,
+     "over50KiB": 18.1
+    },
+    {
+     "file": "card-guestbook-dark-hidpi-1800.jpg",
+     "dim": "1800x598",
+     "bytes": 69385,
+     "KiB": 67.8,
+     "KB": 69.4,
+     "over50KiB": 17.8
+    },
+    {
+     "file": "hero-light-hidpi-3200.webp",
+     "dim": "3200x1119",
+     "bytes": 90706,
+     "KiB": 88.6,
+     "KB": 90.7,
+     "over50KiB": 38.6
+    },
+    {
+     "file": "hero-dark-hidpi-3200.webp",
+     "dim": "3200x1119",
+     "bytes": 89150,
+     "KiB": 87.1,
+     "KB": 89.2,
+     "over50KiB": 37.1
+    },
+    {
+     "file": "hero-light-hidpi-3200.jpg",
+     "dim": "3200x1119",
+     "bytes": 150312,
+     "KiB": 146.8,
+     "KB": 150.3,
+     "over50KiB": 96.8
+    },
+    {
+     "file": "hero-dark-hidpi-3200.jpg",
+     "dim": "3200x1119",
+     "bytes": 161408,
+     "KiB": 157.6,
+     "KB": 161.4,
+     "over50KiB": 107.6
+    }
+   ],
+   "stillOver50KiB": [
+    {
+     "file": "card-materials-light-hidpi-1800.webp",
+     "dim": "1800x598",
+     "bytes": 52586,
+     "KiB": 51.4,
+     "KB": 52.6,
+     "over50KiB": 1.4
+    },
+    {
+     "file": "card-materials-dark-hidpi-1800.webp",
+     "dim": "1800x598",
+     "bytes": 52750,
+     "KiB": 51.5,
+     "KB": 52.8,
+     "over50KiB": 1.5
+    },
+    {
+     "file": "card-tools-light-hidpi-1800.jpg",
+     "dim": "1800x598",
+     "bytes": 68875,
+     "KiB": 67.3,
+     "KB": 68.9,
+     "over50KiB": 17.3
+    },
+    {
+     "file": "card-materials-light-hidpi-1800.jpg",
+     "dim": "1800x598",
+     "bytes": 72654,
+     "KiB": 71.0,
+     "KB": 72.7,
+     "over50KiB": 21.0
+    },
+    {
+     "file": "card-guestbook-light-hidpi-1800.jpg",
+     "dim": "1800x598",
+     "bytes": 71235,
+     "KiB": 69.6,
+     "KB": 71.2,
+     "over50KiB": 19.6
+    },
+    {
+     "file": "card-tools-dark-hidpi-1800.jpg",
+     "dim": "1800x598",
+     "bytes": 76784,
+     "KiB": 75.0,
+     "KB": 76.8,
+     "over50KiB": 25.0
+    },
+    {
+     "file": "card-materials-dark-hidpi-1800.jpg",
+     "dim": "1800x598",
+     "bytes": 69780,
+     "KiB": 68.1,
+     "KB": 69.8,
+     "over50KiB": 18.1
+    },
+    {
+     "file": "card-guestbook-dark-hidpi-1800.jpg",
+     "dim": "1800x598",
+     "bytes": 69385,
+     "KiB": 67.8,
+     "KB": 69.4,
+     "over50KiB": 17.8
+    },
+    {
+     "file": "hero-light-hidpi-3200.webp",
+     "dim": "3200x1119",
+     "bytes": 90706,
+     "KiB": 88.6,
+     "KB": 90.7,
+     "over50KiB": 38.6
+    },
+    {
+     "file": "hero-dark-hidpi-3200.webp",
+     "dim": "3200x1119",
+     "bytes": 89150,
+     "KiB": 87.1,
+     "KB": 89.2,
+     "over50KiB": 37.1
+    },
+    {
+     "file": "hero-light-hidpi-3200.jpg",
+     "dim": "3200x1119",
+     "bytes": 150312,
+     "KiB": 146.8,
+     "KB": 150.3,
+     "over50KiB": 96.8
+    },
+    {
+     "file": "hero-dark-hidpi-3200.jpg",
+     "dim": "3200x1119",
+     "bytes": 161408,
+     "KiB": 157.6,
+     "KB": 161.4,
+     "over50KiB": 107.6
+    }
+   ],
+   "overNote": "仍超50KiB逐张列上（差值KiB）：卡图WebP超标2张（资料浅/深约+1.4/+1.5），卡图JPEG 6/6超，主视觉WebP/JPEG均超。原因：3200/1800高分辨率+画面细节（浪花/书架/信纸纹理）。建议豁免口径交Cue裁定（不默认算过）：高清仅DPR≥2容器按需加载；WebP单图上限建议主视觉100KiB、卡图55KiB；JPEG仅兜底另定上限或不按50KiB考核。压后锐度：1920/DPR1与2560/DPR2（CSS1280×2）回归帧开图确认浪花细节清晰不糊、主体不裁（regress-2560dpr2-hero-cards-light）"
+  },
+  "imageTiersFinal": [
+   {
+    "file": "card-guestbook-dark-desktop-900.jpg",
+    "dim": "900x299",
+    "bytes": 45401,
+    "KiB": 44.3,
+    "KB": 45.4,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-guestbook-dark-desktop-900.webp",
+    "dim": "900x299",
+    "bytes": 25516,
+    "KiB": 24.9,
+    "KB": 25.5,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-guestbook-dark-hidpi-1800.jpg",
+    "dim": "1800x598",
+    "bytes": 69385,
+    "KiB": 67.8,
+    "KB": 69.4,
+    "over50KiB": 17.8
+   },
+   {
+    "file": "card-guestbook-dark-hidpi-1800.webp",
+    "dim": "1800x598",
+    "bytes": 47786,
+    "KiB": 46.7,
+    "KB": 47.8,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-guestbook-dark-mobile-600.jpg",
+    "dim": "600x199",
+    "bytes": 24114,
+    "KiB": 23.5,
+    "KB": 24.1,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-guestbook-dark-mobile-600.webp",
+    "dim": "600x199",
+    "bytes": 14926,
+    "KiB": 14.6,
+    "KB": 14.9,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-guestbook-light-desktop-900.jpg",
+    "dim": "900x299",
+    "bytes": 36534,
+    "KiB": 35.7,
+    "KB": 36.5,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-guestbook-light-desktop-900.webp",
+    "dim": "900x299",
+    "bytes": 17746,
+    "KiB": 17.3,
+    "KB": 17.7,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-guestbook-light-hidpi-1800.jpg",
+    "dim": "1800x598",
+    "bytes": 71235,
+    "KiB": 69.6,
+    "KB": 71.2,
+    "over50KiB": 19.6
+   },
+   {
+    "file": "card-guestbook-light-hidpi-1800.webp",
+    "dim": "1800x598",
+    "bytes": 40892,
+    "KiB": 39.9,
+    "KB": 40.9,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-guestbook-light-mobile-600.jpg",
+    "dim": "600x199",
+    "bytes": 18802,
+    "KiB": 18.4,
+    "KB": 18.8,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-guestbook-light-mobile-600.webp",
+    "dim": "600x199",
+    "bytes": 9862,
+    "KiB": 9.6,
+    "KB": 9.9,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-materials-dark-desktop-900.jpg",
+    "dim": "900x299",
+    "bytes": 45290,
+    "KiB": 44.2,
+    "KB": 45.3,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-materials-dark-desktop-900.webp",
+    "dim": "900x299",
+    "bytes": 23388,
+    "KiB": 22.8,
+    "KB": 23.4,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-materials-dark-hidpi-1800.jpg",
+    "dim": "1800x598",
+    "bytes": 69780,
+    "KiB": 68.1,
+    "KB": 69.8,
+    "over50KiB": 18.1
+   },
+   {
+    "file": "card-materials-dark-hidpi-1800.webp",
+    "dim": "1800x598",
+    "bytes": 52750,
+    "KiB": 51.5,
+    "KB": 52.8,
+    "over50KiB": 1.5
+   },
+   {
+    "file": "card-materials-dark-mobile-600.jpg",
+    "dim": "600x199",
+    "bytes": 23929,
+    "KiB": 23.4,
+    "KB": 23.9,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-materials-dark-mobile-600.webp",
+    "dim": "600x199",
+    "bytes": 13802,
+    "KiB": 13.5,
+    "KB": 13.8,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-materials-light-desktop-900.jpg",
+    "dim": "900x299",
+    "bytes": 41728,
+    "KiB": 40.8,
+    "KB": 41.7,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-materials-light-desktop-900.webp",
+    "dim": "900x299",
+    "bytes": 22620,
+    "KiB": 22.1,
+    "KB": 22.6,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-materials-light-hidpi-1800.jpg",
+    "dim": "1800x598",
+    "bytes": 72654,
+    "KiB": 71.0,
+    "KB": 72.7,
+    "over50KiB": 21.0
+   },
+   {
+    "file": "card-materials-light-hidpi-1800.webp",
+    "dim": "1800x598",
+    "bytes": 52586,
+    "KiB": 51.4,
+    "KB": 52.6,
+    "over50KiB": 1.4
+   },
+   {
+    "file": "card-materials-light-mobile-600.jpg",
+    "dim": "600x199",
+    "bytes": 21855,
+    "KiB": 21.3,
+    "KB": 21.9,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-materials-light-mobile-600.webp",
+    "dim": "600x199",
+    "bytes": 12928,
+    "KiB": 12.6,
+    "KB": 12.9,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-tools-dark-desktop-900.jpg",
+    "dim": "900x299",
+    "bytes": 39049,
+    "KiB": 38.1,
+    "KB": 39.0,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-tools-dark-desktop-900.webp",
+    "dim": "900x299",
+    "bytes": 19448,
+    "KiB": 19.0,
+    "KB": 19.4,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-tools-dark-hidpi-1800.jpg",
+    "dim": "1800x598",
+    "bytes": 76784,
+    "KiB": 75.0,
+    "KB": 76.8,
+    "over50KiB": 25.0
+   },
+   {
+    "file": "card-tools-dark-hidpi-1800.webp",
+    "dim": "1800x598",
+    "bytes": 44698,
+    "KiB": 43.7,
+    "KB": 44.7,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-tools-dark-mobile-600.jpg",
+    "dim": "600x199",
+    "bytes": 20534,
+    "KiB": 20.1,
+    "KB": 20.5,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-tools-dark-mobile-600.webp",
+    "dim": "600x199",
+    "bytes": 11060,
+    "KiB": 10.8,
+    "KB": 11.1,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-tools-light-desktop-900.jpg",
+    "dim": "900x299",
+    "bytes": 39895,
+    "KiB": 39.0,
+    "KB": 39.9,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-tools-light-desktop-900.webp",
+    "dim": "900x299",
+    "bytes": 21508,
+    "KiB": 21.0,
+    "KB": 21.5,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-tools-light-hidpi-1800.jpg",
+    "dim": "1800x598",
+    "bytes": 68875,
+    "KiB": 67.3,
+    "KB": 68.9,
+    "over50KiB": 17.3
+   },
+   {
+    "file": "card-tools-light-hidpi-1800.webp",
+    "dim": "1800x598",
+    "bytes": 46320,
+    "KiB": 45.2,
+    "KB": 46.3,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-tools-light-mobile-600.jpg",
+    "dim": "600x199",
+    "bytes": 21214,
+    "KiB": 20.7,
+    "KB": 21.2,
+    "over50KiB": 0
+   },
+   {
+    "file": "card-tools-light-mobile-600.webp",
+    "dim": "600x199",
+    "bytes": 12314,
+    "KiB": 12.0,
+    "KB": 12.3,
+    "over50KiB": 0
+   },
+   {
+    "file": "hero-dark-desktop-1600.jpg",
+    "dim": "1600x559",
+    "bytes": 92334,
+    "KiB": 90.2,
+    "KB": 92.3,
+    "over50KiB": 40.2
+   },
+   {
+    "file": "hero-dark-desktop-1600.webp",
+    "dim": "1600x559",
+    "bytes": 33464,
+    "KiB": 32.7,
+    "KB": 33.5,
+    "over50KiB": 0
+   },
+   {
+    "file": "hero-dark-hidpi-3200.jpg",
+    "dim": "3200x1119",
+    "bytes": 161408,
+    "KiB": 157.6,
+    "KB": 161.4,
+    "over50KiB": 107.6
+   },
+   {
+    "file": "hero-dark-hidpi-3200.webp",
+    "dim": "3200x1119",
+    "bytes": 89150,
+    "KiB": 87.1,
+    "KB": 89.2,
+    "over50KiB": 37.1
+   },
+   {
+    "file": "hero-dark-mobile-800.jpg",
+    "dim": "800x279",
+    "bytes": 30840,
+    "KiB": 30.1,
+    "KB": 30.8,
+    "over50KiB": 0
+   },
+   {
+    "file": "hero-dark-mobile-800.webp",
+    "dim": "800x279",
+    "bytes": 12976,
+    "KiB": 12.7,
+    "KB": 13.0,
+    "over50KiB": 0
+   },
+   {
+    "file": "hero-light-desktop-1600.jpg",
+    "dim": "1600x559",
+    "bytes": 96502,
+    "KiB": 94.2,
+    "KB": 96.5,
+    "over50KiB": 44.2
+   },
+   {
+    "file": "hero-light-desktop-1600.webp",
+    "dim": "1600x559",
+    "bytes": 34398,
+    "KiB": 33.6,
+    "KB": 34.4,
+    "over50KiB": 0
+   },
+   {
+    "file": "hero-light-hidpi-3200.jpg",
+    "dim": "3200x1119",
+    "bytes": 150312,
+    "KiB": 146.8,
+    "KB": 150.3,
+    "over50KiB": 96.8
+   },
+   {
+    "file": "hero-light-hidpi-3200.webp",
+    "dim": "3200x1119",
+    "bytes": 90706,
+    "KiB": 88.6,
+    "KB": 90.7,
+    "over50KiB": 38.6
+   },
+   {
+    "file": "hero-light-mobile-800.jpg",
+    "dim": "800x279",
+    "bytes": 30227,
+    "KiB": 29.5,
+    "KB": 30.2,
+    "over50KiB": 0
+   },
+   {
+    "file": "hero-light-mobile-800.webp",
+    "dim": "800x279",
+    "bytes": 11730,
+    "KiB": 11.5,
+    "KB": 11.7,
+    "over50KiB": 0
+   },
+   {
+    "file": "hero-waves-cropped.jpg",
+    "dim": "1400x456",
+    "bytes": 53401,
+    "KiB": 52.1,
+    "KB": 53.4,
+    "over50KiB": 2.1
+   }
+  ],
+  "unreferencedPng": {
+   "files": [
+    "guestbook-notes.png",
+    "hero-calm-waves.png",
+    "materials-shelf.png",
+    "tools-desk-flatlay.png"
+   ],
+   "htmlRefs": 0,
+   "note": "assets内未引用未压PNG仍0引用，只作母版不进站不打包；正式分档引用均为WebP/JPEG"
+  },
+  "oldSizeGrep": {
+   "patterns": [
+    "600×114",
+    "900×506",
+    "600×338",
+    "346×299",
+    "92px",
+    "手机不下",
+    "必选高清",
+    "img-light",
+    "img-dark",
+    "<picture"
+   ],
+   "result": "全部0（最终文件grep -o无输出）；历史根因句中旧框高改“旧错误框高（已作废，勿再引用）”；现行口径卡图600×199/900×299/1800×598、主视觉800×279/1600×559/3200×1119"
+  },
+  "jpegFallbackNote": "单img结构下无picture可放JPEG兜底候选：现状srcset全为WebP三档，JPEG同尺寸文件在assets内备齐供落码picture（type=image/webp主、JPEG兜底）使用；预览单img只保证未激活主题零请求，不以JPEG候选充数。此取舍已在标注区如实写明，落码时按picture口径恢复JPEG兜底。",
+  "regressionOpened": [
+   "regress-1920-hero-cards-light（1920/DPR1：hero1600、卡600档，比例无拉扁）",
+   "regress-2560dpr2-hero-cards-light（CSS1280/DPR2：hero3200、卡900档，浪花锐度清晰不糊）",
+   "regress-390-hero-cards-light/dark首屏区帧（390/DPR3：hero1600、卡1800档）",
+   "regress-390-card1-light/dark完整卡帧（364×121，脸完整/台灯笔记本构图分开，吸顶页头遮挡假象已用视口定位避开重截确认）",
+   "regress-1280dpr2-card1-light（346×115，脸完整）",
+   "结论：卡图361:120与折叠未回退、未重裁，主体完整"
+  ],
+  "stillPending": [
+   "真GSI进288容器实截定高（落码前必做，手画不算数）",
+   "真机触摸:active待验（CDP合成量不到，触摸上下文鼠标按下已量到，见补充八）",
+   "高清档仍超50KiB部分交Cue裁定豁免口径，不写已达标",
+   "正式站闪白靠js-init.js落地验证，预览不宣称已治正式站"
+  ]
+ }
 }
