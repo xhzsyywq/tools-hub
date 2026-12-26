@@ -182,3 +182,8 @@ Cue 完成任务后须到 **Agent 合作空间 @Mousa** 提醒汇报，附结论
 - 优先：/now → /reading → /uses；后续：/colophon、/til、数字花园、项目墓地、友链 88x31。优先批验收再开后续。
 - DeepSeek 已下线，Cue 智能安排（含数据库侧，能静态不建表），Mousa 验收，站主真机验收。
 - 约束：访客文案不挂真名、CSP 不放宽无外部资源、纯文本防 XSS、进 sitemap、完成 @Mousa。详见 CUE.md/DEEPSEEK.md 本节。
+
+## Mousa 现代体验优化看板（2026-12-27 03:16 +0800）
+- 优先级：P0 无障碍+性能预算 → P1 深浅色/骨架屏/Cmd+K → P2 PWA离线/手势分享 → P3 404趣味/打印样式。前项验收再开下一项。
+- DeepSeek 下线，Cue 智能安排，Mousa 验收，站主真机验收。
+- 约束：CSP 不放宽、无外部资源、不挂真名、Neon 不展示、先审后推、完成 @Mousa。详见 CUE.md 本节。
