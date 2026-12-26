@@ -103,6 +103,26 @@ button:focus-visible,input:focus-visible,a:focus-visible,.switch:focus-visible{o
 #up-status:not(:empty){margin-top:10px;color:var(--ok)}#up-dup-warning{margin-top:10px;color:var(--err)}
 #up-progress-wrap{display:flex;align-items:center;gap:10px;margin-top:8px}#up-progress-wrap[hidden]{display:none}#up-progress{flex:1 1 auto;min-width:0;height:14px;accent-color:var(--accent)}#up-progress-text{color:var(--sub);font-size:.9rem;white-space:nowrap}
 #mat-msg:not(:empty){margin:10px 0;color:var(--ok)}.mat-label{display:block;overflow-wrap:anywhere}.mat-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.mat-actions .btn-del-mat{border-color:var(--danger-border);color:var(--danger-text);background:var(--card)}
+/* 访问统计面板：吃双主题令牌；总量小块一排、按天/按页面两列、手机单列；筛选按钮 44px 热区 */
+.visit-ranges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 var(--space-2)}
+.visit-ranges .visit-range-btn{min-height:44px}
+.visit-ranges .visit-range-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+#visit-msg:not(:empty){margin:8px 0;color:var(--ok)}
+#visit-msg.is-error{color:var(--err)}
+.visit-stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 var(--space-2)}
+.visit-stat{flex:1 1 140px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:var(--radius-btn);background:var(--surface2)}
+.visit-stat-val{font-size:var(--font-md);font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.visit-stat-label{color:var(--sub);font-size:var(--font-sm)}
+.visit-stat-detail{margin-top:2px;color:var(--sub);font-size:var(--font-xs);line-height:1.4;overflow-wrap:anywhere}
+.visit-sec{min-width:0;margin-top:var(--space-3)}
+.visit-sec h3{margin:0 0 var(--space-1);font-size:var(--font-base)}
+.visit-line{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:6px 0;border-top:1px solid var(--line)}
+.visit-line-name{min-width:0;overflow-wrap:anywhere}
+.visit-line-val{color:var(--sub);font-size:var(--font-sm);white-space:nowrap}
+.visit-collapse-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3) var(--space-4)}
+.visit-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 var(--space-4)}
+@media(min-width:681px){.visit-collapse-grid,.visit-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:680px){.visit-stat{flex-basis:100%}}
 .mat-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap}.mat-head h2{margin:0}#btn-mat-toggle{min-height:44px;min-width:44px;padding:9px}#btn-mat-toggle[hidden]{display:none}
 /* 折叠箭头不套玻璃；导航悬停只换底色不位移（.back-link 同理） */
 .collapse-toggle{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:9px;background:transparent;border:1px solid transparent;border-radius:8px;color:var(--sub)}

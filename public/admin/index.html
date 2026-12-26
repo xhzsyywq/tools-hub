@@ -30,6 +30,16 @@
         <section class="card" aria-labelledby="quota-heading">
           <h2 id="quota-heading">存储用量（分数据库）</h2><div id="quota">加载中…</div>
         </section>
+        <section class="card" aria-labelledby="visit-heading">
+          <h2 id="visit-heading">访问统计</h2>
+          <div class="visit-ranges" role="group" aria-label="访问统计日期范围">
+            <button type="button" class="visit-range-btn btn-ghost" data-visit-range="7d" aria-pressed="true">近 7 天</button>
+            <button type="button" class="visit-range-btn btn-ghost" data-visit-range="30d" aria-pressed="false">近 30 天</button>
+            <button type="button" class="visit-range-btn btn-ghost" data-visit-range="all" aria-pressed="false">全部</button>
+          </div>
+          <p id="visit-msg" role="status" aria-live="polite"></p>
+          <div id="visit-panel-body"><p class="hint">登录后加载访问汇总。</p></div>
+        </section>
         <section class="card" aria-labelledby="upload-heading">
           <h2 id="upload-heading">上传资料</h2>
           <div class="upload-fields">

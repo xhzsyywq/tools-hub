@@ -20,26 +20,39 @@ async function hmac(env, data){
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), {name:'HMAC',hash:'SHA-256'}, false, ['sign','verify']);
   return {key, sig: await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(data))};
 }
-export async function makeSessionCookie(env){
+async function makeSessionCookieForPath(env, path){
   const exp = Math.floor(Date.now()/1000) + SESSION_MAX_AGE;
   const payload = b64url(new TextEncoder().encode(JSON.stringify({email:String(env.OWNER_EMAIL||'').toLowerCase(), exp})));
   const {sig} = await hmac(env, payload);
-  return `${SESSION_COOKIE}=${payload}.${b64url(sig)}; Path=/api/admin; Max-Age=${SESSION_MAX_AGE}; HttpOnly; Secure; SameSite=Lax`;
+  return `${SESSION_COOKIE}=${payload}.${b64url(sig)}; Path=${path}; Max-Age=${SESSION_MAX_AGE}; HttpOnly; Secure; SameSite=Lax`;
+}
+export async function makeSessionCookie(env){
+  return makeSessionCookieForPath(env, '/api/admin');
+}
+export async function makeVisitSessionCookie(env){
+  return makeSessionCookieForPath(env, '/api/visit');
 }
 export async function checkSession(request, env){
-  try{
-    const m = (request.headers.get('Cookie')||'').match(new RegExp(SESSION_COOKIE+'=([^;]+)'));
-    if(!m) return null;
-    const [payload, sig] = m[1].split('.');
-    if(!payload||!sig) return null;
-    const {key} = await hmac(env, payload);
-    const ok = await crypto.subtle.verify('HMAC', key, unb64url(sig), new TextEncoder().encode(payload));
-    if(!ok) return null;
-    const info = JSON.parse(new TextDecoder().decode(unb64url(payload)));
-    if(info.email !== String(env.OWNER_EMAIL||'').toLowerCase()) return null;
-    if(!(info.exp > Math.floor(Date.now()/1000))) return null;
-    return info;
-  }catch(e){ return null; }
+  const tokens = [];
+  for (const item of (request.headers.get('Cookie') || '').split(';')) {
+    const i = item.indexOf('=');
+    if (i >= 0 && item.slice(0, i).trim() === SESSION_COOKIE) tokens.push(item.slice(i + 1).trim());
+  }
+  // Path 限定的重复同名 Cookie 不应混淆验证；接受其中任一有效签名，拒绝无效值。
+  for (const token of tokens) {
+    try {
+      const [payload, sig] = token.split('.');
+      if (!payload || !sig) continue;
+      const { key } = await hmac(env, payload);
+      const ok = await crypto.subtle.verify('HMAC', key, unb64url(sig), new TextEncoder().encode(payload));
+      if (!ok) continue;
+      const info = JSON.parse(new TextDecoder().decode(unb64url(payload)));
+      if (info.email === String(env.OWNER_EMAIL || '').toLowerCase() && info.exp > Math.floor(Date.now() / 1000)) return info;
+    } catch (e) {
+      // Ignore malformed duplicate cookie values and continue with other exact-name values.
+    }
+  }
+  return null;
 }
 
 export async function requireOwner(request, env) {
