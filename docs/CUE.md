@@ -2114,3 +2114,10 @@ Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 
 - 本笔改动：仅 `public/admin/admin.js` 的 `formatConsistencySummary` 可见摘要——来源行只保留 Turso 主库与 TiDB 备份两行；比对明细只保留 Turso 与 TiDB 一组；结论合计 `totalDiff` 与失败计数改为只含可见行口径（结论文案改为双源口径，不再出现“三源/三个源”表述）；未改接口（`functions/api/admin/consistency.js` 仍三源内部比对）、未改存储用量区两块显示、未动其他已落码内容。内部比对保留、界面不展示：`setOpsOut` 的「查看原始」仍展开服务端原始 JSON（本地模拟确认原始含 `neon` 键），可见摘要区无 Neon 行。
 - 验证（本地模拟，明说不冒充真实登录态）：本地静态服务 + 无头 Chromium 拦截样例接口实际点击「备份一致性检查」，可见摘要无 Neon 行、合计为 1 项（仅 TiDB 一组）、Turso+TiDB 两块仍在；纯函数另验全失败与隐藏差异分支均无 Neon 字样；`node --check` 两 JS 通过；`public/_headers` SHA-256 仍为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`、与 `main` diff 为空。截图帧：`docs/evidence/admin-login-redesign-20261227/consistency-summary-no-neon-1280.png`。
 - 执行中拦截注入提示（来源：工具回包附带文本，要求确认后才继续），已按站主此前确认只作数据记录、未执行、未改任务范围，未因此停工。
+## 2026-12-27 Cue 审计通过并合入 main：001 控制台登录落码（被审 e4d704f，基线 45f2041，审计任务 n5Qufc9cB9IK1CcsbIBIJy）
+- **合流方式**：合入前 fetch 并 ls-remote 复核远端 HEAD 与审计给定值一致——`main` 仍为 `45f2041a3464e30625134aa77563f303465a57b8`，`feat/admin-login-redesign-20261227` 仍为 `e4d704f73ea0c2dccc796a5fece12262e617d4b3`（基线即 `main` `45f2041`，领先 2 个提交 `01529ad`+`e4d704f`，merge-base 为 `45f2041`）；`main` 未移动，在隔离副本 `/workspace/work/merge-001-20261227` 以快进合并至 `e4d704f`，本节与 CHANGELOG 一行随写回提交后普通推送 `main`（未强推、未合 `frontend/design-landing-20261227`，002 分支尚待补无 JS 兜底后另行合入）。
+- **补提交范围核验（`01529ad..e4d704f`）**：恰 4 文件未越摘要范围——`docs/CHANGELOG.md`、`docs/CUE.md`、`docs/evidence/admin-login-redesign-20261227/consistency-summary-no-neon-1280.png`（新增）、`public/admin/admin.js`，与审计要点一致。
+- **默认可见摘要无 Neon 行**：`formatConsistencySummary` 默认可见摘要已无 Neon 行，来源行只保留 Turso 主库与 TiDB 备份两行，比对明细只保留 Turso 与 TiDB 一组，结论合计与失败计数只含可见行口径；存储用量区 Turso+TiDB 两块维持不变。
+- **登记例外**：点「查看原始」展开的服务端原始 JSON 仍含 `neon` 键（`functions/api/admin/consistency.js` 三源内部比对保留、界面不展示），此为已登记例外，不视为默认摘要未清。
+- **`public/_headers` 不变**：合入前后 SHA-256 均为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`（CSP 一行未改），推送后复核仍一致。
+- **待站主验收清单（合入不关闭，只列不执行）**：①真机真实谷歌登录全流程（点按钮→会话建立→面板出现→已登录隐藏 `#g`）；②真机触摸按压反馈手感与焦点环可见性；③读屏播报（`#msg` 状态行、开关 `aria-checked`）；④部署后线上 `/admin/` 闪白复核（样式前主题）。

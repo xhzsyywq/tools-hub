@@ -1,3 +1,5 @@
+## 2026-12-27 Cue 审计通过并合入main: 001控制台登录落码(被审e4d704f,基线45f2041,审计n5Qufc9cB9IK1CcsbIBIJy,快进合入+写回)
+- 远端双HEAD复核一致后隔离副本快进至e4d704f; 补提交01529ad..e4d704f恰4文件未越界, 默认摘要无Neon行(Turso+TiDB两行), 点查看原始展开的服务端JSON仍含neon键为登记例外; _headers SHA-256 0a2e93b7…9963e不变; 待站主验收: 真机真实谷歌登录/真机触摸/读屏/部署后/admin/闪白复核。详见 `docs/CUE.md`「Cue 审计通过并合入 main：001 控制台登录落码」节。
 ## 2026-12-27 05:50 控制台登录落码追加: 一致性摘要隐藏 Neon 可见行（分支 feat/admin-login-redesign-20261227，Cue 群内裁决，内部比对保留界面不展示）
 - 仅改 `public/admin/admin.js` 的 `formatConsistencySummary` 可见摘要：来源行与比对明细只保留 Turso 主库 + TiDB 备份，结论合计与失败计数改为只含可见行口径；服务端三源内部比对与「查看原始」原始 JSON 保留，存储用量区 Turso+TiDB 两块不变。本地模拟（不冒充真实登录态）实际点击确认摘要无 Neon 行、Turso+TiDB 仍在，`node --check` 通过，`public/_headers` SHA-256 `0a2e93b7…9963e` 不变、与 `main` diff 为空。详见 `docs/CUE.md`「2026-12-27 05:50 一致性摘要隐藏 Neon 可见行」节。
 ## 2026-12-27 Cue 审计合流: 美术评审分支合入main(被审ffa2c698,基线main 5b43e12/merge-base 5286997)
