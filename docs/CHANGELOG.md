@@ -1,3 +1,5 @@
+## 2026-12-27 05:50 控制台登录落码追加: 一致性摘要隐藏 Neon 可见行（分支 feat/admin-login-redesign-20261227，Cue 群内裁决，内部比对保留界面不展示）
+- 仅改 `public/admin/admin.js` 的 `formatConsistencySummary` 可见摘要：来源行与比对明细只保留 Turso 主库 + TiDB 备份，结论合计与失败计数改为只含可见行口径；服务端三源内部比对与「查看原始」原始 JSON 保留，存储用量区 Turso+TiDB 两块不变。本地模拟（不冒充真实登录态）实际点击确认摘要无 Neon 行、Turso+TiDB 仍在，`node --check` 通过，`public/_headers` SHA-256 `0a2e93b7…9963e` 不变、与 `main` diff 为空。详见 `docs/CUE.md`「2026-12-27 05:50 一致性摘要隐藏 Neon 可见行」节。
 ## 2026-12-27 Cue 审计合流: 美术评审分支合入main(被审ffa2c698,基线main 5b43e12/merge-base 5286997)
 - --no-ff合并保留ffa2c69历史(未快进/未rebase/普通推送), 5文件冲突按审计解法保留双方(CUE/CHANGELOG去重, guestbook/index保留main侧审核通过文案, now.html保留长标题防溢CSS); 合后public/相对main净diff为零、home.js与main逐字节一致、node --check全过、_headers SHA-256 0a2e93b7…9963e不变; 三关均按最终SHA 26e1053a…c427(001登录288/按下/折叠、002机型矩阵销账、003独立复测、004选图体积, 令牌108/57/51差0), 高清超标单列不写达标且JPEG兜底未接线, 待验(真GSI进容器/真机触摸/正式页闪白)保留。详见 `docs/CUE.md`「Cue 审计合流：美术评审分支合入 main」节。
 ## 2026-12-27 05:02 Cue 审计合流: HIG参考Web译写版通过合入main(被审8c33d4c+f025625,基线18e0f81)

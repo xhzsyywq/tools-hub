@@ -564,21 +564,20 @@ function formatConsistencySummary(r) {
   const counts = (r && r.counts) || {};
   const sources = (r && r.sources) || {};
   const lines = ['一致性检查结果：'];
-  for (const [key, name] of [['turso', 'Turso 主库'], ['neon', 'Neon 备份'], ['tidb', 'TiDB 备份']]) {
+  // Cue 群内裁决：摘要只展示 Turso 主库与 TiDB 备份两行；另一备份源仍在服务端内部比对与原始数据中保留，界面摘要不展示。
+  for (const [key, name] of [['turso', 'Turso 主库'], ['tidb', 'TiDB 备份']]) {
     const s = sources[key];
     if (s && s.ok) lines.push(`${name}：${opsCountText(s.count != null ? s.count : counts[key])}，读取正常`);
     else lines.push(`${name}：读取失败，计数未知，本项无法比对`);
   }
   const diffs = (r && r.differences) || {};
-  if (diffs.neon) lines.push(...opsDiffLines('Turso 与 Neon 备份比对', diffs.neon, 'Turso 主库', 'Neon 备份'));
   if (diffs.tidb) lines.push(...opsDiffLines('Turso 与 TiDB 备份比对', diffs.tidb, 'Turso 主库', 'TiDB 备份'));
-  if (diffs.neon_vs_tidb) lines.push(...opsDiffLines('Neon 与 TiDB 备份互比', diffs.neon_vs_tidb, 'Neon 备份', 'TiDB 备份'));
-  const totalDiff = [diffs.neon, diffs.tidb, diffs.neon_vs_tidb].reduce((sum, d) => sum + (d ? (d.only_in_main || []).length + (d.only_in_backup || []).length + (d.title_mismatch || []).length + (d.tags_mismatch || []).length : 0), 0);
-  const failedCount = ['turso', 'neon', 'tidb'].filter((k) => !(sources[k] && sources[k].ok)).length;
+  const totalDiff = [diffs.tidb].reduce((sum, d) => sum + (d ? (d.only_in_main || []).length + (d.only_in_backup || []).length + (d.title_mismatch || []).length + (d.tags_mismatch || []).length : 0), 0);
+  const failedCount = ['turso', 'tidb'].filter((k) => !(sources[k] && sources[k].ok)).length;
   const anySourceFailed = failedCount > 0;
-  if (totalDiff === 0 && !anySourceFailed) lines.push('结论：三源条数与标题一致，未发现差异。');
-  else if (failedCount === 3) lines.push('结论：三个源全部读取失败，本次未能比对，请稍后重试；如反复失败，把这行文案发给 Cue 排查。检查只读，未改动任何数据。');
-  else if (totalDiff === 0) lines.push('结论：已成功比对的库之间未发现差异；但有库读取失败，完整结论待该库恢复后重查。');
+  if (totalDiff === 0 && !anySourceFailed) lines.push('结论：Turso 主库与 TiDB 备份条数与标题一致，未发现差异。');
+  else if (failedCount === 2) lines.push('结论：Turso 主库与 TiDB 备份均读取失败，本次未能比对，请稍后重试；如反复失败，把这行文案发给 Cue 排查。检查只读，未改动任何数据。');
+  else if (totalDiff === 0) lines.push('结论：有库读取失败，本次未能完整比对，完整结论待该库恢复后重查。');
   else lines.push(`结论：发现差异共 ${totalDiff} 项（明细见上）；备份里仅有而主库没有的记录也可能是已删未同步，需人工确认，本检查不自动删改任何数据。`);
   if (r && r.note) lines.push(`说明：${r.note}`);
   return lines.join('\n');
