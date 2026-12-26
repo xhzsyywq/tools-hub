@@ -23,7 +23,7 @@ async function fromTurso(env){
 async function fromNeon(env){
   const conn=env.NEON_DATABASE_URL;
   if(!conn) throw new Error('neon unconfigured');
-  const host=new URL(conn).host;
+  const host=new URL(conn).hostname.replace('-pooler','');
   const res=await fetch(`https://${host}/sql`,{method:'POST',headers:{'Neon-Connection-String':conn,'content-type':'application/json'},body:JSON.stringify({query:`SELECT ${COLS} FROM materials_backup ORDER BY created_at DESC LIMIT 100`,params:[]})});
   if(!res.ok) throw new Error('neon '+res.status);
   const data=await res.json();
@@ -36,7 +36,7 @@ async function fromTiDB(env){
   const u=new URL(conn);
   const db=(u.pathname||'/test').slice(1)||'test';
   const auth=btoa(decodeURIComponent(u.username)+':'+decodeURIComponent(u.password));
-  const res=await fetch(`https://http-${u.host}/v1beta/sql`,{method:'POST',headers:{authorization:'Basic '+auth,'content-type':'application/json','TiDB-Database':db},body:JSON.stringify({database:db,query:`SELECT ${COLS} FROM materials_backup ORDER BY created_at DESC LIMIT 100`})});
+  const res=await fetch(`https://http-${u.hostname}/v1beta/sql`,{method:'POST',headers:{authorization:'Basic '+auth,'content-type':'application/json','TiDB-Database':db},body:JSON.stringify({database:db,query:`SELECT ${COLS} FROM materials_backup ORDER BY created_at DESC LIMIT 100`})});
   if(!res.ok) throw new Error('tidb '+res.status);
   const data=await res.json();
   // serverless 驱动响应: {types:[{name}], rows:[[..]]} 或 rows 为对象数组
@@ -52,5 +52,5 @@ export async function onRequestGet({env,request}){
   for(const [name,fn] of chain){
     try{ return json(await fn(env),200,name); }catch(e){ lastErr=e; }
   }
-  return json({error:'Internal server error'},500,forced||'none');
+  return json({error:'Internal server error',detail:String(lastErr&&lastErr.message||lastErr)},500,forced||'none');
 }
