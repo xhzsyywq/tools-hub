@@ -1,5 +1,6 @@
 import { requireOwner, deny, turso, jsonResponse } from './_auth.js';
 import { syncMaterialBackup } from './_backup.js';
+import { normalizeTags } from './_tags.js';
 
 // 仅允许白名单内的纯数据类扩展名，统一小写
 const ALLOWED_EXT = new Set([
@@ -179,6 +180,13 @@ export async function onRequestPost({ request, env }) {
       return jsonResponse({ error: 'type not allowed' }, 400);
     }
 
+    // 标签规范化（服务端裁决）：超限直接 400 不存不截断，须在上传 GitHub 前拦截，避免孤儿文件。
+    const tagResult = normalizeTags(fd.get('tags'));
+    if (!tagResult.ok) {
+      return jsonResponse({ error: tagResult.error }, 400);
+    }
+    const tags = tagResult.tags;
+
     const safeBase = originalName
       .replace(/\.[^.]+$/, '')
       .replace(/[^\w\-\u4e00-\u9fa5【】]/g, '_')
@@ -252,7 +260,7 @@ export async function onRequestPost({ request, env }) {
          SELECT ?,?,?,?,?,?
          WHERE (SELECT COALESCE(SUM(size_kb),0) FROM materials) + ? <= ?
          RETURNING id,title,category,type,file_url,tags,size_kb,created_at`,
-        [title, cat, ext, '/materials/' + name, '', sizeKb, sizeKb, QUOTA_KB]
+        [title, cat, ext, '/materials/' + name, tags, sizeKb, sizeKb, QUOTA_KB]
       );
       inserted = rows.length > 0;
       insertedRow = inserted ? rows[0] : null;

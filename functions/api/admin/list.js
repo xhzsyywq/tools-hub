@@ -5,7 +5,7 @@ export async function onRequestGet({ request, env }) {
     if (!(await requireOwner(request, env))) return deny();
     const rows = await turso(
       env,
-      'SELECT id,title,category,type,file_url,size_kb,created_at FROM materials ORDER BY id DESC LIMIT 100'
+      'SELECT id,title,category,type,file_url,tags,size_kb,created_at FROM materials ORDER BY id DESC LIMIT 100'
     );
     return jsonResponse(rows);
   } catch (e) {
