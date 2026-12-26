@@ -1,4 +1,5 @@
 import { turso, jsonResponse } from './admin/_auth.js';
+import { shanghaiDay } from './visit.js';
 
 // ---- 常量（集中一处，方便站主调整）----
 const MAX_NICK = 20;          // 昵称最长字数（Unicode 码点计）
@@ -73,6 +74,36 @@ async function ensureAdminGeoColumns(env) {
     adminGeoColumnsReady.catch(() => { adminGeoColumnsReady = null; });
   }
   return adminGeoColumnsReady;
+}
+
+// 站内留言新表（方案 B，2026-12-27 定版）：完全独立、无状态列、处理完真删、暂不自动过期；
+// 不进 TiDB/Neon、不进公开列表/导出。UNIQUE(ip_hash, sent_day) 在库层强制每 IP 每天一条；
+// sent_day 复用 visit.js 的 shanghaiDay（Asia/Shanghai 自然日），created_at 与现有表同口径（UTC 文本）。
+let internalTableReady = null;
+export async function ensureInternalTable(env) {
+  if (!internalTableReady) {
+    internalTableReady = (async () => {
+      await turso(env,
+        'CREATE TABLE IF NOT EXISTS guestbook_internal (' +
+          'id INTEGER PRIMARY KEY AUTOINCREMENT, ' +
+          "nickname TEXT NOT NULL DEFAULT '匿名访客', " +
+          'content TEXT NOT NULL, ' +
+          'ip_hash TEXT NOT NULL, ' +
+          'client_ip TEXT, ' +
+          'geo_country TEXT, ' +
+          'geo_region TEXT, ' +
+          'geo_city TEXT, ' +
+          'sent_day TEXT NOT NULL, ' +
+          "created_at TEXT NOT NULL DEFAULT (datetime('now')), " +
+          'UNIQUE (ip_hash, sent_day)' +
+          ')',
+        []
+      );
+      await turso(env, 'CREATE INDEX IF NOT EXISTS idx_gb_internal_created ON guestbook_internal(created_at DESC)', []);
+    })();
+    internalTableReady.catch(() => { internalTableReady = null; });
+  }
+  return internalTableReady;
 }
 
 // 清洗：去控制字符与零宽字符、剥 HTML 标签片段、折叠空白。
@@ -197,6 +228,30 @@ export async function onRequestPost({ request, env }) {
     const lower = content.toLowerCase();
     if (BLOCK_WORDS.some((w) => lower.includes(w.toLowerCase()))) {
       return jsonResponse({ error: '留言含不允许的内容' }, 400);
+    }
+
+    // 站内留言分支：仅严格 internal === true 才入站内表；缺省/非法值一律走下方公开流程。
+    // 与公开限流完全隔离：不查不写公开表计数，公开三项限流保持只计公开行。
+    if (body.internal === true) {
+      const hash = await ipHash(request);
+      const adminGeo = adminGeoFromRequest(request);
+      await ensureInternalTable(env);
+      const sentDay = shanghaiDay();
+      try {
+        const inserted = await turso(
+          env,
+          'INSERT INTO guestbook_internal(nickname, content, ip_hash, client_ip, geo_country, geo_region, geo_city, sent_day) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING id',
+          [nickname, content, hash, adminGeo.clientIp, adminGeo.country, adminGeo.region, adminGeo.city, sentDay]
+        );
+        if (!inserted.length) return jsonResponse({ error: '今日已发送，明日再试' }, 429);
+      } catch (e) {
+        // 库层唯一约束拒绝 = 同 IP 同一上海自然日已发一条（并发下应用层先查会漏检，以此为准）。
+        if (String((e && e.message) || '').includes('UNIQUE constraint failed')) {
+          return jsonResponse({ error: '今日已发送，明日再试' }, 429);
+        }
+        throw e;
+      }
+      return jsonResponse({ ok: true, internal: true }, 201);
     }
 
     const hash = await ipHash(request);

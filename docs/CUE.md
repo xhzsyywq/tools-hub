@@ -2405,3 +2405,9 @@ DDL 前 Mousa 确认已给：站内留言口径已确认（Turso 新增、每 IP
 - 做法：后台双库展示加告警线（Turso 3GB/300M 行读、TiDB 3.5GiB），Neon 不展示只内部记。
 - 验收：模拟超线提示、正常不误报。
 - 禁止：编造用量，查不到标估算/未知。
+
+## 2026-12-27 07:42 站内留言后端落码：新表与站内分支（feat/guestbook-internal-20261227，基线 main 644e99c，待 Cue 审计，不合 main）
+- **定版依据**：老板定版站长完全可见；`docs/GUESTBOOK-INTERNAL-DB-REPORT-20261227.md` 最终结构。方案 B 新表 `guestbook_internal`（Turso），列 `id/nickname/content/ip_hash/client_ip/geo_country/geo_region/geo_city/sent_day/created_at`，无状态列、处理完真删、暂不自动过期；`UNIQUE(ip_hash, sent_day)` 库层强制每 IP 每天一条，`sent_day` 复用 `visit.js` 的 `shanghaiDay()`（Asia/Shanghai 自然日），`ip_hash` 复用现有 `ipHash()`（SHA-256 前 32 位）；存明文来源 IP 与详细地理仅站长后台可见；不进 TiDB/Neon、不进公开列表/导出/归档。
+- **改动（仅后端 2 文件，公开三项一行不改）**：`functions/api/guestbook.js` 新增幂等建表 `ensureInternalTable`（`CREATE TABLE/INDEX IF NOT EXISTS`，与报告第 5 节 SQL 逐字一致）与站内分支——仅严格 `body.internal === true` 才入站内表，缺省/字符串/数字等非法值一律走现有公开流程；站内分支复用现有清洗/限长/内容过滤/蜜罐/时间陷阱，超限由唯一约束拒绝后回 429「今日已发送，明日再试」，成功回 201 `{ok:true, internal:true}`。公开 GET 列表、公开 POST 限流计数/原子写入、TiDB 导出接口一行未改，公开三项限流保持只计公开行。新增 `functions/api/admin/guestbook-internal.js`：`GET /api/admin/guestbook-internal` 只读列表（登录后返回含 `client_ip`/地理全列）、`POST /api/admin/guestbook-internal {id}` 按 id 真删，均复用 `requireOwner/deny`，未登录 403 `{error:'forbidden'}`。
+- **本地隔离验证（真实 SQLite 引擎 node:sqlite + 真实代码路径，23 项全过，不连真库、不冒充真实登录态）**：站内提交 201 且落新表含明文 IP 与地理、公开表无站内行；同 IP 同日第二条 429 文案「今日已发送，明日再试」且仍一条；不同 IP 可投；`internal` 字符串/数字走公开（201 pending）；公开列表只回公开 approved 行且无 IP 字段、永不显示站内行；限流 IP 先站内 1 条后公开连发 3 条成功、第 4 条 429（公开限流不计站内行）；未登录只读/删除口均 403；本地现签会话后只读口 200 含 IP 与地理、删除成功、删不存在 id 回 404、删后同 IP 同日可再投；上海午夜口径（UTC 15:59:59→当日、16:00:00→次日）正确；蜜罐站内静默 200 不入库。`node --check` 三文件通过；`public/_headers` SHA-256 仍 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`。
+- **边界**：前台勾选行由 002 在其分支做（接口字段统一 `internal`）；其余五项（一致性、备份、保活、索引、容量告警）等本支审计合入后再放行，本轮不做。真实谷歌登录后看后台站内列表/删除、真机提交只列待站主验收，不冒充已验。本分支只交分支不合 main，等 Cue 审计。

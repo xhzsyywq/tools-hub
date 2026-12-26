@@ -254,3 +254,5 @@
 
 ## 2026-12-27 07:38 完善数据库派工（Mousa）
 - 站内留言表按确认口径落码 + 三库一致性/备份/保活/索引/容量告警派工入仓，详见 CUE.md 07:38 节。
+## 2026-12-27 07:42 站内留言后端：新表 guestbook_internal 与站内提交分支（001，feat/guestbook-internal-20261227，基线 main 644e99c，待 Cue 审计）
+- 公开留言接口仅严格 `internal===true` 入新表 `guestbook_internal`：幂等建表、`UNIQUE(ip_hash, sent_day)` 按上海自然日强制每 IP 每天一条，超限回「今日已发送，明日再试」；存明文来源 IP 与详细地理仅后台可见，不进 TiDB/Neon/公开列表/导出，公开限流只计公开行。新增后台只读口 `GET /api/admin/guestbook-internal` 与删除口 `POST` 同路径 `{id}` 真删，均复用站主鉴权、未登录 403。公开列表/提交/导出一行未改，前台勾选行由 002 另支负责。本地真实 SQLite 隔离库 23 项验证全过（不连真库、不冒充真实登录）。详见 `docs/CUE.md`「站内留言后端落码」节。
