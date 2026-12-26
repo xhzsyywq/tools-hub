@@ -1,4 +1,5 @@
 import { requireOwner, deny, turso, jsonResponse } from './_auth.js';
+import { syncMaterialBackup } from './_backup.js';
 
 // 仅允许白名单内的纯数据类扩展名，统一小写
 const ALLOWED_EXT = new Set([
@@ -189,16 +190,18 @@ export async function onRequestPost({ request, env }) {
     const cat = (rawCat || '未分类').slice(0, 60);
 
     let inserted = false;
+    let insertedRow = null;
     try {
       const rows = await turso(
         env,
         `INSERT INTO materials(title,category,type,file_url,tags,size_kb)
          SELECT ?,?,?,?,?,?
          WHERE (SELECT COALESCE(SUM(size_kb),0) FROM materials) + ? <= ?
-         RETURNING id`,
+         RETURNING id,title,category,type,file_url,tags,size_kb,created_at`,
         [title, cat, ext, '/materials/' + name, '', sizeKb, sizeKb, QUOTA_KB]
       );
       inserted = rows.length > 0;
+      insertedRow = inserted ? rows[0] : null;
     } catch (e) {
       await rollbackGithubFile(env, name, fileSha);
       return jsonResponse({ error: 'Internal server error' }, 500);
@@ -209,6 +212,12 @@ export async function onRequestPost({ request, env }) {
       await rollbackGithubFile(env, name, fileSha);
       return jsonResponse({ error: 'storage quota exceeded' }, 400);
     }
+
+    // 任务 7 方案 A：主库写入成功后同步 upsert 到 Neon/TiDB 备份（只增改不删）。
+    // 同步失败只记录不报错给访客，绝不回滚主上传结果；见 _backup.js。
+    await syncMaterialBackup(env, insertedRow || {
+      title, category: cat, type: ext, file_url: '/materials/' + name, tags: '', size_kb: sizeKb,
+    });
 
     return jsonResponse({ ok: true, file_url: '/materials/' + name });
   } catch (e) {
