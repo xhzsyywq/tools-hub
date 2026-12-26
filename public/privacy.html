@@ -187,6 +187,7 @@
   .doc .toc a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--accent-text);text-decoration:none;font-size:15px}
   .doc .note{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px}
   .doc .note p{margin:0}
+  .footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 4px}
   html:not(.js) .theme{display:none}
   @media (max-width:760px){.doc{padding:20px 16px 4px;padding-bottom:max(40px,calc(100vh - 200px))}.doc h2{font-size:21px}}
 </style>
@@ -221,15 +222,14 @@
     <ul>
       <li><strong>主题偏好：</strong>你手动切换浅色/深色后，本站把选择保存在你浏览器本地存储（键名 <code>sw-theme</code>），只用于记住主题，不发送到服务器。本站没有其他本地存储项。</li>
       <li><strong>访问计数：</strong>首页打开时只向服务器上报页面路径，服务器只按日聚合保存日期、路径与次数，不保存访客明细、不保存 IP。</li>
-      <li><strong>留言：</strong>只收集你填写的昵称（选填，不填显示“匿名访客”）与正文（最多 500 个 Unicode 码点）。提交后待站主审核通过才公开显示；公开只显示昵称、内容、城市与时间。</li>
-      <li><strong>留言防刷记录：</strong>为防刷屏与重复提交，服务器还记录来源 IP 的哈希和国家/地区/城市等地理信息，仅供站主在后台审核时使用，不公开展示原始 IP。IP 哈希为 SHA-256 摘要前 32 位。</li>
-      <li><strong>管理员登录：</strong>控制台（/admin/）仅站主本人使用，用 Google 登录验证身份；登录成功后浏览器只保留一个 30 分钟的后台会话 Cookie 保持登录，详见“Cookie”一节。</li>
+      <li><strong>留言：</strong>提交留言会收集你填写的昵称（选填，不填显示“匿名访客”）与正文（最多 500 个 Unicode 码点）。审核通过后才公开显示，公开只显示昵称、内容、城市与时间。</li>
+      <li><strong>留言防刷记录：</strong>为保障留言区安全、防止刷屏，服务器会记录来源 IP 的哈希和国家/地区/城市等信息，只用于安全与审核，不公开展示原始 IP。</li>
     </ul>
     <h3>信息如何使用</h3>
     <ul>
       <li>主题偏好只在你本地生效，用于减少切换闪烁、记住选择。</li>
       <li>访问计数只用于站主了解各页面大致访问量，不用于个人画像或广告定向。</li>
-      <li>留言昵称与正文在你提交并通过审核后公开展示；防刷记录只用于限流、去重与异常识别。</li>
+      <li>留言昵称与正文在通过审核后公开展示；防刷记录只用于安全防护与审核。</li>
     </ul>
     <h3>不收集的信息</h3>
     <p>除上述外，本站不收集账号注册信息、不收集精确位置、不做跨站追踪、不接入第三方统计脚本或广告 SDK，也不加载外部字体或 CDN。站内小工具（字数统计、编解码、JSON 格式化）都在你本机浏览器处理，不外发到服务器。</p>
@@ -239,13 +239,9 @@
 
   <section id="cookie">
     <h2>Cookie</h2>
-    <p>本站使用的 Cookie 只有一类，且仅在站主登录控制台时出现：</p>
-    <ul>
-      <li><strong>管理员会话 Cookie（<code>admin_session</code>）：</strong>站主用 Google 登录成功后，浏览器只保留这一个 30 分钟的后台会话 Cookie 保持登录，脚本读不到其内容。它不用于访客追踪，普通访客浏览首页不会收到该 Cookie。</li>
-    </ul>
-    <p>除此之外，本站不设置广告 Cookie、不设置跨站追踪 Cookie。主题偏好保存在浏览器本地存储而非 Cookie 中，清除本地存储即可重置。刷新页面仍在有效期内可直接进后台；连续 30 分钟无有效会话需重新登录。本站没有退出登录按钮，登录状态随该 Cookie 过期结束。</p>
-    <p>登录按钮加载 Google 登录脚本，服务器向 Google 核验登录凭证。Google 如何处理相关信息，本站代码核实不了，不替它下结论。</p>
-    <div class="note"><p>简单说：<strong>普通访客没有广告追踪 Cookie；只有站主登录时才有短时会话 Cookie。</strong></p></div>
+    <p>普通浏览和留言都不需要登录，本站不会给普通访客设置登录 Cookie，也没有广告追踪 Cookie、没有跨站追踪 Cookie。</p>
+    <p>你切换浅色/深色主题的偏好保存在浏览器本地存储里，不是 Cookie；清除浏览器本地存储即可重置。</p>
+    <div class="note"><p>简单说：<strong>访客浏览本站不被 Cookie 追踪，主题偏好只存在你自己的浏览器里。</strong></p></div>
   </section>
 
   <section id="prohibited">
@@ -261,7 +257,7 @@
       <li>恶意代码、钓鱼欺诈、木马病毒与侵权内容（含侵犯著作权、商标权、肖像权等）；</li>
       <li>其他违反公序良俗、不适合本站氛围的内容。</li>
     </ul>
-    <p><strong>处理方式：</strong>留言先审后发，站主审核通过后才会显示。违规或疑似违规内容可不经通知直接删除、拒绝显示或限制提交，不另行解释。重复违规者可能被限制留言。</p>
+    <p><strong>处理方式：</strong>留言先审后发，审核通过后才会显示；违规或疑似违规内容不予显示，可不经通知删除或拒绝显示，不另行解释。</p>
     <p>提交留言即表示你已阅读并同意本说明，并保证内容不属于上述禁止范围。请勿在留言中填写任何个人敏感信息。留言为先审后发：站主审核通过后才会公开显示，未通过的内容不会展示。</p>
   </section>
 </main>

@@ -180,3 +180,5 @@
 - 修复细指针下主按钮按下被 hover 压住的问题：`.btn.primary:active` 补下沉微缩并新增 `.btn.primary:hover:active` 高特异性规则，按下真到 translateY(1px) scale(.99)（100ms），hover 仍只限细指针、触摸 :active 照常、禁用态无反馈不变；仅改 `public/index.html` 两行 CSS，`_headers` 与合并版 `js-init.js` 未动。详见 `docs/CUE.md`「主按钮按下位移小修」节。
 ## 2026-12-27 隐私政策页（frontend/privacy-20261227，基线 e264acc，待 Cue 审计）
 - 新增静态页 `/privacy.html`（隐私政策/Cookie/禁止内容三节，禁止内容首条涉政，违规可不经通知删除或拒绝显示），文案按代码实查并对齐 001 最新 main 复核口径（仅一项主题本地存储、30 分钟后台会话 Cookie、无退出按钮、留言先审后发、防刷记录仅后台用、访问计数单列、不替 Google/Cloudflare 下结论）；首页页脚加隐私链接、留言区加同意提示行并链到对应锚点；`_headers` 与 `js-init.js` 与基线逐字节一致，关 JS 全文可读、375/390 无横溢。详见 `docs/CUE.md`「隐私政策页」节。
+## 2026-12-27 隐私页访客向删改 + 页脚链接高度（frontend/privacy-20261227，待 Cue 复核，不合 main）
+- 按老板意见把隐私页改成纯访客向：删除后台登录、会话 Cookie、退出按钮、Google 核验等站长控制台内容；Cookie 节改为「访客不设登录 Cookie、主题偏好存本地存储」；留言段只留收集与审核公开口径、防刷只说安全与审核不公开原始 IP；禁止内容只写访客不能发什么、违规不予显示。访问计数单列说明保留。另把隐私页页脚两链接点按高度补到 47px（原 24px）。详见 `docs/CUE.md`「隐私页访客向删改」节。

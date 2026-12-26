@@ -2167,3 +2167,10 @@ Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 
 - **验证（本地 Playwright，127.0.0.1:18931，API 本地 mock）**：桌面浅/深、375、390 深色（#cookie）、无 JS 五场景横向溢出均为 0、页面错误为空；三节与目录锚点齐全；无 JS 时主题按钮隐藏、正文全文可见；首页页脚隐私链接 1 处、留言表单内隐私链接 2 处；`node --check public/privacy.js` 通过；`public/_headers` 与基线 `e264acc` cmp 逐字节一致（SHA256 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`）、`public/js-init.js` 与基线一致，`git diff --check` 通过。
 - **范围外登记**：工作树 `docs/evidence/design-interaction-materials-20261227/frames-v2/SELFCHECK.md` 改动为 003 本地登记（Cue 已定先不入仓），未纳入本分支提交。
 - **待验（不冒充已完成）**：真机触摸与机型矩阵复测、部署上线后线上 `/privacy.html` 与锚点复核；等 Cue 审计，通过后合 main 上线。
+
+## 2026-12-27 隐私页访客向删改 + 页脚链接高度小修（frontend/privacy-20261227，Cue 叫停合入后改版，待复核，不合 main）
+- **改版原因**：老板指出首版隐私页写过头——后台登录、会话 Cookie、退出按钮、Google 核验均为站长控制台事项，与访客无关；Cue 叫停合入，正式站保持当前上线版本不动。本轮在同一分支 `frontend/privacy-20261227` 上删改（新 HEAD 以推送记录为准），请 Cue 只复核本轮改动部分。
+- **删改内容**：①删掉「管理员登录」收集项、Cookie 节的会话 Cookie/退出按钮/Google 核验段落，全页已无 `admin_session`、退出登录、Google 登录核验表述；②Cookie 节改访客向——普通浏览和留言不需要登录、不会给普通访客设置登录 Cookie、无广告/跨站追踪 Cookie，主题偏好存本地存储不是 Cookie；③留言两项只留访客相关——提交收集昵称与正文、审核通过才公开、公开只显示昵称/内容/城市/时间，防刷记录只说用于安全与审核、不公开原始 IP；④禁止内容处理方式改访客向——先审后发、审核通过后显示、违规不予显示，不写后台操作。访问计数单列说明保留（只报页面路径、服务器只存日期/路径/次数）；不替 Google 等第三方下结论（本轮已无第三方表述）。
+- **页脚高度小修并入同分支**：隐私页页脚「隐私政策」「回到门口」两链接加 `display:inline-flex;align-items:center;min-height:44px;padding:10px 4px`，实测高 47px（1280 与 375 均然，原 24px），版式观感不变。本地曾开的 `frontend/privacy-footer-tap-20261227` 未推送，已废弃删除，补丁并入本分支。
+- **验证（本地 Playwright，127.0.0.1:18931，API 本地 mock）**：桌面/375/390 三锚点均落 `top=110`、横向溢出 0、页面错误为空；页脚两链接高 47px 达标；无 JS 时主题按钮隐藏、正文全文可见（docTextLen 1311）；首页页脚隐私链接 1 处、留言表单内隐私链接 2 处未受影响；`node --check public/privacy.js` 通过；`public/_headers` 与基线 `e264acc` cmp 逐字节一致，`git diff --check` 通过。证据帧已刷新（含页脚近景 `privacy-footer-tap.jpg`）。
+- **范围外登记**：003 的 `SELFCHECK.md` 本地改动仍在 stash，未纳入本分支提交。
