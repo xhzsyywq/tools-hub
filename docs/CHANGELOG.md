@@ -1,3 +1,5 @@
+## 2026-12-27 隐私页禁止内容第二条改访客所在地口径(站主指出,分支fix/privacy-illegal-wording-20261227,基线main ed88850)
+- 仅改public/privacy.html禁止内容第二条一句:「违法违规内容,包括违反法律法规、危害国家安全与社会秩序的内容」改为「违法违规内容,包括违反访客所在地法律法规、危害当地社会秩序与公共安全的内容」(修复提交aed700b,相对main仅该句一处);首条涉政不变、「保留90天」仍两处、JS未动,public/_headers SHA-256 0a2e93b7…9963e不变;本条与CUE节随普通merge合入main上线,未向正式站发测试请求。详见 docs/CUE.md「隐私页禁止内容第二条措辞修正」节。
 ## 2026-12-27 Cue 合入main并推送: 隐私前端(被审frontend/privacy-20261227 d57f810,基线main e32ce32,普通merge,隔离副本合入)
 - 状态已合入main与访客Cookie后端(f9b64f0)同批上线代码; 审计复看通过无阻断(实现细节已删净仅留90天结果话; 硬功能沿用已验: 离开单次上报带真实停留粗档/拒绝零上报/320px导航可见可点/无横溢); docs/CUE.md冲突保留双方追加章节去重、CHANGELOG自动合并并存, public/privacy.html与被审版逐字节一致, functions/api/visit.js未被覆盖, public/_headers SHA-256 0a2e93b7…9963e 不变; HTTPS真机验证(首次离页建Cookie/二次认回访)列为上线后核查项待组长执行, 本次未向正式站发测试请求。详见 docs/CUE.md「隐私前端」合入节。
 ## 2026-12-27 Cue 合入main并推送: 访客Cookie后端数据库改动报告(被审feat/visitor-cookie-20261227 3f64a93,基线main e32ce32,普通merge)
