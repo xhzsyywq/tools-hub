@@ -18,3 +18,4 @@
 - 工具区三纯前端工具（e3c3b68）、资料搜索筛选（8ae5aa0）、RSS（6b25723）、PWA（a21a0b4）。
 - OG 分享卡（98f41c4）、robots/sitemap（5c192ef）、真 404（961252d）、favicon（c7d2abc）、头像抽文件（284f8a9）。
 - 首页重写上线（Mousa 个人助手主题、访客文案、无真实姓名）、时钟 CSP 修复（脚本抽 home.js）、资料接 Turso、Neon+TiDB 双备份与三源 fallback 实测 200、工具区加入小Git书。
+- 2026-12-27 修复冻结：站主定不再加功能；Mousa 下发低项修复任务至 CUE.md/DEEPSEEK.md，看板同步。

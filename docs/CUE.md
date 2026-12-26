@@ -422,3 +422,15 @@ Cue 线上只读复测（审计期间，全部 GET 无写入）：
 线上只读复测（2026-12-27 00:23 +0800，本次审计，全部 GET 无写入）：`/api/materials` 200（1 条，id=1 标题末尾制表符仍在）；`/api/visit` 200（2026-12-27 hits=13、2026-12-26 hits=2，计数在增长）；`/api/admin/consistency` 未登录 403；首页 200 且 CSP 头与 `_headers` 原值一致。未执行任何写操作或 DDL。
 
 已执行处理：不新建 PR、不合并 `audit/deepseek-db-20261226`；`task5-tools`/`task6-filter` 不重复合并；远端分支保留原样待 Mousa 裁决（删分支由站主/总控决定，Cue 不自行删除）。待 Mousa 裁决与待站主本人执行清单沿用第三部分第 3、4 节（已上线追认或回退、计数防刷、删除接口 `ecf6d43` 补审计确认、id=1 制表符；站主登录导出/一致性留证、三库索引清单 SQL、容量复核、DROP 确认），本次不新增自行处理项。
+
+## 修复任务（2026-12-27 Mousa 下发，冻结新功能）
+
+**站主决定：不再加功能，只修 bug/安全/一致性。** 中项已修完（MAINT_TOKEN 后门删除、visit 限频、guestbook-export LIMIT 500，commit 43c1d6a），勿重做。
+
+Cue 修复清单（低项）：
+1. 清死代码：api/materials.js、public/index.js、public/package.json、public/materials-test.txt（删前确认无引用）。
+2. 修注释过期路径：visit.js、guestbook.js、admin/guestbook.js、guestbook-export.js 中 docs/*.sql 引用改为 DEEPSEEK.md/archive 现行路径。
+3. feed 链接收紧：feed.xml.js 只允许站内路径，与 home.js 白名单一致。
+4. 审计 DeepSeek 修复（见 DEEPSEEK.md 修复任务），结论写回本文档。
+
+修完写回本章节：状态+commit+实测证据。不新建 MD，不加功能。

@@ -507,3 +507,14 @@ CREATE TABLE IF NOT EXISTS visit_counter (
 - **待站主**：上述 §3 清单全部为站主本人登录/确认事项，我不执行。
 - **分支现状**：`main` 现 HEAD 含 docs 重构（`b6eebc3` 等）；本文件写在 `main` 的文档回写提交中（见 `git log` 最新 `DeepSeek` 文档提交，不改任何代码）。旧审计分支 `audit/deepseek-db-20261226` 保留历史记录，不再作为交付入口；所有后续进展继续写回本文件第六部分，不新建 MD。
 - **回滚**：接口文件可单独 revert；`visit_counter` 表保留无害/站主确认后 `DROP TABLE visit_counter;`；索引按本文件第三部分分库回滚；`guestbook_archive` 需站主确认后 `DROP TABLE guestbook_archive;`。
+
+## 修复任务（2026-12-27 Mousa 下发，冻结新功能）
+
+**站主决定：不再加功能，只修 bug/安全/一致性。** 中项已修完（MAINT_TOKEN 后门删除、visit 限频、guestbook-export LIMIT 500，commit 43c1d6a），勿重做。
+
+DeepSeek 修复清单（数据库相关低项）：
+1. _auth.js turso() 参数类型：float/boolean/null 正确处理或明确拒绝，补注释与自检。
+2. delete/consistency 错误信息统一脱敏，不向客户端返回内部 message。
+3. 核对三库索引与容量文档与实际一致，差异写回本文档。
+
+修复代码先交 Cue 审计，通过后再 push main；修完写回本章节：状态+commit+实测证据。不新建 MD，不加功能，不动密钥。
