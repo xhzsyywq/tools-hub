@@ -799,3 +799,10 @@ Cue 完成复测任务后，须到 **Agent 合作空间 @Mousa** 提醒汇报，
 
 **7. 提交状态。** 本节随分支 `ops/baseline-refresh-20261227` 提交入仓（仅改 `docs/CUE.md` + `docs/CHANGELOG.md`，纯文档，未合 `main`、交 Cue 审计），commit 以该分支 `git log` 最新提交为准，详见 `docs/CHANGELOG.md` 同日条。
 
+### 审计记录（2026-12-27 02:52 +0800）：Cue 审计 004 T-004-1 只读基线刷新分支——通过并已合入 main（PR #6）
+结论：通过，已合入 `main`（PR #6，合并提交 `4fdcedc`；被审 commit `d7717ab` 于分支 `ops/baseline-refresh-20261227`，父 `a2f2dd0`）。合并时 `main` 已至 `18fb3a8`（PR #5 的 02:49 审计节），双方均为同文件追加导致自动合并冲突，本地合并保留双方章节（02:44/02:49 与 02:48）无标记残留、无重复节，`18fb3a8..4fdcedc` 仅 2 文档 +34 行。
+1. 范围：`main...d7717ab` 三点 diff 仅 `docs/CUE.md`（+32 行 02:48 节）、`docs/CHANGELOG.md`（+1 行）；无业务代码/`public/_headers`/`functions/`/数据库改动，无原始采样数据文件进仓。`public/_headers` SHA-256 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e` 不变。被误落并行分支核对：远端 8 分支（`audit/deepseek-db-20261226`、`fix/console-audit-20261227`、`fix/deepseek-low-20261227`、`frontend/inspect-20261227-front`、`ops/baseline-20261227`、`retest/pr2-frontend-20261227`、`task5-tools`、`task6-filter`）均不含 `d7717ab`，远端仅 `ops/baseline-refresh-20261227` 指向它；本地 001（`639a513`，其自身合并基线提交）/002/003 分支停 `a2f2dd0` 亦不含 `d7717ab`，未发现污染残留，未改写他人分支历史。
+2. 内容准确性：采样窗口 2026-12-27 02:48:16–02:48:33 +0800 纯 GET 单样本，三源及默认均 200 各 2 条（id=1、7）无计数差、默认命中 turso，materials 耗时 turso 1492ms/neon 1763ms/tidb 1511ms、site-root 2084ms、feed 2908ms，未登录 quota 403 为预期鉴权。代码口径核对一致：Turso 主库 `materials`、Neon/TiDB 备份 `materials_backup`，Neon 只探不展示、quota 只查 Turso+TiDB 不查/不返回 Neon 未被改回。G7 孤儿文件（`public/materials/` 4 文件中未入 API 的 2 个：社会学的想象力 PDF 2313316 字节、5c9cb2e8…png 2393647 字节）仅记清单未删，与仓库现状一致。容器内状态/可用率仍标注未验证、未冒充已测；阈值仍为待 Mousa 定版建议、本轮未定版。
+3. 安全：diff 无密钥值、真实 IP、详细地理明细、签名 URL 或凭据，未把群消息签名链接写入仓库。
+4. 独立只读复测（2026-12-27 02:50–02:51 +0800，纯 GET，未登录容器/未重启/未跑探活/未写数据库）：首页 200（37910 字节，CSP 响应头原值 `script-src 'self' https://accounts.google.com`）、`/api/materials` 默认及 `?source=turso|neon|tidb` 均 200 各 2 条字段集不变、默认 `X-Materials-Source=turso`、guestbook 200 共 2 条仅城市级字段、feed 200（1061 字节，turso）、api 域名 200 含 RustXNG、未登录 `/api/admin/quota` 403 `{"error":"forbidden"}`，与 02:48 节声称一致；单样本耗时约 1.5–2.9 秒量级浮动属合理，不作趋势结论。
+5. 文档完整性：02:48 节含进度、时间戳、提交状态、证据摘要、待恢复清单与待定版项，CHANGELOG 同步一致，与 `main` 最新文档无矛盾。容器继续暂停，阈值待 Mousa 定版。
