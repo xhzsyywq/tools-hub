@@ -22,6 +22,28 @@ const ALLOWED_EXT = new Set([
   'epub',
 ]);
 
+// 浏览器可能不提供类型或使用通用二进制类型；二者仍须通过下方魔数检查。
+const MIME_BY_EXT = {
+  pdf: ['application/pdf'],
+  png: ['image/png'], jpg: ['image/jpeg'], jpeg: ['image/jpeg'],
+  gif: ['image/gif'], webp: ['image/webp'],
+  txt: ['text/plain'], md: ['text/markdown', 'text/plain'],
+  csv: ['text/csv', 'text/plain', 'application/vnd.ms-excel'],
+  doc: ['application/msword'], xls: ['application/vnd.ms-excel'],
+  ppt: ['application/vnd.ms-powerpoint'],
+  docx: ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/zip'],
+  xlsx: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/zip'],
+  pptx: ['application/vnd.openxmlformats-officedocument.presentationml.presentation', 'application/zip'],
+  zip: ['application/zip', 'application/x-zip-compressed'],
+  epub: ['application/epub+zip', 'application/zip'],
+};
+
+const EXECUTABLE_EXT = new Set([
+  'html', 'htm', 'xhtml', 'svg', 'js', 'mjs', 'cjs', 'php', 'phtml', 'phar',
+  'sh', 'bat', 'cmd', 'ps1', 'exe', 'dll', 'scr', 'com', 'jar', 'vbs',
+  'py', 'rb', 'pl', 'cgi', 'asp', 'aspx', 'jsp', 'jspx',
+]);
+
 const MAX_BYTES = 25 * 1024 * 1024;
 const QUOTA_KB = 5120 * 1024;
 const GH_REPO = 'xhzsyywq/tools-hub';
@@ -142,8 +164,15 @@ export async function onRequestPost({ request, env }) {
     if (parts.length < 2 || parts.some((p) => p === '')) {
       return jsonResponse({ error: 'invalid file name' }, 400);
     }
+    if (parts.slice(1, -1).some((part) => EXECUTABLE_EXT.has(part))) {
+      return jsonResponse({ error: 'type not allowed' }, 400);
+    }
     const ext = parts[parts.length - 1];
     if (!ALLOWED_EXT.has(ext)) return jsonResponse({ error: 'type not allowed' }, 400);
+    const mime = String(file.type || '').toLowerCase().split(';', 1)[0].trim();
+    if (mime && mime !== 'application/octet-stream' && !MIME_BY_EXT[ext].includes(mime)) {
+      return jsonResponse({ error: 'type not allowed' }, 400);
+    }
 
     const buf = new Uint8Array(await file.arrayBuffer());
     if (!matchesMagic(ext, buf)) {

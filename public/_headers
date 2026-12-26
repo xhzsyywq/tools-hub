@@ -8,3 +8,6 @@
 
 /admin/*
   Cache-Control: no-store
+
+/materials/*
+  Content-Disposition: attachment

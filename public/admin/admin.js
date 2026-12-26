@@ -1,12 +1,20 @@
-let token = '';
 let gbBusy = false;
+let lastSessionRenewal = 0;
+let sessionRenewalPending = null;
 
 function setMsg(text) {
   document.getElementById('msg').textContent = text;
 }
 
+function renewSessionAfterActivity() {
+  if (sessionRenewalPending || Date.now() - lastSessionRenewal < 60000) return;
+  sessionRenewalPending = fetch('/api/admin/session', { cache: 'no-store' })
+    .then((r) => { if (r.ok) lastSessionRenewal = Date.now(); })
+    .catch(() => {})
+    .finally(() => { sessionRenewalPending = null; });
+}
+
 async function api(p, o = {}) {
-  o.headers = { ...(o.headers || {}), Authorization: 'Bearer ' + token };
   const r = await fetch(p, o);
   if (!r.ok) {
     let msg = '请求失败（' + r.status + '）';
@@ -16,6 +24,7 @@ async function api(p, o = {}) {
     } catch (e) {}
     throw new Error(msg);
   }
+  renewSessionAfterActivity();
   return r.json();
 }
 
@@ -180,17 +189,22 @@ async function checkConsistency() {
 function initG() {
   google.accounts.id.initialize({
     client_id: '967120186435-fnmn21ima3bqfeutr64oabsvno7bhu0d.apps.googleusercontent.com',
-    callback: (r) => {
-      token = r.credential;
-      fetch('/api/admin/session',{method:'POST',headers:{Authorization:'Bearer '+token}}).catch(()=>{});
-      load();
+    callback: async (r) => {
+      try {
+        const session = await fetch('/api/admin/session', { method: 'POST', headers: { Authorization: 'Bearer ' + r.credential } });
+        if (!session.ok) throw new Error('session failed');
+        lastSessionRenewal = Date.now();
+        await load();
+      } catch (e) {
+        setMsg('登录会话建立失败，请重试');
+      }
     },
   });
   google.accounts.id.renderButton(document.getElementById('g'), { theme: 'filled_blue', size: 'large' });
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-  try{ const r=await fetch('/api/admin/session'); if(r.ok){ setMsg('已登录（会话保持中）'); load(); } }catch(e){}
+  try{ const r=await fetch('/api/admin/session', { cache: 'no-store' }); if(r.ok){ lastSessionRenewal = Date.now(); setMsg('已登录（会话保持中）'); load(); } }catch(e){}
   document.getElementById('btn-up').addEventListener('click', up);
   document.getElementById('btn-gb-export').addEventListener('click', exportGuestbook);
   document.getElementById('btn-consistency').addEventListener('click', checkConsistency);
