@@ -360,6 +360,21 @@
   .mat-filter-btn:hover{border-color:var(--accent);color:var(--ink)}
   .mat-filter-btn.active{background:var(--accent);color:#211503;border-color:transparent}
   .mat-empty{color:var(--ink-3)}
+  .gb-list{list-style:none;margin:0 0 28px;padding:0;border-top:1px solid var(--line)}
+  .gb-item{padding:20px 16px;border-bottom:1px solid var(--line)}
+  .gb-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .gb-name{font-weight:500;color:var(--ink)}
+  .gb-time{font-family:var(--mono);font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .gb-content{margin:0;color:var(--ink-2);white-space:pre-wrap;word-break:break-word}
+  .gb-empty{padding:20px 16px;color:var(--ink-3);border-bottom:1px solid var(--line)}
+  .gb-form{display:flex;flex-direction:column;gap:12px;max-width:640px}
+  .gb-form input[type="text"],.gb-form textarea{width:100%;padding:10px 13px;background:var(--surface);border:1px solid var(--line);border-radius:9px;color:var(--ink);font:inherit}
+  .gb-form textarea{min-height:96px;resize:vertical}
+  .gb-form input::placeholder,.gb-form textarea::placeholder{color:var(--ink-3)}
+  .gb-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .gb-count{font-family:var(--mono);font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .gb-status{color:var(--ink-2);font-size:14px;margin:0}
+  .gb-honey{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -374,6 +389,7 @@
       <a href="#tools">工具</a>
       <a href="#materials">学习资料</a>
       <a href="#about">关于</a>
+      <a href="#guestbook">留言</a>
     </nav>
     <div class="nav-clock" aria-label="当前时间"><span class="date" id="navDate"></span><span id="navClock">--:--:--</span></div>
   </div>
@@ -542,6 +558,33 @@
       </p>
     </div>
   </section>
+
+  <!-- 留言板 -->
+  <section class="section" id="guestbook" data-depth-section="3">
+    <div class="wrap reveal">
+      <div class="section-head">
+        <h2><span class="mask-line"><span>
+          <svg class="feather" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+          留言板</span></span></h2>
+        <p class="section-lede rise">欢迎留一句话，站主审核后显示。</p>
+      </div>
+      <ul class="gb-list rise d1" id="guestbookList">
+        <li class="gb-empty">还没有留言，来留第一句吧</li>
+      </ul>
+      <form class="gb-form rise d2" id="guestbookForm" novalidate>
+        <input type="text" id="guestbookNickname" placeholder="昵称（选填）" maxlength="20" autocomplete="off" aria-label="昵称（选填）" />
+        <textarea id="guestbookContent" placeholder="说点什么…" maxlength="500" aria-label="留言内容"></textarea>
+        <div class="gb-honey" aria-hidden="true">
+          <label>网站<input type="text" id="guestbookWebsite" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <div class="gb-row">
+          <button type="submit" class="btn btn-primary">提交留言</button>
+          <span class="gb-count" id="guestbookCount">0 / 500</span>
+        </div>
+        <p class="gb-status" id="guestbookStatus" role="status"></p>
+      </form>
+    </div>
+  </section>
 </main>
 
 <div class="feather-meter" aria-hidden="true">
@@ -571,5 +614,6 @@
 </footer>
 
 <script src="/home.js"></script>
+<script src="/guestbook.js"></script>
 </body>
 </html>

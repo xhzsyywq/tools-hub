@@ -39,12 +39,74 @@ async function load() {
   try {
     const q = await api('/api/admin/quota');
     document.getElementById('panel').style.display = 'block';
+    document.getElementById('gb-panel').style.display = 'block';
     setMsg('已登录');
     document.getElementById('quota').textContent =
       `已用 ${q.used_mb} MB / 限额 ${q.limit_mb} MB（${q.count} 个文件）`;
     renderList(await api('/api/admin/list'));
+    loadGuestbook();
   } catch (e) {
     setMsg('无权访问');
+  }
+}
+
+function renderGuestbook(items) {
+  const ul = document.getElementById('gb-list');
+  const badge = document.getElementById('gb-pending-count');
+  ul.replaceChildren();
+  const pending = (Array.isArray(items) ? items : []).filter((x) => x.status === 'pending').length;
+  badge.textContent = pending ? `（待审 ${pending}）` : '';
+  if (!Array.isArray(items) || !items.length) {
+    const li = document.createElement('li');
+    li.textContent = '暂无留言';
+    ul.appendChild(li);
+    return;
+  }
+  for (const x of items) {
+    const li = document.createElement('li');
+    // 全部走 textContent，避免留言正文中的恶意 HTML 被执行
+    const label = document.createElement('span');
+    label.textContent = `${x.nickname ?? ''}：${x.content ?? ''}（${x.status ?? ''} · ${x.created_at ?? ''} · IP ${x.ip_hash_masked ?? ''}） `;
+    li.appendChild(label);
+    const mkBtn = (text, action) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = text;
+      b.addEventListener('click', () => gbAction(x.id, action));
+      return b;
+    };
+    if (x.status === 'pending') {
+      li.appendChild(mkBtn('通过', 'approve'));
+      li.appendChild(document.createTextNode(' '));
+    }
+    if (x.status !== 'rejected') {
+      li.appendChild(mkBtn(x.status === 'approved' ? '拒绝（下架）' : '拒绝', 'reject'));
+      li.appendChild(document.createTextNode(' '));
+    }
+    li.appendChild(mkBtn('硬删', 'delete'));
+    ul.appendChild(li);
+  }
+}
+
+async function loadGuestbook() {
+  try {
+    renderGuestbook(await api('/api/admin/guestbook'));
+  } catch (e) {
+    document.getElementById('gb-msg').textContent = '留言加载失败：' + e.message;
+  }
+}
+
+async function gbAction(id, action) {
+  if (action === 'delete' && !confirm('硬删除这条留言？不可恢复。')) return;
+  try {
+    await api('/api/admin/guestbook/' + action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id }),
+    });
+    loadGuestbook();
+  } catch (e) {
+    document.getElementById('gb-msg').textContent = '操作失败：' + e.message;
   }
 }
 
