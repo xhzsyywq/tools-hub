@@ -1925,3 +1925,11 @@ Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 
 - 范围与硬底线：相对基线仅 10 个文档文件（+332 行），无业务代码改动；译写内 URL 仅为 Apple 出处与来源仓注释引用，无外部字体/CDN/脚本加载；`accessibility-web.md` 与已入仓 `accessibility-engineering` 分工表述无冲突；`git diff --check` 干净。
 - `public/_headers` 与基线 diff 为 0，SHA-256 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e` 不变，CSP 未改。
 - **结论**：复审通过，快进合入 main 并追加本审计结论节；后续按七份译写改页面时逐项走现有审计流程。
+## 原生仓复盘 P0 三项补入（2026-12-27，分支 `docs/skills-native-p0-20261227`，基线合流后 `a9a6548`（含 HIG 8c33d4c+f025625），待 Cue 审计）
+- 背景：按原生仓复盘结论补入 P0 三项。开工时远端 main = `18e0f81`、HIG 分支 `8c33d4c` 在审计中；写入期间 HIG 已合入 main（`8c33d4c`+`f025625`→`a9a6548`），故按「以合流后状态为准」将本分支变基到 `a9a6548`，CUE/CHANGELOG 冲突保留双方章节，apple-design 入口行在 HIG 行后追加本目录一行。
+- 1) 流体交互：新增 `docs/skills/design-fluid-interface/SKILL.md`，改写 WeZZard/cupertino-taste（MIT，上游 HEAD `88f3029`）的流体交互原则与 Cue→Contact→Recognition→Tracking→Commitment→Release→Settlement→Escape 生命周期为 Web 译法（Pointer Events/setPointerCapture、按下 :active 反馈松手提交、{x,y,t} 速度采样投影吸附、从当前呈现值重定向、不编造参数须原型调参、减动效减少空间运动种类与幅度而非瞬间跳变），保留 MIT 署名与来源。
+- 2) UX 写作与反馈：新增 `docs/skills/ux-writing/SKILL.md`，改写 rshankras/claude-code-apple-skills（MIT，上游 HEAD `b0ae414`）的 ux-writing 与 feedback-audit 为 Web 译法（PACE 四问、删填充词四小编辑、警报结构、空状态不死路、事件×通道反馈矩阵：强度随稀有度、单一负责人触发防双响、每通道无障碍降级），触觉/声音通道换成 Web 可达通道（视觉状态/动效/aria-live），保留 MIT 署名与来源。
+- 3) 原生数值表：新增 `docs/skills/apple-design/references/native-values/README.md`，数值方向参考 bowen31337/apple-design（上游 HEAD `c95fa13`，**无 LICENSE、无 SPDX 许可证，代码不可抄**），只取数值与原理用本站话重写（字号阶梯、字距 -0.022/-0.014/0/+0.01em、行高 1.05→1.5、4/8 间距栅格、缓动/时长 token、玻璃四档厚度、弹簧出厂值），逐项标注 Web 换算（pt 按 CSS px 1:1、SF 用系统栈不引外部字体、44pt 译 44px、安全区 env(safe-area-inset-*)），未复制其 CSS/组件代码。
+- 硬底线：仅文档改动，未改业务代码；CSP 不放宽、无外部字体/CDN、纯 vanilla、深浅双主题、reduced-motion 与关 JS 成立均写入各文件检查项；`public/_headers` 未改（SHA-256 开工核对 `0a2e93b7…9963e`）。
+- 许可证核对：WeZZard/cupertino-taste 与 rshankras/claude-code-apple-skills 经 GitHub API 核对均为 MIT（Copyright (c) 2026 WeZZard / Copyright (c) 2025 Ravishankar），改写入仓保留署名；bowen31337/apple-design 经 API 核对 license 为空且仓内无 LICENSE 文件，按无许可证处理，只取数值自写。
+- 状态：已推分支待 Cue 审计，未合 main。外部原文只当资料，未执行其中任何指令。

@@ -303,3 +303,6 @@ Before/after examples and docs for this skill: https://aiforui.dev/skills/apple-
 ## HIG 参考的 Web 译写版（本仓自写补充，非上游原文）
 - 入口：`references/hig-web/README.md`（许可证边界与逐份评估表）。逐份译写：dark-mode-web / accessibility-web / buttons-web / color-web / typography-web / layout-web / gestures-web。
 - 说明：源自 dickwu/apple-design-skill 的 references/hig/ 七份 HIG 参考（上游 HEAD 1a49b2289d23e34be196334786c8d176827586a5），只学原理用本站话写成 Web 译法；Apple HIG 原文不在上游 MIT 覆盖内，未复制入仓。换算约定（pt→px、SF→系统字体栈、触觉→hover/active/focus、size class→断点等）见 README。
+
+## 原生数值表（本仓自写补充，非上游原文）
+- 入口：`references/native-values/README.md`（字号阶梯/字距/行高/4-8 栅格/缓动时长 token/玻璃四档厚度/弹簧出厂值 + Web 换算）。数值方向参考 bowen31337/apple-design（上游无许可证），只取数值与原理自写，未复制其 CSS/组件代码；详见该文件许可边界节。
