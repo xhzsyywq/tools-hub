@@ -1233,3 +1233,53 @@ IndieWeb 优先批（/now → /reading → /uses）内容口径定版：先走�
 ### 新表要求
 
 建表提案先写：表名、所在库、字段/类型/约束、索引、与现有表关系、同步/备份策略、回滚 SQL、验收查询。Mousa 定版后才建；建后写回本文档+CHANGELOG。
+
+## 怎么建表：正式操作说明（2026-12-27 03:35 +0800，依据 03:32 建表补充定版）
+
+本节把 03:32「建表规范补充定版」落成可执行的操作说明：以后任何新建表或改表结构，先走「先说明 → Mousa 确认 → 再 DDL」三步，说明齐全并经 Mousa 确认后才允许执行 DDL。能复用现有字段或用仓内静态 JSON 解决的，不建表（判断标准见第三节）；已定版的标签零 DDL 与 IndieWeb JSON 静态渲染口径不变（见第四节）。本说明只定流程与口径，不预批任何一张新表。
+
+### 一、三步流程：先说明 → Mousa 确认 → 再执行 DDL
+
+1. **先说明（提案先行）**：在本文档新增带时间戳的提案节，写全第二节的必填项，并附第三节的判断结论（为什么必须建表、为什么不能复用现有字段或静态 JSON）。提案只写文档、走独立分支提交，不连库、不执行任何 DDL；提案中须写明基线 `main` commit 与拟建表范围，待审期间不写生产数据。
+2. **Mousa 确认**：Mousa 对照现有三库基线（见第四节摘要，全文见 03:32 节）确认：是否确需新表、表名/字段/索引是否合规、同步与回滚是否完整、验收查询是否可执行。结论分通过（定版，按提案执行）、退回补说明（补齐缺项后重新提交）、不通过（改走复用字段或静态 JSON 方案）。未确认前不得执行 DDL，不得先建表后补说明。
+3. **再执行 DDL（确认后才动手）**：按定版提案执行幂等 DDL（`CREATE TABLE IF NOT EXISTS`、索引带 `IF NOT EXISTS`），三库方言分开写、分开验（Turso/SQLite、Neon/Postgres、TiDB/MySQL 兼容不得混写一遍通用 SQL）；执行后用提案中的验收查询留证（只读查询结果摘要，不贴连接串/密钥），并把建表结果、实际 DDL 与验证证据写回本文档+`docs/CHANGELOG.md`，注明 commit。涉及删数据、DROP、凭据轮换的回滚或清理，仍须站主确认后才执行（见 `docs/AGENT-COLLABORATION.md` 禁止事项）。
+
+### 二、建表提案必填项（缺一项即退回补说明）
+
+- **表名与所在库**：表名 snake_case 小写；写明建在哪几个库（Turso 主库 / Neon 备份 / TiDB 备份），各库方言与是否需要三库同构。
+- **字段、类型与约束**：逐字段写列名（snake_case）、类型、是否可空、主键/唯一/CHECK 约束与长度上限；时间字段统一 UTC 存储、原样不转时区；IP 类字段只存 SHA-256 哈希，不存原始 IP。
+- **索引**：索引名按 `idx_<表缩写>_<列>` 命名，先核对现有索引清单（见第四节）避免建同义重复索引；写明每个索引服务的查询路径。
+- **与现有表的关系**：与 `materials`/`guestbook`/`visit_counter`/`materials_backup`/`guestbook_archive` 的关系（独立表、关联键或完全独立），以及为什么不能给现有表加列或复用现有字段解决。
+- **同步与备份策略**：写入路径（哪个接口写、是否三库同步写）、读取路径（是否走三源 fallback 与 `X-Materials-Source` 标源）、一致性校验是否增比对、备份口径（Neon 只备份不展示不变）；文件本体不进数据库。
+- **回滚 SQL**：按库分开写回滚语句并注明执行前提；TiDB/MySQL 先 `SHOW INDEX` 确认再 `DROP INDEX ... ON <表>`，Neon/Postgres 用 `DROP INDEX IF EXISTS`，Turso/SQLite 用 `IF EXISTS` 口径；回滚本身涉及删表/删数据时须站主确认。
+- **验收查询**：建表后只读验证 SQL 与预期结果（表存在、字段与约束生效、索引存在、读写样例），以及对应的接口/页面预期表现；写明谁执行、证据写回何处。
+- **影响范围**：涉及的接口、前端文件、是否改 `public/_headers`（原则上不改）、是否新增读接口；密钥/连接串只进 Cloudflare Pages 环境密钥，不进仓库、文档与报告。
+
+### 三、判断：为什么必须建表（而非复用现有字段或静态 JSON）
+
+提案必须逐项回答、给出结论，不允许默认建表：
+
+- **复用现有字段优先**：新需求只是现有表某一行上的一个属性（已有文本/数值列能装下、生命周期与该行一致、不需要按它独立查询/关联/审计）时，复用现有字段（如标签复用 `tags` 文本字段），不新建表。只有当现有字段装不下（结构化子记录、独立生命周期、多对多关系、需要按子项查询或约束）时，才论证建表必要性。
+- **静态 JSON 次之**：内容是编辑型、低频更新、经代码评审发布即可（改版走仓库发布）时，用仓内 JSON 数据文件静态渲染，不建表、不加后台写接口。只有当内容需要运行时写入、按用户/状态动态变化、或量级大到仓内文件不再合适时，才论证建表必要性。
+- **必须建表成立的条件**（须在提案中举证）：数据有独立于现有行的生命周期（新建/更新/删除/审计互不牵连）、需要关系约束或唯一性保证、需要按非展示字段检索、写入方为运行时接口而非仓库发布、或现有字段/静态文件已被证明不满足上限与一致性要求。条件不成立时，结论应为不建表。
+
+### 四、现有三库基线（摘要，全文见 03:32 定版节）
+
+- **Turso Tokyo 主库（SQLite 方言）**：`materials`（id/title/category/type/file_url/tags/size_kb/created_at）、`guestbook`（id INTEGER PK AUTOINCREMENT、nickname/content/ip_hash/status CHECK pending|approved|rejected/created_at TEXT UTC，索引 idx_gb_status_created、idx_gb_ip_created）、`visit_counter`（day+path 复合主键、hits）。
+- **Neon Singapore（Postgres）/ TiDB Tokyo（MySQL 兼容，test 库）**：`materials_backup` 三库同构（同 materials 字段 + backed_up_at）；TiDB 另有 `guestbook_archive`（id BIGINT PK、nickname VARCHAR(64)、content TEXT、status VARCHAR(16)、created_at DATETIME、archived_at，不含 ip_hash）。
+- **索引**：materials 的 idx_materials_created、idx_materials_category；materials_backup 的 idx_mb_created；命名 `idx_<表缩写>_<列>`。
+- **同步方式**：上传写 Turso 后自动同步 Neon+TiDB `materials_backup`；读取三源 fallback（Turso→Neon→TiDB，`X-Materials-Source` 标源）；留言只归档 approved 到 TiDB，不导 ip_hash；一致性校验只报告不修复。
+- **通用规范**：表名/列名 snake_case 小写；DDL 幂等 `CREATE TABLE IF NOT EXISTS`；时间 UTC 文本/DATETIME 原样不转时区；IP 只存 SHA-256 哈希；密钥不进仓；Neon 为重要备份只备份不展示；先审后推、写操作审计后执行。
+
+### 五、当前两项的适用结论（本说明不改变已定版口径）
+
+- **标签零 DDL（03:31 定版，不建标签表）**：复用现有 `materials.tags` 文本字段，规范化数值 ≤20 码点/≤8 个/整串 ≤200 码点、全角逗号转半角、拉丁小写折叠存储、前台单选叠加分类与关键词、改标签走独立小接口 `POST /api/admin/material-tags`、一致性校验增比对 tags 只报告不修复、超限报错不存不截断。后续如确需按标签独立建模，须按第一节三步重新提案说明，不在本结论内预批。
+- **IndieWeb 优先批 JSON 不建表（03:31 定版）**：/now → /reading → /uses 走仓内 JSON 数据文件静态渲染，能静态不建表，改版走仓库发布，后台可编辑留到确有高频更新需求时再按三步提案。
+
+### 六、后续功能须先提案（本说明不预批任何新表）
+
+按 03:10 新功能顺序（标签系统 → 回收站/版本 → 站内搜索+EPUB/PDF 在线预览 → 操作日志 → 草稿），其中回收站/版本、操作日志、草稿如需建表，各自独立按第一节三步先写提案（必填项与第三节判断齐全）→ Mousa 确认 → 再执行 DDL，前项验收后再开下一项；本节不等于批准其建表，提案未确认前不开工 DDL。
+
+### 七、本说明的边界
+
+本节为纯文档说明：未执行任何 DDL、未连数据库写入、未改业务代码与 `public/_headers`、未改 `docs/archive/`；本说明随分支提交（commit 以 `git log` 为准），未合 `main`、未建 PR，待 Mousa 确认/审计后按协作协议放行。
