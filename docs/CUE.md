@@ -1678,3 +1678,11 @@ Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 
 改动（仅 `public/admin/admin.js` 的 `matEditTags()`，约 164–193 行，其余 U 项与被审主体 `5c354f5` 不改）：无效 ID、保存中、保存成功（`load()` 前后两次）、保存失败四处提示由直写 `textContent` 改走 `setStatusMsg(el, text, isError)`——失败标红 `is-error`，进行中/成功传 `false` 清掉旧红字并恢复金色。成功文案与失败分型文案不变。
 轻量验证（本地定向模拟，未跑重型全量、未写生产、未真实登录）：`node --check public/admin/admin.js` 通过；`git diff --check` 干净；`git diff -- public/_headers` 为零。定向模拟 3/3 通过：改标签失败（mock 400 超 20 字）提示含「保存标签失败/超过 20 字」且 `is-error=true`、色 `rgb(245,196,182)`；随后成功提示「标签已保存：花生」且 `is-error=false`、色恢复 `rgb(224,180,94)`，成败两色不同。真实登录验收仍按 03:48 节清单只列不执行（本轮新增核对：真实登录后改标签失败红字、成功后红字清除）。
 提交：本行所在代码提交 + 本文档提交见分支 `git log`；推送 `fix/admin-ux-inspect-20261227`，不合 main，交 003 只抽验这一处后由 Cue 裁决合流。
+
+## Cue 审计 001 U5 小修（2026-12-27 04:14 +0800，分支 `fix/admin-ux-inspect-20261227`，被审 `40f6a26`+`ea8ca30`，基于 `3df4962`）
+结论：通过（技术面，approve），不合 main。待 003 只抽验这一处通过后由 Cue 裁决整巡检分支合流。已实际读取仓内 `docs/skills/proof_of_work/SKILL.md` 与 `docs/skills/evidence_code_review/SKILL.md` 原文执行。
+- 范围核对（隔离副本，远端 HEAD `ea8ca30`）：相对 `3df4962` 实际 diff 仅 3 文件——`public/admin/admin.js`（`40f6a26`，6+/5-）、`docs/CUE.md`、`docs/CHANGELOG.md`（`ea8ca30`，纯文档新增）；`admin.js` 仅两处 hunk 均在 `matEditTags()`（164–193 行）：无效 ID、保存中、保存成功（`load()` 前后）、保存失败四处由裸 `textContent` 改走 `setStatusMsg(el,text,isError)`，失败传 `true` 标红 `is-error`、进行中/成功传 `false` 清旧红字，成功文案以 `savedText` 复用、失败分型文案不变，属实。`setStatusMsg` 定义（30–34 行 `classList.toggle('is-error',!!isError)`）与 CSS `#mat-msg.is-error{color:#f5c4b6}` 为既有实现，本轮未改定义。
+- 未动项：相对被审主体 `5c354f5` 的 diff 仍仅上述 3 文件，`admin.css`/`index.html` 零改动，U1–U4/U6–U8 与 `5c354f5` 一致未动；diff 无登录框外层容器/GSI 主题代码改动（仅文档注明待配色选定后定版）；`public/_headers` 零改动，SHA-256 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e` 不变，CSP 未改；diff 无密钥。远端 `main` 现为 `9231853`，本轮未合 main、未建 PR。
+- 独立复现：`node --check public/admin/admin.js` 通过、`git diff --check` 干净；定向模拟独立复跑 6/6（在被审 3/3 基础上加测无效 ID 与进行中清红）：失败 `is-error=true` 且文案含「保存标签失败/超过 20 字」、进行中清红、成功后 `is-error=false` 且文案「标签已保存：花生」恢复、无效 ID 标红，均过；旧版（`3df4962`）同函数五处裸 `textContent` 已核对，确为修复前状态。本轮未真实登录、未写生产数据；真实登录改标签失败红字/成功清红已列入待站主验收清单，只列不执行。
+- 非阻断登记（不卡本轮）：① `matDelete` 等同文件其余路径本轮未动，属既有 `setStatusMsg` 覆盖范围，不在本小修裁决内；② 真机红字观感待站主真实登录验收。无阻断项，无安全发现（变更行无密钥、无新输入边界，`prompt` 输入仍走既有 `api()` 与服务端校验）。
+- 下一步：003 只抽验 `matEditTags` 这一处（不全量重跑）；通过后由 Cue 裁决整巡检分支合流。本轮只写回本节+CHANGELOG 一行并推送分支核对远端 HEAD，未改被审代码。
