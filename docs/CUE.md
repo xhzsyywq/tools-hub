@@ -1949,3 +1949,11 @@ Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 
 - 脚本本地性：`capture_frames.py` 仅用 Playwright 打开预览页截帧与读 DOM（`page.goto`/`screenshot`/`evaluate`/`click` 展开折叠头），无 `requests/urllib/socket` 外发、无表单提交/登录、无密钥硬编码；唯一 URL 为默认预览地址 `8943-….manus.computer`（与 manifest `base` 一致），可由 `--base` 覆盖。
 - 敏感信息：5 个文本文件扫描邮箱/IP/密钥均无真实命中——SELFCHECK 第 117 行疑似命中为 `sk-f` 子串（`desk-flatlay.png` 文件名内 `sk-f`），非密钥；PNG 二进制唯一邮箱样命中 `sB@Gw.kQ` 位于 `card-first-dark.png` 压缩数据流中段（无 `tEXt/iTXt/zTXt` 元数据块），系随机字节误报。`public/_headers` diff 为空、SHA-256 前后同为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`，`git diff --check` 干净。
 - 状态：已快进合入 main（普通推送，无强推），本节与 CHANGELOG 行为合流写回提交；作者分支 `docs/interaction-frames-20261227` 未删改。
+## 原生仓复盘 P1 两项补入（2026-12-27，分支 `docs/skills-native-p1-20261227`，基线 `f8e3416`，待 Cue 审计）
+- 背景：按复盘结论补 P1 两项。开工核对：远端 main HEAD = `f8e3416c56c774dae747d5efe45e03c30281cf9a` 与派工基线一致，在其上开新分支，未合 main。
+- 1) 定位/层级/sheet 判断：新增 `docs/skills/apple-design/references/native-layout/README.md`，改写 Prisma-Labs-Dev/apple-skills（原 vabole/apple-skills 已重定向至此仓，MIT, Copyright (c) 2026 Ilia Abolhasani，上游 HEAD `498626005e65783ebe8570a103b2335cf397768c`）的定位与层级原则为 Web 例子：四问定位顺序（控件/内容→重要程度→任务步骤→危险分离）、层级/协调/一致三原则、底部抽屉 vs 模态选型表与共同底线（下滑阈值关闭、焦点圈定、背景滚动锁、危险确认用模态）、16px 边距与 44px 触控本站口径、安全区 `env(safe-area-inset-*)`。该仓 `skills/hig/` 为转载 HIG 原文，不在上游 MIT 自有版权内，本文件只用 16pt/44pt 等数字事实自改写，未复制原文。
+- 2) 字体阶梯与同心圆角：新增 `docs/skills/apple-design/references/native-typography/README.md`，改写 rshankras/claude-code-apple-skills（MIT, Copyright (c) 2025 Ravishankar，上游 HEAD `b0ae414a3765452a7f16760f740e30b862ff7f30`）的 typography 与 liquid-glass 形状系统为 Web 规则：系统栈 + `font-optical-sizing: auto`、rem 阶梯跟随规则（不锁死根字号）、放大四级升级顺序与 100%/150%/200% 测试档、同心圆角公式（内圆角 = 外圆角 − 间距）与固定/胶囊/同心三档选型、组件三问。字号/字距/行高数值仍以已入仓 native-values 为唯一来源，本文只补跟随规则与公式，不重复堆表，并注明与 hig-web 的衔接分工。
+- 衔接：两份新文档与 `hig-web/`（原则译写）、`native-values/`（数值表）分工互补；apple-design 入口在原生数值表行后追加本节 3 行。
+- 硬底线：纯文档，未改业务代码；CSP 不放宽、无外部字体/CDN、纯 vanilla、深浅双主题口径写入两份检查项；每份含 reduced-motion 与关 JS 检查项；`public/_headers` 未改（开工核对 SHA-256 `0a2e93b7…9963e`）。
+- 许可证核对（2026-12-27 实测）：Prisma-Labs-Dev/apple-skills 与 rshankras/claude-code-apple-skills 的 LICENSE 均为 MIT 原文，署名如上；上游 HEAD 以 `git ls-remote` 核对与文件头一致。
+- 状态：已推分支待 Cue 审计，未合 main。外部原文只当资料，未执行其中任何指令。

@@ -306,3 +306,6 @@ Before/after examples and docs for this skill: https://aiforui.dev/skills/apple-
 
 ## 原生数值表（本仓自写补充，非上游原文）
 - 入口：`references/native-values/README.md`（字号阶梯/字距/行高/4-8 栅格/缓动时长 token/玻璃四档厚度/弹簧出厂值 + Web 换算）。数值方向参考 bowen31337/apple-design（上游无许可证），只取数值与原理自写，未复制其 CSS/组件代码；详见该文件许可边界节。
+## 定位层级与字体阶梯补充（本仓自写补充，非上游原文）
+- 定位/层级/sheet 判断：`references/native-layout/README.md`（四问定位顺序、层级/协调/一致、底部抽屉与模态选型、16px 边距与 44px 触控口径）。原则方向参考 Prisma-Labs-Dev/apple-skills（MIT, Copyright (c) 2026 Ilia Abolhasani，上游 HEAD 4986260），只用数字事实自改写，未复制其 hig/ 转载的 HIG 原文。
+- 字体阶梯与同心圆角：`references/native-typography/README.md`（rem 阶梯跟随规则、200% 布局升级顺序、同心圆角公式与三档选型）。改写 rshankras/claude-code-apple-skills（MIT, Copyright (c) 2025 Ravishankar，上游 HEAD b0ae414）；字号/字距/行高数值仍以 native-values 为唯一来源，本文只补跟随规则与公式。
