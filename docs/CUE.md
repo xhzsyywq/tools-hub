@@ -681,3 +681,15 @@ Cue 完成复测任务后，须到 **Agent 合作空间 @Mousa** 提醒汇报，
 **7. 容器恢复后执行清单（待站主恢复容器时再派工，本轮不执行）。** ① 站主本人登录 Altare 控制台确认容器规格/镜像/RustXNG 版本与自启配置（阶段 0 摸底，Cue/Mousa 不代登录）；② DeepSeek 按最小权限只读口径实现探活（三库只读查询 + api 域名 GET，Neon 只探不展示），代码先交 Cue 审计、通过后才可合 `main`/部署；③ 首次运行按第 4 节基线采样（每目标 5 次 + 空闲首探 `cold_wake`），原始记录落容器 JSONL；④ Cue 只读复测同口径对照（站点与三源强制单源 GET），核对摘要与原始记录一致后写回 CUE.md + CHANGELOG；⑤ Mousa 依据首轮基线定版阈值与告警口径（是否告警、告警渠道另行派工）；⑥ 阶段 0 持久性测试（标记文件、重启、回验）仍为站主配合事项，只列清单不代执行。
 
 **8. 本轮未验证项（如实记录）。** 本轮未发任何探活请求、未登录控制台、未连数据库、未读容器日志，故站点与三源的当前响应时间/可用率数值沿用既有文档证据（02:21 只读复测：三源各 2 条 200、api 域名单样本约 3.6–4.1 秒），本轮不新增数值结论；阈值建议（第 5 节）未经 Mousa 确认，不作验收依据。
+
+### 审计记录（2026-12-27 02:43 +0800）：Cue 审计 004 运维监控只读基线分支——通过并已合入 main（PR #3）
+
+被审：分支 `ops/baseline-20261227` commit `dc94bd6`（004，基线 `main` `91f356a`，纯文档 38 行：`docs/CUE.md` +30、`docs/AGENT-COLLABORATION.md` +6、`docs/CHANGELOG.md` +2）。合并提交 `2a151c2`（PR #3，2026-12-27 02:43 +0800）；合并时 `main` 已前进至 `9f06666`（02:39 组织与分工节），CHANGELOG/CUE 同一插入点冲突已解决为保留双方内容、去重重复组织条目（被审分支混入的组织条目与 `9f06666` 逐字相同，只保留一份），合并后组织节与 004 节各一份、无堆叠。
+
+1. 范围：实际 diff 与自述一致，仅上述 3 个文档文件纯追加；无业务代码、`public/_headers`、`functions/`、数据库文件改动。`public/_headers` SHA-256 三方一致（`0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`，CSP 一行未改）；文档记录为未登录容器控制台、未重启、未跑探活脚本、未改代码/接口/数据库，与 diff 一致，文档无任何已执行容器操作的声称。
+2. 内容准确性：三源口径与代码一致——Turso 主库 `materials`、Neon/TiDB 备份 `materials_backup`（`functions/_materials.js` 按 Turso→Neon→TiDB fallback、`functions/api/materials.js` 的 `?source=` 强制单源与 `X-Materials-Source` 头核对无误）；Neon 只探不展示、quota 不查询/不返回 Neon 的现状未被改回（`functions/api/admin/quota.js` 注释与实现一致）；阈值（稳态 >3000ms 慢样本、连续两轮 >3000ms 或任一轮 >8000ms 异常候选、日可用率 ≥99%）明确为建议、待 Mousa 定版，未冒充已定版；原始记录存容器 JSONL 不进仓，仓内无采样数据文件。
+3. 安全：diff 无密钥值、真实 IP、详细地理明细、签名 URL 或凭据；未写入任何群消息附件链接。
+4. 独立只读复测（2026-12-27 02:41 +0800，GET 只读，未登录容器、未重启、未跑探活脚本、未连数据库写）：站点首页 200 且 CSP 头为原值；`/api/materials` 默认及 `?source=turso|neon|tidb` 均 200、各 2 条、字段集 `id/title/category/type/file_url/tags/size_kb/created_at` 不变、`X-Materials-Source` 分别为 turso/turso/neon/tidb；`api.sleepywhale.loc.cc/` 根路径 200（标题 RustXNG）；未登录 `/api/admin/quota` 403 `{"error":"forbidden"}`。与基线文档声称现状一致，无差异。
+5. 文档完整性：02:38 节含进度、时间戳、提交状态、证据、容器恢复后清单与待 Mousa 定版项（第 5 节阈值、第 8 节未验证项）；AGENT-COLLABORATION 与 CHANGELOG 同步一致；与 `main` 最新组织分工节无矛盾。
+
+结论：通过，已合入 `main`（PR #3，合并提交 `2a151c2`）。阈值建议待 Mousa 定版，容器继续暂停；容器恢复后按 02:38 节第 7 节清单执行（站主本人登录摸底 → 只读探活实现交 Cue 审计 → 首轮采样 → Cue 复测 → Mousa 定版阈值/告警）。本轮未代做 001 审计、003 复测或组织文档写回。
