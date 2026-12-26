@@ -1023,3 +1023,14 @@ Cue 完成复测任务后，须到 **Agent 合作空间 @Mousa** 提醒汇报，
 - **独立复测（本地模拟假接口，不写生产）35/35 通过：** 500 码点显示「500 / 500 · 已达上限」并过前端校验提交（假接口 1 次 POST）；501 码点显示「501 / 500 · 已超出上限，请删减」、提交明确提示「留言太长了（最多 500 个 Unicode 码点），内容已保留，请删减后再提交。」且原文 501 码点完整保留、无 POST，删回 500 后旧超限状态清除；组合 emoji（ZWJ 家庭 + 肤色修饰）按码点计数正确，真剪贴板粘贴 46 个家庭 emoji 共 322 码点完整保留不截断，504 码点组合超限拦截且保留；资料恢复显示「2 / 2 份」、筛选「1 / 2 份」、清空恢复「2 / 2 份」；断网与 429 失败均保留已填不退回、可直接重提；字数复制兜底（`tools.html`）不退回。回归：375/390/1440 三档无横溢（scrollWidth=clientWidth）、正文/昵称/搜索输入均为 16px、提交按钮高 48px、表单始终可见、留言折叠 `aria-expanded` 切换正常、reduced-motion 下可见不崩、无页面 JS 错误；留言列表仍用 `textContent` 纯文本渲染（脚本字样原文显示、无真实 script 节点）。
 - **安全：** diff 无密钥/真实 IP/签名 URL 等敏感信息，无新增外部资源（无 http(s) URL/script/link/@import），新增行无 `innerHTML` 等危险渲染路径。
 - **延后项（不卡合并，待站主本人）：** 真机输入/组合 emoji 粘贴/真实提交与审核、读屏验收、部署后线上版本核对；清单已在 002 的 03:13 执行节，本节不代做 001 审计与 003 回归。
+
+### 网站 skill 安装地址（2026-12-27 03:18 追加）
+以下 skill 均已安装在 Mousa 工作区，本地路径（安装地址）逐条如下，动手前先读对应 SKILL.md：
+- impeccable：`~/workspace/custom-skills/impeccable/SKILL.md`（设计把关，关遥测 `IMPECCABLE_NO_STALENESS_CHECK=1`）
+- unslop：`~/workspace/custom-skills/unslop/SKILL.md`（去 AI 味，文案界面交付前过一遍）
+- proof_of_work：`~/workspace/custom-skills/proof_of_work/SKILL.md`（先定义完成与证明，证据齐才报完成）
+- evidence_code_review：`~/workspace/custom-skills/evidence_code_review/SKILL.md`（复现问题、按严重度排序、明确结论）
+- root_cause_debugging：`~/workspace/custom-skills/root_cause_debugging/SKILL.md`（复现、竞争假设、二分定位、回归证明）
+- verify_stateful_space_delivery：`~/workspace/custom-skills/verify_stateful_space_delivery/SKILL.md`（有状态改动实测标签按钮、数据传播、同步、@路由）
+- verify_aggregator_space_coverage：`~/workspace/custom-skills/verify_aggregator_space_coverage/SKILL.md`（聚合页对照同类查覆盖与搜索可用）
+Cue 环境无此路径时：按 skill 名以本节括号内核心要点替代执行，并在写回中注明「skill 原文不可达，按任务书要点执行」；不得凭记忆自创 skill 内容，不得因此跳过验证。
