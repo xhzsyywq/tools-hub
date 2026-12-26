@@ -22,4 +22,15 @@ button:hover{background:#5a4227}button:focus-visible,input:focus-visible,a:focus
 #up-progress-wrap{display:flex;align-items:center;gap:10px;margin-top:8px}#up-progress-wrap[hidden]{display:none}#up-progress{flex:1 1 auto;min-width:0;height:14px;accent-color:var(--gold)}#up-progress-text{color:var(--muted);font-size:.9rem;white-space:nowrap}
 #mat-msg:not(:empty){margin:10px 0;color:var(--gold)}.mat-label{display:block;overflow-wrap:anywhere}.mat-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.mat-actions .btn-del-mat{border-color:#81534a;color:#f5c4b6}
 .mat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.mat-head h2{margin:0}#btn-mat-toggle{min-height:44px;min-width:44px;padding:9px 14px}
+.collapse-toggle{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:9px;background:transparent;border:1px solid transparent;border-radius:8px;color:var(--muted)}
+.collapse-toggle:hover{background:rgba(233,214,191,.07);color:var(--text)}
+.collapse-toggle[hidden]{display:none}
+.collapse-chevron{flex:none;transition:transform 200ms ease-in-out}
+.collapse-toggle[aria-expanded="true"] .collapse-chevron{transform:rotate(90deg)}
+.collapse-toggle[aria-expanded="false"] .collapse-chevron{transform:rotate(0deg)}
+.collapse-wrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows 260ms ease-in-out,opacity 200ms ease-in-out;opacity:1}
+.collapse-wrap.is-collapsed{grid-template-rows:0fr;opacity:0}
+.collapse-inner{overflow:hidden;min-height:0;min-width:0}
+.collapse-inner[aria-hidden="true"]{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.collapse-wrap{transition:none}.collapse-chevron{transition:none}}
 @media(max-width:680px){.shell{width:calc(100% - 32px);padding-top:16px}.page-head{align-items:flex-start;flex-direction:column;gap:20px}.card{padding:18px}.upload-fields{grid-template-columns:minmax(0,1fr)}.upload-fields button{width:100%}.gb-actions button,.actions button{flex:1 1 100%}}

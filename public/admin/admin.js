@@ -6,18 +6,36 @@ let matBusy = false;
 let cachedMaterials = [];
 let lastAutoTitle = '';
 let matListExpanded = true;
+let gbListExpanded = true;
+let gbListHasItems = false;
 
 function setMsg(text) {
   document.getElementById('msg').textContent = text;
 }
 
+function setCollapseUi(btnId, wrapId, innerId, expanded, labelExpanded, labelCollapsed) {
+  const btn = document.getElementById(btnId);
+  const wrap = document.getElementById(wrapId);
+  const inner = document.getElementById(innerId);
+  if (!btn || !wrap || !inner) return;
+  btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+  const label = expanded ? labelExpanded : labelCollapsed;
+  btn.setAttribute('aria-label', label);
+  btn.title = label;
+  wrap.classList.toggle('is-collapsed', !expanded);
+  inner.setAttribute('aria-hidden', expanded ? 'false' : 'true');
+  inner.inert = !expanded;
+}
+
 function applyMatListCollapsed() {
-  const ul = document.getElementById('list');
-  const btn = document.getElementById('btn-mat-toggle');
-  if (!ul || !btn) return;
-  ul.hidden = !matListExpanded;
-  btn.setAttribute('aria-expanded', matListExpanded ? 'true' : 'false');
-  btn.textContent = matListExpanded ? '收起资料列表' : '展开资料列表';
+  setCollapseUi('btn-mat-toggle', 'mat-collapse-wrap', 'mat-collapse-inner', matListExpanded, '收起资料列表', '展开资料列表');
+}
+
+function applyGbListCollapsed() {
+  const btn = document.getElementById('btn-gb-toggle');
+  if (!btn) return;
+  btn.hidden = !gbListHasItems;
+  setCollapseUi('btn-gb-toggle', 'gb-collapse-wrap', 'gb-collapse-inner', gbListExpanded, '收起留言管理', '展开留言管理');
 }
 
 function titleFromFileName(name) {
@@ -157,10 +175,13 @@ function renderGuestbook(items) {
   ul.replaceChildren();
   const pending = (Array.isArray(items) ? items : []).filter((x) => x.status === 'pending').length;
   badge.textContent = pending ? `（待审 ${pending}）` : '';
+  gbListHasItems = Array.isArray(items) && items.length > 0;
+  if (!gbListHasItems) gbListExpanded = true;
   if (!Array.isArray(items) || !items.length) {
     const li = document.createElement('li');
     li.textContent = '暂无留言';
     ul.appendChild(li);
+    applyGbListCollapsed();
     return;
   }
   for (const x of items) {
@@ -191,6 +212,7 @@ function renderGuestbook(items) {
     li.appendChild(actions);
     ul.appendChild(li);
   }
+  applyGbListCollapsed();
 }
 
 async function loadGuestbook() {
@@ -384,8 +406,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     matListExpanded = !matListExpanded;
     applyMatListCollapsed();
   });
+  document.getElementById('btn-gb-toggle').addEventListener('click', () => {
+    gbListExpanded = !gbListExpanded;
+    applyGbListCollapsed();
+  });
   document.getElementById('f').addEventListener('change', syncTitleFromFile);
   applyMatListCollapsed();
+  applyGbListCollapsed();
   // 动态引入 GSI，避免依赖内联 onload 属性（便于开启严格 CSP）
   const s = document.createElement('script');
   s.src = 'https://accounts.google.com/gsi/client';

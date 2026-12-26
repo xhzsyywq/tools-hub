@@ -15,6 +15,29 @@
   var submitBtn = formEl.querySelector('button[type="submit"]');
   var submitting = false;
   var loadSequence = 0;
+  var toggleBtn = document.getElementById("btn-gb-toggle-home");
+  var wrapEl = document.getElementById("guestbook-collapse-wrap");
+  var innerEl = document.getElementById("guestbook-collapse-inner");
+  var gbExpanded = true;
+  var gbHasItems = false;
+
+  function applyGbCollapsed() {
+    if (!toggleBtn || !wrapEl || !innerEl) return;
+    toggleBtn.hidden = !gbHasItems;
+    toggleBtn.setAttribute("aria-expanded", gbExpanded ? "true" : "false");
+    var label = gbExpanded ? "收起留言" : "展开留言";
+    toggleBtn.setAttribute("aria-label", label);
+    toggleBtn.title = label;
+    wrapEl.classList.toggle("is-collapsed", !gbExpanded);
+    innerEl.setAttribute("aria-hidden", gbExpanded ? "false" : "true");
+    innerEl.inert = !gbExpanded;
+  }
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", function () {
+      gbExpanded = !gbExpanded;
+      applyGbCollapsed();
+    });
+  }
 
   function formatTime(s) {
     // 服务端 created_at 为 UTC 的 "YYYY-MM-DD HH:mm:ss"，按 UTC 格式化为 "YYYY-MM-DD HH:mm"。
@@ -48,12 +71,16 @@
   function render(rows) {
     while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
     if (!Array.isArray(rows) || !rows.length) {
+      gbHasItems = false;
+      gbExpanded = true;
       var empty = document.createElement("li");
       empty.className = "gb-empty";
       empty.textContent = "还没有留言，来留第一句吧";
       listEl.appendChild(empty);
+      applyGbCollapsed();
       return;
     }
+    gbHasItems = true;
     rows.forEach(function (row) {
       var li = document.createElement("li");
       li.className = "gb-item";
@@ -79,10 +106,13 @@
       li.appendChild(body);
       listEl.appendChild(li);
     });
+    applyGbCollapsed();
   }
 
   function renderLoadFailed() {
     while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
+    gbHasItems = true;
+    gbExpanded = true;
     var li = document.createElement("li");
     li.className = "gb-empty";
     li.appendChild(document.createTextNode("留言加载失败，"));
@@ -95,6 +125,7 @@
     });
     li.appendChild(retry);
     listEl.appendChild(li);
+    applyGbCollapsed();
   }
 
   function load() {
