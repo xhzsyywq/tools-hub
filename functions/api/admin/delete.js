@@ -41,3 +41,5 @@ export async function onRequestPost({ env, request }) {
 export async function onRequestGet({ env }) {
   return jsonResponse({ maint_configured: !!env.MAINT_TOKEN, neon: !!env.NEON_DATABASE_URL, tidb: !!env.TIDB_DATABASE_URL });
 }
+
+// maint v3
