@@ -7,6 +7,7 @@
 //     过期口径：last_seen_day 早于「今天-90天」(与访客 Cookie Max-Age 对齐，站主定版保留 90 天) 的行在同意写入时顺带删除；只删过期哈希行，不删汇总计数。
 // 表结构见 docs/DEEPSEEK.md 任务 A；首次请求时幂等建表。
 import { jsonResponse, turso } from './admin/_auth.js';
+import { requireOwner, deny } from './admin/_auth.js';
 
 const ALLOWED_PATHS = new Set(['/', '/tools.html']);
 const MAX_BODY_BYTES = 1024;
@@ -280,10 +281,13 @@ export async function onRequestPost({ request, env }) {
   }
 }
 
-// 公开读取聚合计数（只有日期、路径、维度与次数，无访客明细），便于验收与后续展示。
+// 读取聚合计数（只有日期、路径、维度与次数，无访客明细）。
+// 访问面板分支改为需登录：未登录返回与管理口一致的 403 {error:'forbidden'}，访客读不到汇总；
+// 登录后行为与此前公开版 {totals, devices} 返回完全一致。POST 上报逻辑不变。
 // 兼容：旧行（无维度）仍在 visit_counter 中单独可查；新维度行在 visit_device_counter 中按组合汇总。
-export async function onRequestGet({ env }) {
+export async function onRequestGet({ request, env }) {
   try {
+    if (!(await requireOwner(request, env))) return deny();
     const totals = await turso(
       env,
       'SELECT day, path, hits FROM visit_counter ORDER BY day DESC, hits DESC LIMIT 50',

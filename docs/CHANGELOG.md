@@ -190,3 +190,6 @@
 - 首页按 v14 最终 SHA（26e1053a…c427）搬入正式站：主视觉+三卡三档 srcset/sizes（361:120 文件层裁切）、浅深双主题（js-init 样式前定主题防闪白）、玻璃仅装饰小图标、三态反馈、折叠 inert；保留 main 侧文案（留言审核提示）、接口与防刷不变，顺序为导航→主视觉→工具→资料→留言（关于置于留言后）。新增 `public/assets/img/` 48 个正式资产（WebP 主源+JPEG 兜底再压一档，哈希与美术清单一致，PNG 母版零入仓）；系统深色首载先下浅色图的例外经冷缓存实测消除（静态 picture 不带源、home.js 按已定主题写单套）。`public/_headers` 一行未改（SHA256 0a2e93b7…9963e）。高清 WebP/JPEG 超标项单列不写达标，详见 `docs/CUE.md`「002 前台落码」节。
 ## 2026-12-27 主按钮按下位移小修（frontend/btn-active-fix-20261227，基线 75cfdad，待 Cue 审计）
 - 修复细指针下主按钮按下被 hover 压住的问题：`.btn.primary:active` 补下沉微缩并新增 `.btn.primary:hover:active` 高特异性规则，按下真到 translateY(1px) scale(.99)（100ms），hover 仍只限细指针、触摸 :active 照常、禁用态无反馈不变；仅改 `public/index.html` 两行 CSS，`_headers` 与合并版 `js-init.js` 未动。详见 `docs/CUE.md`「主按钮按下位移小修」节。
+
+## 2026-12-27 06:41 访问统计管理面板（001，feat/admin-visit-panel-20261227，基线 main f9b64f0，待 Cue 审计）
+- 新增鉴权只读 `GET /api/admin/visit?range=7d|30d|all`（默认及非法回退 7d，上海时间含当天），服务端按日、页面和设备维度聚合，不受 200 行截断；原 `GET /api/visit` 改需站主鉴权并保留原返回，POST 不变。原后台会话 Cookie 路径仍为 `/api/admin`，续期另签 `/api/visit` 路径的短期会话 Cookie 以供旧 GET 鉴权。登录后存储用量和上传资料之间新增统计卡；总量、各档计数/占比默认显示，按天/页面默认用原箭头收起，首次/回访标注仅按同意 Cookie 统计；近 7/30 天与全部可切换。后端 `3f64a93` 已先合 main，面板基线快进至 `f9b64f0`，本分支未合；本地模拟检查、待站主真实登录验收及双 Cookie 审计事项详见 `docs/CUE.md`。`public/_headers` 不变，无新增数据库结构或外部库。

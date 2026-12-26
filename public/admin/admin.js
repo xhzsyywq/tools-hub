@@ -11,6 +11,13 @@ let gbListExpanded = true;
 let matListHasItems = false;
 let gbListHasItems = false;
 let confirmedDuplicate = false;
+let visitRange = '7d';
+let visitByDayExpanded = false;
+let visitByPathExpanded = false;
+let visitSeq = 0;
+let visitLoggedIn = false;
+let visitLoaded = false;
+let visitController = null;
 
 function setMsg(text, kind) {
   const el = document.getElementById('msg');
@@ -52,7 +59,12 @@ function renderGsiButton() {
 function setLoggedInUi(loggedIn) {
   const g = document.getElementById('g');
   if (g) { g.dataset.loggedIn = loggedIn ? '1' : '0'; g.style.display = loggedIn ? 'none' : ''; }
+  const wasLoggedIn = visitLoggedIn;
+  visitLoggedIn = !!loggedIn;
+  if (loggedIn && !wasLoggedIn) visitLoaded = false;
   if (!loggedIn) {
+    visitLoaded = false;
+    clearVisitData();
     document.getElementById('panel').style.display = 'none';
     document.getElementById('gb-panel').style.display = 'none';
   }
@@ -90,6 +102,244 @@ function applyGbListCollapsed() {
   if (!btn) return;
   btn.hidden = !gbListHasItems;
   setCollapseUi('btn-gb-toggle', 'gb-collapse-wrap', 'gb-collapse-inner', gbListExpanded, '收起留言管理', '展开留言管理');
+}
+
+// 访问统计面板：登录后才经管理只读口拉汇总（服务端鉴权，未登录拿不到数据），
+// 只显示计数与占比、不显示任何哈希；按天/按页面默认收起，复用小箭头折叠模式。
+const VISIT_DIM_LABELS = [
+  ['device', '设备类型'],
+  ['width', '屏幕宽度档'],
+  ['dpr', '清晰度档'],
+  ['touch', '触控'],
+  ['theme', '深浅主题'],
+  ['lang', '语言大类'],
+  ['stay', '停留粗档'],
+  ['browser', '浏览器大类'],
+];
+const VISIT_KEY_LABELS = {
+  mobile: '手机', tablet: '平板', desktop: '桌面', unknown: '未知',
+  le480: '≤480px', le768: '≤768px', le1024: '≤1024px', gt1024: '>1024px',
+  le1: '≤1x', le2: '≤2x', gt2: '>2x',
+  touch: '触控', notouch: '非触控',
+  light: '浅色', dark: '深色',
+  zh: '中文', en: '英文', ja: '日文', ko: '韩文',
+  lt10: '<10 秒', '10to60': '10–60 秒', gt60: '>60 秒',
+  chrome: 'Chrome', safari: 'Safari', firefox: 'Firefox', edge: 'Edge', samsung: '三星浏览器',
+};
+
+function visitPct(hits, total) {
+  if (!total) return '0%';
+  return Math.round((hits / total) * 1000) / 10 + '%';
+}
+
+function visitCount(value) {
+  const n = Number(value);
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+}
+
+function clearVisitData() {
+  visitSeq += 1;
+  if (visitController) {
+    visitController.abort();
+    visitController = null;
+  }
+  const body = document.getElementById('visit-panel-body');
+  if (body) body.replaceChildren();
+  const msg = document.getElementById('visit-msg');
+  if (msg) {
+    msg.textContent = '';
+    msg.classList.remove('is-error');
+  }
+}
+
+function visitLine(label, hits, total) {
+  const row = document.createElement('div');
+  row.className = 'visit-line';
+  const name = document.createElement('span');
+  name.className = 'visit-line-name';
+  name.textContent = label;
+  const val = document.createElement('span');
+  val.className = 'visit-line-val';
+  val.textContent = `${hits} 次 · ${visitPct(hits, total)}`;
+  row.append(name, val);
+  return row;
+}
+
+function visitSection(title, rows, total) {
+  const sec = document.createElement('div');
+  sec.className = 'visit-sec';
+  const h = document.createElement('h3');
+  h.textContent = title;
+  sec.appendChild(h);
+  if (!rows || !rows.length) {
+    const p = document.createElement('p');
+    p.className = 'hint';
+    p.textContent = '暂无数据。';
+    sec.appendChild(p);
+    return sec;
+  }
+  for (const r of rows) sec.appendChild(visitLine(r.label, r.hits, total));
+  return sec;
+}
+
+function visitCollapsible(title, expanded, toggleId, wrapId, innerId, rows, total, emptyText) {
+  const sec = document.createElement('div');
+  sec.className = 'visit-sec';
+  const head = document.createElement('div');
+  head.className = 'mat-head';
+  const h = document.createElement('h3');
+  h.textContent = title;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'collapse-toggle';
+  btn.id = toggleId;
+  btn.setAttribute('aria-controls', wrapId);
+  btn.setAttribute('aria-label', expanded ? `收起${title}` : `展开${title}`);
+  const chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  chev.setAttribute('class', 'collapse-chevron');
+  chev.setAttribute('width', '18');
+  chev.setAttribute('height', '18');
+  chev.setAttribute('viewBox', '0 0 24 24');
+  chev.setAttribute('fill', 'none');
+  chev.setAttribute('stroke', 'currentColor');
+  chev.setAttribute('stroke-width', '2');
+  chev.setAttribute('stroke-linecap', 'round');
+  chev.setAttribute('stroke-linejoin', 'round');
+  chev.setAttribute('aria-hidden', 'true');
+  chev.setAttribute('focusable', 'false');
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', 'M9 5l7 7-7 7');
+  chev.appendChild(path);
+  btn.appendChild(chev);
+  btn.addEventListener('click', () => {
+    if (toggleId === 'btn-visit-day-toggle') visitByDayExpanded = !visitByDayExpanded;
+    else visitByPathExpanded = !visitByPathExpanded;
+    applyVisitCollapseUi();
+  });
+  head.append(h, btn);
+  const wrap = document.createElement('div');
+  wrap.className = 'collapse-wrap' + (expanded ? '' : ' is-collapsed');
+  wrap.id = wrapId;
+  const inner = document.createElement('div');
+  inner.className = 'collapse-inner';
+  inner.id = innerId;
+  inner.setAttribute('aria-hidden', expanded ? 'false' : 'true');
+  inner.inert = !expanded;
+  if (!rows || !rows.length) {
+    const p = document.createElement('p');
+    p.className = 'hint';
+    p.textContent = emptyText;
+    inner.appendChild(p);
+  } else {
+    for (const r of rows) inner.appendChild(visitLine(r.label, r.hits, total));
+  }
+  wrap.appendChild(inner);
+  sec.append(head, wrap);
+  return sec;
+}
+
+function applyVisitCollapseUi() {
+  setCollapseUi('btn-visit-day-toggle', 'visit-day-wrap', 'visit-day-inner', visitByDayExpanded, '收起按天列表', '展开按天列表');
+  setCollapseUi('btn-visit-path-toggle', 'visit-path-wrap', 'visit-path-inner', visitByPathExpanded, '收起按页面列表', '展开按页面列表');
+}
+
+function renderVisit(data) {
+  const body = document.getElementById('visit-panel-body');
+  if (!body) return;
+  data = data && typeof data === 'object' ? data : {};
+  body.replaceChildren();
+  const total = visitCount(data.totalHits);
+  const today = visitCount(data.todayHits);
+  const ret = data.returning && typeof data.returning === 'object' ? data.returning : {};
+  const first = visitCount(ret.first);
+  const returning = visitCount(ret.returning);
+  const consented = ret.consented === null || ret.consented === undefined
+    ? first + returning
+    : visitCount(ret.consented);
+
+  const stats = document.createElement('div');
+  stats.className = 'visit-stats';
+  const mkStat = (label, value, detail = '') => {
+    const box = document.createElement('div');
+    box.className = 'visit-stat';
+    const v = document.createElement('div');
+    v.className = 'visit-stat-val';
+    v.textContent = String(value);
+    const l = document.createElement('div');
+    l.className = 'visit-stat-label';
+    l.textContent = label;
+    box.append(v, l);
+    if (detail) {
+      const d = document.createElement('div');
+      d.className = 'visit-stat-detail';
+      d.textContent = detail;
+      box.appendChild(d);
+    }
+    return box;
+  };
+  stats.append(
+    mkStat('总访问量', total),
+    mkStat('今日访问量', today),
+    mkStat('首次访问（接受 Cookie）', first, `${visitPct(first, consented)} 的接受 Cookie 访问`),
+    mkStat('回访（接受 Cookie）', returning, `${visitPct(returning, consented)} 的接受 Cookie 访问`)
+  );
+  body.appendChild(stats);
+
+  const note = document.createElement('p');
+  note.className = 'hint';
+  note.textContent = '首次/回访只按接受 Cookie 的访问统计，数量可能小于总访问量；各设备档及首次/回访占比以接受 Cookie 的访问量为分母。';
+  body.appendChild(note);
+
+  const collapsibles = document.createElement('div');
+  collapsibles.className = 'visit-collapse-grid';
+  const dayRows = (Array.isArray(data.byDay) ? data.byDay : []).map((r) => ({ label: String(r && r.day != null ? r.day : ''), hits: visitCount(r && r.hits) }));
+  collapsibles.appendChild(visitCollapsible('按天', visitByDayExpanded, 'btn-visit-day-toggle', 'visit-day-wrap', 'visit-day-inner', dayRows, total, '该范围内暂无按天数据。'));
+
+  const pathRows = (Array.isArray(data.byPath) ? data.byPath : []).map((r) => ({ label: String(r && r.path != null ? r.path : ''), hits: visitCount(r && r.hits) }));
+  collapsibles.appendChild(visitCollapsible('按页面', visitByPathExpanded, 'btn-visit-path-toggle', 'visit-path-wrap', 'visit-path-inner', pathRows, total, '该范围内暂无按页面数据。'));
+  body.appendChild(collapsibles);
+
+  const grid = document.createElement('div');
+  grid.className = 'visit-grid';
+  const dists = data.distributions && typeof data.distributions === 'object' ? data.distributions : {};
+  for (const [dim, title] of VISIT_DIM_LABELS) {
+    const rows = (Array.isArray(dists[dim]) ? dists[dim] : []).map((r) => ({
+      label: (dim === 'lang' && String(r && r.key) === 'other') ? '其他语言' : (VISIT_KEY_LABELS[String(r && r.key)] || String(r && r.key != null ? r.key : '')),
+      hits: visitCount(r && r.hits),
+    }));
+    grid.appendChild(visitSection(title, rows, consented));
+  }
+  body.appendChild(grid);
+  applyVisitCollapseUi();
+}
+
+async function loadVisit() {
+  if (!visitLoggedIn) return;
+  const msg = document.getElementById('visit-msg');
+  const seq = ++visitSeq;
+  const range = visitRange;
+  if (visitController) visitController.abort();
+  const controller = new AbortController();
+  visitController = controller;
+  document.querySelectorAll('.visit-range-btn').forEach((b) => {
+    b.setAttribute('aria-pressed', b.dataset.visitRange === visitRange ? 'true' : 'false');
+  });
+  // 范围切换期间不保留旧范围的数字，避免请求失败时错把旧结果当新结果。
+  const body = document.getElementById('visit-panel-body');
+  if (body) body.replaceChildren();
+  if (msg) setStatusMsg(msg, '加载访问统计…', false);
+  try {
+    const data = await api('/api/admin/visit?range=' + encodeURIComponent(range), { signal: controller.signal });
+    if (seq !== visitSeq || !visitLoggedIn) return;
+    if (msg) msg.textContent = '';
+    renderVisit(data);
+  } catch (e) {
+    if (seq !== visitSeq || !visitLoggedIn || e.name === 'AbortError') return;
+    // 403 时 api() 已按既有约定收起面板并提示登录过期；此处不渲染任何汇总数据。
+    if (msg) setStatusMsg(msg, '访问统计加载失败：' + e.message, true);
+  } finally {
+    if (visitController === controller) visitController = null;
+  }
 }
 
 function titleFromFileName(name) {
@@ -298,6 +548,10 @@ async function load() {
     renderList(await api('/api/admin/list'));
   } catch (e) {
     setStatusMsg(document.getElementById('mat-msg'), '资料列表加载失败：' + e.message, true);
+  }
+  if (visitLoggedIn && !visitLoaded) {
+    visitLoaded = true;
+    loadVisit();
   }
   loadGuestbook();
 }
@@ -685,6 +939,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('btn-up').addEventListener('click', up);
   document.getElementById('btn-gb-export').addEventListener('click', exportGuestbook);
   document.getElementById('btn-consistency').addEventListener('click', checkConsistency);
+  document.querySelectorAll('.visit-range-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      const r = b.dataset.visitRange;
+      if (r !== visitRange) visitRange = r;
+      loadVisit();
+    });
+  });
   document.getElementById('btn-mat-toggle').addEventListener('click', () => {
     matListExpanded = !matListExpanded;
     applyMatListCollapsed();
