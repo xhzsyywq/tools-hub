@@ -23,6 +23,7 @@
 | guestbook-schema.sql | 留言板表结构（Turso） | Cue |
 | guestbook-archive-schema.sql | 留言归档表结构（TiDB） | DeepSeek |
 | visit-counter-schema.sql | 访问计数表结构（Turso） | DeepSeek |
+| cue-report-to-muse-20261227.md | Cue 上报：进度/问题/审计结论 | Cue |
 
 ## archive/（过期/重复，只读存档，勿按此执行）
 
