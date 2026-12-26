@@ -76,18 +76,22 @@
   .navlinks a{color:var(--sub);font-size:15px;padding:10px 12px;border-radius:999px;white-space:nowrap;word-break:keep-all;min-height:44px;display:inline-flex;align-items:center;flex:none;transition:transform .18s ease,background-color .18s ease,color .18s ease}
   .nav-clock{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--faint);white-space:nowrap;flex:none}
   .nav-clock .mono{font-family:var(--mono)}
-  .admin-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none;flex:none;transition:transform .18s ease,background-color .2s ease,border-color .2s ease}
+  .admin-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none;flex:none;transition:transform .18s ease,background-color .2s ease,border-color .2s ease;font-family:inherit;cursor:pointer}
+  .top-tools{display:flex;align-items:center;gap:8px;flex:none;position:relative}
+  .admin-login{position:absolute;right:0;top:calc(100% + 8px);display:none;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none;box-shadow:0 12px 32px rgba(0,0,0,.16);z-index:30;transition:transform .18s ease,background-color .2s ease,border-color .2s ease}
+  .admin-login.show{display:inline-flex}
   .theme{display:flex;gap:8px;align-items:center;flex:none}
   .theme button{min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:transform .18s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
   .theme button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px var(--glass-sh)}
   @media (hover:hover) and (pointer:fine){
     .navlinks a:hover{color:var(--text);background:var(--surface2)}
     .admin-link:hover{background:var(--surface2);border-color:var(--accent-text)}
+    .admin-login:hover{background:var(--surface2);border-color:var(--accent-text)}
     .theme button:hover{filter:brightness(.96)}
     .btn.primary:hover{transform:translateY(-1px);background:var(--btn-hover)}
     .btn.ghost:hover{transform:translateY(-1px)}
   }
-  .btn:active,.theme button:active,.navlinks a:active,.admin-link:active,.mat-clear:active,.mat-filter-btn:active,.mat-tag-btn:active,.mat-chip:active,.gb-retry:active{transform:translateY(1px) scale(.99);transition-duration:100ms}
+  .btn:active,.theme button:active,.navlinks a:active,.admin-link:active,.admin-login:active,.mat-clear:active,.mat-filter-btn:active,.mat-tag-btn:active,.mat-chip:active,.gb-retry:active{transform:translateY(1px) scale(.99);transition-duration:100ms}
   .btn.primary:active{background:var(--btn-active);transform:translateY(1px) scale(.99);transition-duration:100ms}
   .btn.primary:hover:active{transform:translateY(1px) scale(.99)}
   .card:active{transform:translateY(1px) scale(.995);transition-duration:100ms}
@@ -240,7 +244,7 @@
     html{scroll-behavior:auto}
     html.js .rv{opacity:1 !important;transform:none !important}
     .btn:hover,.card:hover,.rows li:hover{transform:none !important}
-    .btn:active,.card:active,.theme button:active,.admin-link:active,.collapse-toggle:active{transform:none !important}
+    .btn:active,.card:active,.theme button:active,.admin-link:active,.admin-login:active,.collapse-toggle:active{transform:none !important}
     *{transition:none !important}
   }
   @media print{
@@ -304,10 +308,13 @@
       <a href="/now.html">现在</a><a href="#tools">工具</a><a href="#materials">学习资料</a><a href="#guestbook">留言</a><a href="#about">关于</a>
     </nav>
     <div class="nav-clock" aria-label="当前时间"><span id="navDate"></span><span class="mono" id="navClock">--:--:--</span></div>
-    <a class="admin-link" href="/admin/">控制台</a>
-    <div class="theme" role="group" aria-label="主题切换，浅色或深色">
-      <button type="button" id="btnLight" aria-pressed="true">☀ 浅色</button>
-      <button type="button" id="btnDark" aria-pressed="false">🌙 深色</button>
+    <div class="top-tools">
+      <button type="button" class="admin-link" id="settingsBtn">设置</button>
+      <a class="admin-login" id="adminLogin" href="/admin/">登录控制台</a>
+      <div class="theme" role="group" aria-label="主题切换，浅色或深色">
+        <button type="button" id="btnLight" aria-pressed="true">☀ 浅色</button>
+        <button type="button" id="btnDark" aria-pressed="false">🌙 深色</button>
+      </div>
     </div>
   </div>
 </header>
@@ -544,7 +551,7 @@
   </div>
 </footer>
 
-<script src="/home.js?v=20261227-design1"></script>
+<script src="/home.js?v=20261227-settings1"></script>
 <script src="/guestbook.js?v=20261227-1"></script>
 </body>
 </html>

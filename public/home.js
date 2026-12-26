@@ -90,6 +90,24 @@
     });
   }
   applyTheme(currentTheme(), false);
+  /* ---------- 设置连点 5 次弹出登录控制台（仅内存计数，不持久化） ---------- */
+  var settingsBtn = document.getElementById("settingsBtn");
+  var adminLogin = document.getElementById("adminLogin");
+  var settingsClicks = 0;
+  var settingsLastAt = 0;
+  if (settingsBtn && adminLogin) {
+    settingsBtn.addEventListener("click", function(){
+      var now = Date.now();
+      if (now - settingsLastAt <= 2000) settingsClicks += 1;
+      else settingsClicks = 1;
+      settingsLastAt = now;
+      if (settingsClicks >= 5) {
+        adminLogin.classList.add("show");
+        settingsClicks = 0;
+        settingsLastAt = 0;
+      }
+    });
+  }
   /* ---------- 图片淡入 ---------- */
   document.querySelectorAll(".art img, .card img.thumb").forEach(function(img){
     if (img.complete && img.naturalWidth > 0) img.classList.add("loaded");
