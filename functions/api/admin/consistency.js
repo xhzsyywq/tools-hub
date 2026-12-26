@@ -12,9 +12,14 @@ function parseTitle(row) {
   return raw === null || raw === undefined ? '' : String(raw);
 }
 
+function parseTags(row) {
+  const raw = row && (row.tags ?? row.TAGS ?? row.Tags);
+  return raw === null || raw === undefined ? '' : String(raw);
+}
+
 async function fetchTurso(env) {
-  const rows = await turso(env, 'SELECT id, title FROM materials ORDER BY id', []);
-  return rows.map((r) => ({ id: parseId(r), title: parseTitle(r) }));
+  const rows = await turso(env, 'SELECT id, title, tags FROM materials ORDER BY id', []);
+  return rows.map((r) => ({ id: parseId(r), title: parseTitle(r), tags: parseTags(r) }));
 }
 
 async function fetchNeon(env) {
@@ -24,12 +29,12 @@ async function fetchNeon(env) {
   const res = await fetch(`https://${host}/sql`, {
     method: 'POST',
     headers: { 'Neon-Connection-String': conn, 'content-type': 'application/json' },
-    body: JSON.stringify({ query: 'SELECT id, title FROM materials_backup ORDER BY id', params: [] }),
+    body: JSON.stringify({ query: 'SELECT id, title, tags FROM materials_backup ORDER BY id', params: [] }),
   });
   if (!res.ok) throw new Error('neon ' + res.status);
   const data = await res.json();
   if (!Array.isArray(data.rows)) throw new Error('neon shape');
-  return data.rows.map((r) => ({ id: parseId(r), title: parseTitle(r) }));
+  return data.rows.map((r) => ({ id: parseId(r), title: parseTitle(r), tags: parseTags(r) }));
 }
 
 async function fetchTiDB(env) {
@@ -41,24 +46,25 @@ async function fetchTiDB(env) {
   const res = await fetch(`https://http-${u.hostname}/v1beta/sql`, {
     method: 'POST',
     headers: { authorization: 'Basic ' + auth, 'content-type': 'application/json', 'TiDB-Database': db },
-    body: JSON.stringify({ database: db, query: 'SELECT id, title FROM materials_backup ORDER BY id' }),
+    body: JSON.stringify({ database: db, query: 'SELECT id, title, tags FROM materials_backup ORDER BY id' }),
   });
   if (!res.ok) throw new Error('tidb ' + res.status);
   const data = await res.json();
   if (!Array.isArray(data.rows)) throw new Error('tidb shape');
   if (data.rows.length && !Array.isArray(data.rows[0])) {
-    return data.rows.map((r) => ({ id: parseId(r), title: parseTitle(r) }));
+    return data.rows.map((r) => ({ id: parseId(r), title: parseTitle(r), tags: parseTags(r) }));
   }
   const cols = (data.types || []).map((t) => String(t.name || '').toLowerCase());
   const idIdx = cols.indexOf('id');
   const titleIdx = cols.indexOf('title');
-  if (idIdx < 0 || titleIdx < 0) throw new Error('tidb shape');
-  return data.rows.map((r) => ({ id: String(r[idIdx] ?? '').trim(), title: String(r[titleIdx] ?? '') }));
+  const tagsIdx = cols.indexOf('tags');
+  if (idIdx < 0 || titleIdx < 0 || tagsIdx < 0) throw new Error('tidb shape');
+  return data.rows.map((r) => ({ id: String(r[idIdx] ?? '').trim(), title: String(r[titleIdx] ?? ''), tags: String(r[tagsIdx] ?? '') }));
 }
 
 function byId(rows) {
   const m = new Map();
-  for (const r of rows) if (r.id) m.set(r.id, r.title);
+  for (const r of rows) if (r.id) m.set(r.id, { title: r.title, tags: r.tags ?? '' });
   return m;
 }
 
@@ -68,14 +74,16 @@ function compare(mainRows, backupRows) {
   const onlyInMain = [];
   const onlyInBackup = [];
   const titleMismatch = [];
-  for (const [id, title] of main) {
-    if (!backup.has(id)) onlyInMain.push({ id, title });
-    else if (backup.get(id) !== title) titleMismatch.push({ id, turso: title, backup: backup.get(id) });
+  const tagsMismatch = [];
+  for (const [id, mainRow] of main) {
+    if (!backup.has(id)) onlyInMain.push({ id, title: mainRow.title });
+    else if (backup.get(id).title !== mainRow.title) titleMismatch.push({ id, turso: mainRow.title, backup: backup.get(id).title });
+    if (backup.has(id) && backup.get(id).tags !== mainRow.tags) tagsMismatch.push({ id, main: mainRow.tags, backup: backup.get(id).tags });
   }
   for (const [id, title] of backup) {
-    if (!main.has(id)) onlyInBackup.push({ id, title });
+    if (!main.has(id)) onlyInBackup.push({ id, title: title.title });
   }
-  return { only_in_main: onlyInMain, only_in_backup: onlyInBackup, title_mismatch: titleMismatch };
+  return { only_in_main: onlyInMain, only_in_backup: onlyInBackup, title_mismatch: titleMismatch, tags_mismatch: tagsMismatch };
 }
 
 export async function onRequestGet({ request, env }) {
