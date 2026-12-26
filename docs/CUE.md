@@ -2321,3 +2321,9 @@ Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 
 - **建表与回滚（报告第 5、6 节）**：首次站内提交时代码触发 `CREATE TABLE/INDEX IF NOT EXISTS` 幂等建表（与访客统计表同一规范），本报告不是要 Mousa 手工执行 SQL；附完整可执行 SQL 一份与代码内建表语句逐字一致、只增新表。回滚为 `DROP TABLE guestbook_internal`，须站主确认后才执行、本轮不执行，现有留言表与数据零影响。
 - **后续落码预告（只列不做，报告第 7 节）**：提交入口仅严格 `internal===true` 算站内、缺省/非法按公开；后台只读口与删除；前端勾选行由 002 做；公开列表与导出一行不改。
 - **2026-12-27 07:12 审计修正（仅超限文案对齐一处）**：报告正文唯一约束说明与第 7 节落码预告中，超限提示文案由原「落码时再定」对齐为定版文案「今日已发送，明日再试」；除此一处文案外，报告结构、表结构、SQL 与回滚说明一律不变，未写业务代码、未建表、未合 main。状态：报告已入仓待 Cue 确认（文案已对齐定版）、未落码、未建表。
+
+## 2026-12-27 快速复审 001 站内留言数据库改动报告补改（Cue 审计并合入 main，写回）
+- **快速复审结论**：通过。`ls-remote` 核群报新 HEAD `df8ab1fdcec0bef0f7400c0c46701910aa276fcd` 与远端 `docs/guestbook-internal-report-20261227` 一致，上一轮审计 HEAD `5d6cea98b892189005d7972aae5d3d5155bf621a` 为其父提交；远端 main 基线 `50085e0d8e6590f0baed1d1d021348fff9f986a6`，分支 merge-base 与 main 一致。
+- **补改范围核对**：相对上一轮 HEAD 的 diff 仅 3 文件（`docs/GUESTBOOK-INTERNAL-DB-REPORT-20261227.md`、`docs/CUE.md`、`docs/CHANGELOG.md`），报告正文唯一约束说明与第 7 节落码预告、以及 CUE/CHANGELOG 对应记录三处均明确写定版文案「今日已发送，明日再试」；全分支 `git grep` 该文案命中 4 处（报告 2 处、CUE 修正行 1 处、CHANGELOG 首条 1 处），报告内无「落码时决定/落码时再定/待定」残留（CUE 修正行中「落码时再定」仅为历史原表述引用，非现行口径）。
+- **零业务 diff 与卫生**：`functions/`、`public/`（含 `public/_headers`）相对上一轮 HEAD 与相对 origin/main 均为零 diff；`public/_headers` SHA-256 仍为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`；补改 diff 与报告全文无密钥写入。分支相对 main 仅改上述 3 个 docs 文件（2 个提交：报告入仓 + 文案补改），无 `admin.css` 等登录页样式或业务文件混入，工作区异常报备核对通过。
+- **合入**：基于最新远端 main `50085e0` 在隔离副本普通 merge（无冲突），合并提交 `cb9dcb9584cc71e3483dbf481772a039361d720b`；本节与 CHANGELOG 首条为合入写回，随后推送 main。报告仍为待 Mousa 确认口径、未落码、未建表状态不变。

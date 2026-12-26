@@ -1,3 +1,5 @@
+## 2026-12-27 Cue 快速复审合入main并推送: 站内留言数据库改动报告补改(被审docs/guestbook-internal-report-20261227 df8ab1f,上一轮审计HEAD 5d6cea9,基线main 50085e0,普通merge cb9dcb9584cc71e3483dbf481772a039361d720b)
+- 快速复审通过: 补改相对上一轮HEAD仅报告/CUE/CHANGELOG三文件,三处均写定版「今日已发送，明日再试」且报告内无旧表述残留; functions/public零diff, public/_headers SHA-256 0a2e93b7…9963e不变,无密钥、无登录页样式混入; 报告待Mousa确认口径,未落码未建表。详见 docs/CUE.md「快速复审001站内留言数据库改动报告补改」节。
 ## 2026-12-27 07:12 站内留言数据库改动报告审计修正（仅对齐超限文案，分支 docs/guestbook-internal-report-20261227，待 Cue 确认、未落码未建表）
 - 仅将报告超限提示文案对齐定版「今日已发送，明日再试」（报告正文唯一约束说明与落码预告节）；其余报告结构、表结构、SQL、回滚说明不变，未写业务代码、未建表、未合 main。详见 docs/CUE.md「站内留言数据库改动报告入仓」节后修正记录。
 ## 2026-12-27 07:08 站内留言数据库改动报告入仓（分支 docs/guestbook-internal-report-20261227，基线 origin/main 50085e0，待 Cue 确认、未落码未建表）
