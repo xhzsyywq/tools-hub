@@ -389,6 +389,22 @@
   "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
  },
  {
+  "file": "regress-768-card1-dpr2.jpg",
+  "w": 484,
+  "h": 596,
+  "bytes": 46319,
+  "srcPng": "regress-768-card1-dpr2.png",
+  "note": "v14新增768对账帧，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "regress-768-card1-dpr3.jpg",
+  "w": 726,
+  "h": 894,
+  "bytes": 82399,
+  "srcPng": "regress-768-card1-dpr3.png",
+  "note": "v14新增768对账帧，开图自检通过，宽<=800且<=150KB"
+ },
+ {
   "file": "switch-0ms.jpg",
   "w": 800,
   "h": 500,

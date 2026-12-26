@@ -3230,5 +3230,71 @@
    "高清档仍超50KiB部分交Cue裁定豁免口径，不写已达标",
    "正式站闪白靠js-init.js落地验证，预览不宣称已治正式站"
   ]
+ },
+ "v14": {
+  "finalSource": {
+   "path": "/workspace/style-proposal-20261227/apple-animated-preview/index.html",
+   "sha256": "26e1053a7bdefb48c6bf243ea9cc48e1c20daf7fff76cd52624495ac0ec9c427",
+   "bytes": 59129,
+   "mtime": "2026-12-27T05:32:27+08:00",
+   "oldShaNote": "v13旧SHA（a4a671de…，108/57/51）计数作废，本增补只对上行最终SHA有效；本轮仅文案改动，令牌计数不变"
+  },
+  "tokenCountsFinal": {
+   "total6": 108,
+   "definitions": 57,
+   "styleOutside": 14,
+   "bodyOutside": 37,
+   "inlineGSI": 3,
+   "outsideTotal": 51,
+   "rgba": 59,
+   "fff3": 9,
+   "sameTokenStyleOutside": 0,
+   "note": "与v13同为108/57/51（本轮改动为说明区文案，无六位hex增删）；逐行见token-list-v14.md"
+  },
+  "oldRatioCleanup": {
+   "change": "说明区v11历史句“手机卡图改固定[旧比例]框（390下卡图框约364×205px、占视口约24%）”改为现行口径“361:120框，390下约364×121px；v11时期旧框比例与旧框高已作废，勿再引用”",
+   "grepAfter": {
+    "16/9": 0,
+    "600×114": 0,
+    "900×506": 0,
+    "600×338": 0,
+    "346×299": 0,
+    "364×205": 0,
+    "92px旧口径": 0,
+    "note": "grep 92px 字面命中1处为v14新增768实测数692px的子串误报（692px含92px），非旧口径残留，已逐处核对上下文"
+   }
+  },
+  "selection768": {
+   "viewport": "768 CSS宽",
+   "sizesAttr": "(max-width:760px) calc(100vw - 24px), (max-width:1160px) calc((100vw - 76px) / 3), 361px",
+   "declaredSlotPx": 230.67,
+   "computedSlotPx": 228.66,
+   "slotDiffNote": "差约2px为卡片左右边框1px×2（computed为img内容盒宽，sizes声明为含边框槽宽），声明与真实槽宽一致，无需改sizes",
+   "gridCols": "230.656px 230.672px 230.672px gap18px",
+   "samples": {
+    "DPR1": {
+     "needPx": 229,
+     "currentSrc": "card-tools-light-mobile-600.webp",
+     "naturalWidth": 600
+    },
+    "DPR2": {
+     "needPx": 457,
+     "currentSrc": "card-tools-light-mobile-600.webp",
+     "naturalWidth": 600
+    },
+    "DPR3": {
+     "needPx": 686,
+     "currentSrc": "card-tools-light-desktop-900.webp",
+     "naturalWidth": 900
+    }
+   },
+   "conclusion": "随DPR升高升档不降档（600→600→900），与理论值（槽宽约231px：DPR2需约461px选600、DPR3需约692px选900，按computed 228.66px计需457/686px，结论相同）及004更正后原始记录（DPR2选600、DPR3选900）一致；此前“降一档”系横比误述，已销账。不改sizes。768横溢0，39组无溢出无跳变结论不回退。参照：390 DPR1/2/3选600/900/1800，1280 DPR1/2选600/900，槽宽364/346px。",
+   "frames": [
+    "regress-768-card1-dpr2（484×596，选600档，脸完整）",
+    "regress-768-card1-dpr3（726×894，选900档，脸完整更锐）"
+   ]
+  },
+  "hidpiExemptionCueRuled": "卡图高清WebP接受；主视觉高清豁免但落码JPEG再压一档；仍不写已达标，逐张超标见v13.hidpiRecompressed",
+  "regressionNote": "登录干净帧/卡图比例361:120/折叠/按下已过关部分未回退未重裁；本轮只改说明区文案+实测768，未动CSS/图片/JS"
  }
 }
