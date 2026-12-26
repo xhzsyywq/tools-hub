@@ -2441,3 +2441,4 @@ DDL 前 Mousa 确认已给：站内留言口径已确认（Turso 新增、每 IP
 - **数据库口径**：新表 `guestbook_internal` 为已入仓报告 `docs/GUESTBOOK-INTERNAL-DB-REPORT-20261227.md` 经 Mousa 确认的幂等建表（代码首次站内提交时触发），不进 TiDB/Neon 备份，不改现有 `guestbook` 表；除此之外本次合入未做别的数据库操作。
 - **非阻断登记**：非 200 Hrana 形态、成功后 2 秒时间陷阱、真实 Google 登录/真机/读屏待站主本人验收。
 - **部署**：合入 main 后按仓库既有流程自动部署；部署后线上核对：首页勾选行在、未登录后台站内口 403、首页 200（结果回填本节后续记录）。
+- **部署后线上核对（2026-12-27 合入后实测，`https://tools.sleepywhale.loc.cc`，根域 302 至此）**：首页 200 且留言表单「仅站长可见，不公开」勾选行在（`guestbookInternal`）；未登录 `GET/POST /api/admin/guestbook-internal` 均回 403 `{"error":"forbidden"}`。三项全过。
