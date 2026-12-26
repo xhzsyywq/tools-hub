@@ -1,3 +1,5 @@
+## 2026-12-27 Cue 合入main并推送: 隐私前端(被审frontend/privacy-20261227 d57f810,基线main e32ce32,普通merge,隔离副本合入)
+- 状态已合入main与访客Cookie后端(f9b64f0)同批上线代码; 审计复看通过无阻断(实现细节已删净仅留90天结果话; 硬功能沿用已验: 离开单次上报带真实停留粗档/拒绝零上报/320px导航可见可点/无横溢); docs/CUE.md冲突保留双方追加章节去重、CHANGELOG自动合并并存, public/privacy.html与被审版逐字节一致, functions/api/visit.js未被覆盖, public/_headers SHA-256 0a2e93b7…9963e 不变; HTTPS真机验证(首次离页建Cookie/二次认回访)列为上线后核查项待组长执行, 本次未向正式站发测试请求。详见 docs/CUE.md「隐私前端」合入节。
 ## 2026-12-27 Cue 合入main并推送: 访客Cookie后端数据库改动报告(被审feat/visitor-cookie-20261227 3f64a93,基线main e32ce32,普通merge)
 - 状态已合入上线代码,首次同意访问时幂等建表; 主库Turso新增visit_device_counter(day/path/device/width/dpr/touch/theme/lang/stay/browser/returning/hits,主键为维度全列,枚举口径与代码一致,只存汇总计数不存明细)与visit_seen(visitor_hash只存SHA-256截断前32位、last_seen_day,90天过期删除、恰第90天保留、只删过期哈希不动汇总); 不改不删现有表与数据,visit_counter口径不变; 附带限流固定窗改滑动窗、GET返回{totals,devices}; 审计结论首审因returning列名未加引号被阻断,修复5处后复审通过(真实引擎建表/写入/读取实测); public/_headers未动。详见 docs/CUE.md「访客 Cookie 后端数据库改动报告」节。
 ## 2026-12-27 06:27 审计阻断修复 returning列名加引号(001,同分支 feat/visitor-cookie-20261227,上一版fed50bd,未合main正式站未动)
@@ -190,3 +192,25 @@
 - 首页按 v14 最终 SHA（26e1053a…c427）搬入正式站：主视觉+三卡三档 srcset/sizes（361:120 文件层裁切）、浅深双主题（js-init 样式前定主题防闪白）、玻璃仅装饰小图标、三态反馈、折叠 inert；保留 main 侧文案（留言审核提示）、接口与防刷不变，顺序为导航→主视觉→工具→资料→留言（关于置于留言后）。新增 `public/assets/img/` 48 个正式资产（WebP 主源+JPEG 兜底再压一档，哈希与美术清单一致，PNG 母版零入仓）；系统深色首载先下浅色图的例外经冷缓存实测消除（静态 picture 不带源、home.js 按已定主题写单套）。`public/_headers` 一行未改（SHA256 0a2e93b7…9963e）。高清 WebP/JPEG 超标项单列不写达标，详见 `docs/CUE.md`「002 前台落码」节。
 ## 2026-12-27 主按钮按下位移小修（frontend/btn-active-fix-20261227，基线 75cfdad，待 Cue 审计）
 - 修复细指针下主按钮按下被 hover 压住的问题：`.btn.primary:active` 补下沉微缩并新增 `.btn.primary:hover:active` 高特异性规则，按下真到 translateY(1px) scale(.99)（100ms），hover 仍只限细指针、触摸 :active 照常、禁用态无反馈不变；仅改 `public/index.html` 两行 CSS，`_headers` 与合并版 `js-init.js` 未动。详见 `docs/CUE.md`「主按钮按下位移小修」节。
+## 2026-12-27 隐私政策页（frontend/privacy-20261227，基线 e264acc，待 Cue 审计）
+- 新增静态页 `/privacy.html`（隐私政策/Cookie/禁止内容三节，禁止内容首条涉政，违规可不经通知删除或拒绝显示），文案按代码实查并对齐 001 最新 main 复核口径（仅一项主题本地存储、30 分钟后台会话 Cookie、无退出按钮、留言先审后发、防刷记录仅后台用、访问计数单列、不替 Google/Cloudflare 下结论）；首页页脚加隐私链接、留言区加同意提示行并链到对应锚点；`_headers` 与 `js-init.js` 与基线逐字节一致，关 JS 全文可读、375/390 无横溢。详见 `docs/CUE.md`「隐私政策页」节。
+## 2026-12-27 隐私页访客向删改 + 页脚链接高度（frontend/privacy-20261227，待 Cue 复核，不合 main）
+- 按老板意见把隐私页改成纯访客向：删除后台登录、会话 Cookie、退出按钮、Google 核验等站长控制台内容；Cookie 节改为「访客不设登录 Cookie、主题偏好存本地存储」；留言段只留收集与审核公开口径、防刷只说安全与审核不公开原始 IP；禁止内容只写访客不能发什么、违规不予显示。访问计数单列说明保留。另把隐私页页脚两链接点按高度补到 47px（原 24px）。详见 `docs/CUE.md`「隐私页访客向删改」节。
+## 2026-12-27 Cookie 可拒绝横幅 + 设备档上报对齐 001 定版（frontend/privacy-20261227，待 Cue 审计）
+- 首页加底部 Cookie 横幅（接受/拒绝，选择只存本地、清数据重问）；接受后才发访客 Cookie（后端 `sw_visitor`，001 分支）并上报粗粒度设备档，字段/枚举已对齐 001 定版（consent/device/width/dpr/touch/theme/lang）；停留粗档 stay 与浏览器大类 browser 前端已按语义准备、待后端补定版后对齐。拒绝不发不报、不影响浏览留言切主题。隐私页 Cookie 一节收口为两类用途（记住主题偏好、回访与汇总统计改进体验）。详见 `docs/CUE.md`「Cookie 可拒绝横幅」节。
+## 2026-12-27 stay/browser 对齐 001 补定版 + 保留期文案改 90 天（frontend/privacy-20261227，待 Cue 审计）
+- 前端上报 stay 改后端三档枚举（lt10|10to60|gt60）、browser 改六类枚举（chrome|safari|firefox|edge|samsung|other），与 001 补定版 c3379f8 一致；隐私页访客 Cookie 有效期文案由 180 天改为 90 天（以 001 的 90 天新版为准）。详见 `docs/CUE.md`「Cookie 可拒绝横幅」节更新。
+## 2026-12-27 隐私页第一节小标题去重（frontend/privacy-20261227，待 Cue 审计）
+- 第一节小标题「隐私政策」改为「访客信息说明」，页首大标题保留，锚点与目录跳转不变；确认保留期文案为 90 天、无 180 天残留。详见 `docs/CUE.md`「隐私页第一节小标题去重」节。
+## 2026-12-27 双上报修复（frontend/privacy-20261227，待 Cue 审计）
+- 访问上报改为同一次访问只报 1 次（打开/接受时报、stay=lt10，离开不再补报，去重保留），修复双计；home.js 注释 180 天改 90 天；隐私页本地存储表述统一为 sw-theme 与 sw-cookie 两项。详见 `docs/CUE.md`「双上报修复」节。
+## 2026-12-27 离开上报定版 + 文案对齐 + 窄屏导航修复（frontend/privacy-20261227，待 Cue 审计）
+- 上报改为离开/切后台只报一次带真实停留粗档（sendBeacon 优先、keepalive 回退、去重保留），替换已否掉的打开即报方案；实测 pagehide/切后台/跳转/关标签四路径各恰好 1 次、拒绝零上报。隐私页同步：主题档随载荷写准、补停留粗档与浏览器大类、收窄为首页上报口径、回访哈希保留 90 天过期后顺带清理（Cookie 签发 90 天到期）、精确 IP 不写入统计记录、禁止内容补限制提交、留言来源 IP 仅防刷审核不公开。320/375/390 页头改换行布局，导航整行可见可点、溢出 0、锚点不被顶栏挡。详见 `docs/CUE.md`「离开上报定版替换」节。
+## 2026-12-27 旧访客 Cookie 表述补正（frontend/privacy-20261227，待 Cue 审计）
+- 隐私页写准拒绝后的旧 Cookie 行为：拒绝/未选择时前端不再上报统计、服务端不再新发 Cookie；此前接受留下的旧 Cookie 在 90 天到期或清除浏览器数据前仍保留，并随资料、留言等同站请求自动携带，其他接口不拿它做统计。仅文案，不改代码与服务端。详见 `docs/CUE.md`「旧访客 Cookie 自动携带表述补正」节。
+## 2026-12-27 前端审计三处文案补正（frontend/privacy-20261227，待审计复看）
+- 主题偏好改为本地保存、接受后统计上报含主题档；访问量收窄为仅首页；回访哈希改为从最后一次被识别起保留 90 天、过期后在后续同意访问时顺带清理。仅文案，详见 `docs/CUE.md`「前端审计三处文案补正」节。
+## 2026-12-27 隐私页瘦身（访客向收口，frontend/privacy-20261227，待审计复看）
+- 删除键名、哈希与保留清理机制、内存限流、旧 Cookie 携带、90 天数字等实现细节，只留访客必需告知：收什么、干什么、能否拒绝及影响、清数据重置；留言来源只写为防刷与审核记录、不公开；禁止内容保留（首条涉政、含限制提交）。详见 `docs/CUE.md`「隐私页瘦身」节。
+## 2026-12-27 补访客 Cookie 保留期一句（frontend/privacy-20261227，待审计复看）
+- 按裁决在瘦身版基础上补回结果句「访客 Cookie 保留 90 天」，不写哈希、清理时机等机制；其余瘦身内容不动。详见 `docs/CUE.md`「补回访客 Cookie 保留期结果句」节。
