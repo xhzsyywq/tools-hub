@@ -318,7 +318,9 @@
   }
   @media (max-width:640px){
     .wrap{padding:0 20px}
-    .nav-inner{gap:14px}
+    .nav{height:auto}
+    .nav-inner{gap:14px;height:auto;flex-wrap:wrap;row-gap:2px;padding-top:6px;padding-bottom:6px}
+    .nav-links{flex-wrap:wrap}
     .wordmark{font-size:17px}
     .nav-links a{padding:8px 9px;font-size:14px}
     .nav-links a::after{left:9px;right:9px}
@@ -445,6 +447,7 @@
       sleepywhale
     </a>
     <nav class="nav-links" aria-label="页面段落">
+      <a href="/now.html">现在</a>
       <a href="#tools">工具</a>
       <a href="#materials">学习资料</a>
       <a href="#about">关于</a>
