@@ -1909,3 +1909,10 @@ Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 
 - `docs/skills/animate/SKILL.md` — emilkowalski/skills（MIT，上游 HEAD `82d613b`）：先判断该不该动、再选工具的阶梯（CSS → WAAPI）、时长/曲线表、reduced-motion 与 hover 门控随动效一起交付。
 - `docs/skills/accessibility-engineering/SKILL.md` — addyosmani/agent-skills（MIT，Copyright (c) 2025 Addy Osmani，上游 HEAD `702dac3`）：WCAG 2.2 AA 审计与整改（自动化只是冒烟、手动键盘/读屏必查、触控 24px AA / 44px AAA）。
 裁剪口径（硬底线，文内均有「本仓」标注，冲突时以本仓为准）：CSP 不放宽、无外部字体/CDN、不引入 Motion/Framer Motion/React 示例写法（相关代码块改为参数语义参考，原生用 CSS/WAAPI 手写积分）；每份文末追加本仓检查项，保留 reduced-motion 与关 JS 后内容仍成立两项。上游引用的同仓文件未入仓：animate 的 `RECIPES.md`、`pick-ui-library`/`review-animations` 等同仓 skill，accessibility 的 `scripts/audit-a11y.sh`、`references/shared/accessibility-checklist.md`、`agents/accessibility-auditor.md`、`frontend-ui-engineering`——缺失时按本文件规则与本仓检查项执行，审计工具（axe-core/pa11y）仅本地运行、不入运行时。vercel web-design-guidelines 因未找到 LICENSE 不原文入仓（只蒸馏、不在本笔）；gsap-skills 暂缓不装。本笔未改 `public/_headers`、业务代码与数据库。用法：做页面/动效/无障碍审计前按需读对应 SKILL.md，与既有设计类 skill 配合。
+
+### Cue 审计合流：设计 skill 增补入仓通过并合入 main（2026-12-27 04:56 +0800，被审 `c873a7c`，基线 `cfb7602`）
+- 远端核对：`origin/docs/skills-apple-animate-a11y-20261227` = `c873a7c375eb32016fcb47a66b1103c9f52db411` 与交审一致，`origin/main` = `cfb7602daf19140a27f871db912107595fb70883`，merge-base = 基线，单提交直连、无分叉，合流为快进。
+- 许可证：上游实测 HEAD emilkowalski/skills `82d613b20ae1ef6e8c1951232d8f8edabf784f95`、addyosmani/agent-skills `702dac3bb2282d8c88c003acb15070e21331cd08` 与三文件头一致；两仓 LICENSE 原文均为 MIT（Copyright (c) 2026 Emil Kowalski / Copyright (c) 2025 Addy Osmani），署名无误。
+- 与上游 diff：三份 SKILL.md 仅文件头来源行、文内「本仓」标注（Motion/React 示例改为参数语义参考并标注本仓不引入、未入仓引用文件注记）、文末本仓检查项（prefers-reduced-motion 降级、关 JS 后内容仍成立）；无 CDN/字体/@import/script 运行时外部引入，vercel 未原文入仓、gsap 暂缓均未出现于三文件。相对基线仅 5 个文档文件（+682 行），无业务代码与数据库改动，`git diff --check` 干净。
+- `public/_headers` 零改动，SHA-256 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`（main/基线/分支三方一致），CSP 未改。
+- **结论**：通过，快进合入 main 并追加本审计结论节；后续页面/动效/无障碍工作按三份 skill 与各自本仓检查项执行。
