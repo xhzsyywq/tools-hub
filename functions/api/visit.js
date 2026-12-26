@@ -67,9 +67,9 @@ function ensureSchema(env) {
           'lang TEXT NOT NULL, ' +
           'stay TEXT NOT NULL DEFAULT \'unknown\', ' +
           'browser TEXT NOT NULL DEFAULT \'unknown\', ' +
-          'returning INTEGER NOT NULL DEFAULT 0, ' +
+          '"returning" INTEGER NOT NULL DEFAULT 0, ' +
           'hits INTEGER NOT NULL DEFAULT 0, ' +
-          'PRIMARY KEY (day, path, device, width, dpr, touch, theme, lang, stay, browser, returning)' +
+          'PRIMARY KEY (day, path, device, width, dpr, touch, theme, lang, stay, browser, "returning")' +
           ')',
         []
       );
@@ -266,9 +266,9 @@ export async function onRequestPost({ request, env }) {
     if (consented) {
       await turso(
         env,
-        'INSERT INTO visit_device_counter (day, path, device, width, dpr, touch, theme, lang, stay, browser, returning, hits) ' +
+        'INSERT INTO visit_device_counter (day, path, device, width, dpr, touch, theme, lang, stay, browser, "returning", hits) ' +
           'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1) ' +
-          'ON CONFLICT(day, path, device, width, dpr, touch, theme, lang, stay, browser, returning) DO UPDATE SET hits = hits + 1',
+          'ON CONFLICT(day, path, device, width, dpr, touch, theme, lang, stay, browser, "returning") DO UPDATE SET hits = hits + 1',
         [day, path, device, width, dpr, touch, theme, lang, stay, browser, returning]
       );
     }
@@ -293,7 +293,7 @@ export async function onRequestGet({ env }) {
     try {
       devices = await turso(
         env,
-        'SELECT day, path, device, width, dpr, touch, theme, lang, stay, browser, returning, hits ' +
+        'SELECT day, path, device, width, dpr, touch, theme, lang, stay, browser, "returning", hits ' +
           'FROM visit_device_counter ORDER BY day DESC, hits DESC LIMIT 200',
         []
       );

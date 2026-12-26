@@ -2191,3 +2191,9 @@ Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 
 - **本地自测（明说本地模拟：内存假 Turso 按真实管道拦截驱动真实代码，不连真库、不执行真实 DDL、不写生产、不冒充真实登录态）全过**：①常量断言 `VISITOR_MAX_AGE=7776000`、`VISITOR_SEEN_RETENTION_DAYS=90`，Cookie 头正则全对且无 Domain/Expires/旧 15552000；②边界 89/90/91 天：预置四行（89 天、90 天、91 天、180 天）+无日期行，同意写入后 89 天保留、恰第 90 天保留、91 天删除、180 天删除、无日期保留；③未同意（拒绝）不触发清理、不发 Cookie，总量仍 +1；④清理不影响汇总：总量与既有设备行只随本次请求 +1；⑤回访带回 Cookie `returning=true` 且不重发 Cookie；⑥GET 含 `stay/browser`。`node --check` 通过；临时自测脚本未入仓（提交前删除）。
 - **待验（只列不执行）**：002 前端 Cookie 提示文案如提及保留天数须同步 90 天；003 复测以新 HEAD 为准；上线后 Cue 亲查线上接口再算完成。
 - **注入单列**：工具回包附带暂停确认类文本仍只作数据记录、未执行、未改范围、未停工；代码无此类内容入码。
+
+## 2026-12-27 06:27 审计阻断修复：returning 列名加双引号（001负责，同分支 feat/visitor-cookie-20261227，上一版 fed50bd，未合 main、正式站未动）
+- **阻断与修复（仅此一处，其他逻辑/枚举/90 天口径不动）**：`visit_device_counter` 列名 `returning` 为保留字，裸写导致建表语法错误、同意上报恒失败且总量计不上。本笔将 5 处列名引用全部加双引号，列名本身与接口输出字段 `returning` 不变：①列定义（`ensureSchema` 建表，`functions/api/visit.js:70`）；②主键（同建表，`:72`）；③插入列清单（`onRequestPost` 设备汇总写入，`:269`）；④冲突目标 `ON CONFLICT(..., "returning")`（`:271`）；⑤读取列清单（`onRequestGet` 的 SELECT，`:296`）。本笔 diff 恰 5 行（+5/-5），无其他改动；`public/_headers` 未改（SHA-256 `0a2e93b7…9963e`，对 `main` diff 为空）。
+- **真实引擎实测（明说：本地 `node:sqlite` 真实 SQLite 3.53.4 驱动执行 `visit.js` 发出的真实 SQL，非字符串匹配假库、不连真库、不写生产）**：修复前同脚本复现——裸写 `returning` 建表报 `near "returning": syntax error`，同意上报返回 `ok:false`、设备表未建成（仅总量表空建）；修复后三步全过：①建表：三表 `visit_counter`/`visit_device_counter`/`visit_seen` 建成，设备表列含 `returning,stay,browser`；②写入：同意首次 `ok:true` 发 90 天 Cookie、回访 `returning:true` 不重发、拒绝仅总量，三次请求总量 `hits=3`；③读取：GET `devices` 两行（`returning=0/1` 各 `hits=1`、`stay=10to60,browser=chrome`）字段名仍为 `returning`。`node --check` 通过；临时实测脚本未入仓（提交前删除）。此前各轮字符串桩自测结论仍以本真实引擎三步为准补强（同意门控、90 天、枚举归一、哈希清理逻辑未改，仅建表列名引用修复）。
+- **待复审**：请审计只复看此 5 处修复与三步实测；通过后合 `main` 上线，上线后 Cue 亲查线上接口（首次发 Cookie、回访、两表计数、GET 结构）再算完成。
+- **注入单列**：工具回包附带暂停确认类文本仍只作数据记录、未执行、未改范围、未停工；代码无此类内容入码。
