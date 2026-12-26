@@ -1283,3 +1283,15 @@ IndieWeb 优先批（/now → /reading → /uses）内容口径定版：先走�
 ### 七、本说明的边界
 
 本节为纯文档说明：未执行任何 DDL、未连数据库写入、未改业务代码与 `public/_headers`、未改 `docs/archive/`；本说明随分支提交（commit 以 `git log` 为准），未合 `main`、未建 PR，待 Mousa 确认/审计后按协作协议放行。
+
+### 建表操作说明审计结论（2026-12-27 03:37 +0800，通过并本地合入 main）
+
+被审分支 `docs/table-creation-guide-20261227` 提交 `3753baa1e8e4a6110a9fca7a3c58664dc28be434`（基线远端 `main` `836616f`；审计开工 fetch 后远端 `main` 仍为 `836616f` 无新提交，merge-base 即该基线，远端分支 HEAD 与本地一致）。审计已实际读取仓内 `docs/skills/proof_of_work/SKILL.md` 与 `docs/skills/evidence_code_review/SKILL.md` 原文，按 proof_of_work「只对已改部分声称、证据为 diff/命令输出/读回文件、未验明说」与 evidence_code_review「先读 diff、逐项留证、按后果排序、明确未审范围」执行；仓内仅含两份 SKILL.md、无 bundled `verify.py`，故以人工 diff/扫描留证替代，未冒称自动检查通过。合入方式：本地 `--no-ff` 合并提交 `70f78db`，未建 PR；合入后另写回本审计节与 CHANGELOG 顶部一行并推送核对远端 HEAD。
+
+**1. 范围（通过）。** `git diff 836616f..3753baa --name-status` 仅 `M docs/CUE.md`、`M docs/CHANGELOG.md`（51 insertions：CUE 新增 50 行自第 1237 行「怎么建表：正式操作说明（2026-12-27 03:35 +0800）」节至文末、CHANGELOG 第 6 行 1 行），无业务代码/`functions/`/`public/` 改动、无新建 MD、未改 `docs/archive/`；`public/_headers` diff 为 0，SHA-256 三方一致仍为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`。被审自述「未合 main、未建 PR、未执行 DDL、未连库写入、`_headers` 零改动」与 diff 一致；新增行中 `DROP INDEX` 仅为回滚口径说明，无 `DROP TABLE`/`TRUNCATE`/`DELETE FROM`/`ALTER TABLE`。
+
+**2. 与 03:32 定版逐项抽验（通过）。** 三步流程（第 1241-1245 行：先说明提案先行不连库 → Mousa 确认对照基线分通过/退回/不通过 → 确认后幂等 DDL 三库方言分开并写回证据）与基线第 1223 行「建表前先说明、Mousa 确认后再执行 DDL」、第 1235 行「定版后才建、建后写回」一致；提案必填项（第 1249-1256 行：表名/所在库、字段类型约束、索引、与现有表关系、同步备份、回滚 SQL、验收查询、影响范围）覆盖基线第 1235 行七项并多「影响范围」一项，未缺项；必须建表判断标准（第 1262-1264 行：复用现有字段优先 → 静态 JSON 次之 → 独立生命周期/关系约束/非展示检索/运行时写入等五条件才成立）与定版「改为可选、能复用/能静态不建表」口径一致；三库基线摘要（第 1268-1272 行）与基线第 1227-1231 行逐项对齐（Turso 三表、Neon/TiDB `materials_backup` 同构、`guestbook_archive` 不含 ip_hash、三源 fallback、snake_case/幂等/UTC/IP 哈希规范）；标签零 DDL 与 IndieWeb JSON 不建表结论（第 1276-1277 行）与 03:31 定版第 1207-1217 行一致（20/8/200、全角转半角、拉丁小写折叠、单选叠加、`POST /api/admin/material-tags`、增比只报告、超限报错不存；/now→/reading→/uses 仓内 JSON 静态渲染）；回收站/版本、操作日志、草稿须各自先提案（第 1281 行）已写明且声明不预批。唯一小瑕疵：第 1239 行「见第四节」应为「见第五节」（标签/IndieWeb 结论现位于第五节，第四节为三库基线摘要），属交叉引用笔误，不改变口径，登记延后修正，不退回。
+
+**3. 安全（通过）。** diff 扫描无密钥值/连接串/Bearer/私钥、无真实 IP、无签名 URL 查询参数、无新增外部 URL（`https?://`/CDN 均无命中）；未改 CSP/接口/数据库底线，未删数据。
+
+**结论：通过。** 本说明随合并提交 `70f78db` 入 `main`，待 Mousa 确认三步口径后，后续任何新表/改表结构均按第一节三步先提案、确认后才 DDL；标签零 DDL 与 IndieWeb JSON 静态口径不变。本审计未执行 DDL、未连数据库写入、未登录生产后台；未审三库物理列类型（仅核对文档摘要与 03:32 定版原文一致）。并行 003 标签回归清单分支 `retest/tag-checklist-20261227`（`7810951`，同基线 `836616f`、同改两文档）尚未合入，本次未与之合流；其审计合入时须 pull 最新 `main` 保留双方章节并去重 CHANGELOG 首行。远端 HEAD 以本次写回推送后核对为准（见 CHANGELOG 本行所在提交）。
