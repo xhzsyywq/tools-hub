@@ -40,10 +40,21 @@
   }
 
   function formatTime(s) {
-    // 服务端 created_at 为 UTC 的 "YYYY-MM-DD HH:mm:ss"，按 UTC 格式化为 "YYYY-MM-DD HH:mm"。
-    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(s || ""));
+    // 服务端 created_at 为 UTC 的 "YYYY-MM-DD HH:mm:ss"（SQLite datetime('now')），
+    // 须按 UTC 解析再转浏览器本地时区显示；旧写法直接截取字符串会慢 8 小时（UTC+8）。
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/.exec(String(s || ""));
     if (!m) return String(s || "");
-    return m[1] + "-" + m[2] + "-" + m[3] + " " + m[4] + ":" + m[5];
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)));
+    if (isNaN(d.getTime())) return String(s || "");
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+
+  function timeDateTimeAttr(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/.exec(String(s || ""));
+    if (!m) return null;
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)));
+    return isNaN(d.getTime()) ? null : d.toISOString();
   }
 
   // kind: "" 普通 / "ok" 成功待审 / "warn" 被限流 / "error" 校验或网络失败，四种状态文案与配色分明。
@@ -95,6 +106,8 @@
       var time = document.createElement("time");
       time.className = "gb-time";
       time.textContent = formatTime(row.created_at);
+      var dt = timeDateTimeAttr(row.created_at);
+      if (dt) time.setAttribute("datetime", dt);
       head.appendChild(name);
       if (row.geo_city) head.appendChild(city);
       head.appendChild(time);
