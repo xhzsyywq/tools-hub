@@ -165,3 +165,5 @@ button:focus-visible,input:focus-visible,a:focus-visible,.switch:focus-visible{o
 #mat-msg.is-error,#gb-msg.is-error,#up-status.is-error{color:var(--err)}
 .upload-fields .hint,.upload-fields #up-status,.upload-fields #up-progress-wrap,.upload-fields #up-dup-warning{grid-column:1/-1}
 @media(max-width:680px){.item-list li{display:block}.mat-actions,.gb-actions{display:flex;flex-direction:column}.mat-actions button,.gb-actions button{flex:1 1 auto;width:100%}}
+@media(min-width:681px){.settings-panel{top:calc(100% + 106px);right:calc(100% + var(--space-4))}}
+@media(min-width:391px) and (max-width:680px){.settings-panel{top:auto;bottom:calc(100% + var(--space-1))}}
