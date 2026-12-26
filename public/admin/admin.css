@@ -34,3 +34,4 @@ button:hover{background:#5a4227}button:focus-visible,input:focus-visible,a:focus
 .collapse-inner[aria-hidden="true"]{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.collapse-wrap{transition:none}.collapse-chevron{transition:none}}
 @media(max-width:680px){.shell{width:calc(100% - 32px);padding-top:16px}.page-head{align-items:flex-start;flex-direction:column;gap:20px}.card{padding:18px}.upload-fields{grid-template-columns:minmax(0,1fr)}.upload-fields button{width:100%}.gb-actions button,.actions button{flex:1 1 100%}}
+.ops-summary{display:block;white-space:pre-wrap;overflow-wrap:anywhere}.ops-raw-toggle{margin-top:10px}.ops-raw{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;margin:10px 0 0;padding:10px;border:1px solid var(--line);border-radius:8px;background:#17110e;color:var(--muted);font-size:.85rem}

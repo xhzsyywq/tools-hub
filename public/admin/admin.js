@@ -399,18 +399,104 @@ function setOpsBusy(busy) {
   document.getElementById('btn-consistency').disabled = busy;
 }
 
+// 维护区失败文案翻译：403 用统一登录提示，其余带状态码原文便于排查；网络异常单独说明。
+function opsErrorText(e) {
+  if (e && e.status === 403) return '登录已过期或无权访问，请刷新页面重新登录';
+  if (e && e.status) return `${e.message}（HTTP ${e.status}）`;
+  return (e && e.message) || '未知错误';
+}
+
+function opsCountText(v) {
+  return v === null || v === undefined ? '读取失败' : `${v} 条`;
+}
+
+function opsDiffLines(label, diff, mainName, backupName) {
+  const lines = [];
+  const onlyMain = Array.isArray(diff && diff.only_in_main) ? diff.only_in_main : [];
+  const onlyBackup = Array.isArray(diff && diff.only_in_backup) ? diff.only_in_backup : [];
+  const mismatch = Array.isArray(diff && diff.title_mismatch) ? diff.title_mismatch : [];
+  lines.push(`${label}：仅在${mainName}有 ${onlyMain.length} 条，仅在${backupName}有 ${onlyBackup.length} 条，标题不一致 ${mismatch.length} 条`);
+  for (const d of onlyMain) lines.push(`· 仅${mainName}有（${backupName}缺失）：id ${d.id}《${d.title}》`);
+  for (const d of onlyBackup) lines.push(`· 仅${backupName}有（${mainName}缺失）：id ${d.id}《${d.title}》`);
+  for (const d of mismatch) lines.push(`· 标题不一致：id ${d.id}，${mainName}《${d.turso}》≠ ${backupName}《${d.backup}》`);
+  return lines;
+}
+
+function formatConsistencySummary(r) {
+  const counts = (r && r.counts) || {};
+  const sources = (r && r.sources) || {};
+  const lines = ['一致性检查结果：'];
+  for (const [key, name] of [['turso', 'Turso 主库'], ['neon', 'Neon 备份'], ['tidb', 'TiDB 备份']]) {
+    const s = sources[key];
+    if (s && s.ok) lines.push(`${name}：${opsCountText(s.count != null ? s.count : counts[key])}，读取正常`);
+    else lines.push(`${name}：读取失败（${opsCountText(counts[key])}），本项无法比对`);
+  }
+  const diffs = (r && r.differences) || {};
+  if (diffs.neon) lines.push(...opsDiffLines('Turso 与 Neon 备份比对', diffs.neon, 'Turso 主库', 'Neon 备份'));
+  if (diffs.tidb) lines.push(...opsDiffLines('Turso 与 TiDB 备份比对', diffs.tidb, 'Turso 主库', 'TiDB 备份'));
+  if (diffs.neon_vs_tidb) lines.push(...opsDiffLines('Neon 与 TiDB 备份互比', diffs.neon_vs_tidb, 'Neon 备份', 'TiDB 备份'));
+  const totalDiff = [diffs.neon, diffs.tidb, diffs.neon_vs_tidb].reduce((sum, d) => sum + (d ? (d.only_in_main || []).length + (d.only_in_backup || []).length + (d.title_mismatch || []).length : 0), 0);
+  const anySourceFailed = ['turso', 'neon', 'tidb'].some((k) => !(sources[k] && sources[k].ok));
+  if (totalDiff === 0 && !anySourceFailed) lines.push('结论：三源条数与标题一致，未发现差异。');
+  else if (totalDiff === 0) lines.push('结论：已成功比对的库之间未发现差异；但有库读取失败，完整结论待该库恢复后重查。');
+  else lines.push(`结论：发现差异共 ${totalDiff} 项（明细见上）；备份里仅有而主库没有的记录也可能是已删未同步，需人工确认，本检查不自动删改任何数据。`);
+  if (r && r.note) lines.push(`说明：${r.note}`);
+  return lines.join('\n');
+}
+
+function formatExportSummary(r) {
+  const lines = ['导出结果：'];
+  if (r && r.ok) lines.push('状态：成功');
+  else lines.push(`状态：${r && r.error ? r.error : '未知'}`);
+  lines.push(`Turso 主库已通过留言：${opsCountText(r && r.turso_approved)}`);
+  lines.push(`本次写入 TiDB 归档：${opsCountText(r && r.exported)}`);
+  lines.push(`TiDB 归档表现有：${opsCountText(r && r.archive_count)}`);
+  lines.push('只导出已通过留言，不含 IP 哈希；未改动现有留言。');
+  return lines.join('\n');
+}
+
+// 维护区输出：默认中文摘要（textContent 渲染），有原始数据时附「查看原始」按钮展开原始 JSON。
+function setOpsOut(text, raw) {
+  const out = document.getElementById('ops-out');
+  if (!out) return;
+  out.replaceChildren();
+  const summary = document.createElement('span');
+  summary.className = 'ops-summary';
+  summary.textContent = text;
+  out.appendChild(summary);
+  if (raw != null) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ops-raw-toggle';
+    btn.textContent = '查看原始';
+    btn.setAttribute('aria-expanded', 'false');
+    const pre = document.createElement('pre');
+    pre.className = 'ops-raw';
+    pre.hidden = true;
+    pre.textContent = JSON.stringify(raw, null, 2);
+    btn.addEventListener('click', () => {
+      const open = pre.hidden;
+      pre.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '收起原始' : '查看原始';
+    });
+    out.appendChild(btn);
+    out.appendChild(pre);
+  }
+}
+
 async function exportGuestbook() {
   if (opsBusy) return;
   opsBusy = true;
   setOpsBusy(true);
   const out = document.getElementById('ops-out');
-  out.textContent = '导出中…';
+  setOpsOut('导出中…', null);
   try {
     const r = await api('/api/admin/guestbook-export', { method: 'POST' });
-    out.textContent = JSON.stringify(r, null, 2);
+    setOpsOut(formatExportSummary(r), r);
     loadGuestbook();
   } catch (e) {
-    out.textContent = '导出失败：' + e.message;
+    setOpsOut('导出失败：' + opsErrorText(e) + '。请稍后重试；如仍失败，把这行文案发给 Cue 排查（已通过留言仍在 Turso 主库，未丢失）。', null);
   } finally {
     opsBusy = false;
     setOpsBusy(false);
@@ -422,12 +508,12 @@ async function checkConsistency() {
   opsBusy = true;
   setOpsBusy(true);
   const out = document.getElementById('ops-out');
-  out.textContent = '检查中…';
+  setOpsOut('检查中…', null);
   try {
     const r = await api('/api/admin/consistency');
-    out.textContent = JSON.stringify(r, null, 2);
+    setOpsOut(formatConsistencySummary(r), r);
   } catch (e) {
-    out.textContent = '检查失败：' + e.message;
+    setOpsOut('检查失败：' + opsErrorText(e) + '。请稍后重试；如仍失败，把这行文案发给 Cue 排查。检查只读、未改动任何数据。', null);
   } finally {
     opsBusy = false;
     setOpsBusy(false);
