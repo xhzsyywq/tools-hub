@@ -39,22 +39,32 @@
     });
   }
 
-  function formatTime(s) {
-    // 服务端 created_at 为 UTC 的 "YYYY-MM-DD HH:mm:ss"（SQLite datetime('now')），
-    // 须按 UTC 解析再转浏览器本地时区显示；旧写法直接截取字符串会慢 8 小时（UTC+8）。
+  // 服务端 created_at 为 UTC 的 "YYYY-MM-DD HH:mm:ss"（SQLite datetime('now')），
+  // 须按 UTC 解析再转浏览器本地时区显示；旧写法直接截取字符串会慢 8 小时（UTC+8）。
+  // 越界值（如 2026-13-40 25:99:99）经 Date.UTC 会进位成错误日期，须先按真实日历校验，
+  // 校验不过回退原文显示、datetime 属性不输出，避免显示进位后的假日期。
+  function parseUtcTime(s) {
     var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/.exec(String(s || ""));
-    if (!m) return String(s || "");
-    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)));
-    if (isNaN(d.getTime())) return String(s || "");
+    if (!m) return null;
+    var year = +m[1], month = +m[2], day = +m[3], hour = +m[4], minute = +m[5], second = +(m[6] || 0);
+    if (month < 1 || month > 12 || day < 1 || day > 31 || hour > 23 || minute > 59 || second > 59) return null;
+    var d = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
+    // 回读校验：进位（如 2 月 30 日滚到 3 月）一律判无效。
+    if (isNaN(d.getTime()) || d.getUTCFullYear() !== year || d.getUTCMonth() !== month - 1 || d.getUTCDate() !== day ||
+        d.getUTCHours() !== hour || d.getUTCMinutes() !== minute || d.getUTCSeconds() !== second) return null;
+    return d;
+  }
+
+  function formatTime(s) {
+    var d = parseUtcTime(s);
+    if (!d) return String(s || "");
     function pad(n) { return (n < 10 ? "0" : "") + n; }
     return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
   }
 
   function timeDateTimeAttr(s) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/.exec(String(s || ""));
-    if (!m) return null;
-    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)));
-    return isNaN(d.getTime()) ? null : d.toISOString();
+    var d = parseUtcTime(s);
+    return d ? d.toISOString() : null;
   }
 
   // kind: "" 普通 / "ok" 成功待审 / "warn" 被限流 / "error" 校验或网络失败，四种状态文案与配色分明。
@@ -75,8 +85,10 @@
   function updateCount() {
     if (!countEl) return;
     var n = Array.from(contentEl.value).length;
-    countEl.textContent = n + " / " + MAX_CONTENT;
-    countEl.classList.toggle("is-near", n > MAX_CONTENT - 50);
+    var atLimit = n >= MAX_CONTENT;
+    countEl.textContent = n + " / " + MAX_CONTENT + (atLimit ? " · 已达上限" : "");
+    countEl.classList.toggle("is-near", n > MAX_CONTENT - 50 && !atLimit);
+    countEl.classList.toggle("is-limit", atLimit);
   }
 
   function render(rows) {
@@ -171,7 +183,7 @@
       return;
     }
     if (Array.from(content).length > MAX_CONTENT) {
-      setStatus("留言太长了（最多 500 字），请删减后再提交。", "error");
+      setStatus("留言太长了（最多 500 字），请删减后再提交，删减后直接重提即可。", "error");
       contentEl.focus();
       return;
     }
@@ -208,13 +220,13 @@
           updateCount();
           setStatus("已提交，待审核 — 站主审核通过后会显示在这里。", "ok");
         } else if (res.status === 429) {
-          setStatus("提交太频繁了，已被限流，请稍后再试。", "warn");
+          setStatus("提交太频繁了，已被限流，请稍后再试。你填写的内容已保留，不用重填。", "warn");
         } else {
-          setStatus("校验未通过：" + String(res.data.error || "提交失败，请稍后再试"), "error");
+          setStatus("校验未通过：" + String(res.data.error || "提交失败，请稍后再试") + "。你填写的内容已保留，修改后直接重提即可。", "error");
         }
       })
       .catch(function () {
-        setStatus("网络异常，提交失败，请检查网络后重试。", "error");
+        setStatus("网络异常，提交失败，可能是网络暂时不可用。你填写的内容已保留，检查网络后直接重提即可。", "error");
       })
       .then(function () {
         setSubmitting(false);
