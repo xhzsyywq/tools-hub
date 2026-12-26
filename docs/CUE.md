@@ -742,3 +742,29 @@ Cue 完成复测任务后，须到 **Agent 合作空间 @Mousa** 提醒汇报，
 - Cue：负责 T-000 审计合流与最终验收衔接（Mousa 总指挥验收）；容器深度校验待站主恢复容器后另行派工。
 
 **提交状态。** 本节随本次文档提交入仓（仅改文档：`docs/CUE.md`、`docs/CHANGELOG.md`、`docs/AGENT-COLLABORATION.md`，未改业务代码、未改 `_headers`/CSP、未碰数据库/容器、未写真实 IP/详细地理/密钥明文）；commit 与远端 HEAD 以推送后 `git log` 为准，见 `CHANGELOG.md` 顶部对应条。
+
+### 执行记录（2026-12-27 02:50 +0800）：002 前台 T-002-1 → T-002-2 + B1/B2（分支 `frontend/t002-20261227-front`，基线 `main` `a2f2dd0`，待 Cue 审计，未合 main）
+
+基线对齐：已拉远端 `main` 至 `a2f2dd0`（含 02:46 调研任务书节）；已读 `docs/AGENT-COLLABORATION.md`、`docs/CUE.md` 最新节、`docs/CHANGELOG.md`，以仓库文档为准。本轮在隔离工作树 `/workspace/front002` 施工（主仓库 `/workspace/work/tools-hub` 正被 004 并行文档占用，避免同文件互踩）；未改 `public/admin/*`、`functions/*` 等控制台文件。代码 commit `dbac4ff`（见下方提交状态节，文档节随本次文档提交入仓）。
+
+**1. T-002-1 资料区空/错状态补一步（G1+G2，仅 `public/home.js` + `public/index.html`）。**
+- 无结果空状态（`li.mat-empty`）内新增「清除筛选」按钮（复用既有 `.mat-clear` 样式，触控实测 96×45.2px），与上方「清除筛选」同走 `clearFilters()`（清空搜索词、分类回「全部」、恢复计数并展开折叠区），点击后焦点回搜索框。
+- 加载失败：抽出可复用 `loadMaterials(isRetry)`，失败时列表区渲染「资料加载失败，可能是网络暂时不可用。[重试]」按钮，状态行同步为「加载失败 — 可点下方重试，或刷新页面」；点重试防连点（进行中禁用并显示「重试中…」），成功后恢复状态行/分类按钮/计数/筛选（保留当前搜索词与分类），焦点回搜索框；失败再失败仍停留在可重试态。
+- 计数播报（G2）：`#materialsCount` 加 `aria-live="polite" aria-atomic="true"`，筛选后「N / 总数 份」变化可被读屏感知；原 `role="status"` 面板保留。
+- 验收实测（本地浏览器拦截接口、假数据 2 条）：错词 `zzznomatch999` → 空状态含「清除筛选」、计数 `0 / 2 份`，一键清除后搜索词清空、计数恢复 `2 份`、列表 2 条；首次 500 拦截 → 失败态含「重试」按钮，点击后第 2 次请求 200、状态恢复「已加载 — 点击标题打开资料」、计数 `2 份`、列表 2 条。
+
+**2. T-002-2 留言与工具小补（G3+G4，仅 `public/guestbook.js`、`public/tools.js`、`public/tools.html`、`public/index.html`）。**
+- 留言计数：达 500 字显示「501 / 500 · 已达上限」并加 `.is-limit` 红色强调类（近上限金色类不变）；超长校验、限流（429）、校验失败、网络失败四种文案均补「你填写的内容已保留，修改后直接重提即可」类指引（网络失败为「…检查网络后直接重提即可」），失败不清空已填（既有行为保持，实测保留）。
+- 字数统计复制：新增「复制结果」按钮（`#wcCopy`，与编解码/JSON 的 `bindCopy` 同模式经统一 `copyTextWithFallback`），复制六项计数文本（总字符/去空格/UTF-8 字节/中文/英文单词/行数）；无输入时按钮回显「暂无可复制内容」。
+- 剪贴板兜底：`navigator.clipboard.writeText` 拒绝或不可用时退回 `execCommand('copy')`（字数复制无可选中源时用临时 textarea）；两次都失败时按钮明示「自动复制失败，请长按/选中手动复制」停留 3 秒，不再静默吞掉（原 `catch(_){}` 空吞已去除）。
+- 验收实测：粘贴 501 字 → 计数「501 / 500 · 已达上限」；断网（POST abort）提交 → 状态含保留指引、输入框内容保留；字数复制捕获文本与页面计数一致（`Hello 世界 sleepywhale` → 总 20 / 字节 24 等六项）；模拟剪贴板拒绝 + `execCommand` 返回 false → 编解码复制按钮显示手动兜底文案。
+
+**3. B1 越界日期（003 复测低优先项，仅 `public/guestbook.js`）。** 新增 `parseUtcTime`：正则取数后先做月 1–12 / 日 1–31 / 时 0–23 / 分秒 0–59 范围校验，再 `Date.UTC` 构造并回读年月日时分秒比对（拦截 2 月 30 日类进位）；校验不过时 `formatTime` 回退显示服务端原文、`timeDateTimeAttr` 返回 null（不输出 `datetime`）。实测：`2026-13-40 25:99:99` → 原文显示、无 datetime；`2026-02-30 10:00:00` → 原文显示、无 datetime；合法 `2026-12-26 20:30:00` → 本地时区正常转换（Asia/Shanghai 显示 `2026-12-27 04:30`）且 datetime 正常。
+
+**4. B2 顶栏链接宽度（003 复测低优先项，仅 `public/index.html`）。** `.nav-links a` 加 `min-width:44px; justify-content:center`；≤400px 档收紧 `.nav-inner` 间距（28→8px）、字标 15px、链接间距 2px 保证横排不挤出。实测三档顶栏四链接（工具/学习资料/关于/留言）宽高：375/390 档最小 44×44px（学习资料 64px），桌面档最小 58×44px，均满足 44px 触控且无横溢。
+
+**5. 回归证据（本地 Playwright，假接口拦截，未向生产写入）。** 三档（375/390/桌面 1100）首页与工具页：`scrollWidth - clientWidth = 0`；全部输入框计算字号 16px；资料折叠：默认展开（箭头可见、`aria-expanded=true`）、收起后高度 0 且过渡属性为 grid 行高（260ms 流畅动画保持）、再展开恢复，reduced-motion 下过渡时长约 0 且内容不丢；CSP：`public/_headers` diff 为零、SHA-256 `0a2e93b7…9963e` 不变；未改接口/防刷参数/数据库结构，未删任何资料/留言，未动控制台文件。
+
+**6. 待站主本人验收清单（只列不执行）。** ① 真机点按空状态「清除筛选」/失败「重试」、顶栏四链接触控手感；② iOS Safari 长按手动复制兜底实际可用性；③ 读屏播报计数变化（VoiceOver/TalkBack）；④ 既有待验项不变：任务 7 同步上传、任务 12 留言审批、登录态 quota/会话、EPUB 上传。
+
+**7. 提交状态。** 代码 commit `dbac4ff` 于分支 `frontend/t002-20261227-front`（基线 `a2f2dd0`）；本节随本次文档提交入仓（仅改 `docs/CUE.md` + `docs/CHANGELOG.md`），未合 `main`、未建 PR，交 Cue 审计（T-000）。改动文件清单：代码 `public/home.js`、`public/guestbook.js`、`public/tools.js`、`public/index.html`、`public/tools.html`；文档 `docs/CUE.md`、`docs/CHANGELOG.md`。
