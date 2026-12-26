@@ -400,3 +400,25 @@ Cue 线上只读复测（审计期间，全部 GET 无写入）：
 
 ### 下一步
 - 等 Mousa 裁决已上线程序后，再修复 §3.1/§3.2 线上交互问题并复测；DeepSeek 退回项修改后重新提交，Cue 复审，通过后才可合并 main。每项完成后在本节追加：日期、任务、状态、证据摘要、commit，不只报完成。
+
+### PR 合并与逐分支审计（2026-12-27 00:26 +0800）
+
+任务：远端分支逐个核对与 `main` 的关系，审计通过才建 PR 合并，不通过不强行合并。核查基线：`main` HEAD `099ed5ac8fea910af4aae3700e2795c31f0a7bb8`（2026-12-27 00:20 +0800，「DeepSeek 回写进展/审计处理与索引回滚SQL修正」）；用连接器 wrapper 复核无打开的 PR。GitHub 操作全部经 wrapper，未用裸 `gh`。
+
+| 分支 | HEAD（被审 commit） | 与 `main` 关系 | 处理结论 | PR / 合并 commit |
+|---|---|---|---|---|
+| `task5-tools` | `e3c3b68`（2026-12-26 22:58 +0800） | 已是 `main` 祖先提交；three-dot diff 为空，无未合并内容 | 追溯审计通过；无需合并，不新建 PR（避免重复合并） | 无 |
+| `task6-filter` | `8ae5aa0`（2026-12-26 22:58 +0800） | 已是 `main` 祖先提交；three-dot diff 为空 | 追溯审计通过；无需合并，不新建 PR | 无 |
+| `audit/deepseek-db-20261226` | `4a03280`（含 `2ba8894` 回退前端提交，2026-12-27 00:01/00:06 +0800） | 未合并；基点 `a4b07f7`，落后 `main` 25 个提交；相对基点仅 4 文件（新增状态文档 + 回退 3 个前端文件） | **退回 + 上报 Mousa，不合并**（见下） | 无新建 PR；待 Mousa 裁决 |
+
+逐分支审计（CSP / 密钥 / 数据删除与 DDL / 鉴权 / 防刷 / 派工一致性，合并前完成）：
+
+- `task5-tools`（`e3c3b68`，工具区三纯前端工具）：通过。`public/_headers` diff 为 0，CSP 一行未改；密钥与危险语句扫描无命中；纯前端（`tools.js` 无 `fetch`/外部请求，本地处理），不涉及数据库/DDL/鉴权；当前 `main` 中三工具标记存在（`tools.html` 7 处、`tools.js` 3 处），与第三部分第 1 节既往实测一致。注：`6f4a0ad` 的 §3.2 打磨验收问题是后续提交问题，不属本分支，仍待 Mousa 裁决后修复，不因本次通过而关闭。
+- `task6-filter`（`8ae5aa0`，资料搜索与分类筛选）：通过。CSP diff 为 0；密钥/删除扫描无命中；纯前端筛选（当前 `main` 的 `home.js` 中 `renderFilters` 存在），无写操作；与第三部分既往实测（「花生」1/4、「行测」3/4）一致。
+- `audit/deepseek-db-20261226`（被审 `2ba8894`、`4a03280`，关联已上线 `d2bed8d`、`5745d07`）：退回，不合并。理由：① 模拟合并（`merge-tree` 无冲突标记）会把 `public/home.js` 的 `/api/visit` 上报、`public/admin/*` 的导出/一致性按钮及 §3.1 文案改进回退到 `a4b07f7` 状态，删除当前 `main` 已上线且正常工作的功能，属回归性合并，不能执行；② 分支无新增可合并价值——数据库代码已在 `main`（`d2bed8d`），分支相对基点只有前端回退和一份状态文档 `docs/deepseek-status-20261227.md`，该文档与现行结构冲突（不新建 MD、只写 `CUE.md`/`CHANGELOG.md`），且内容已被 `DEEPSEEK.md` 第六部分与本文第三部分覆盖，不应以新文件入仓；③ 代码复核结论与第三部分第 2 节一致：CSP 未放宽（三分支 `_headers` diff 均为 0，线上 CSP 头为严格原值）、密钥不进代码（只读 `env.*`，扫描无命中）、无 DROP/DELETE/TRUNCATE/ALTER（导出只查 `approved` 且不查 `ip_hash`）、鉴权合格（`requireOwner` 校验 aud/iss/email_verified/exp，一致性接口另支持 `X-Maint-Token`，未登录 403）；`visit.js` 有 path 白名单/限长/512B 限制且不存 IP，但公开 POST 无防刷、GET 公开（仅聚合计数），风险接受度仍待 Mousa 裁决；④ 未关闭退回项仍在：导出缺登录态实测证据、任务 C 索引清单未取得且补索引 DDL 未执行（均待站主本人）；⑤ 回滚 SQL 方言错误已关闭——DeepSeek 已在 `DEEPSEEK.md` 第三部分修正并随 `099ed5a` 入 `main`（Turso/Neon `DROP INDEX IF EXISTS`，TiDB 先 `SHOW INDEX` 再 `DROP INDEX idx_mb_created ON materials_backup`）。
+
+与既往结论的关系：第三部分「退回补证据/补 SQL + 上报 Mousa」结论本次复核全部成立，无冲突；更新点为回滚 SQL 已修正关闭，且本次经模拟合并首次确认审计分支不可整分支合并。§3.4 前端上报随 `d2bed8d` 已上线且工作正常，是否追认仍待 Mousa 裁决（第三部分第 3 节问题 1、3），Cue 不自行追认、不回退；§3.1/§3.2（`6f4a0ad`）未完成验收、暂停状态不变。
+
+线上只读复测（2026-12-27 00:23 +0800，本次审计，全部 GET 无写入）：`/api/materials` 200（1 条，id=1 标题末尾制表符仍在）；`/api/visit` 200（2026-12-27 hits=13、2026-12-26 hits=2，计数在增长）；`/api/admin/consistency` 未登录 403；首页 200 且 CSP 头与 `_headers` 原值一致。未执行任何写操作或 DDL。
+
+已执行处理：不新建 PR、不合并 `audit/deepseek-db-20261226`；`task5-tools`/`task6-filter` 不重复合并；远端分支保留原样待 Mousa 裁决（删分支由站主/总控决定，Cue 不自行删除）。待 Mousa 裁决与待站主本人执行清单沿用第三部分第 3、4 节（已上线追认或回退、计数防刷、删除接口 `ecf6d43` 补审计确认、id=1 制表符；站主登录导出/一致性留证、三库索引清单 SQL、容量复核、DROP 确认），本次不新增自行处理项。

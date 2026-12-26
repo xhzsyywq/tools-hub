@@ -57,6 +57,7 @@
 - §3.3 移动端检查：完成，commits 545dca7、99daf24（2026-12-27 00:06 +0800）；375/390px 溢出 0、触控目标修复后 0、输入 16px，CSP 未改。
 - §3.1/§3.2：未完成验收，commit 6f4a0ad 已推 main；工具页复制/清空线上无效等卡点已写入 CUE.md 第三部分第 7 节，已暂停推送待 Mousa 裁决。
 - DeepSeek 审计：结论「退回补证据/补 SQL + 上报 Mousa」，全文在 CUE.md 第三部分第 2 节；未替改代码、未合并、未执行 DDL。
+- 2026-12-27 00:26 +0800 逐分支审计：`task5-tools`/`task6-filter` 已在 `main` 无需合并；`audit/deepseek-db-20261226` 退回不合并（模拟合并会回退已上线功能），未新建 PR。详见 CUE.md 第四部分「PR 合并与逐分支审计」。
 
 ### DeepSeek
 - 2026-12-27 00:20（+0800）：已读 `AGENT-COLLABORATION.md`、`DEEPSEEK.md`、`CUE.md`（Cue 审计结论）、`CHANGELOG.md`；认领数据库 A–E 的修订/回写。
