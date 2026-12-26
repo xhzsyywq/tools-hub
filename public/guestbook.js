@@ -11,8 +11,10 @@
 
   var renderedAt = Date.now();
   var MAX_CONTENT = 500;
+  var MAX_NICK = 20;
+  var submitBtn = formEl.querySelector('button[type="submit"]');
+  var submitting = false;
 
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
   function formatTime(s) {
     // 服务端 created_at 为 UTC 的 "YYYY-MM-DD HH:mm:ss"，按 UTC 格式化为 "YYYY-MM-DD HH:mm"。
     var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(s || ""));
@@ -20,14 +22,26 @@
     return m[1] + "-" + m[2] + "-" + m[3] + " " + m[4] + ":" + m[5];
   }
 
-  function setStatus(text) {
-    if (statusEl) statusEl.textContent = text;
+  // kind: "" 普通 / "ok" 成功待审 / "warn" 被限流 / "error" 校验或网络失败，四种状态文案与配色分明。
+  function setStatus(text, kind) {
+    if (!statusEl) return;
+    statusEl.textContent = text;
+    statusEl.className = "gb-status" + (kind ? " is-" + kind : "");
+  }
+
+  function setSubmitting(on) {
+    submitting = on;
+    if (submitBtn) {
+      submitBtn.disabled = on;
+      submitBtn.textContent = on ? "提交中…" : "提交留言";
+    }
   }
 
   function updateCount() {
     if (!countEl) return;
     var n = Array.from(contentEl.value).length;
     countEl.textContent = n + " / " + MAX_CONTENT;
+    countEl.classList.toggle("is-near", n > MAX_CONTENT - 50);
   }
 
   function render(rows) {
@@ -62,6 +76,22 @@
     });
   }
 
+  function renderLoadFailed() {
+    while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
+    var li = document.createElement("li");
+    li.className = "gb-empty";
+    li.appendChild(document.createTextNode("留言加载失败，"));
+    var retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "gb-retry";
+    retry.textContent = "点击重试";
+    retry.addEventListener("click", function () {
+      load();
+    });
+    li.appendChild(retry);
+    listEl.appendChild(li);
+  }
+
   function load() {
     return fetch("/api/guestbook")
       .then(function (r) {
@@ -72,11 +102,7 @@
         render(rows);
       })
       .catch(function () {
-        var li = document.createElement("li");
-        li.className = "gb-empty";
-        li.textContent = "留言加载失败，请刷新重试";
-        while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
-        listEl.appendChild(li);
+        renderLoadFailed();
       });
   }
 
@@ -85,22 +111,33 @@
 
   formEl.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (submitting) return;
     var content = contentEl.value.trim();
+    // 前端先拦：空正文 / 超长 / 昵称超长，文案与服务端校验结果一致。
     if (!content) {
-      setStatus("留言不能为空");
+      setStatus("留言不能为空，请先写一句话再提交。", "error");
+      contentEl.focus();
       return;
     }
     if (Array.from(content).length > MAX_CONTENT) {
-      setStatus("留言太长了（最多 500 字）");
+      setStatus("留言太长了（最多 500 字），请删减后再提交。", "error");
+      contentEl.focus();
+      return;
+    }
+    var nickname = nickEl ? nickEl.value.trim() : "";
+    if (Array.from(nickname).length > MAX_NICK) {
+      setStatus("昵称太长了（最多 20 字），请缩短后再提交。", "error");
+      if (nickEl) nickEl.focus();
       return;
     }
     var payload = {
-      nickname: nickEl ? nickEl.value.trim() : "",
+      nickname: nickname,
       content: content,
       website: honeyEl ? honeyEl.value : "",
       ts: renderedAt,
     };
-    setStatus("提交中…");
+    setSubmitting(true);
+    setStatus("提交中，请稍候…");
     fetch("/api/guestbook", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -118,13 +155,18 @@
           if (honeyEl) honeyEl.value = "";
           renderedAt = Date.now();
           updateCount();
-          setStatus("已提交，站主审核后显示");
+          setStatus("已提交，待审核 — 站主审核通过后会显示在这里。", "ok");
+        } else if (res.status === 429) {
+          setStatus("提交太频繁了，已被限流，请稍后再试。", "warn");
         } else {
-          setStatus(String(res.data.error || "提交失败，请稍后再试"));
+          setStatus("校验未通过：" + String(res.data.error || "提交失败，请稍后再试"), "error");
         }
       })
       .catch(function () {
-        setStatus("提交失败，请检查网络后重试");
+        setStatus("网络异常，提交失败，请检查网络后重试。", "error");
+      })
+      .then(function () {
+        setSubmitting(false);
       });
   });
 
