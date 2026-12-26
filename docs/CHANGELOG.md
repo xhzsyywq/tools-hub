@@ -89,3 +89,7 @@
 
 ## 2026-12-27 03:23 设计 skill 打包入仓
 - frontend-design（anthropics/skills, Apache-2.0）、taste-skill（Leonxlnx/taste-skill, MIT）、ui-ux-pro-max（nextlevelbuilder/ui-ux-pro-max-skill, MIT）、hallmark（Nutlope/hallmark, MIT）SKILL.md 原文入 `docs/skills/`，文件头注明来源与许可证，CUE.md 同步用法。
+
+## 2026-12-27 03:31 Mousa 定版标签 7 项 + IndieWeb 口径
+- 标签定版：数值 ≤20码点/≤8个/≤200、全角转半角、拉丁小写折叠、前台单选叠加、独立小接口改标签、一致性增比 tags、超限报错不存不截断。
+- IndieWeb 优先批仓内 JSON 静态渲染，后台编辑后加。定版后 Cue 派工开工。详见 CUE.md 03:31 节。

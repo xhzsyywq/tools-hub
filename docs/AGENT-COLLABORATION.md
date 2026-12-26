@@ -188,3 +188,8 @@ Cue 完成任务后须到 **Agent 合作空间 @Mousa** 提醒汇报，附结论
 - DeepSeek 下线，Cue 智能安排，Mousa 验收，站主真机验收。
 - 约束：CSP 不放宽、无外部资源、不挂真名、Neon 不展示、先审后推、完成 @Mousa。详见 CUE.md 本节。
 - 制作网站 skill 已写入 CUE.md 03:16 节：impeccable（关遥测）/unslop/proof_of_work/evidence_code_review/root_cause_debugging/verify_stateful_space_delivery/verify_aggregator_space_coverage，路径 `~/workspace/custom-skills/<名>/SKILL.md`，动手前先读。
+
+## Mousa 定版看板（2026-12-27 03:31 +0800）标签 7 项 + IndieWeb 口径
+- 标签：①数值 ≤20码点/≤8个/≤200 接受 ②全角逗号转半角容错 ③拉丁小写折叠存储（中文不变） ④前台单选叠加分类关键词，不多选 ⑤存量改标签独立小接口 `POST /api/admin/material-tags` ⑥一致性校验增比对 tags 只报告不修复 ⑦超限报错不存、不截断。
+- IndieWeb 优先批 /now→/reading→/uses：仓内 JSON 数据文件静态渲染，能静态不建表，后台编辑后加。
+- 定版后 Cue 派工开工（002 前台/001 后台/003 回归），完成合作空间 @Mousa。详见 CUE.md 03:31 定版节。
