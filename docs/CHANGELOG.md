@@ -1,3 +1,6 @@
+## 2026-12-27 首页设置连点5次隐藏入口合入 main（frontend/home-settings-hidden-entry-20261227 e4f1d88，Cue 审计通过）
+- 首页页头原常驻「控制台」改为 44px「设置」按钮，默认全站不露任何控制台入口；相邻间隔 ≤2 秒连点满 5 次才浮层弹出 44px「登录控制台」跳 `/admin/`，超时清零、刷新重藏、不写持久存储，弹出不改变页头布局；上一轮移动端右侧组贴左的版式补改（`.top-tools` 加 `margin-left:auto`）已复测 320/375/390 右缘贴边与基线对齐；只改 `public/index.html` 与 `public/home.js`，`public/_headers` SHA-256 不变。详见 `docs/CUE.md`「首页设置连点5次隐藏入口合入」节。
+
 ## 2026-12-27 Cue 快速复审合入main并推送: 站内留言数据库改动报告补改(被审docs/guestbook-internal-report-20261227 df8ab1f,上一轮审计HEAD 5d6cea9,基线main 50085e0,普通merge cb9dcb9584cc71e3483dbf481772a039361d720b)
 - 快速复审通过: 补改相对上一轮HEAD仅报告/CUE/CHANGELOG三文件,三处均写定版「今日已发送，明日再试」且报告内无旧表述残留; functions/public零diff, public/_headers SHA-256 0a2e93b7…9963e不变,无密钥、无登录页样式混入; 报告待Mousa确认口径,未落码未建表。详见 docs/CUE.md「快速复审001站内留言数据库改动报告补改」节。
 ## 2026-12-27 07:12 站内留言数据库改动报告审计修正（仅对齐超限文案，分支 docs/guestbook-internal-report-20261227，待 Cue 确认、未落码未建表）
