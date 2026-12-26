@@ -1233,3 +1233,11 @@ IndieWeb 优先批（/now → /reading → /uses）内容口径定版：先走�
 ### 新表要求
 
 建表提案先写：表名、所在库、字段/类型/约束、索引、与现有表关系、同步/备份策略、回滚 SQL、验收查询。Mousa 定版后才建；建后写回本文档+CHANGELOG。
+
+### 002 前台标签系统执行写回（2026-12-27 03:37 +0800，分支 frontend/tag-system-front-20261227，待 Cue 审计）
+- **基线与补充核对**：开工前 fetch/pull 远端最新 main，基线 commit `836616f`（含 Mousa 定版 `86690cc` 03:31 节与 03:32 建表补充），不落后于 `86690cc`。补充裁决 Q1–Q4 已对齐：Q1 标签系统维持零 DDL 复用现有 tags 字段（03:32 放宽建表不改本轮路线，本任务不建表）；Q2 整串 ≤200 码点以规范化后存储整串计（含半角分隔逗号）、超限报错不存由服务端 001 负责，前台不自行改口径；Q3 控制字符规范化时剔除 C0 控制字符后去重校验、剔除后为空丢弃、不整单报错，前台 parseTags 同口径容错显示；Q4 后台列表展示与改标签入口由 001 本轮负责，前台不碰后台。003 回归清单分支 `retest/tag-checklist-20261227`（`7810951`）前台部分口径一致。
+- **已读 skill（仓内原文，未凭记忆自创）**：`docs/skills/frontend-design/SKILL.md`、`ui-ux-pro-max`、`taste-skill`、`hallmark`、`impeccable`（执行时设 `IMPECCABLE_NO_STALENESS_CHECK=1` 关遥测）、`unslop`，及最高优先级三件套 `proof_of_work`、`evidence_code_review`、`root_cause_debugging`。设计自查：排版层级沿既有酒馆衬线标题+面板节奏，标签区仅加 mono 小标签「按标签」作分组说明；间距复用分类筛选 8px 节奏与 44px 触控；动效仅既有 160ms 色彩过渡与 hover 微位移，reduced-motion 下关闭位移；去模板腔——虚线描边标签钮与实心选中、金色行内 chip 与分类钮区分层级，不新增渐变/卡片/外部资源。
+- **改动（仅前台 2 文件，零新增读接口、零 DDL）**：`public/home.js`——新增 `foldTagKey`（仅拉丁字母小写折叠，中文不变）、`parseTags`（全角/半角逗号分隔、C0 剔除、trim、按折叠键去重）、`deriveTags`（由现有 `/api/materials` 返回数据派生标签清单，首见原文展示）；`filterMaterials` 增第 4 参标签键，标签单选与分类、关键词叠加；渲染标签钮（aria-pressed 单选、再点取消）与行内标签 chip，全部 `textContent` 写入（无 innerHTML）；无标签数据整区隐藏；空状态文案补「或标签」、一键清除同时清关键词/分类/标签，失败重试与折叠自动展开沿用既有路径。`public/index.html`——新增 `#materialsTagWrap/#materialsTagFilters` 标签区与配套样式（44px 触控、长标签换行不横溢），home.js 引用加版本参数 `?v=20261227-tag1` 防旧缓存。未碰 `public/admin/*`、`functions/*`、`public/_headers`（CSP SHA-256 `0a2e93b7…9963e` 前后一致，一行未改），无外部 CDN/字体/库，未删任何资料/留言，容器未恢复，未写生产数据。
+- **实测证据（本地模拟，拦截 /api/materials 本地 mock 6 条，未写生产、未真实登录）**：纯函数 10 项 + 浏览器 28 项全过——标签派生去重/折叠/全角逗号、C0 剔除后为空丢弃、单选互斥与再点取消、与分类/关键词叠加（含叠加为空状态）、行内 chip 点选、键盘 Enter、折叠后点标签自动展开、空/错状态一键清除与重试恢复、无标签整区隐藏不报错、危险标签 `<img onerror>` 仅以文本展示无注入无弹窗、请求仅 1 次 `/api/materials` 零新增读接口；375/390/桌面三档 `scrollWidth==clientWidth` 无横向溢出、搜索框 16px、标签钮与 chip 高 44px；reduced-motion 下内容不丢、筛选仍可用。390px 选中态截图留存于本地验证目录（不入仓）。
+- **提交状态**：分支 `frontend/tag-system-front-20261227`（基线 `836616f`），代码与本节文档分两提交，已推远端同名分支，未合 main、未建 PR，待 Cue 审计；commit 以分支 `git log` 为准。IndieWeb 优先批按派工排在标签系统验收之后，本轮不提前并行。
+- **待站主真机/真实登录验收（只列清单不执行）**：① 真机 375/390px 触控与横溢手感；② 部署后线上真实 tags 数据下标签区展示与筛选结果；③ 读屏软件朗读标签钮/空状态（如需）；④ 与 001 后台改标签联调后的存量标签前台呈现。
