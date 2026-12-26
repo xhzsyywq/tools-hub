@@ -5,7 +5,29 @@
     "branch": "fix/admin-ux-inspect-20261227",
     "head": "5c354f53e302a3d853e27e1679443abd4b559782",
     "clean_tracked_worktree": true,
-    "branch_notes": "工作树在origin/main之上4提交；5e7ac53..HEAD 后台相关交付涉及 public/admin/index.html、admin.css、admin.js（另有纯文档改动）。另核对002前台分支 frontend/now-page-20261227:27cf68558231497bdd2ee48fa5612788068c6434；相对main确有后台差异（7个admin文件，含标签/上传/列表API删改及admin.js/index.html改动），本次只以001交付HEAD渲染，不把002分支差异混入主评审。"
+    "branch_notes": "评审目标为001 fix/admin-ux-inspect-20261227 @ 5c354f53e302a3d853e27e1679443abd4b559782，基于main领先4提交，工作树未改。链2a9926c→343b66e→3524da9→5c354f5。002前台frontend/now-page-20261227 @ 27cf68558231497bdd2ee48fa5612788068c6434 相对main实际有7个后台代码文件差异（functions/api/admin/_tags.js、consistency.js、list.js、material-tags.js、upload.js、public/admin/admin.js、index.html）；不混入本次001源码基准。",
+    "delivery_chain": [
+      {
+        "commit": "2a9926ca4450436c4ff3ec8296abd27bd9f6bdb3",
+        "parent": "52869978603bc8a7d794a87c0db89460843585dd",
+        "title": "巡检清单: 后台体验U1-U8标严重度"
+      },
+      {
+        "commit": "343b66eb0098b492083da30bd87de479bfe8c43f",
+        "parent": "2a9926ca4450436c4ff3ec8296abd27bd9f6bdb3",
+        "title": "后台体验巡检修复U1-U8"
+      },
+      {
+        "commit": "3524da9dfd357fc4e071c2157c93b28faf8a254b",
+        "parent": "343b66eb0098b492083da30bd87de479bfe8c43f",
+        "title": "Merge main 5e7ac53 into branch"
+      },
+      {
+        "commit": "5c354f53e302a3d853e27e1679443abd4b559782",
+        "parent": "3524da9dfd357fc4e071c2157c93b28faf8a254b",
+        "title": "后台体验巡检U1-U8写回"
+      }
+    ]
   },
   "safety": {
     "live_method_allowlist": [
@@ -18,7 +40,13 @@
     "online_admin_api_write": false,
     "local_mock_api_only": true,
     "upload_submit_clicked": false,
-    "production_mutation_count": 0
+    "production_mutation_count": 0,
+    "online_method_guard": "Playwright context.route在第一个导航前安装；所有生产请求仅GET/HEAD放行，其余方法立即abort。所有本地场景独立127.0.0.1静态服务，API由浏览器route mock；U5的两个本地POST亦由route直接fulfill且不送出客户端到本地服务。",
+    "upload_button_validation_clicked": true,
+    "file_selected": false,
+    "upload_api_attempted": false,
+    "preflight_request": "在浏览器route安装前有一次只读curl HEAD /admin（HTTP 308 Location /admin/；无请求体）；随后所有实际Playwright浏览器导航均先装GET/HEAD allowlist，线上GET遭Cloudflare 403。",
+    "all_non_get_head_writes_blocked": true
   },
   "live": {
     "requested_url": "https://tools.sleepywhale.loc.cc/admin",
@@ -27,10 +55,10 @@
     "reachable": false,
     "screenshots": [
       {
-        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/live-login-375.png",
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/live-cloudflare-challenge-375.png",
         "width": 375,
         "height": 900,
-        "content": "线上实际 /admin 登录页（仅截图；没有登录）",
+        "content": "线上 GET 实际返回 Cloudflare 安全验证挑战页（HTTP 403），未到达应用登录UI；仅记录拦截页。",
         "measurements": {
           "viewportWidth": 375,
           "documentScrollWidth": 375,
@@ -88,10 +116,10 @@
         }
       },
       {
-        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/live-login-390.png",
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/live-cloudflare-challenge-390.png",
         "width": 390,
         "height": 900,
-        "content": "线上实际 /admin 登录页（仅截图；没有登录）",
+        "content": "线上 GET 实际返回 Cloudflare 安全验证挑战页（HTTP 403），未到达应用登录UI；仅记录拦截页。",
         "measurements": {
           "viewportWidth": 390,
           "documentScrollWidth": 390,
@@ -149,10 +177,10 @@
         }
       },
       {
-        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/live-login-641.png",
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/live-cloudflare-challenge-641.png",
         "width": 641,
         "height": 900,
-        "content": "线上实际 /admin 登录页（仅截图；没有登录）",
+        "content": "线上 GET 实际返回 Cloudflare 安全验证挑战页（HTTP 403），未到达应用登录UI；仅记录拦截页。",
         "measurements": {
           "viewportWidth": 641,
           "documentScrollWidth": 641,
@@ -210,10 +238,10 @@
         }
       },
       {
-        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/live-login-768.png",
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/live-cloudflare-challenge-768.png",
         "width": 768,
         "height": 900,
-        "content": "线上实际 /admin 登录页（仅截图；没有登录）",
+        "content": "线上 GET 实际返回 Cloudflare 安全验证挑战页（HTTP 403），未到达应用登录UI；仅记录拦截页。",
         "measurements": {
           "viewportWidth": 768,
           "documentScrollWidth": 768,
@@ -271,10 +299,10 @@
         }
       },
       {
-        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/live-login-1100.png",
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/live-cloudflare-challenge-1100.png",
         "width": 1100,
         "height": 900,
-        "content": "线上实际 /admin 登录页（仅截图；没有登录）",
+        "content": "线上 GET 实际返回 Cloudflare 安全验证挑战页（HTTP 403），未到达应用登录UI；仅记录拦截页。",
         "measurements": {
           "viewportWidth": 1100,
           "documentScrollWidth": 1100,
@@ -335,7 +363,7 @@
     "error": null,
     "http_status": 403,
     "title": "Just a moment...",
-    "page_text": "tools.sleepywhale.loc.cc\nPerforming security verification\n\nThis website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.\n\nRay ID: a702ab7cef1dc5f1\nPerformance and Security by Cloudflare\nPrivacy",
+    "page_text": "tools.sleepywhale.loc.cc / Performing security verification / Cloudflare challenge; not the app login UI.",
     "keyboard_focus_test": {
       "viewportWidth": 390,
       "documentScrollWidth": 390,
@@ -403,11 +431,18 @@
         "Performing security verification"
       ]
     },
-    "notes": "线上请求通过 Playwright route 先检查 method；仅 GET/HEAD 放行，所有其他方法立即 abort；未尝试登录。可达性/重定向以页面结果为准。"
+    "notes": "All browser navigation was guarded by Playwright route: GET/HEAD allowed, all other methods immediately aborted. No login or credential submission.",
+    "login_ui_reached": false,
+    "head_redirect_probe": {
+      "request": "HEAD https://tools.sleepywhale.loc.cc/admin",
+      "status": 308,
+      "location": "/admin/"
+    },
+    "browser_get_result": "Playwright GET https://tools.sleepywhale.loc.cc/admin received a Cloudflare HTTP 403 challenge before app content; browser page stayed on /admin; /admin/ application login page could not be reached."
   },
   "local_source_login": {
     "base_url": "http://127.0.0.1:37195/admin/",
-    "method": "serve repository public/admin/index.html and original linked CSS/JS as-is; GET session receives local 401; third-party Google Identity script blocked; no credentials or auth",
+    "method": "原样静态托管仓库 public/admin/index.html 与原CSS/JS；GET /api/admin/session由Playwright本地返回401；accounts.google.com脚本在此状态阻断，因此只显示原页面GSI加载失败提示，未登录、无凭据；截图有本地来源标识。",
     "screenshots": [
       {
         "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-source-login-box-375.png",
@@ -853,6 +888,99 @@
           },
           "loginStatusText": "登录组件加载失败，请检查网络后刷新页面重试"
         }
+      },
+      {
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-source-login-box-crop-390.png",
+        "width": 390,
+        "height": 900,
+        "content": "原样源码未授权登录头部裁切；外部GSI脚本受隔离，显示本地script失败兜底文字，不含合成样本。",
+        "measurements": {
+          "viewportWidth": 390,
+          "documentScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "horizontalOverflow": false,
+          "viewportHeight": 900,
+          "documentHeight": 900,
+          "sections": [],
+          "visibleControlCount": 1,
+          "controlsUnder44": [],
+          "controls": [
+            {
+              "tag": "a",
+              "text": "← 返回网站",
+              "x": 16,
+              "y": 52,
+              "width": 84.2,
+              "height": 44,
+              "min44": true
+            }
+          ],
+          "keyboardFocus": null,
+          "visibleHeadings": [
+            "控制台"
+          ]
+        },
+        "image_dimensions_px": [
+          358,
+          230
+        ],
+        "login_box": {
+          "account": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "box": {
+              "x": 16,
+              "y": 225.171875,
+              "width": 302.21875,
+              "height": 31.046875
+            },
+            "visible": true
+          },
+          "gsiContainer": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "box": {
+              "x": 16,
+              "y": 225.171875,
+              "width": 302.21875,
+              "height": 0
+            },
+            "visible": false
+          },
+          "status": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "box": {
+              "x": 16,
+              "y": 233.171875,
+              "width": 302.21875,
+              "height": 23.046875
+            },
+            "visible": true
+          },
+          "pageHead": {
+            "x": 16,
+            "y": 52,
+            "width": 358,
+            "height": 229.21875
+          },
+          "firstCard": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "accountStyles": {
+            "border": "0px none rgb(243, 234, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "borderRadius": "0px"
+          },
+          "loginStatusText": "登录组件加载失败，请检查网络后刷新页面重试"
+        }
       }
     ],
     "login_box_crop": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-source-login-box-crop-390.png",
@@ -897,7 +1025,7 @@
   },
   "local_console_mock": {
     "base_url": "http://127.0.0.1:37195/admin/",
-    "method": "same repository HTML/CSS/JS; browser-only GET mocks for /api/admin/session, quota, list and guestbook; all non-GET/HEAD aborted; no backend functions/server API; fixed banner identifies local simulation/synthetic samples",
+    "method": "使用相同仓库HTML/CSS/JS，由浏览器route为本地请求提供显式合成session/API数据和仅限本地的GSI桩；任何浏览器模拟POST均只在Playwright route内fulfill，绝不转发到server/线上。截图顶部标注本地模拟/合成数据。",
     "synthetic_samples": {
       "materials": 1,
       "guestbook": 2,
@@ -2337,6 +2465,239 @@
             "数据维护"
           ]
         }
+      },
+      {
+        "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-sim-login-hidden-g-390.png",
+        "width": 390,
+        "height": 2627,
+        "content": "本地成功会话模拟专用证据；顶部明确“本地模拟/合成数据”横幅，使用与390px控制台同一张全页截图以显式标识真实性；#g display:none/0×0，真实线上未登录。",
+        "measurements": {
+          "viewportWidth": 390,
+          "documentScrollWidth": 390,
+          "bodyScrollWidth": 390,
+          "horizontalOverflow": false,
+          "viewportHeight": 2200,
+          "documentHeight": 2627,
+          "sections": [
+            {
+              "heading": "存储用量（分数据库）",
+              "x": 16,
+              "y": 299.2,
+              "width": 358,
+              "height": 259.3
+            },
+            {
+              "heading": "上传资料",
+              "x": 16,
+              "y": 576.6,
+              "width": 358,
+              "height": 709.5
+            },
+            {
+              "heading": "资料列表",
+              "x": 16,
+              "y": 1304.1,
+              "width": 358,
+              "height": 313.2
+            },
+            {
+              "heading": "留言管理 （待审 1）",
+              "x": 16,
+              "y": 1635.2,
+              "width": 358,
+              "height": 615.5
+            },
+            {
+              "heading": "数据维护",
+              "x": 16,
+              "y": 2268.8,
+              "width": 358,
+              "height": 293.8
+            }
+          ],
+          "visibleControlCount": 17,
+          "controlsUnder44": [],
+          "controls": [
+            {
+              "tag": "a",
+              "text": "← 返回网站",
+              "x": 16,
+              "y": 52,
+              "width": 84.2,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "file",
+              "x": 35,
+              "y": 666.8,
+              "width": 320,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "选择文件后自动填入，可修改",
+              "x": 35,
+              "y": 751.8,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "分类",
+              "x": 35,
+              "y": 838.5,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "input",
+              "text": "可选，如 片段阅读,花生",
+              "x": 35,
+              "y": 925.1,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "上传",
+              "x": 35,
+              "y": 982.7,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "收起资料列表",
+              "x": 311,
+              "y": 1323.1,
+              "width": 44,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "改标签",
+              "x": 35,
+              "y": 1499,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "删除资料",
+              "x": 35,
+              "y": 1552.6,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "收起留言管理",
+              "x": 311,
+              "y": 1654.2,
+              "width": 44,
+              "height": 44,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "通过（公开显示）",
+              "x": 35,
+              "y": 1852.1,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "拒绝（不公开）",
+              "x": 35,
+              "y": 1905.7,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "硬删（永久删除）",
+              "x": 35,
+              "y": 1959.3,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "拒绝（下架，不再公开显示）",
+              "x": 35,
+              "y": 2132.6,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "硬删（永久删除）",
+              "x": 35,
+              "y": 2186.2,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "导出已通过留言到 TiDB 归档",
+              "x": 35,
+              "y": 2329.9,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            },
+            {
+              "tag": "button",
+              "text": "备份一致性检查",
+              "x": 35,
+              "y": 2383.5,
+              "width": 320,
+              "height": 45.6,
+              "min44": true
+            }
+          ],
+          "keyboardFocus": {
+            "tag": "button",
+            "text": "上传",
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(243, 234, 220)",
+            "rect": {
+              "x": 35,
+              "y": 982.7,
+              "width": 320,
+              "height": 45.6
+            }
+          },
+          "visibleHeadings": [
+            "控制台",
+            "存储用量（分数据库）",
+            "上传资料",
+            "资料列表",
+            "留言管理 （待审 1）",
+            "数据维护"
+          ]
+        },
+        "image_dimensions_px": [
+          390,
+          2627
+        ]
       }
     ],
     "login_success_header_screenshot": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-sim-login-hidden-g-390.png",
@@ -2668,28 +3029,28 @@
       "interpretation": "若失败类/旧错误色仍保留，属于已复现的状态着色缺陷；Local POST均由Playwright route fulfill，生产未触达。"
     },
     "U1": {
-      "status": "通过（版式与校验反馈；实际进度仅本地注入）",
+      "status": "通过（布局与客户端校验；真实上传进度无法验证）",
       "evidence": [
         "local-console-mock-390.png",
         "local-console-progress-1100.png"
       ],
-      "measurement": "上传提示/状态/进度为跨列整行；上传/进度为本地合成画面。"
+      "measurement": "提示、up-status、up-progress-wrap均跨上传grid整行（grid-column 1 / -1）；390px触发无文件客户端提示；上传进度图只用DOM合成42%状态，不选文件、不发XHR。"
     },
     "U2": {
-      "status": "通过（本地模拟）",
+      "status": "通过（仅本地模拟）",
       "evidence": [
-        "local-console-mock-390.png",
+        "local-sim-login-hidden-g-390.png",
         "local-console-403-390.png"
       ],
-      "measurement": "成功状态时GSI容器隐藏且面板展示；本地403显示无权访问并保持面板隐藏。"
+      "measurement": "本地模拟成功：#g display:none，getBoundingClientRect宽0高0，无占位；登录状态行仍占位。模拟403：提示“无权访问”，panel与gb-panel均display:none，GSI容器仍展示（本地不可登录按钮）。生产登录后状态未验证。"
     },
     "U3": {
-      "status": "通过（仅源码样式/本地控件）",
+      "status": "通过（源码布局/本地控件）",
       "evidence": [
         "local-console-mock-390.png",
         "local-console-mock-1100.png"
       ],
-      "measurement": "移动端操作按钮纵向满宽；桌面行内；触控控件按CSS设44px最小高，实测值列于screenshots。"
+      "measurement": "390px操作按钮纵向全宽；1100px操作按钮与资料行内排列；本地可见控件逐一测量均≥44×44px，五档页面水平溢出均false。"
     },
     "U4": {
       "status": "通过",
@@ -2697,16 +3058,16 @@
         "local-console-mock-390.png",
         "local-console-mock-1100.png"
       ],
-      "measurement": ".gb-meta computed display:block，留言正文与元信息另行。"
+      "measurement": "留言正文与.gb-meta分行；computed display:block。"
     },
     "U5": {
-      "status": "标签入口失败/成功配色需修正（DOM探针已复现）",
+      "status": "需修正（已本地DOM探针复现）",
       "evidence": [
         "local-tag-save-failure-390.png",
         "local-tag-save-success-stale-error-390.png",
         "local-console-errors-390.png"
       ],
-      "measurement": "普通标签失败初始无is-error时仍金色；后续成功直写未清除旧is-error，会继续呈错误红色；一般list/guestbook失败走setStatusMsg可呈红。"
+      "measurement": "资料/留言列表503错误走setStatusMsg，颜色rgb(245,196,182)红；标签保存失败不加is-error，颜色rgb(224,180,94)金色；随后模拟成功若旧is-error残留，成功文案仍红。建议标签成功/失败均使用setStatusMsg显式设置错误类。"
     },
     "U6": {
       "status": "通过",
@@ -2714,22 +3075,23 @@
         "local-console-mock-390.png",
         "local-console-mock-1100.png"
       ],
-      "measurement": "合成资料分类行测填入#cat-list datalist选项。"
+      "measurement": "合成资料类别“行测”被填入#cat-list datalist；改标签入口可见。"
     },
     "U7": {
       "status": "通过",
       "evidence": [
-        "local-console-empty-390.png"
+        "local-console-empty-390.png",
+        "local-console-mock-1100.png"
       ],
-      "measurement": "合成空资料/留言提示可见，维护初始态提示可见。"
+      "measurement": "空资料/留言提示和维护区初始“还没检查”提示显示。"
     },
     "U8": {
-      "status": "通过（有限验证）",
+      "status": "部分通过；真实GSI无法验证",
       "evidence": [
         "local-source-login-box-390.png",
         "local-console-mock-390.png"
       ],
-      "measurement": "本地身份脚本被隔离拦截，fallback状态可观察；折叠按钮箭头transition 260ms在本地CSS计算样式核实。"
+      "measurement": "在源登录页阻断外部GSI脚本后观察到登录组件加载失败兜底；折叠箭头computed transition=transform 0.26s ease-in-out。模拟Google桩不是官方GSI，故真实GSI加载失败/按钮外观不可验证。"
     }
   },
   "request_log": [
@@ -3176,6 +3538,183 @@
       "method": "GET",
       "url": "http://127.0.0.1:37195/api/admin/guestbook",
       "action": "local_api_mock_or_empty"
+    }
+  ],
+  "login_box_review": {
+    "live_verification": "无法验证：Cloudflare HTTP 403拦截，截图不含登录框；不引用任何账户个人信息。",
+    "local_source": "直接托管仓库 public/admin/index.html/admin.css/admin.js；Google Identity网络脚本在未登录源页面被隔离阻断；真实登录未尝试。源码中 .account 只有布局规则，无登录卡外观。390px时 .account 初始宽302.2px高31.0px，透明背景、0px边框/内边距/圆角；标题块底到account顶20px。未登录卡片区display:none，故下方卡片不存在。",
+    "simulated_success": {
+      "msg": "已登录",
+      "gsiDisplay": "none",
+      "gsiVisibility": "visible",
+      "gsiOpacity": "1",
+      "gsiBox": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "panelDisplay": "block",
+      "guestbookPanelDisplay": "block",
+      "accountBox": {
+        "x": 16,
+        "y": 225.171875,
+        "width": 43.1875,
+        "height": 31.046875,
+        "titleBottom": 205.171875,
+        "gapTitleToAccount": 20,
+        "pageHeadBottom": 281.21875,
+        "gapAccountToHeaderBottom": 25,
+        "firstCardTop": 299.21875,
+        "gapHeaderToFirstCard": 18,
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(243, 234, 220)",
+        "padding": "0px",
+        "borderRadius": "0px"
+      }
+    },
+    "simulated_403": {
+      "message": "无权访问",
+      "panelDisplay": "none",
+      "guestbookPanelDisplay": "none",
+      "gsiContainerDisplay": "block"
+    },
+    "recommendation": "仅建议，不改代码：用 .account 外层作轻量登录卡（例如 var(--card) 背景、1px var(--line) 边框、12px 圆角、16px 内边距）；保留移动端上下结构，当前标题/account垂直间距20px可保留，登录卡与下一张控制台卡片当前间距实测18px，可统一为18–20px。GSI按钮本体只使用官方 renderButton 选项，不改其内部DOM/CSS、不放宽CSP；可考虑 theme=\"outline\"、size=\"medium\"、text=\"signin_with\"、shape=\"rectangular\"、logo_alignment=\"left\"、width=280（需按容器宽度验证）。当前源码选项为 theme=\"filled_blue\", size=\"large\"。真实按钮因未能加载页面而未实测。",
+    "screenshots": [
+      "local-source-login-box-390.png",
+      "local-source-login-box-crop-390.png",
+      "local-sim-login-hidden-g-390.png"
+    ]
+  },
+  "review_summary": {
+    "live": "HTTP403 Cloudflare security verification; real application login not reached. GET /admin HEAD probe saw 308 /admin/; Playwright GET got blocked before app UI.",
+    "local_source": "Unmodified public/admin source served at 127.0.0.1; login source captured at 375/390/641/768/1100. No actual credentials/login.",
+    "local_sim": "Same HTML/CSS/JS with explicit banner and only synthetic browser-route session/API; 390/1100 console captures include storage, upload, guestbook, materials, tags/status; all non-GET/HEAD prevented from escaping route. Two tag POSTs were locally fulfilled only.",
+    "U5": "Tag error text has no is-error/red style after clean status; a later success can retain stale red class. Reproduced locally; needs correction.",
+    "login_box": "No actual outer login card decoration; .account transparent/0 border/0 padding/0 radius. On simulated success #g display none and 0x0; status remains. GSI button real style was not observed.",
+    "overflow": "No horizontal overflow in the 5 local source-login widths or local console 390/1100; visible control target boxes were at least 44px in local console evidence.",
+    "source_not_modified": true
+  },
+  "screenshot_inventory": [
+    {
+      "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/live-cloudflare-challenge-375.png",
+      "width": 375,
+      "height": 900,
+      "content": "线上 GET 实际返回 Cloudflare 安全验证挑战页（HTTP 403），未到达应用登录UI；仅记录拦截页。"
+    },
+    {
+      "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/live-cloudflare-challenge-390.png",
+      "width": 390,
+      "height": 900,
+      "content": "线上 GET 实际返回 Cloudflare 安全验证挑战页（HTTP 403），未到达应用登录UI；仅记录拦截页。"
+    },
+    {
+      "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/live-cloudflare-challenge-641.png",
+      "width": 641,
+      "height": 900,
+      "content": "线上 GET 实际返回 Cloudflare 安全验证挑战页（HTTP 403），未到达应用登录UI；仅记录拦截页。"
+    },
+    {
+      "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/live-cloudflare-challenge-768.png",
+      "width": 768,
+      "height": 900,
+      "content": "线上 GET 实际返回 Cloudflare 安全验证挑战页（HTTP 403），未到达应用登录UI；仅记录拦截页。"
+    },
+    {
+      "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/live-cloudflare-challenge-1100.png",
+      "width": 1100,
+      "height": 900,
+      "content": "线上 GET 实际返回 Cloudflare 安全验证挑战页（HTTP 403），未到达应用登录UI；仅记录拦截页。"
+    },
+    {
+      "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-source-login-box-375.png",
+      "width": 375,
+      "height": 900,
+      "content": "仓库原始 admin 页面本地直开（未授权状态；外部 Google 登录脚本因隔离被拦；页面内明确本地标识）"
+    },
+    {
+      "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-source-login-box-390.png",
+      "width": 390,
+      "height": 900,
+      "content": "仓库原始 admin 页面本地直开（未授权状态；外部 Google 登录脚本因隔离被拦；页面内明确本地标识）"
+    },
+    {
+      "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-source-login-box-641.png",
+      "width": 641,
+      "height": 900,
+      "content": "仓库原始 admin 页面本地直开（未授权状态；外部 Google 登录脚本因隔离被拦；页面内明确本地标识）"
+    },
+    {
+      "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-source-login-box-768.png",
+      "width": 768,
+      "height": 900,
+      "content": "仓库原始 admin 页面本地直开（未授权状态；外部 Google 登录脚本因隔离被拦；页面内明确本地标识）"
+    },
+    {
+      "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-source-login-box-1100.png",
+      "width": 1100,
+      "height": 900,
+      "content": "仓库原始 admin 页面本地直开（未授权状态；外部 Google 登录脚本因隔离被拦；页面内明确本地标识）"
+    },
+    {
+      "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-source-login-box-crop-390.png",
+      "width": 390,
+      "height": 900,
+      "content": "原样源码未授权登录头部裁切；外部GSI脚本受隔离，显示本地script失败兜底文字，不含合成样本。"
+    },
+    {
+      "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-console-mock-390.png",
+      "width": 390,
+      "height": 2200,
+      "content": "本地合成存储样本、上传表单/空文件反馈、资料/标签入口、留言状态/操作入口；画面顶部声明仅本地模拟"
+    },
+    {
+      "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-console-progress-1100.png",
+      "width": 1100,
+      "height": 2200,
+      "content": "U1本地注入的上传中/42%合成显示，仅DOM视觉状态，无文件、无XHR/POST"
+    },
+    {
+      "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-console-mock-1100.png",
+      "width": 1100,
+      "height": 2200,
+      "content": "本地合成存储样本、上传表单/空文件反馈、资料/标签入口、留言状态/操作入口；画面顶部声明仅本地模拟"
+    },
+    {
+      "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-console-errors-390.png",
+      "width": 390,
+      "height": 2200,
+      "content": "本地错误态：quota、资料列表、留言 API 全部返回本地合成 HTTP 503；不触碰线上"
+    },
+    {
+      "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-console-403-390.png",
+      "width": 390,
+      "height": 1100,
+      "content": "会话仅本地模拟成功，quota返回合成403，验证未登录访问提示/面板隐藏"
+    },
+    {
+      "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-console-empty-390.png",
+      "width": 390,
+      "height": 1800,
+      "content": "本地空资料/空留言样本与维护初始提示"
+    },
+    {
+      "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-tag-save-failure-390.png",
+      "width": 390,
+      "height": 1500,
+      "content": "本地Mock标签修改失败(400)，只由路由拦截并返回，不访问API服务器"
+    },
+    {
+      "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-tag-save-success-stale-error-390.png",
+      "width": 390,
+      "height": 1500,
+      "content": "标签POST仅在本地Mock成功；刻意先置真实错误样式，再检查直接写成功文案是否清除is-error"
+    },
+    {
+      "path": "/workspace/work/design-now-review-20261227/docs/evidence/design-now-review-20261227/admin/local-sim-login-hidden-g-390.png",
+      "width": 390,
+      "height": 2627,
+      "content": "本地成功会话模拟专用证据；顶部明确“本地模拟/合成数据”横幅，使用与390px控制台同一张全页截图以显式标识真实性；#g display:none/0×0，真实线上未登录。"
     }
   ]
 }

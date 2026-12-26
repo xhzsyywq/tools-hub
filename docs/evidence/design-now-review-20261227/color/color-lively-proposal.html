@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box} body{margin:0;background:#0B0C0E;color:#F1EDE4;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.top{padding:22px 28px 4px}.top h1{margin:0;font-size:24px}.top p{margin:6px 0 0;color:#B9BFC9;font-size:13px;line-height:1.7;max-width:1300px}
+.cols{display:flex;gap:16px;padding:18px 28px 8px;align-items:flex-start}
+.col{flex:1;border-radius:16px;overflow:hidden;border:1px solid #333;min-width:0}
+.col-h{padding:12px 16px;font-size:15px;font-weight:700}.col-h small{display:block;font-weight:400;font-size:12px;margin-top:3px;opacity:.85}
+.body{padding:0 20px 20px}.nav{display:flex;gap:12px;align-items:center;padding:14px 0;font-size:12.5px;white-space:nowrap}
+.brand{font-family:Georgia,serif;font-size:17px;margin-right:auto}
+.eyebrow{font-size:11px;letter-spacing:.12em;margin:20px 0 4px}
+h2{font-family:Georgia,serif;font-size:34px;margin:0 0 8px}
+.sub{font-size:13.5px;line-height:1.7;max-width:380px}
+.btnp{display:inline-block;border-radius:10px;padding:10px 16px;font-size:14px;margin:14px 8px 0 0;font-weight:600}
+.btng{display:inline-block;border-radius:10px;padding:10px 16px;font-size:14px;margin-top:14px}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;margin-left:8px;vertical-align:middle}
+.card{border-radius:14px;padding:16px 18px;margin-top:18px}.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;font-size:13px;line-height:1.7}
+.console{margin-top:18px;padding-top:16px}.back{font-size:13px}
+.gsi{display:flex;align-items:center;gap:10px;border-radius:999px;padding:0 6px 0 14px;height:44px;max-width:340px;margin-top:12px;font-size:14px}
+.gsi .g{font-weight:700;margin-left:auto;padding-right:10px}
+.status{font-size:13px;margin-top:8px}
+.abtn{display:inline-block;border-radius:8px;padding:8px 16px;font-size:13px;margin-top:10px}
+.err{font-size:13px;margin-top:8px}
+.tokens{font-size:11.5px;line-height:1.85;margin-top:14px;padding-top:10px;border-top:1px dashed #888}
+/* CURRENT warm brown gold */
+.cu .col-h{background:#2B211A;color:#F2E9DA}
+.cu .body{background:#191310;color:#F2E9DA}
+.cu .nav{border-bottom:1px solid rgba(233,214,191,.14)}.cu .clock{color:#A38E75}
+.cu .eyebrow{color:#D9A441}.cu .sub{color:#CDBCA7}
+.cu .btnp{background:#D9A441;color:#211503}.cu .btng{border:1px solid rgba(233,214,191,.3);color:#F2E9DA}
+.cu .badge{background:#D9A441;color:#211503}
+.cu .card{background:#221A15;border:1px solid rgba(233,214,191,.14)}.cu .card p{color:#CDBCA7}
+.cu .console{border-top:1px solid rgba(233,214,191,.14)}.cu .back{color:#D9A441}
+.cu .gsi{background:#1A73E8;color:#FFFFFF;border:1px solid #1A73E8}.cu .gsi .g{color:#FFFFFF}
+.cu .status{color:#A38E75}.cu .abtn{background:#46331F;border:1px solid #80633B;color:#F2E9DA}
+.cu .err{color:#F5C4B6}.cu .tokens{color:#A38E75;border-top-color:rgba(233,214,191,.14)}
+/* LIGHT lively */
+.lt .col-h{background:#E6F2EE;color:#0E2A2E}
+.lt .body{background:#F3FAF8;color:#0E2A2E}
+.lt .nav{border-bottom:1px solid #D3E6DF}.lt .clock{color:#4A6A6E}
+.lt .eyebrow{color:#0B7A6E}.lt .sub{color:#36585C}
+.lt .btnp{background:#0B7A6E;color:#FFFFFF}.lt .btng{border:1px solid #BFDCD3;color:#0E2A2E;background:#FFFFFF}
+.lt .badge{background:#FF7A59;color:#431407}
+.lt .card{background:#FFFFFF;border:1px solid #D3E6DF}.lt .card p{color:#36585C}
+.lt .console{border-top:1px solid #D3E6DF}.lt .back{color:#0B7A6E}
+.lt .gsi{background:#FFFFFF;color:#1F1F1F;border:1px solid #DADCE0}.lt .gsi .g{color:#4285F4}
+.lt .status{color:#4A6A6E}.lt .abtn{background:#FFFFFF;border:1px solid #BFDCD3;color:#0E2A2E}
+.lt .err{color:#B42318}.lt .tokens{color:#4A6A6E;border-top-color:#D3E6DF}
+/* DARK lively */
+.dk .col-h{background:#163B47;color:#ECF7F5}
+.dk .body{background:#0A2027;color:#ECF7F5}
+.dk .nav{border-bottom:1px solid #1F4A56}.dk .clock{color:#9FC6C9}
+.dk .eyebrow{color:#2DD4BF}.dk .sub{color:#B9D9D6}
+.dk .btnp{background:#14B8A6;color:#04211F}.dk .btng{border:1px solid #2A5A68;color:#ECF7F5}
+.dk .badge{background:#FF8A70;color:#431407}
+.dk .card{background:#102E38;border:1px solid #1F4A56}.dk .card p{color:#B9D9D6}
+.dk .console{border-top:1px solid #1F4A56}.dk .back{color:#2DD4BF}
+.dk .gsi{background:#131314;color:#FFFFFF;border:1px solid #3C4043}.dk .gsi .g{color:#8AB4F8}
+.dk .status{color:#9FC6C9}.dk .abtn{background:#163B47;border:1px solid #2A5A68;color:#ECF7F5}
+.dk .err{color:#FFA08A}.dk .tokens{color:#9FC6C9;border-top-color:#1F4A56}
+.note{padding:10px 28px 24px;color:#B9BFC9;font-size:12.5px;line-height:1.85;max-width:1400px}.note b{color:#F1EDE4}
+</style></head><body>
+<div class="top"><h1>sleepywhale 配色：清爽活泼版（现状 vs 白色浅色 vs 深色）</h1>
+<p>按新方向调整：撤掉暖墨加烛金的老气组合，改走湖水青清爽路线。左为现状暖棕，中为白色浅色（湖水青主色 + 珊瑚小点缀），右为深色（深海蓝绿底）。同一版式只换色值，含首页导航/卡片与控制台登录框区域；Google 登录为示意按钮、非真实组件截图。</p></div>
+<div class="cols">
+<div class="col cu"><div class="col-h">现状（暖棕烛金）<small>已撤下：显老、满屏棕金层次闷</small></div><div class="body">
+<div class="nav"><span class="brand">sleepywhale</span><span>现在</span><span>工具</span><span>学习资料</span><span>关于</span><span>留言</span><span class="clock">12月27日 周日</span></div>
+<div class="eyebrow">由 MOUSA 维护的个人小站</div><h2>sleepywhale</h2>
+<div class="sub">这里放着小工具和学习资料（图片 / PDF / 表格）。不用登录，打开就能用。</div>
+<span class="btnp">查看工具</span><span class="btng">学习资料</span>
+<div class="card"><h3>存储用量（分数据库）</h3><p>现状暖棕底配烛金，蓝按钮（filled_blue）与棕金撞色，小字层次偏闷。</p></div>
+<div class="console"><span class="back">← 返回网站</span>
+<div class="gsi"><span>用 Google 账号登录（示意）</span><span class="g">G</span></div>
+<div class="status">请用本人谷歌账号登录</div><span class="abtn">上传</span><div class="err">失败提示 #F5C4B6</div></div>
+<div class="tokens">底 #191310 · 卡 #221A15 · 边 棕金半透明<br>金字 #D9A441（浅底仅 2.25:1）<br>GSI：filled_blue 蓝底（撞色）</div>
+</div></div>
+<div class="col lt"><div class="col-h">白色浅色版（首选方向）<small>薄荷白底 + 湖水青 + 珊瑚点缀</small></div><div class="body">
+<div class="nav"><span class="brand">sleepywhale</span><span>现在<span class="badge">NEW</span></span><span>工具</span><span>学习资料</span><span>关于</span><span>留言</span><span class="clock">12月27日 周日</span></div>
+<div class="eyebrow">由 MOUSA 维护的个人小站</div><h2>sleepywhale</h2>
+<div class="sub">这里放着小工具和学习资料（图片 / PDF / 表格）。不用登录，打开就能用。</div>
+<span class="btnp">查看工具</span><span class="btng">学习资料</span>
+<div class="card"><h3>存储用量（分数据库）</h3><p>白底配青边，精神清爽；珊瑚只做 NEW 这类小徽标，不拿珊瑚当小字（珊瑚字对白约 2.57:1 看不清）。</p></div>
+<div class="console"><span class="back">← 返回网站</span>
+<div class="gsi"><span>用 Google 账号登录（示意）</span><span class="g">G</span></div>
+<div class="status">请用本人谷歌账号登录</div><span class="abtn">上传</span><div class="err">失败提示 #B42318</div></div>
+<div class="tokens">底 #F3FAF8 · 卡 #FFFFFF · 边 #D3E6DF<br>字 #0E2A2E / #36585C / #4A6A6E<br>主青 #0B7A6E（白字 5.22:1）· 珊瑚 #FF7A59 配深字 6.10:1<br>GSI：outline 白底 pill</div>
+</div></div>
+<div class="col dk"><div class="col-h">深色版（可切换）<small>深海蓝绿底 + 亮青字 + 珊瑚点缀</small></div><div class="body">
+<div class="nav"><span class="brand">sleepywhale</span><span>现在<span class="badge">NEW</span></span><span>工具</span><span>学习资料</span><span>关于</span><span>留言</span><span class="clock">12月27日 周日</span></div>
+<div class="eyebrow">由 MOUSA 维护的个人小站</div><h2>sleepywhale</h2>
+<div class="sub">这里放着小工具和学习资料（图片 / PDF / 表格）。不用登录，打开就能用。</div>
+<span class="btnp">查看工具</span><span class="btng">学习资料</span>
+<div class="card"><h3>存储用量（分数据库）</h3><p>深蓝绿底不闷，亮青标题在夜里清醒；珊瑚徽标在深底更跳，仍只作点缀。</p></div>
+<div class="console"><span class="back">← 返回网站</span>
+<div class="gsi"><span>用 Google 账号登录（示意）</span><span class="g">G</span></div>
+<div class="status">请用本人谷歌账号登录</div><span class="abtn">上传</span><div class="err">失败提示 #FFA08A</div></div>
+<div class="tokens">底 #0A2027 · 卡 #102E38 · 边 #1F4A56<br>字 #ECF7F5 / #B9D9D6 / #9FC6C9<br>亮青 #2DD4BF · 按钮青 #14B8A6 配深字 6.79:1<br>GSI：filled_black 黑底 pill</div>
+</div></div>
+</div>
+<div class="note"><b>切换怎么做：</b>默认跟随系统（prefers-color-scheme：系统浅色就用白色版、系统深色就用深海版），导航里再放一个手动开关（浅/深两档，或浅/深/跟随三档），手动选过就优先并记住，下次打开沿用手动选择；没手动选过时一直跟系统。两套共用同一套语义令牌、只换取值，版式不动。GSI 按钮不随 CSS 自动变色，切换主题时按官方选项重新渲染：浅色 outline 白底、深色 filled_black 黑底（或 outline），shape 用 pill；避开 filled_blue（白字对蓝仅 4.51:1 且与青色系撞色）。对比度（实测计算）：浅色主字对白 15.12:1、次字 7.76:1、三级字 #4A6A6E 对白 5.87:1、主青字 5.22:1、错误红 6.57:1；深色主字对底 15.37:1、次字 11.18:1、三级字 9.12:1、亮青 9.03:1、珊瑚字 7.30:1、错误粉 8.53:1，均达标，移动端小字可读。</div>
+</body></html>
