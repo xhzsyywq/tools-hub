@@ -1125,3 +1125,11 @@ Cue 环境无此路径时：按 skill 名以本节括号内核心要点替代执
 ④ 排期确认：**已关闭项**——BUG-T001-2（`a7c3b53`）、组合 emoji 与「2 份」计数（`c442a6c`/`3f11394`），不再派工。**仍延后项**——BUG-T001-1 中文映射优化（001 空闲时，非阻断）、BUG-T001-3 豁免留痕（无待办）、真机/读屏/真实登录 R1–R9（待站主本人，含 R7 顺带确认文件按钮不缩放）。以上不重复派工已完成项。
 
 **未审范围。** 未审业务代码逻辑（本分支无业务代码改动）；截图逐张视觉内容以 `results.json` 记录与抽验为准，未逐张人工复核 168 个文件；线上仅纯 GET 只读核对，未登录、未写生产。
+
+### 设计 skill 打包入仓（2026-12-27 03:23 追加）
+站主批准打包网上好评设计 skill 进 `docs/skills/`，原文未改、文件头注明来源与许可证：
+- `docs/skills/frontend-design/SKILL.md` — anthropics/skills（Apache-2.0），官方新页面设计
+- `docs/skills/taste-skill/SKILL.md` — Leonxlnx/taste-skill（MIT），去 AI 味艺术指导
+- `docs/skills/ui-ux-pro-max/SKILL.md` — nextlevelbuilder/ui-ux-pro-max-skill（MIT），配色/字体/UX 规则库
+- `docs/skills/hallmark/SKILL.md` — Nutlope/hallmark（MIT），克制诚实风
+用法：做页面前按需读对应 SKILL.md，与已入仓 impeccable/unslop 配合；不许偷懒三件套仍最高优先级。仅 SKILL.md 本体，无脚本/二进制。
