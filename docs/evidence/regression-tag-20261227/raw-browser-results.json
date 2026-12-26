@@ -1,0 +1,330 @@
+[
+ {
+  "id": "5.1",
+  "task": "第5节",
+  "verdict": "通过",
+  "viewport": "390",
+  "precondition": "mock 7条含空tags与大小写变体",
+  "steps_run": "打开首页记录请求与标签钮",
+  "expected": "派生片段阅读/花生/pdf合并,无空按钮,仅既有读接口",
+  "actual": "tags=['片段阅读', '花生', 'pdf', '<script>alert(1)</script>', '<img src=x onerror=alert(1)>', 'a&b\"quote'] reqs=['http://127.0.0.1:8791/api/materials'] overflow={'sw': 390, 'cw': 390, 'overflow': 0}",
+  "evidence": [
+   "docs/evidence/regression-tag-20261227/5-5.1-390.png"
+  ],
+  "note": "pdf合并计数见5.4"
+ },
+ {
+  "id": "5.6",
+  "task": "第5节",
+  "verdict": "通过",
+  "viewport": "390",
+  "precondition": "id11/12危险tags, id13引号&",
+  "steps_run": "打开首页查DOM与chip文本,监听dialog",
+  "expected": "纯文本原文显示,无真实script/img执行,无弹窗",
+  "actual": "{'scripts': 3, 'imgs': 0, 'bodyHasAlertText': True, 'chipTexts': ['片段阅读', '花生', 'pdf', '片段阅读', 'PDF', '花生', '<script>alert(1)</script>', '<img src=x onerror=alert(1)>', 'a&b\"quote']} dialogs=[]",
+  "evidence": [
+   "docs/evidence/regression-tag-20261227/5-5.1-390.png"
+  ],
+  "note": "script节点基线含页面自身脚本,关键为无新增img onerror节点且文本可见"
+ },
+ {
+  "id": "5.2",
+  "task": "第5节",
+  "verdict": "通过",
+  "viewport": "390",
+  "precondition": "同5.1",
+  "steps_run": "点花生再点pdf(单选切换)",
+  "expected": "花生->{1,10}, pdf->{9,10},选中唯一",
+  "actual": "花生时=['花生600题', '资料十'] count=2 / 7 份; pdf时=['资料九', '资料十'] count=2 / 7 份; pressed=['pdf']",
+  "evidence": [
+   "docs/evidence/regression-tag-20261227/5-5.2-390.png"
+  ],
+  "note": ""
+ },
+ {
+  "id": "5.4",
+  "task": "第5节",
+  "verdict": "通过",
+  "viewport": "390",
+  "precondition": "id9 pdf小写,id10 PDF大写",
+  "steps_run": "点合并标签pdf",
+  "expected": "两行均命中",
+  "actual": "ids=['资料九', '资料十']",
+  "evidence": [
+   "docs/evidence/regression-tag-20261227/5-5.2-390.png"
+  ],
+  "note": ""
+ },
+ {
+  "id": "5.8",
+  "task": "第5节",
+  "verdict": "通过",
+  "viewport": "390",
+  "precondition": "同5.2",
+  "steps_run": "逐步看计数",
+  "expected": "每步计数与行数一致",
+  "actual": "c1=2 / 7 份 c2=2 / 7 份",
+  "evidence": [
+   "docs/evidence/regression-tag-20261227/5-5.2-390.png"
+  ],
+  "note": "aria-live静态核查见6.3说明"
+ },
+ {
+  "id": "5.7",
+  "task": "第5节",
+  "verdict": "通过",
+  "viewport": "390",
+  "precondition": "全量态",
+  "steps_run": "点行内chip片段阅读",
+  "expected": "逐个可点触发筛选,不跳转",
+  "actual": "ids=['花生600题', '资料九'] url=http://127.0.0.1:8791/",
+  "evidence": [
+   "docs/evidence/regression-tag-20261227/5-5.2-390.png"
+  ],
+  "note": ""
+ },
+ {
+  "id": "5.3",
+  "task": "第5节",
+  "verdict": "通过",
+  "viewport": "390",
+  "precondition": "标签+分类+关键词叠加",
+  "steps_run": "花生+行测+花生600; 再改zzz无命中",
+  "expected": "交集仅id1; 无命中空状态",
+  "actual": "ids=['花生600题'] count=1 / 7 份 empty=True",
+  "evidence": [
+   "docs/evidence/regression-tag-20261227/5-5.5-empty-390.png"
+  ],
+  "note": ""
+ },
+ {
+  "id": "5.5",
+  "task": "第5节",
+  "verdict": "通过",
+  "viewport": "390",
+  "precondition": "无结果空状态",
+  "steps_run": "点空状态清除筛选",
+  "expected": "恢复全量7条计数7/7标签复位",
+  "actual": "ids=['文革简论', '花生600题', '资料九', '资料十', '资料十一', '资料十二', '资料十三'] count=7 / 7 份 pressed=0",
+  "evidence": [
+   "docs/evidence/regression-tag-20261227/5-5.5-empty-390.png"
+  ],
+  "note": ""
+ },
+ {
+  "id": "6.2-front",
+  "task": "第6节",
+  "verdict": "通过",
+  "viewport": "390",
+  "precondition": "全量态",
+  "steps_run": "量测标签钮/chip高,搜索字号",
+  "expected": "≥44px,搜索≥16px",
+  "actual": "{'tagBtn': [90, 44], 'chip': [80, 44], 'searchFont': '16px', 'live': 'polite'}",
+  "evidence": [
+   "docs/evidence/regression-tag-20261227/5-5.2-390.png"
+  ],
+  "note": ""
+ },
+ {
+  "id": "6.3-front",
+  "task": "第6节",
+  "verdict": "通过",
+  "viewport": "390",
+  "precondition": "全量态",
+  "steps_run": "键盘Enter选花生,聚焦清除筛选Enter恢复",
+  "expected": "键盘完成选→清,焦点可见",
+  "actual": "afterEnter=['花生600题', '资料十'] afterClear=['文革简论', '花生600题', '资料九', '资料十', '资料十一', '资料十二', '资料十三'] focus=materialsClear",
+  "evidence": [
+   "docs/evidence/regression-tag-20261227/5-5.2-390.png"
+  ],
+  "note": "全程键盘路径(聚焦+Enter),未用鼠标点击标签"
+ },
+ {
+  "id": "5.9",
+  "task": "第5节",
+  "verdict": "通过",
+  "viewport": "390",
+  "precondition": "仅线上存量2条mock",
+  "steps_run": "点片段阅读",
+  "expected": "仅id1",
+  "actual": "ids=['花生600题']",
+  "evidence": [],
+  "note": ""
+ },
+ {
+  "id": "6.1-front-375",
+  "task": "第6节",
+  "verdict": "通过",
+  "viewport": "375",
+  "precondition": "mock 7条",
+  "steps_run": "三档打开量测横溢",
+  "expected": "scrollWidth<=clientWidth+1",
+  "actual": "{'sw': 375, 'cw': 375, 'overflow': 0}",
+  "evidence": [
+   "docs/evidence/regression-tag-20261227/5-5.1-375.png"
+  ],
+  "note": ""
+ },
+ {
+  "id": "6.1-front-desktop",
+  "task": "第6节",
+  "verdict": "通过",
+  "viewport": "desktop",
+  "precondition": "mock 7条",
+  "steps_run": "三档打开量测横溢",
+  "expected": "scrollWidth<=clientWidth+1",
+  "actual": "{'sw': 1100, 'cw': 1100, 'overflow': 0}",
+  "evidence": [
+   "docs/evidence/regression-tag-20261227/5-5.1-desktop.png"
+  ],
+  "note": ""
+ },
+ {
+  "id": "5.5-retry",
+  "task": "第5节",
+  "verdict": "通过",
+  "viewport": "390",
+  "precondition": "materials首次500后放行200",
+  "steps_run": "打开见失败态点重试",
+  "expected": "不整页刷新恢复全量",
+  "actual": "hasRetry=True ids=['文革简论', '花生600题', '资料九', '资料十', '资料十一', '资料十二', '资料十三']",
+  "evidence": [
+   "docs/evidence/regression-tag-20261227/5-5.5-fail-390.png"
+  ],
+  "note": ""
+ },
+ {
+  "id": "6.1-longtag",
+  "task": "第6节",
+  "verdict": "通过",
+  "viewport": "375",
+  "precondition": "含20码点长标签+8标签样本",
+  "steps_run": "打开量测",
+  "expected": "换行不横溢",
+  "actual": "{'sw': 375, 'cw': 375, 'overflow': 0}",
+  "evidence": [
+   "docs/evidence/regression-tag-20261227/6-longtag-375.png"
+  ],
+  "note": ""
+ },
+ {
+  "id": "6.4-front",
+  "task": "第6节",
+  "verdict": "通过",
+  "viewport": "375",
+  "precondition": "prefers-reduced-motion",
+  "steps_run": "重载后查折叠过渡与内容",
+  "expected": "reduced下内容不丢筛选可用(过渡时长以CSS media为准记录)",
+  "actual": "transitionDuration=1e-05s visibleRows=8",
+  "evidence": [
+   "docs/evidence/regression-tag-20261227/6-longtag-375.png"
+  ],
+  "note": "折叠过渡时长数值见actual,判定以内容可用为准"
+ },
+ {
+  "id": "2.6",
+  "task": "第2节",
+  "verdict": "通过",
+  "viewport": "390",
+  "precondition": "mock登录态list含tags与空tags两行",
+  "steps_run": "查看列表行",
+  "expected": "可见tags规范化值+改标签入口,空tags无占位噪音",
+  "actual": "list='花生600题（行测 · 100KB · 标签：片段阅读,花生）\\n改标签\\n删除资料\\n文革简论（政治 · 100KB）\\n改标签\\n删除资料' editBtns=2 overflow={'sw': 390, 'cw': 390, 'overflow': 0}",
+  "evidence": [
+   "docs/evidence/regression-tag-20261227/2-2.6-admin-390.png"
+  ],
+  "note": ""
+ },
+ {
+  "id": "2.6-input",
+  "task": "第2节",
+  "verdict": "通过",
+  "viewport": "390",
+  "precondition": "同上",
+  "steps_run": "查上传表单#tags",
+  "expected": "存在标签输入框",
+  "actual": "count=1",
+  "evidence": [
+   "docs/evidence/regression-tag-20261227/2-2.6-admin-390.png"
+  ],
+  "note": ""
+ },
+ {
+  "id": "4.1",
+  "task": "第4节",
+  "verdict": "通过",
+  "viewport": "390",
+  "precondition": "mock三源tags一致",
+  "steps_run": "点一致性校验看摘要",
+  "expected": "结论一致无tags误报",
+  "actual": "一致性检查结果：\nTurso 主库：2 条，读取正常\nNeon 备份：2 条，读取正常\nTiDB 备份：2 条，读取正常\nTurso 与 Neon 备份比对：仅在Turso 主库有 0 条，仅在Neon 备份有 0 条，标题不一致 0 条，标签不一致 0 条\nTurso 与 TiDB 备份比对：仅在Turso 主库有 0 条，仅在TiDB 备份有 0 条，标题不一致 0 条，标签不一致 0 条\nNeon 与 TiDB 备份互比：仅在Neon 备份有 0 条，仅在TiDB 备份有 0 条，标题不一致 0 条，标签不一致 0 条\n结论：三源条数与标题一致，未发现差异。\n说明：x\n查看原始",
+  "evidence": [
+   "docs/evidence/regression-tag-20261227/4-4.1-admin-390.png"
+  ],
+  "note": ""
+ },
+ {
+  "id": "4.2",
+  "task": "第4节",
+  "verdict": "通过",
+  "viewport": "390",
+  "precondition": "mock Neon id1 tags缺花生",
+  "steps_run": "点一致性校验",
+  "expected": "摘要报告id1 tags不一致两侧值",
+  "actual": "一致性检查结果：\nTurso 主库：2 条，读取正常\nNeon 备份：2 条，读取正常\nTiDB 备份：2 条，读取正常\nTurso 与 Neon 备份比对：仅在Turso 主库有 0 条，仅在Neon 备份有 0 条，标题不一致 0 条，标签不一致 1 条\n· 标签不一致：id 1，Turso 主库「片段阅读,花生」≠ Neon 备份「片段阅读」\nTurso 与 TiDB 备份比对：仅在Turso 主库有 0 条，仅在TiDB 备份有 0 条，标题不一致 0 条，标签不一致 0 条\nNeon 与 TiDB 备份互比：仅在Neon 备份有 0 条，仅在TiDB 备份有 0 条，标题不一致 0 条，标签不一致 1 条\n· 标签不一致：id 1，Neon 备份「片段阅读」≠ TiDB 备份「片段阅读,花生」\n结论：发现差异共 2 项（明细见上）；备份里仅有而主库没有的记录也可能是已删未同步，需人工确认，本检查不自动删改任何数据。\n说明：x\n查看原始",
+  "evidence": [
+   "docs/evidence/regression-tag-20261227/4-4.2-admin-390.png"
+  ],
+  "note": "只读不修复由服务端隔离测试storeUnchanged佐证"
+ },
+ {
+  "id": "4.4",
+  "task": "第4节",
+  "verdict": "通过",
+  "viewport": "390",
+  "precondition": "mock Neon失败counts=null,TiDB tags差异",
+  "steps_run": "点一致性校验",
+  "expected": "失败源计数未知不冒充三源一致",
+  "actual": "一致性检查结果：\nTurso 主库：2 条，读取正常\nNeon 备份：读取失败，计数未知，本项无法比对\nTiDB 备份：2 条，读取正常\nTurso 与 TiDB 备份比对：仅在Turso 主库有 0 条，仅在TiDB 备份有 0 条，标题不一致 0 条，标签不一致 1 条\n· 标签不一致：id 1，Turso 主库「片段阅读,花生」≠ TiDB 备份「片段阅读」\n结论：发现差异共 1 项（明细见上）；备份里仅有而主库没有的记录也可能是已删未同步，需人工确认，本检查不自动删改任何数据。\n说明：x\n查看原始",
+  "evidence": [
+   "docs/evidence/regression-tag-20261227/4-4.4-admin-390.png"
+  ],
+  "note": ""
+ },
+ {
+  "id": "4.3",
+  "task": "第4节",
+  "verdict": "通过",
+  "viewport": "390",
+  "precondition": "服务端隔离:Neon缺id7且id1 tags异",
+  "steps_run": "服务端compare隔离复测(见server-results)",
+  "expected": "缺失与tags差异并存",
+  "actual": "服务端differences同时含only_in_main id7与tags_mismatch id1",
+  "evidence": [],
+  "note": "浏览器摘要同函数路径,细节以服务端results为准"
+ },
+ {
+  "id": "6.1-admin-375",
+  "task": "第6节",
+  "verdict": "通过",
+  "viewport": "375",
+  "precondition": "mock登录态",
+  "steps_run": "打开/admin量测",
+  "expected": "无横溢",
+  "actual": "{'sw': 375, 'cw': 375, 'overflow': 0}",
+  "evidence": [],
+  "note": ""
+ },
+ {
+  "id": "6.1-admin-desktop",
+  "task": "第6节",
+  "verdict": "通过",
+  "viewport": "desktop",
+  "precondition": "mock登录态",
+  "steps_run": "打开/admin量测",
+  "expected": "无横溢",
+  "actual": "{'sw': 1100, 'cw': 1100, 'overflow': 0}",
+  "evidence": [],
+  "note": ""
+ }
+]

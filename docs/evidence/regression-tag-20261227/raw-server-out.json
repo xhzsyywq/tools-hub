@@ -1,0 +1,266 @@
+[
+ {
+  "id": "2.1-upload-tags",
+  "status": 200,
+  "body": "{\"ok\":true,\"file_url\":\"/materials/1798314647561_028a85c3_note.txt\"}",
+  "insertTags": "foo,花生",
+  "ghPuts": 1,
+  "rows": [
+   2,
+   3
+  ]
+ },
+ {
+  "id": "2.2-upload-empty",
+  "status": 200,
+  "body": "{\"ok\":true,\"file_url\":\"/materials/1798314647570_895bb53b_note.txt\"}",
+  "insertTags": "",
+  "ghPuts": 1,
+  "rows": [
+   3,
+   4
+  ]
+ },
+ {
+  "id": "2.2-upload-nofield",
+  "status": 200,
+  "body": "{\"ok\":true,\"file_url\":\"/materials/1798314647575_acd77c3e_note.txt\"}",
+  "insertTags": "",
+  "ghPuts": 1,
+  "rows": [
+   4,
+   5
+  ]
+ },
+ {
+  "id": "2.3-upload-overlimit",
+  "status": 400,
+  "body": "{\"error\":\"tag too long (max 20 characters per tag)\"}",
+  "insertTags": null,
+  "ghPuts": 0,
+  "rows": [
+   5,
+   5
+  ]
+ },
+ {
+  "id": "2.5-backup-unconfigured",
+  "status": 200,
+  "body": "{\"ok\":true,\"file_url\":\"/materials/1798314647580_0e9d00a7_note.txt\"}",
+  "insertTags": "abc",
+  "ghPuts": 1,
+  "rows": [
+   5,
+   6
+  ]
+ },
+ {
+  "id": "2.4-backup-sql",
+  "neonHasTagsUpdate": true,
+  "tidbHasTagsUpdate": true,
+  "neonSample": "INSERT INTO materials_backup(id,title,category,type,file_url,tags,size_kb,created_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT (id) DO UPDATE SET title=EXCLUDED.title,category=EXCLUDED.category,type=EXCLUDED.type,file_url=EXCLUDED.file_url,tags=EXCLUDED.tag"
+ },
+ {
+  "id": "4-consistent",
+  "status": 200,
+  "counts": {
+   "turso": 2,
+   "neon": 2,
+   "tidb": 2
+  },
+  "sources": {
+   "turso": {
+    "ok": true,
+    "count": 2
+   },
+   "neon": {
+    "ok": true,
+    "count": 2
+   },
+   "tidb": {
+    "ok": true,
+    "count": 2
+   }
+  },
+  "differences": {
+   "neon": {
+    "only_in_main": [],
+    "only_in_backup": [],
+    "title_mismatch": [],
+    "tags_mismatch": []
+   },
+   "tidb": {
+    "only_in_main": [],
+    "only_in_backup": [],
+    "title_mismatch": [],
+    "tags_mismatch": []
+   },
+   "neon_vs_tidb": {
+    "only_in_main": [],
+    "only_in_backup": [],
+    "title_mismatch": [],
+    "tags_mismatch": []
+   }
+  },
+  "storeUnchanged": "片段阅读,花生"
+ },
+ {
+  "id": "4-tagsdiff",
+  "status": 200,
+  "counts": {
+   "turso": 2,
+   "neon": 2,
+   "tidb": 2
+  },
+  "sources": {
+   "turso": {
+    "ok": true,
+    "count": 2
+   },
+   "neon": {
+    "ok": true,
+    "count": 2
+   },
+   "tidb": {
+    "ok": true,
+    "count": 2
+   }
+  },
+  "differences": {
+   "neon": {
+    "only_in_main": [],
+    "only_in_backup": [],
+    "title_mismatch": [],
+    "tags_mismatch": [
+     {
+      "id": "1",
+      "main": "片段阅读,花生",
+      "backup": "片段阅读"
+     }
+    ]
+   },
+   "tidb": {
+    "only_in_main": [],
+    "only_in_backup": [],
+    "title_mismatch": [],
+    "tags_mismatch": []
+   },
+   "neon_vs_tidb": {
+    "only_in_main": [],
+    "only_in_backup": [],
+    "title_mismatch": [],
+    "tags_mismatch": [
+     {
+      "id": "1",
+      "main": "片段阅读",
+      "backup": "片段阅读,花生"
+     }
+    ]
+   }
+  },
+  "storeUnchanged": "片段阅读,花生"
+ },
+ {
+  "id": "4-missing-and-tagsdiff",
+  "status": 200,
+  "counts": {
+   "turso": 2,
+   "neon": 1,
+   "tidb": 1
+  },
+  "sources": {
+   "turso": {
+    "ok": true,
+    "count": 2
+   },
+   "neon": {
+    "ok": true,
+    "count": 1
+   },
+   "tidb": {
+    "ok": true,
+    "count": 1
+   }
+  },
+  "differences": {
+   "neon": {
+    "only_in_main": [
+     {
+      "id": "7",
+      "title": "文革简论"
+     }
+    ],
+    "only_in_backup": [],
+    "title_mismatch": [],
+    "tags_mismatch": [
+     {
+      "id": "1",
+      "main": "片段阅读,花生",
+      "backup": "片段阅读"
+     }
+    ]
+   },
+   "tidb": {
+    "only_in_main": [
+     {
+      "id": "7",
+      "title": "文革简论"
+     }
+    ],
+    "only_in_backup": [],
+    "title_mismatch": [],
+    "tags_mismatch": []
+   },
+   "neon_vs_tidb": {
+    "only_in_main": [],
+    "only_in_backup": [],
+    "title_mismatch": [],
+    "tags_mismatch": [
+     {
+      "id": "1",
+      "main": "片段阅读",
+      "backup": "片段阅读,花生"
+     }
+    ]
+   }
+  },
+  "storeUnchanged": "片段阅读,花生"
+ },
+ {
+  "id": "4-neonfail",
+  "status": 200,
+  "counts": {
+   "turso": 2,
+   "neon": null,
+   "tidb": 2
+  },
+  "sources": {
+   "turso": {
+    "ok": true,
+    "count": 2
+   },
+   "neon": {
+    "ok": false,
+    "error": "query failed"
+   },
+   "tidb": {
+    "ok": true,
+    "count": 2
+   }
+  },
+  "differences": {
+   "tidb": {
+    "only_in_main": [],
+    "only_in_backup": [],
+    "title_mismatch": [],
+    "tags_mismatch": []
+   }
+  },
+  "storeUnchanged": "片段阅读,花生"
+ },
+ {
+  "id": "4.5-unauth",
+  "status": 403,
+  "body": "{\"error\":\"forbidden\"}"
+ }
+]

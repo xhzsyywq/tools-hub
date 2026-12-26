@@ -1,0 +1,908 @@
+{
+ "meta": {
+  "ts": "2026-12-27 03:53:25 +0800",
+  "baseline_commit": "fe69539fa335ebb218e3a8ea536d0d9c9b9cfb27",
+  "branch_under_test": "合并版 main fe69539（001 a8f5082 合并 6a30e94；002 合并 95a7a4a），本地 main 与线上部署同为该版",
+  "commit_under_test": "fe69539fa335ebb218e3a8ea536d0d9c9b9cfb27",
+  "tester": "003",
+  "online_domain": "https://tools.sleepywhale.loc.cc（只读GET核对）",
+  "online_hash_check": "线上home.js SHA256前16位18e84ae976c5270b与合并版一致;线上admin.js ddabad51ee94c680与合并版一致;/admin/含id=tags;三源/api/materials均200各2条;未登录consistency/list/quota/session均403;GET /api/admin/material-tags为404(POST-only,未向生产POST)",
+  "remote_main_at_writeback": "5e7ac53（纯文档合并,仅记录未合流,被测代码以fe69539为准）",
+  "skills_read": [
+   "proof_of_work",
+   "evidence_code_review",
+   "root_cause_debugging",
+   "frontend-design",
+   "taste-skill",
+   "ui-ux-pro-max",
+   "hallmark",
+   "impeccable",
+   "unslop"
+  ],
+  "summary": {
+   "total": 54,
+   "pass": 54,
+   "fail": 0,
+   "untested": 0,
+   "owner_pending": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7"
+   ],
+   "owner_done_this_round": [
+    "R8（线上只读复核已完成）"
+   ]
+  },
+  "non_blocking_observations": [
+   {
+    "id": "OBS-1",
+    "item": "1.8",
+    "title": "整串>200检查分支在单/个数上限后实际不可达",
+    "detail": "规范化后整串在单标签≤20码点且每条≤8个双上限下最大仅167码点(8×20+7),代码中整串>200检查位于单/个数检查之后,无法在不先违反双上限下触发。属防御性死分支,不影响任何可达输入的判定。",
+    "suggestion": "建议派回001:保留该检查并加注释说明其兜底性质,或删除;不阻断本轮结论。",
+    "blocks": false
+   },
+   {
+    "id": "OBS-2",
+    "item": "1.3/5.4",
+    "title": "服务端与前台拉丁折叠口径不一致(非ASCII拉丁)",
+    "detail": "服务端toLowerCase折叠非ASCII拉丁字母(如ÄBC→äbc、İ→i̇),前台foldTagKey仅折叠[A-Z]。存量未规范化Ä/ä混写数据在前台可能被视为两个标签;服务端存储值本身一致,当前线上存量无此样本。",
+    "suggestion": "建议派回001/002对齐口径(二选一:前台补非ASCII折叠,或服务端限定[A-Z]并加注),需Cue裁决;不阻断本轮结论。",
+    "blocks": false
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "1.1",
+   "task": "第1节 服务端规范化",
+   "verdict": "通过",
+   "viewport": "n/a（纯函数）",
+   "precondition": "样本全角逗号与混合空段",
+   "steps_run": "隔离调用 normalizeTags",
+   "expected": "全角转半角,空段丢弃",
+   "actual": "花生，片段阅读→花生,片段阅读;a，b,c，，d→a,b,c,d,无U+FF0C残留",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/run-normalize.mjs",
+    "docs/evidence/regression-tag-20261227/raw-normalize-out.jsonl"
+   ],
+   "note": ""
+  },
+  {
+   "id": "1.2",
+   "task": "第1节 服务端规范化",
+   "verdict": "通过",
+   "viewport": "n/a（纯函数）",
+   "precondition": "半角/全角空格与空串样本",
+   "steps_run": "隔离调用 normalizeTags",
+   "expected": "trim含全角空格,空段丢弃,纯空白→''",
+   "actual": "两样本均→花生,片段阅读;仅空白→'';空串→''",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/run-normalize.mjs",
+    "docs/evidence/regression-tag-20261227/raw-normalize-out.jsonl"
+   ],
+   "note": ""
+  },
+  {
+   "id": "1.3",
+   "task": "第1节 服务端规范化",
+   "verdict": "通过",
+   "viewport": "n/a（纯函数）",
+   "precondition": "PDF,History,AbC与中文样本",
+   "steps_run": "隔离调用 normalizeTags",
+   "expected": "拉丁小写折叠,中文不变",
+   "actual": "→pdf,history,abc,片段阅读",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/run-normalize.mjs",
+    "docs/evidence/regression-tag-20261227/raw-normalize-out.jsonl"
+   ],
+   "note": "本轮样本为合并串一次传入,两组期望值均满足"
+  },
+  {
+   "id": "1.4",
+   "task": "第1节 服务端规范化",
+   "verdict": "通过",
+   "viewport": "n/a（纯函数）",
+   "precondition": "Foo,foo,FOO,花生,花生",
+   "steps_run": "隔离调用 normalizeTags",
+   "expected": "折叠去重保首序→foo,花生",
+   "actual": "→foo,花生",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/run-normalize.mjs",
+    "docs/evidence/regression-tag-20261227/raw-normalize-out.jsonl"
+   ],
+   "note": ""
+  },
+  {
+   "id": "1.5",
+   "task": "第1节 服务端规范化",
+   "verdict": "通过",
+   "viewport": "n/a（纯函数）",
+   "precondition": "花生,花生 ，片段阅读,片段阅读",
+   "steps_run": "隔离调用 normalizeTags",
+   "expected": "归一后去重→花生,片段阅读",
+   "actual": "→花生,片段阅读",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/run-normalize.mjs",
+    "docs/evidence/regression-tag-20261227/raw-normalize-out.jsonl"
+   ],
+   "note": ""
+  },
+  {
+   "id": "1.6",
+   "task": "第1节 服务端规范化",
+   "verdict": "通过",
+   "viewport": "n/a（纯函数）",
+   "precondition": "20/21汉字与20/21拉丁样本",
+   "steps_run": "隔离调用 normalizeTags",
+   "expected": "20接受,21报错不截断",
+   "actual": "20汉字/20拉丁接受原样;21均报错tag too long (max 20 characters per tag)",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/run-normalize.mjs",
+    "docs/evidence/regression-tag-20261227/raw-normalize-out.jsonl"
+   ],
+   "note": ""
+  },
+  {
+   "id": "1.7",
+   "task": "第1节 服务端规范化",
+   "verdict": "通过",
+   "viewport": "n/a（纯函数）",
+   "precondition": "8个与9个互不重复标签",
+   "steps_run": "隔离调用 normalizeTags",
+   "expected": "8接受,9报错不存",
+   "actual": "8个接受(t0..t7);9个报错too many tags (max 8)",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/run-normalize.mjs",
+    "docs/evidence/regression-tag-20261227/raw-normalize-out.jsonl"
+   ],
+   "note": ""
+  },
+  {
+   "id": "1.8",
+   "task": "第1节 服务端规范化",
+   "verdict": "通过",
+   "viewport": "n/a（纯函数）",
+   "precondition": "按Q2规范化后整串口径构造",
+   "steps_run": "隔离调用 normalizeTags并核对代码检查顺序",
+   "expected": "规范化整串≤200接受,>200报错",
+   "actual": "双上限下规范化整串最大167码点(8×20+7分隔逗号),已构造8×20汉字整串=167码点被接受;整串>200检查在代码中存在但位于单/个数检查之后,实际不可达",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/run-normalize.mjs",
+    "docs/evidence/regression-tag-20261227/raw-normalize-out.jsonl"
+   ],
+   "note": "构造算法:每段20汉字×8段+7个半角逗号=167码点;200/201无法在不先违反单/个数上限下构造。非阻断观察OBS-1:该分支为防御性死分支,建议001保留或注释说明,不退回"
+  },
+  {
+   "id": "1.9",
+   "task": "第1节 服务端规范化",
+   "verdict": "通过",
+   "viewport": "n/a（纯函数）",
+   "precondition": "四组恰20码点组合emoji样本+21码点组",
+   "steps_run": "隔离调用 normalizeTags",
+   "expected": "按码点计数:20过,21报错",
+   "actual": "😀+19汉(码点20/UTF16 21)、👨‍👩‍👧‍👦7码点+13汉(20/24)、👍🏽2+18(20/22)、🇨🇳2+18(20/22)均接受;+1汉=21码点报错",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/run-normalize.mjs",
+    "docs/evidence/regression-tag-20261227/raw-normalize-out.jsonl"
+   ],
+   "note": ""
+  },
+  {
+   "id": "1.10",
+   "task": "第1节 服务端规范化",
+   "verdict": "通过",
+   "viewport": "n/a（纯函数+接口隔离）",
+   "precondition": "已存合法tags样本行,先后触发三组超限",
+   "steps_run": "经接口隔离提交超限样本后读回存储",
+   "expected": "报错且存储逐字不变,不截断",
+   "actual": "material-tags三组超限(21码点/9个)均400且存储不变(见3.3);上传超限400无新增行(见2.3);整串>200同1.8不可达",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/run-handler.mjs",
+    "docs/evidence/regression-tag-20261227/raw-handler-out.json",
+    "docs/evidence/regression-tag-20261227/final-server.mjs",
+    "docs/evidence/regression-tag-20261227/raw-server-out.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "1.11",
+   "task": "第1节 服务端规范化",
+   "verdict": "通过",
+   "viewport": "n/a（纯函数）",
+   "precondition": "含\t/换行/U+0000-001F/U+007F样本",
+   "steps_run": "隔离调用 normalizeTags",
+   "expected": "C0与DEL剔除,剔后为空丢弃,不整单报错",
+   "actual": "花\\t生,片\\n段→花生,片段;纯C0段→'';DEL剔除不报错",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/run-normalize.mjs",
+    "docs/evidence/regression-tag-20261227/raw-normalize-out.jsonl"
+   ],
+   "note": "按Q3裁决口径执行"
+  },
+  {
+   "id": "1.12",
+   "task": "第1节 服务端规范化",
+   "verdict": "通过",
+   "viewport": "n/a（纯函数）",
+   "precondition": "machine learning,深度 学习",
+   "steps_run": "隔离调用 normalizeTags",
+   "expected": "内空格保留,拉丁小写",
+   "actual": "→machine learning,深度 学习",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/run-normalize.mjs",
+    "docs/evidence/regression-tag-20261227/raw-normalize-out.jsonl"
+   ],
+   "note": ""
+  },
+  {
+   "id": "1.13",
+   "task": "第1节 服务端规范化",
+   "verdict": "通过",
+   "viewport": "n/a（纯函数）",
+   "precondition": "空串/纯空白/仅逗号/null/undefined",
+   "steps_run": "隔离调用 normalizeTags",
+   "expected": "均输出''",
+   "actual": "五样本均→''",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/run-normalize.mjs",
+    "docs/evidence/regression-tag-20261227/raw-normalize-out.jsonl"
+   ],
+   "note": ""
+  },
+  {
+   "id": "1.14",
+   "task": "第1节 服务端规范化",
+   "verdict": "通过",
+   "viewport": "n/a（纯函数）",
+   "precondition": "同一混合样本连跑3次",
+   "steps_run": "隔离调用 normalizeTags×3",
+   "expected": "三次逐字一致,保首次序",
+   "actual": "三次均为foo,花生",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/run-normalize.mjs",
+    "docs/evidence/regression-tag-20261227/raw-normalize-out.jsonl"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2.1",
+   "task": "第2节 上传接收与备份同步",
+   "verdict": "通过",
+   "viewport": "n/a（服务端隔离）",
+   "precondition": "mock上传接口,tags全角+大写混合样本",
+   "steps_run": "调用upload处理函数(拦截存储)",
+   "expected": "落库规范化值foo,花生",
+   "actual": "status 200,INSERT tags参数=foo,花生,GitHub PUT 1次",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/final-server.mjs",
+    "docs/evidence/regression-tag-20261227/raw-server-out.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2.2",
+   "task": "第2节 上传接收与备份同步",
+   "verdict": "通过",
+   "viewport": "n/a（服务端隔离）",
+   "precondition": "tags空串一次,无tags字段一次",
+   "steps_run": "调用upload处理函数",
+   "expected": "两次均存''其余流程不变",
+   "actual": "两次均200且insertTags='',行数正常递增",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/final-server.mjs",
+    "docs/evidence/regression-tag-20261227/raw-server-out.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2.3",
+   "task": "第2节 上传接收与备份同步",
+   "verdict": "通过",
+   "viewport": "n/a（服务端隔离）",
+   "precondition": "21码点单标签样本",
+   "steps_run": "调用upload处理函数",
+   "expected": "400报错,行不插入",
+   "actual": "400 tag too long,insertTags=null,GitHub PUT 0次,行数5→5不变",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/final-server.mjs",
+    "docs/evidence/regression-tag-20261227/raw-server-out.json",
+    "docs/evidence/regression-tag-20261227/run-handler.mjs"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2.4",
+   "task": "第2节 上传接收与备份同步",
+   "verdict": "通过",
+   "viewport": "n/a（服务端隔离）",
+   "precondition": "读_backup.js并以2.1落库行触发备份",
+   "steps_run": "静态核查+mock备份连接记录SQL",
+   "expected": "Neon/TiDB upsert均覆盖tags列且值正确",
+   "actual": "Neon含tags=EXCLUDED.tags,TiDB含tags=VALUES(tags),参数含规范化tags",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/final-server.mjs",
+    "docs/evidence/regression-tag-20261227/raw-server-out.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2.5",
+   "task": "第2节 上传接收与备份同步",
+   "verdict": "通过",
+   "viewport": "n/a（服务端隔离）",
+   "precondition": "备份未配置(env为空)触发上传备份路径",
+   "steps_run": "调用upload处理函数",
+   "expected": "主写落库不受备份影响,不误报上传失败",
+   "actual": "上传200且主行已插入,备份未配置不阻断主写",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/final-server.mjs",
+    "docs/evidence/regression-tag-20261227/raw-server-out.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2.6",
+   "task": "第2节 上传接收与备份同步",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "mock登录态/admin列表含tags与空tags行",
+   "steps_run": "打开后台列表并点击改标签(prompt路径)",
+   "expected": "列表显示规范化tags,空tags无占位,改标签入口在位",
+   "actual": "行显示「标签:片段阅读,花生」,空tags行无占位;prompt默认空,提交Foo，FOO,花生→POST{id,tags}回显标签已保存:foo,花生",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/2-2.6-list-390.png",
+    "docs/evidence/regression-tag-20261227/2-2.6-editprompt-390.png",
+    "docs/evidence/regression-tag-20261227/2-2.6-admin-390.png",
+    "docs/evidence/regression-tag-20261227/browser.py",
+    "docs/evidence/regression-tag-20261227/retake.py",
+    "docs/evidence/regression-tag-20261227/raw-retake-results.json"
+   ],
+   "note": "按Q4含展示口径执行"
+  },
+  {
+   "id": "3.1",
+   "task": "第3节 POST /api/admin/material-tags",
+   "verdict": "通过",
+   "viewport": "n/a（服务端隔离）",
+   "precondition": "mock无会话请求",
+   "steps_run": "POST {id,tags:花生}",
+   "expected": "403 forbidden且不写入",
+   "actual": "403 {error:forbidden},存储片段阅读,花生不变",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/run-handler.mjs",
+    "docs/evidence/regression-tag-20261227/raw-handler-out.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "3.2",
+   "task": "第3节 POST /api/admin/material-tags",
+   "verdict": "通过",
+   "viewport": "n/a（服务端隔离）",
+   "precondition": "mock已登录+样本行id1",
+   "steps_run": "POST全角+大写+重复混合样本",
+   "expected": "200含规范化tags,存储更新,触发双备份upsert",
+   "actual": "200 {ok,id,tags:foo,花生},存储=foo,花生,备份调用含Neon/TiDB整行upsert且tags正确",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/run-handler.mjs",
+    "docs/evidence/regression-tag-20261227/raw-handler-out.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "3.3",
+   "task": "第3节 POST /api/admin/material-tags",
+   "verdict": "通过",
+   "viewport": "n/a（服务端隔离）",
+   "precondition": "样本行原tags片段阅读,花生",
+   "steps_run": "依次POST:id不存在/单21码点/9个/缺id/tags数字·数组·null/非法JSON",
+   "expected": "均4xx且存储逐字不变",
+   "actual": "404 material not found;其余均400(invalid id/invalid tags/invalid json/tag too long/too many tags),存储逐字不变,无备份覆盖",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/run-handler.mjs",
+    "docs/evidence/regression-tag-20261227/raw-handler-out.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "3.4",
+   "task": "第3节 POST /api/admin/material-tags",
+   "verdict": "通过",
+   "viewport": "n/a（服务端隔离）",
+   "precondition": "mock已登录+样本行",
+   "steps_run": "POST {id,tags:''}",
+   "expected": "成功存''",
+   "actual": "200 {ok,id,tags:''},存储=''",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/run-handler.mjs",
+    "docs/evidence/regression-tag-20261227/raw-handler-out.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "3.5",
+   "task": "第3节 POST /api/admin/material-tags",
+   "verdict": "通过",
+   "viewport": "n/a（服务端隔离）",
+   "precondition": "同3.2成功与错误响应",
+   "steps_run": "核对响应字段集与文案",
+   "expected": "成功仅ok/id/tags,错误固定文案无堆栈",
+   "actual": "成功响应字段仅ok/id/tags;错误均为固定error文案,无密钥/连接信息/堆栈",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/run-handler.mjs",
+    "docs/evidence/regression-tag-20261227/raw-handler-out.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "3.6",
+   "task": "第3节 POST /api/admin/material-tags",
+   "verdict": "通过",
+   "viewport": "n/a（服务端隔离）",
+   "precondition": "同请求连发2次",
+   "steps_run": "POST同一合法请求两次",
+   "expected": "幂等,存储值一致",
+   "actual": "两次均200且tags=pdf,花生,存储一致",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/run-handler.mjs",
+    "docs/evidence/regression-tag-20261227/raw-handler-out.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "4.1",
+   "task": "第4节 一致性校验增比对tags",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "mock三源同id tags相同",
+   "steps_run": "点一致性校验(服务端隔离+浏览器)",
+   "expected": "无tags误报",
+   "actual": "服务端tags_mismatch三组均空;浏览器摘要结论一致无误报",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/4-4.1-admin-390.png",
+    "docs/evidence/regression-tag-20261227/final-server.mjs",
+    "docs/evidence/regression-tag-20261227/raw-server-out.json",
+    "docs/evidence/regression-tag-20261227/browser.py"
+   ],
+   "note": ""
+  },
+  {
+   "id": "4.2",
+   "task": "第4节 一致性校验增比对tags",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "mock Neon id1 tags缺花生",
+   "steps_run": "点一致性校验并核对存储",
+   "expected": "报告id与两侧值,只报不修复",
+   "actual": "报告id1 Turso「片段阅读,花生」≠Neon「片段阅读」,存储不变",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/4-4.2-admin-390.png",
+    "docs/evidence/regression-tag-20261227/final-server.mjs",
+    "docs/evidence/regression-tag-20261227/raw-server-out.json",
+    "docs/evidence/regression-tag-20261227/browser.py"
+   ],
+   "note": ""
+  },
+  {
+   "id": "4.3",
+   "task": "第4节 一致性校验增比对tags",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "mock Neon缺id7且id1 tags异",
+   "steps_run": "服务端compare隔离复测",
+   "expected": "缺失与tags差异并存",
+   "actual": "differences同时含only_in_main id7与tags_mismatch id1",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/final-server.mjs",
+    "docs/evidence/regression-tag-20261227/raw-server-out.json",
+    "docs/evidence/regression-tag-20261227/browser.py"
+   ],
+   "note": ""
+  },
+  {
+   "id": "4.4",
+   "task": "第4节 一致性校验增比对tags",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "mock Neon读取失败counts=null",
+   "steps_run": "点一致性校验",
+   "expected": "失败源计数未知,不冒充一致",
+   "actual": "服务端counts.neon=null且sources.neon.ok=false;浏览器显示读取失败,计数未知,本项无法比对",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/4-4.4-admin-390.png",
+    "docs/evidence/regression-tag-20261227/final-server.mjs",
+    "docs/evidence/regression-tag-20261227/raw-server-out.json",
+    "docs/evidence/regression-tag-20261227/browser.py"
+   ],
+   "note": ""
+  },
+  {
+   "id": "4.5",
+   "task": "第4节 一致性校验增比对tags",
+   "verdict": "通过",
+   "viewport": "n/a（接口隔离+线上只读）",
+   "precondition": "未登录调用",
+   "steps_run": "GET一致性接口(本地隔离+线上只读)",
+   "expected": "403不变",
+   "actual": "本地403 forbidden;线上只读核对未登录consistency仍403",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/final-server.mjs",
+    "docs/evidence/regression-tag-20261227/raw-server-out.json"
+   ],
+   "note": "线上域名tools.sleepywhale.loc.cc只读GET"
+  },
+  {
+   "id": "5.1",
+   "task": "第5节 前台标签筛选与展示",
+   "verdict": "通过",
+   "viewport": "390/375/桌面",
+   "precondition": "mock样本id7空/id1片段阅读,花生/id9 pdf,片段阅读/id10 PDF,花生",
+   "steps_run": "打开首页记录请求与标签区",
+   "expected": "派生片段阅读/花生/pdf(PDF变体合并),无空按钮,零新增读接口",
+   "actual": "标签钮为片段阅读/花生/pdf,仅1次/api/materials无新增读接口",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/5-5.1-tags-390.png",
+    "docs/evidence/regression-tag-20261227/5-5.1-390.png",
+    "docs/evidence/regression-tag-20261227/5-5.1-375.png",
+    "docs/evidence/regression-tag-20261227/5-5.1-desktop.png",
+    "docs/evidence/regression-tag-20261227/browser.py",
+    "docs/evidence/regression-tag-20261227/raw-browser-results.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "5.2",
+   "task": "第5节 前台标签筛选与展示",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "同5.1前置",
+   "steps_run": "点花生再点pdf",
+   "expected": "单选切换,选中态唯一",
+   "actual": "花生→花生600题+资料十(2/7);pdf→资料九+资料十(2/7);aria-pressed唯一",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/5-5.2-filtered-390.png",
+    "docs/evidence/regression-tag-20261227/5-5.2-390.png",
+    "docs/evidence/regression-tag-20261227/browser.py",
+    "docs/evidence/regression-tag-20261227/raw-browser-results.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "5.3",
+   "task": "第5节 前台标签筛选与展示",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "同5.1前置",
+   "steps_run": "选标签花生→分类行测→关键词花生600;再输zzz",
+   "expected": "三维交集正确,无命中空态",
+   "actual": "交集仅花生600题(1/7);zzz显示空状态",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/browser.py",
+    "docs/evidence/regression-tag-20261227/raw-browser-results.json",
+    "docs/evidence/regression-tag-20261227/5-5.5-empty2-390.png"
+   ],
+   "note": ""
+  },
+  {
+   "id": "5.4",
+   "task": "第5节 前台标签筛选与展示",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "含id9 pdf与id10 PDF两行",
+   "steps_run": "点选合并标签pdf",
+   "expected": "两行均命中",
+   "actual": "资料九+资料十均命中",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/browser.py",
+    "docs/evidence/regression-tag-20261227/raw-browser-results.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "5.5",
+   "task": "第5节 前台标签筛选与展示",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "进无结果态;另测首次500失败",
+   "steps_run": "点清除筛选;失败点重试",
+   "expected": "恢复全量7/7标签复位;重试不整页刷新恢复",
+   "actual": "清除后7/7且pressed复位;500后重试恢复7条",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/5-5.5-empty-390.png",
+    "docs/evidence/regression-tag-20261227/5-5.5-empty2-390.png",
+    "docs/evidence/regression-tag-20261227/5-5.5-fail-390.png",
+    "docs/evidence/regression-tag-20261227/browser.py",
+    "docs/evidence/regression-tag-20261227/raw-browser-results.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "5.6",
+   "task": "第5节 前台标签筛选与展示",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "id11 script样本/id12 img onerror样本/id13引号&样本",
+   "steps_run": "打开首页查DOM与chip文本,监听dialog",
+   "expected": "危险字样纯文本显示,无注入执行无弹窗",
+   "actual": "三样本均以textContent原文显示;materialsList内img=0,dialog=0,无真实script注入(页面基线脚本3个不变)",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/5-5.1-390.png",
+    "docs/evidence/regression-tag-20261227/browser.py",
+    "docs/evidence/regression-tag-20261227/raw-browser-results.json"
+   ],
+   "note": "代码核查home.js无innerHTML拼接tags路径(见6.6)"
+  },
+  {
+   "id": "5.7",
+   "task": "第5节 前台标签筛选与展示",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "同5.1前置",
+   "steps_run": "点击行内标签chip",
+   "expected": "chip可点选筛选,不跳转不刷新",
+   "actual": "点chip筛选正确,URL不变无整页刷新",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/browser.py",
+    "docs/evidence/regression-tag-20261227/raw-browser-results.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "5.8",
+   "task": "第5节 前台标签筛选与展示",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "依次切换筛选/清除",
+   "steps_run": "观察计数文案与aria-live",
+   "expected": "计数每步与行数一致,aria-live在",
+   "actual": "计数2/7、1/7每步与行数一致;计数区aria-live=polite",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/browser.py",
+    "docs/evidence/regression-tag-20261227/raw-browser-results.json",
+    "docs/evidence/regression-tag-20261227/extra.py"
+   ],
+   "note": ""
+  },
+  {
+   "id": "5.9",
+   "task": "第5节 前台标签筛选与展示",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "mock仅存量2条(id7空/id1片段阅读,花生)",
+   "steps_run": "打开首页筛片段阅读",
+   "expected": "仅id1显示,空标签不产生标签项",
+   "actual": "仅花生600题命中",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/browser.py",
+    "docs/evidence/regression-tag-20261227/raw-browser-results.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "6.1",
+   "task": "第6节 横切回归",
+   "verdict": "通过",
+   "viewport": "375/390/1100×900",
+   "precondition": "前台标签态+长标签8标签样本,后台登录模拟态",
+   "steps_run": "逐页测scrollWidth与输入字号",
+   "expected": "无横溢(容差≤1px),输入≥16px",
+   "actual": "前台375/390/桌面overflow=0,长标签375 overflow=0;后台375/桌面overflow=0;搜索框与后台#tags均16px",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/6-longtag-375.png",
+    "docs/evidence/regression-tag-20261227/browser.py",
+    "docs/evidence/regression-tag-20261227/extra.py",
+    "docs/evidence/regression-tag-20261227/raw-browser-results.json",
+    "docs/evidence/regression-tag-20261227/raw-extra-results.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "6.2",
+   "task": "第6节 横切回归",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "全量态",
+   "steps_run": "量测按钮宽高与组gap",
+   "expected": "触控≥44px,间距≥8px",
+   "actual": "标签钮90×44px,chip80×44px,后台改标签钮高45.6px,组gap 8px",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/browser.py",
+    "docs/evidence/regression-tag-20261227/extra.py",
+    "docs/evidence/regression-tag-20261227/raw-browser-results.json",
+    "docs/evidence/regression-tag-20261227/raw-extra-results.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "6.3",
+   "task": "第6节 横切回归",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "首页与后台标签输入",
+   "steps_run": "全程键盘Enter选标签→清除恢复;Tab走#tags",
+   "expected": "焦点可见,Enter触发正确,选中态可感知",
+   "actual": "键盘路径完成筛选与恢复,焦点落点可见;后台#tags可聚焦;aria-pressed随状态切换",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/6-keyboard-focus-390.png",
+    "docs/evidence/regression-tag-20261227/browser.py",
+    "docs/evidence/regression-tag-20261227/extra.py",
+    "docs/evidence/regression-tag-20261227/raw-browser-results.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "6.4",
+   "task": "第6节 横切回归",
+   "verdict": "通过",
+   "viewport": "375",
+   "precondition": "prefers-reduced-motion: reduce",
+   "steps_run": "重载后查折叠过渡与内容",
+   "expected": "无新增动效违规,内容不丢",
+   "actual": "折叠过渡时长≈0(1e-05s),内容与筛选可用",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/browser.py",
+    "docs/evidence/regression-tag-20261227/raw-browser-results.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "6.5",
+   "task": "第6节 横切回归",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "前台资料区与后台列表折叠",
+   "steps_run": "查初始/收起/展开/筛选后状态",
+   "expected": "默认展开,aria随态切换,44px热区,筛选后自动展开",
+   "actual": "初始aria-expanded=true且44×44px;收起false/展开true;筛选后自动展开true",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/6-collapse-390.png",
+    "docs/evidence/regression-tag-20261227/extra.py",
+    "docs/evidence/regression-tag-20261227/raw-extra-results.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "6.6",
+   "task": "第6节 横切回归",
+   "verdict": "通过",
+   "viewport": "n/a（静态核查）",
+   "precondition": "合入版main与001/002被审版本",
+   "steps_run": "复核_headers SHA,扫CREATE TABLE与innerHTML,查网络请求",
+   "expected": "CSP零改动,无外部资源,零DDL",
+   "actual": "_headers SHA-256 0a2e93b7…9963e不变且与基线diff 0行;标签文件无CREATE TABLE;home.js/admin.js无innerHTML命中;网络仅既有接口",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/browser.py",
+    "docs/evidence/regression-tag-20261227/raw-browser-results.json"
+   ],
+   "note": "逐文件blob核对:main与001/002被审版本一致"
+  },
+  {
+   "id": "6.7",
+   "task": "第6节 横切回归",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "后台quota mock响应",
+   "steps_run": "查quota字段与页面渲染",
+   "expected": "Neon不查询不返回不展示",
+   "actual": "quota仅Turso+TiDB两块无Neon;备份同步含Neon≠展示",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/extra.py",
+    "docs/evidence/regression-tag-20261227/raw-extra-results.json",
+    "docs/evidence/regression-tag-20261227/browser.py"
+   ],
+   "note": ""
+  },
+  {
+   "id": "6.8",
+   "task": "第6节 横切回归",
+   "verdict": "通过",
+   "viewport": "n/a（mock+线上只读）",
+   "precondition": "公开/api/materials",
+   "steps_run": "核对字段集",
+   "expected": "字段集不变无新增敏感字段",
+   "actual": "字段集id/title/category/type/file_url/tags/size_kb/created_at;线上三源只读核对一致",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/raw-browser-results.json"
+   ],
+   "note": "线上tools.sleepywhale.loc.cc三源各2条只读GET"
+  },
+  {
+   "id": "7.1",
+   "task": "第7节 设计口径核查",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "前台标签组与分类组",
+   "steps_run": "核查选中态第二通道",
+   "expected": "选中不只靠颜色",
+   "actual": "选中态金色填充+实心边框(默认虚线边框)+aria-pressed第二通道,fontWeight 400不变",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/extra.py",
+    "docs/evidence/regression-tag-20261227/raw-extra-results.json",
+    "docs/evidence/regression-tag-20261227/5-5.2-filtered-390.png"
+   ],
+   "note": ""
+  },
+  {
+   "id": "7.2",
+   "task": "第7节 设计口径核查",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "标签组与分类组",
+   "steps_run": "量测组内/组间间距",
+   "expected": "同组同间距,与分类组节奏一致",
+   "actual": "组内gap/rowGap/colGap均8px,与分类组一致,换行不贴连",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/extra.py",
+    "docs/evidence/regression-tag-20261227/raw-extra-results.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "7.3",
+   "task": "第7节 设计口径核查",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "标签选中切换与筛选变化",
+   "steps_run": "观察动效",
+   "expected": "无跑马灯/无意义入场,仅短过渡",
+   "actual": "仅既有160ms色彩过渡,无跑马灯类动效",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/browser.py",
+    "docs/evidence/regression-tag-20261227/raw-browser-results.json"
+   ],
+   "note": ""
+  },
+  {
+   "id": "7.4",
+   "task": "第7节 设计口径核查",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "后台标签hint与超限报错",
+   "steps_run": "读hint原文与admin.js分型文案",
+   "expected": "说清分隔符/上限/示例,报错就近分型",
+   "actual": "hint明示半角逗号分隔/全角自动转/单个≤20字/最多8个/留空无标签;超限分型文案含已保留",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/extra.py",
+    "docs/evidence/regression-tag-20261227/raw-extra-results.json",
+    "docs/evidence/regression-tag-20261227/2-2.6-admin-390.png"
+   ],
+   "note": ""
+  },
+  {
+   "id": "7.5",
+   "task": "第7节 设计口径核查",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "标签按钮样式",
+   "steps_run": "核查模板件清单",
+   "expected": "无渐变/发光/emoji图标/tracked全大写",
+   "actual": "无紫蓝渐变发光emoji图标;标签区mono小标签「按标签」为分组说明非tracked全大写;按钮与分类钮同体系",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/5-5.1-tags-390.png",
+    "docs/evidence/regression-tag-20261227/browser.py"
+   ],
+   "note": ""
+  },
+  {
+   "id": "7.6",
+   "task": "第7节 设计口径核查",
+   "verdict": "通过",
+   "viewport": "390",
+   "precondition": "前台标签筛选与既有分类/搜索,后台标签输入",
+   "steps_run": "核查同类控件尺寸与失败保留",
+   "expected": "同尺寸同交互,搜索筛选始终可见",
+   "actual": "控件尺寸与分类钮同体系;搜索筛选区不随折叠隐藏;失败保留口径沿现行(001记录+本轮hint/分型核对)",
+   "evidence": [
+    "docs/evidence/regression-tag-20261227/extra.py",
+    "docs/evidence/regression-tag-20261227/raw-extra-results.json",
+    "docs/evidence/regression-tag-20261227/browser.py"
+   ],
+   "note": ""
+  }
+ ]
+}

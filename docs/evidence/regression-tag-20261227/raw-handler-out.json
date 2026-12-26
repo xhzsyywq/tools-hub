@@ -1,0 +1,117 @@
+[
+ {
+  "id": "3.1-unauth",
+  "status": 403,
+  "body": "{\"error\":\"forbidden\"}",
+  "storeTags": "片段阅读,花生"
+ },
+ {
+  "id": "3.2-legal",
+  "status": 200,
+  "body": "{\"ok\":true,\"id\":1,\"tags\":\"foo,花生\"}",
+  "storeTags": "foo,花生",
+  "backupCalls": [
+   "{\"query\":\"INSERT INTO materials_backup(id,title,category,type,file_url,tags,size_kb,created_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT (id) DO UPDATE SET title=EXCLUDED.title,category=EXCLUDED.category,type=EXCLUDED.type,file_url=EXCLUDED.file_url,tags=EXCLUDED.tags,size_kb=EXCLUDED.size_kb,cre",
+   "{\"database\":\"testdb\",\"query\":\"INSERT INTO materials_backup(id,title,category,type,file_url,tags,size_kb,created_at) VALUES(1,CONVERT(X'e88ab1e7949f363030e9a298' USING utf8mb4),CONVERT(X'e8a18ce6b58b' USING utf8mb4),CONVERT(X'706466' USING utf8mb4),CONVERT(X'2f6d6174657269616c732f782e706466' USING ut"
+  ]
+ },
+ {
+  "id": "3.3-id-missing-row",
+  "status": 404,
+  "body": "{\"error\":\"material not found\"}",
+  "before": "片段阅读,花生",
+  "after": "片段阅读,花生"
+ },
+ {
+  "id": "3.3-single-21",
+  "status": 400,
+  "body": "{\"error\":\"tag too long (max 20 characters per tag)\"}",
+  "before": "片段阅读,花生",
+  "after": "片段阅读,花生"
+ },
+ {
+  "id": "3.3-count-9",
+  "status": 400,
+  "body": "{\"error\":\"too many tags (max 8)\"}",
+  "before": "片段阅读,花生",
+  "after": "片段阅读,花生"
+ },
+ {
+  "id": "3.3-no-id",
+  "status": 400,
+  "body": "{\"error\":\"invalid id\"}",
+  "before": "片段阅读,花生",
+  "after": "片段阅读,花生"
+ },
+ {
+  "id": "3.3-tags-number",
+  "status": 400,
+  "body": "{\"error\":\"invalid tags\"}",
+  "before": "片段阅读,花生",
+  "after": "片段阅读,花生"
+ },
+ {
+  "id": "3.3-tags-array",
+  "status": 400,
+  "body": "{\"error\":\"invalid tags\"}",
+  "before": "片段阅读,花生",
+  "after": "片段阅读,花生"
+ },
+ {
+  "id": "3.3-tags-null",
+  "status": 400,
+  "body": "{\"error\":\"invalid tags\"}",
+  "before": "片段阅读,花生",
+  "after": "片段阅读,花生"
+ },
+ {
+  "id": "3.4-clear",
+  "status": 200,
+  "body": "{\"ok\":true,\"id\":1,\"tags\":\"\"}",
+  "storeTags": ""
+ },
+ {
+  "id": "3.6-idempotent",
+  "first": "pdf,花生",
+  "second": "pdf,花生",
+  "status": 200,
+  "body": "{\"ok\":true,\"id\":1,\"tags\":\"pdf,花生\"}"
+ },
+ {
+  "id": "3.3-invalid-json",
+  "status": 400,
+  "body": "{\"error\":\"invalid json\"}",
+  "after": "pdf,花生"
+ },
+ {
+  "id": "2.1-upload-tags",
+  "status": 200,
+  "body": "{\"ok\":true,\"file_url\":\"/materials/1798314747148_37b5add0_note.txt\"}",
+  "insertedTags": null,
+  "ghPut": true
+ },
+ {
+  "id": "2.2-upload-notags-field",
+  "status": 200,
+  "body": "{\"ok\":true,\"file_url\":\"/materials/1798314747155_f2a1d59b_note.txt\"}",
+  "insertedTags": null
+ },
+ {
+  "id": "2.3-upload-overlimit",
+  "status": 400,
+  "body": "{\"error\":\"tag too long (max 20 characters per tag)\"}",
+  "inserted": false,
+  "ghPutAfterReset": "see calls count check separately"
+ },
+ {
+  "id": "2.3-gh-put-count",
+  "puts": 0,
+  "status": 400
+ },
+ {
+  "id": "2.5-backup-unconfigured",
+  "status": 200,
+  "body": "{\"ok\":true,\"file_url\":\"/materials/1798314747161_6be49ef2_note2.txt\"}",
+  "inserted": false
+ }
+]
