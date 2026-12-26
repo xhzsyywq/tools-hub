@@ -2139,3 +2139,9 @@ Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 
 - **关 JS 更正口径**：关 JS 时走 noscript 浅色套（4 张浅色 WebP 经 noscript picture 显示，内容全显、主题按钮隐藏），不宣称关 JS 跟随系统深色。
 - **`public/_headers` 不变**：合入前后 SHA-256 均为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`，推送后复核仍一致。
 - **待验清单（合入不关闭，只列不执行）**：①真机触摸 `:active` 手感；②部署后闪白与线上请求复核（样式前主题、首载只下当前主题）；③正式页 pill 实例核验。
+
+## 主按钮按下位移小修（2026-12-27，分支 frontend/btn-active-fix-20261227，基线 75cfdad，待 Cue 审计，不合 main）
+- **问题（003 合后复测）**：细指针设备上 `.btn.primary:hover{transform:translateY(-1px)}`（特异性 0,3,0）压过 `.btn:active{transform:translateY(1px) scale(.99)}`（0,2,0），主按钮按下 computed 仍为 hover 的 `matrix(1,0,0,1,0,-1)`，只有底色变深、时长 0.1s，与预览版下沉+微缩不一致。
+- **改动（仅 `public/index.html` 主按钮 CSS 两行）**：`.btn.primary:active` 补 `transform:translateY(1px) scale(.99);transition-duration:100ms`（与既有 `.btn:active` 通用规则同值，特异性 0,3,0 与 hover 同级、靠后胜出）；新增 `.btn.primary:hover:active{transform:translateY(1px) scale(.99)}`（0,4,0）确保 hover+active 同时命中时必下沉。hover 仍只在 `@media (hover:hover) and (pointer:fine)` 内；触摸上下文无 hover，`.btn:active`/`.btn.primary:active` 照常生效；`button:disabled:hover/:active{transform:none!important}` 未动，禁用态仍无反馈。未碰 `_headers`（cmp 基线一致，SHA256 `0a2e93b7…9963e`）、合并版 `js-init.js`（cmp 一致）、图片与接口。
+- **实测（本地 Playwright，127.0.0.1:18931，API 本地 mock）**：桌面细指针（hover=true、fine=true）浅深两态一致——默认 transform none；hover `matrix(1,0,0,1,0,-1)` 上浮 1px；按下 `matrix(0.99,0,0,0.99,0,1)` 即 translateY(1px) scale(.99)、底色 rgb(20,82,116)、时长 0.1s，100ms 内生效；松开回 hover 上浮态。移动触摸上下文（hover=false、coarse=true）按下同为 `matrix(0.99,0,0,0.99,0,1)`。横向溢出 0（浅深）。未改 JS，无需 node --check（已核 js-init/home/guestbook 与基线无 diff）。证据帧 `docs/evidence/design-landing-20261227/btn-active-1280-light.jpg`、`btn-active-1280-dark.jpg`。
+- **待验**：真机触摸 :active 仍归 003 独立复测；本轮只报 computed 实测，不冒充真机已验。等 Cue 审计，通过后由上级合入。

@@ -172,3 +172,5 @@
 
 ## 2026-12-27 002 前台落码：v14 首页设计进正式站（frontend/design-landing-20261227，基线 45f2041，待 Cue 审计）
 - 首页按 v14 最终 SHA（26e1053a…c427）搬入正式站：主视觉+三卡三档 srcset/sizes（361:120 文件层裁切）、浅深双主题（js-init 样式前定主题防闪白）、玻璃仅装饰小图标、三态反馈、折叠 inert；保留 main 侧文案（留言审核提示）、接口与防刷不变，顺序为导航→主视觉→工具→资料→留言（关于置于留言后）。新增 `public/assets/img/` 48 个正式资产（WebP 主源+JPEG 兜底再压一档，哈希与美术清单一致，PNG 母版零入仓）；系统深色首载先下浅色图的例外经冷缓存实测消除（静态 picture 不带源、home.js 按已定主题写单套）。`public/_headers` 一行未改（SHA256 0a2e93b7…9963e）。高清 WebP/JPEG 超标项单列不写达标，详见 `docs/CUE.md`「002 前台落码」节。
+## 2026-12-27 主按钮按下位移小修（frontend/btn-active-fix-20261227，基线 75cfdad，待 Cue 审计）
+- 修复细指针下主按钮按下被 hover 压住的问题：`.btn.primary:active` 补下沉微缩并新增 `.btn.primary:hover:active` 高特异性规则，按下真到 translateY(1px) scale(.99)（100ms），hover 仍只限细指针、触摸 :active 照常、禁用态无反馈不变；仅改 `public/index.html` 两行 CSS，`_headers` 与合并版 `js-init.js` 未动。详见 `docs/CUE.md`「主按钮按下位移小修」节。
