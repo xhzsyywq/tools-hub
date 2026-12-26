@@ -1,0 +1,6 @@
+{
+ "prompt_message": "修改资料「文革简论」的标签（多个用半角逗号分隔，可留空；单个≤20字、最多8个）：",
+ "prompt_default": "",
+ "tags_post_body": "{\"id\":7,\"tags\":\"Foo，FOO,花生\"}",
+ "mat_msg": "标签已保存：foo,花生"
+}

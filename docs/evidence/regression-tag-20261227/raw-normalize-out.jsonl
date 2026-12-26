@@ -1,0 +1,41 @@
+{"id":"1.1a","note":"","in_cp":7,"in_utf16":7,"out":{"ok":true,"tags":"花生,片段阅读"}}
+{"id":"1.1b","note":"","in_cp":8,"in_utf16":8,"out":{"ok":true,"tags":"a,b,c,d"}}
+{"id":"1.2a","note":"","in_cp":14,"in_utf16":14,"out":{"ok":true,"tags":"花生,片段阅读"}}
+{"id":"1.2b","note":"","in_cp":11,"in_utf16":11,"out":{"ok":true,"tags":"花生,片段阅读"}}
+{"id":"1.2c","note":"","in_cp":5,"in_utf16":5,"out":{"ok":true,"tags":""}}
+{"id":"1.2d","note":"","in_cp":0,"in_utf16":0,"out":{"ok":true,"tags":""}}
+{"id":"1.3","note":"","in_cp":20,"in_utf16":20,"out":{"ok":true,"tags":"pdf,history,abc,片段阅读"}}
+{"id":"1.4","note":"","in_cp":17,"in_utf16":17,"out":{"ok":true,"tags":"foo,花生"}}
+{"id":"1.5","note":"","in_cp":16,"in_utf16":16,"out":{"ok":true,"tags":"花生,片段阅读"}}
+{"id":"1.6-20han","note":"","in_cp":20,"in_utf16":20,"out":{"ok":true,"tags":"汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉"}}
+{"id":"1.6-21han","note":"","in_cp":21,"in_utf16":21,"out":{"ok":false,"error":"tag too long (max 20 characters per tag)"}}
+{"id":"1.6-20lat","note":"","in_cp":20,"in_utf16":20,"out":{"ok":true,"tags":"aaaaaaaaaaaaaaaaaaaa"}}
+{"id":"1.6-21lat","note":"","in_cp":21,"in_utf16":21,"out":{"ok":false,"error":"tag too long (max 20 characters per tag)"}}
+{"id":"1.7-8","note":"","in_cp":23,"in_utf16":23,"out":{"ok":true,"tags":"t0,t1,t2,t3,t4,t5,t6,t7"}}
+{"id":"1.7-9","note":"","in_cp":26,"in_utf16":26,"out":{"ok":false,"error":"too many tags (max 8)"}}
+1.8-maxValid joined cp= 167 utf16= 167
+{"id":"1.8-maxValid","note":"","in_cp":167,"in_utf16":167,"out":{"ok":true,"tags":"汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉"}}
+{"id":"1.8-raw11x20","note":"","in_cp":230,"in_utf16":230,"out":{"ok":true,"tags":"汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉"}}
+{"id":"1.8-dup-collapse","note":"","in_cp":419,"in_utf16":419,"out":{"ok":true,"tags":"汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉"}}
+{"id":"1.9a-grin19","cp":20,"utf16":21,"ok":true,"err":null,"out_cp":20}
+{"id":"1.9b-fam13","cp":20,"utf16":24,"ok":true,"err":null,"out_cp":20}
+{"id":"1.9c-skin18","cp":20,"utf16":22,"ok":true,"err":null,"out_cp":20}
+{"id":"1.9d-flag18","cp":20,"utf16":22,"ok":true,"err":null,"out_cp":20}
+{"id":"1.9e-grin20over","cp":21,"utf16":22,"ok":false,"err":"tag too long (max 20 characters per tag)","out_cp":null}
+{"id":"1.11a","note":"","in_cp":7,"in_utf16":7,"out":{"ok":true,"tags":"花生,片段"}}
+{"id":"1.11b","note":"","in_cp":6,"in_utf16":6,"out":{"ok":true,"tags":"abc"}}
+{"id":"1.11c","note":"","in_cp":3,"in_utf16":3,"out":{"ok":true,"tags":"ab"}}
+{"id":"1.11d","note":"","in_cp":2,"in_utf16":2,"out":{"ok":true,"tags":""}}
+{"id":"1.12","note":"","in_cp":22,"in_utf16":22,"out":{"ok":true,"tags":"machine learning,深度 学习"}}
+{"id":"1.13a","note":"","in_cp":0,"in_utf16":0,"out":{"ok":true,"tags":""}}
+{"id":"1.13b","note":"","in_cp":3,"in_utf16":3,"out":{"ok":true,"tags":""}}
+{"id":"1.13c","note":"","in_cp":3,"in_utf16":3,"out":{"ok":true,"tags":""}}
+{"id":"1.13-null","note":"","in_cp":null,"in_utf16":null,"out":{"ok":true,"tags":""}}
+{"id":"1.13-undef","note":"","in_cp":null,"in_utf16":null,"out":{"ok":true,"tags":""}}
+{"id":"1.14-0","note":"","in_cp":22,"in_utf16":22,"out":{"ok":true,"tags":"foo,花生"}}
+{"id":"1.14-1","note":"","in_cp":22,"in_utf16":22,"out":{"ok":true,"tags":"foo,花生"}}
+{"id":"1.14-2","note":"","in_cp":22,"in_utf16":22,"out":{"ok":true,"tags":"foo,花生"}}
+{"id":"X-dup-long","note":"","in_cp":43,"in_utf16":43,"out":{"ok":false,"error":"tag too long (max 20 characters per tag)"}}
+{"id":"X-count-after-dedup","note":"","in_cp":44,"in_utf16":44,"out":{"ok":true,"tags":"same"}}
+{"id":"X-trim-fullwidth-space-only","note":"","in_cp":1,"in_utf16":1,"out":{"ok":true,"tags":""}}
+{"id":"X-nonascii","note":"","in_cp":5,"in_utf16":5,"out":{"ok":true,"tags":"äbc,i̇"}}
