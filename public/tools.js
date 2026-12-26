@@ -92,7 +92,48 @@ if (typeof document !== 'undefined') {
     return debounced;
   }
 
-  // 一键复制：优先 navigator.clipboard，失败时退回选中复制；按钮短暂回显“已复制”。
+  // 一键复制：优先 navigator.clipboard，失败时退回选中复制；两次都失败时按钮明示手动复制兜底，不再静默吞掉。
+  function showCopyFeedback(btn, label, ms) {
+    btn.textContent = label;
+    setTimeout(() => { btn.textContent = '复制结果'; }, ms || 1800);
+  }
+
+  function tryExecCopy(text, selectTarget) {
+    let ok = false;
+    let temp = null;
+    try {
+      if (selectTarget) {
+        selectTarget.select();
+      } else {
+        temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'absolute';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+      }
+      ok = document.execCommand('copy');
+    } catch (_) {
+      ok = false;
+    }
+    if (temp && temp.parentNode) temp.parentNode.removeChild(temp);
+    return ok;
+  }
+
+  function copyTextWithFallback(text, btn, selectTarget) {
+    const done = () => showCopyFeedback(btn, '已复制');
+    const fallback = () => {
+      if (tryExecCopy(text, selectTarget)) done();
+      else showCopyFeedback(btn, '自动复制失败，请长按/选中手动复制', 3000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
   function bindCopy(buttonId, sourceId) {
     const btn = document.getElementById(buttonId);
     const src = document.getElementById(sourceId);
@@ -100,23 +141,23 @@ if (typeof document !== 'undefined') {
     btn.addEventListener('click', () => {
       const text = src.value;
       if (!text) {
-        btn.textContent = '暂无可复制内容';
-        setTimeout(() => { btn.textContent = '复制结果'; }, 1500);
+        showCopyFeedback(btn, '暂无可复制内容');
         return;
       }
-      const done = () => {
-        btn.textContent = '已复制';
-        setTimeout(() => { btn.textContent = '复制结果'; }, 1500);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, () => {
-          src.select();
-          try { document.execCommand('copy'); done(); } catch (_) {}
-        });
-      } else {
-        src.select();
-        try { document.execCommand('copy'); done(); } catch (_) {}
+      copyTextWithFallback(text, btn, src);
+    });
+  }
+
+  function bindCopyText(buttonId, getText) {
+    const btn = document.getElementById(buttonId);
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const text = getText();
+      if (!text) {
+        showCopyFeedback(btn, '暂无可复制内容');
+        return;
       }
+      copyTextWithFallback(text, btn, null);
     });
   }
 
@@ -158,6 +199,12 @@ if (typeof document !== 'undefined') {
     bindClear('wcClear', ['wcInput'], () => {
       if (debouncedRefresh) debouncedRefresh.cancel();
       refreshCounts();
+    });
+    bindCopyText('wcCopy', () => {
+      if (!wcInput.value) return '';
+      const c = countText(wcInput.value);
+      return '总字符数：' + c.total + '\n去空格字符数：' + c.noSpace + '\nUTF-8 字节数：' + c.bytes +
+        '\n中文字符数：' + c.han + '\n英文单词数：' + c.words + '\n行数：' + c.lines;
     });
   }
 
