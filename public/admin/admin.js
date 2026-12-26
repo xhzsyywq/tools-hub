@@ -12,14 +12,46 @@ let matListHasItems = false;
 let gbListHasItems = false;
 let confirmedDuplicate = false;
 
-function setMsg(text) {
-  document.getElementById('msg').textContent = text;
+function setMsg(text, kind) {
+  const el = document.getElementById('msg');
+  if (!el) return;
+  el.textContent = text;
+  el.classList.toggle('is-error', kind === 'error');
+  el.classList.toggle('is-ok', kind === 'ok');
+}
+
+function currentTheme() {
+  return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+}
+
+// 深浅切换后清空 #g 并按新主题重新 renderButton（浅 outline / 深 filled_black），已登录隐藏态保留。
+function syncThemeSwitchUi() {
+  const dark = currentTheme() === 'dark';
+  const lightBtn = document.getElementById('theme-light-btn');
+  const darkBtn = document.getElementById('theme-dark-btn');
+  if (lightBtn) lightBtn.setAttribute('aria-checked', dark ? 'false' : 'true');
+  if (darkBtn) darkBtn.setAttribute('aria-checked', dark ? 'true' : 'false');
+}
+
+function renderGsiButton() {
+  const g = document.getElementById('g');
+  if (!g || !window.google || !window.google.accounts || !window.google.accounts.id) return false;
+  g.replaceChildren();
+  google.accounts.id.renderButton(g, {
+    theme: currentTheme() === 'dark' ? 'filled_black' : 'outline',
+    size: 'large',
+    width: 288,
+    shape: 'pill',
+  });
+  // 若当前已登录（#g 隐藏态），保持隐藏不露出
+  if (g.dataset.loggedIn === '1') g.style.display = 'none';
+  return true;
 }
 
 // U2 登录态：已登录隐藏 GSI 按钮只留状态行；403 时收起面板并恢复登录按钮，提示重新登录。
 function setLoggedInUi(loggedIn) {
   const g = document.getElementById('g');
-  if (g) g.style.display = loggedIn ? 'none' : '';
+  if (g) { g.dataset.loggedIn = loggedIn ? '1' : '0'; g.style.display = loggedIn ? 'none' : ''; }
   if (!loggedIn) {
     document.getElementById('panel').style.display = 'none';
     document.getElementById('gb-panel').style.display = 'none';
@@ -94,7 +126,7 @@ async function api(p, o = {}) {
     if (r.status === 403) {
       msg = '登录已过期，请用本人谷歌账号重新登录';
       setLoggedInUi(false);
-      setMsg('登录已过期，请用本人谷歌账号重新登录');
+      setMsg('登录已过期，请用本人谷歌账号重新登录', 'error');
     } else {
       try {
         const d = await r.json();
@@ -238,12 +270,12 @@ async function load() {
     quotaErr = e;
   }
   if (quotaErr && quotaErr.status === 403) {
-    setMsg('无权访问');
+    setMsg('无权访问', 'error');
     return;
   }
   document.getElementById('panel').style.display = 'block';
   document.getElementById('gb-panel').style.display = 'block';
-  setMsg('已登录');
+  setMsg('已登录', 'ok');
   setLoggedInUi(true);
   const quotaEl = document.getElementById('quota');
   quotaEl.replaceChildren();
@@ -630,7 +662,7 @@ async function checkConsistency() {
 
 function initG() {
   if (!window.google || !window.google.accounts || !window.google.accounts.id) {
-    setMsg('登录组件加载失败，请检查网络后刷新页面重试');
+    setMsg('登录组件加载失败，请检查网络后刷新页面重试', 'error');
     return;
   }
   google.accounts.id.initialize({
@@ -642,15 +674,15 @@ function initG() {
         lastSessionRenewal = Date.now();
         await load();
       } catch (e) {
-        setMsg('登录会话建立失败，请重试');
+        setMsg('登录会话建立失败，请重试', 'error');
       }
     },
   });
-  google.accounts.id.renderButton(document.getElementById('g'), { theme: 'filled_blue', size: 'large' });
+  renderGsiButton();
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-  try{ const r=await fetch('/api/admin/session', { cache: 'no-store' }); if(r.ok){ lastSessionRenewal = Date.now(); setMsg('已登录（会话保持中）'); load(); } }catch(e){}
+  try{ const r=await fetch('/api/admin/session', { cache: 'no-store' }); if(r.ok){ lastSessionRenewal = Date.now(); setMsg('已登录（会话保持中）', 'ok'); load(); } }catch(e){}
   document.getElementById('btn-up').addEventListener('click', up);
   document.getElementById('btn-gb-export').addEventListener('click', exportGuestbook);
   document.getElementById('btn-consistency').addEventListener('click', checkConsistency);
@@ -669,12 +701,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('title').addEventListener('input', () => { confirmedDuplicate = false; });
   applyMatListCollapsed();
   applyGbListCollapsed();
+  // 主题开关：浅/深实色开关（高44px），点击经 js-init 定主题并重渲 GSI
+  syncThemeSwitchUi();
+  const lightBtn = document.getElementById('theme-light-btn');
+  const darkBtn = document.getElementById('theme-dark-btn');
+  if (lightBtn) lightBtn.addEventListener('click', () => { if (window.sleepywhaleTheme) window.sleepywhaleTheme.set('light'); syncThemeSwitchUi(); renderGsiButton(); });
+  if (darkBtn) darkBtn.addEventListener('click', () => { if (window.sleepywhaleTheme) window.sleepywhaleTheme.set('dark'); syncThemeSwitchUi(); renderGsiButton(); });
+  window.addEventListener('sleepywhale:themechange', () => { syncThemeSwitchUi(); renderGsiButton(); });
   // 动态引入 GSI，避免依赖内联 onload 属性（便于开启严格 CSP）
   const s = document.createElement('script');
   s.src = 'https://accounts.google.com/gsi/client';
   s.async = true;
   s.defer = true;
   s.onload = initG;
-  s.onerror = () => setMsg('登录组件加载失败，请检查网络后刷新页面重试');
+  s.onerror = () => setMsg('登录组件加载失败，请检查网络后刷新页面重试', 'error');
   document.head.appendChild(s);
 });

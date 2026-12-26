@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light dark">
   <title>sleepywhale 控制台</title>
+  <script src="/js-init.js"></script>
   <link rel="stylesheet" href="/admin/admin.css">
   <script src="/admin/admin.js" defer></script>
 </head>
@@ -12,7 +13,17 @@
   <div class="shell">
     <header class="page-head">
       <div><a class="back-link" href="/">← 返回网站</a><p class="eyebrow">SLEEPYWHALE · 管理后台</p><h1>控制台</h1><p class="intro">整理资料与审核留言的地方。</p></div>
-      <div class="account"><div id="g"></div><p id="msg" role="status">请用本人谷歌账号登录</p></div>
+      <div class="account">
+        <div class="login-card" id="login-card">
+          <h2>登录控制台</h2>
+          <div id="g"></div>
+          <p id="msg" role="status">请用本人谷歌账号登录</p>
+        </div>
+        <div class="theme-switch" role="group" aria-label="主题切换，浅色或深色">
+          <button type="button" class="switch" id="theme-light-btn" role="switch" aria-checked="true" aria-label="浅色主题"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span>浅色</span></button>
+          <button type="button" class="switch" id="theme-dark-btn" role="switch" aria-checked="false" aria-label="深色主题"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span>深色</span></button>
+        </div>
+      </div>
     </header>
     <main>
       <div id="panel" style="display:none">
