@@ -62,10 +62,14 @@
       var name = document.createElement("span");
       name.className = "gb-name";
       name.textContent = String(row.nickname || "匿名访客");
+      var city = document.createElement("span");
+      city.className = "gb-city";
+      city.textContent = row.geo_city ? "城市 " + String(row.geo_city) : "";
       var time = document.createElement("time");
       time.className = "gb-time";
       time.textContent = formatTime(row.created_at);
       head.appendChild(name);
+      if (row.geo_city) head.appendChild(city);
       head.appendChild(time);
       var body = document.createElement("p");
       body.className = "gb-content";

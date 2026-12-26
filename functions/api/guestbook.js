@@ -36,7 +36,8 @@ async function ipHash(request) {
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
 }
 
-// 站主 2026-12-27 直接要求：后台鉴权页可见原始 IP 与地理位置；防刷哈希仍保留，公开接口不返回这些字段。
+// 站主 2026-12-27 直接要求：后台鉴权页可见原始 IP 与详细地理位置；防刷哈希仍保留。
+// 公开接口仅对 approved 留言返回城市级 geo_city，不返回 IP、国家/地区、哈希或详细地址。
 const ADMIN_GEO_COLUMNS = [
   ['client_ip', 'TEXT'],
   ['geo_country', 'TEXT'],
@@ -111,12 +112,13 @@ function hasLongRepeat(s) {
   return false;
 }
 
-// 公开读：只返回已审核通过的留言，字段不含 ip_hash/status。
+// 公开读：只返回已审核通过的留言；地理字段仅 geo_city（城市级），不含 IP/哈希/国家/地区/status。
 export async function onRequestGet({ request, env }) {
   try {
+    await ensureAdminGeoColumns(env);
     const rows = await turso(
       env,
-      "SELECT id, nickname, content, created_at FROM guestbook WHERE status = 'approved' ORDER BY created_at DESC, id DESC LIMIT 50"
+      "SELECT id, nickname, content, geo_city, created_at FROM guestbook WHERE status = 'approved' ORDER BY created_at DESC, id DESC LIMIT 50"
     );
     return jsonResponse(rows);
   } catch (e) {
