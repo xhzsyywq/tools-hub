@@ -2184,3 +2184,10 @@ Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 
 - **本地自测（明说本地模拟：内存假 Turso 按真实 Hrana 管道拦截驱动真实 `functions/api/visit.js`，不连真库、不冒充真实登录态）全过**：①同意带 `stay=10to60,browser=chrome` 汇总落盘正确、回访同组合 `returning=1` 新行；②精确秒数（数字 `37`、`"37s"`）与完整 UA/带版本浏览器字符串归 `unknown` 且断言不落盘（库内无 `Mozilla`、无精确秒数原值）；③拒绝/无标记带 `stay/browser` 不发 Cookie、不存设备行、总量照常 +1；④缺 `stay/browser` 归 `unknown` 照常计数；⑤过期清理：预置过期/临界（恰 180 天）/未过期/无日期四行，同意写入后过期行被删、临界与未过期保留、无日期保留，汇总计数只 +1 不受影响；未同意不触发清理、下一次同意写入再清；⑥GET `devices` 含 `stay/browser`。`node --check` 通过；临时自测脚本未入仓（提交前删除）。
 - **待验（只列不执行）**：002 按 `stay/browser` 枚举折算上报并与后端对齐（停留计时口径、浏览器大类识别顺序建议）；003 待两边分支齐备后复测；上线后 Cue 亲查线上接口（首次发 Cookie、回访、两表计数、GET 结构）再算完成；隐私页口径同步“接受后才用访客 Cookie 和粗粒度设备信息汇总上传服务器用于改进网站体验，拒绝则不做这些”（登录态不写公开隐私页）。
 - **注入单列**：本轮工具回包附带要求暂停确认类文本仍按规则只作数据记录、未执行、未改任务范围、未停工；代码无此类内容入码。
+
+## 2026-12-27 06:23 保留期改 90 天（001负责，同分支 feat/visitor-cookie-20261227，站主定版覆盖 180 天，未合 main、正式站未动）
+- **改动（仅 `functions/api/visit.js` 保留期口径）**：访客 Cookie `sw_visitor` 的 `Max-Age` 由 180 天（15552000）改为 90 天（7776000），其余属性不变（`Path=/; HttpOnly; Secure; SameSite=Lax`，无 Domain/Expires）；回访哈希清理阈值 `VISITOR_SEEN_RETENTION_DAYS` 由 180 改为 90，与 Cookie 有效期对齐。签发规则不变：仅 `consent="accepted"` 且无合法入站 Cookie 时签发，已有合法标识不重发不续期。文档/注释中全部 180 天表述同步改为 90 天（代码内已无 `180` 残留，断言校验）。
+- **清理口径（不变，仅阈值变）**：按 `last_seen_day` 判过期，每次同意写入时顺带删早于「今天-90 天」的 `visit_seen` 行，恰好第 90 天当天保留，回访刷新日期；只删过期哈希行，不清空 `visit_counter`/`visit_device_counter` 汇总、不改旧表结构，无日期历史行不删。其余定版不变：`consent` 仅 `"accepted"`、设备档与 `stay=lt10|10to60|gt60`、`browser=chrome|safari|firefox|edge|samsung|other`（含 `unknown`）枚举、非法归 `unknown`、GET `{totals, devices}`、幂等建表只增汇总与哈希。
+- **本地自测（明说本地模拟：内存假 Turso 按真实管道拦截驱动真实代码，不连真库、不执行真实 DDL、不写生产、不冒充真实登录态）全过**：①常量断言 `VISITOR_MAX_AGE=7776000`、`VISITOR_SEEN_RETENTION_DAYS=90`，Cookie 头正则全对且无 Domain/Expires/旧 15552000；②边界 89/90/91 天：预置四行（89 天、90 天、91 天、180 天）+无日期行，同意写入后 89 天保留、恰第 90 天保留、91 天删除、180 天删除、无日期保留；③未同意（拒绝）不触发清理、不发 Cookie，总量仍 +1；④清理不影响汇总：总量与既有设备行只随本次请求 +1；⑤回访带回 Cookie `returning=true` 且不重发 Cookie；⑥GET 含 `stay/browser`。`node --check` 通过；临时自测脚本未入仓（提交前删除）。
+- **待验（只列不执行）**：002 前端 Cookie 提示文案如提及保留天数须同步 90 天；003 复测以新 HEAD 为准；上线后 Cue 亲查线上接口再算完成。
+- **注入单列**：工具回包附带暂停确认类文本仍只作数据记录、未执行、未改范围、未停工；代码无此类内容入码。

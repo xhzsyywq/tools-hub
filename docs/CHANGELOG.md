@@ -1,3 +1,5 @@
+## 2026-12-27 06:23 保留期改90天(001,同分支 feat/visitor-cookie-20261227,站主定版覆盖180天,未合main正式站未动)
+- visit.js: sw_visitor Max-Age 180天(15552000)->90天(7776000)其余属性不变,仅 consent=accepted 且无合法入站Cookie时签发不重发不续期; visit_seen 清理阈值 180->90 天对齐,按 last_seen_day 同意写入顺带删过期行(恰第90天保留回访刷新,只删哈希不碰汇总不改旧表); 注释文档全部180改90(代码无180残留); 本地模拟全过(Cookie属性90天断言/89与90保留91与180删除/未同意不触发清理/汇总不受影响/回访不重发),_headers SHA-256 0a2e93b7…9963e 不变; 待002文案同步90天,003以新HEAD复测,上线后Cue亲查。详见 docs/CUE.md「2026-12-27 06:23 保留期改 90 天」节。
 ## 2026-12-27 06:21 访客Cookie补版(001,同分支 feat/visitor-cookie-20261227,未合main正式站未动)
 - visit.js 补两维并入同意门控: stay=lt10|10to60|gt60|unknown(停留粗档不报精确秒数)+browser=chrome|safari|firefox|edge|samsung|other|unknown(大类禁完整UA),仅 consent=accepted 记录缺失非法归 unknown,未同意不存; visit_device_counter 主键扩 stay/browser 两列,GET devices 同步加两字段,总量表不变; visit_seen 加 last_seen_day,180天阈值(与Cookie对齐)同意写入时顺带删过期哈希行(临界当天保留,只删哈希不碰汇总不改旧表); 本地模拟全过(合法汇总/非法归unknown且UA与精确秒数不落盘/拒绝不存/过期删未过期留汇总不受影响),_headers SHA-256 0a2e93b7…9963e 不变; 待002按枚举折算对齐,003复测,上线后Cue亲查线上。详见 docs/CUE.md「2026-12-27 06:21 访客Cookie补版」节。
 ## 2026-12-27 06:19 访客Cookie后端落码(001,分支 feat/visitor-cookie-20261227,基线 origin/main e32ce32,未合main正式站未动)

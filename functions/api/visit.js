@@ -4,7 +4,7 @@
 //   visit_device_counter(day, path, device, width, dpr, touch, theme, lang, stay, browser, returning, hits)
 //     —— 新增设备维度聚合；主键为上述维度全列，hits 为该组合当日次数。
 //   visit_seen(visitor_hash, last_seen_day) —— 仅存访客标识的 SHA-256 哈希（截断）与最后见到日期，用于识别回访并过期清理；不存明文标识。
-//     过期口径：last_seen_day 早于「今天-180天」(与访客 Cookie Max-Age 对齐) 的行在同意写入时顺带删除；只删过期哈希行，不删汇总计数。
+//     过期口径：last_seen_day 早于「今天-90天」(与访客 Cookie Max-Age 对齐，站主定版保留 90 天) 的行在同意写入时顺带删除；只删过期哈希行，不删汇总计数。
 // 表结构见 docs/DEEPSEEK.md 任务 A；首次请求时幂等建表。
 import { jsonResponse, turso } from './admin/_auth.js';
 
@@ -12,11 +12,11 @@ const ALLOWED_PATHS = new Set(['/', '/tools.html']);
 const MAX_BODY_BYTES = 1024;
 const MAX_PATH_LEN = 64;
 
-// 访客 Cookie（Cue 定版）：本站自有随机标识，180 天；再次访问只认回访，不建个人档案。
+// 访客 Cookie（Cue 定版）：本站自有随机标识，90 天；再次访问只认回访，不建个人档案。
 export const VISITOR_COOKIE = 'sw_visitor';
-export const VISITOR_MAX_AGE = 180 * 24 * 60 * 60; // 180 天（秒）
-// 回访哈希保留天数：与访客 Cookie 有效期对齐（180 天），过期哈希在同意写入时顺带清理，不只进不出。
-export const VISITOR_SEEN_RETENTION_DAYS = 180;
+export const VISITOR_MAX_AGE = 90 * 24 * 60 * 60; // 90 天（秒）= 7776000
+// 回访哈希保留天数：与访客 Cookie 有效期对齐（90 天，站主定版），过期哈希在同意写入时顺带清理，不只进不出。
+export const VISITOR_SEEN_RETENTION_DAYS = 90;
 const VISITOR_ID_RE = /^[0-9a-f]{32}$/;
 
 // 同意门控（Cue 补充定版，覆盖无门控写法）：只有前端明确同意才发 Cookie 并存设备档。
@@ -140,7 +140,7 @@ export function newVisitorId() {
   return Array.from(bytes).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-// 签发访客 Cookie 头：180 天、HttpOnly、Secure、SameSite=Lax，路径为全站（不含 Domain）。
+// 签发访客 Cookie 头：90 天、HttpOnly、Secure、SameSite=Lax，路径为全站（不含 Domain）。
 export function visitorCookieHeader(visitorId) {
   return `${VISITOR_COOKIE}=${visitorId}; Path=/; Max-Age=${VISITOR_MAX_AGE}; HttpOnly; Secure; SameSite=Lax`;
 }
@@ -251,7 +251,7 @@ export async function onRequestPost({ request, env }) {
           'ON CONFLICT(visitor_hash) DO UPDATE SET last_seen_day = excluded.last_seen_day',
         [seenHash, day]
       );
-      // 过期清理（写入时顺带，不另设定时器）：删最后见到早于「今天-180天」的哈希行（恰好 180 天当天保留）；
+      // 过期清理（写入时顺带，不另设定时器）：删最后见到早于「今天-90天」的哈希行（恰好第 90 天当天保留）；
       // 只删 visit_seen 过期行，不清空 visit_counter / visit_device_counter 汇总，不改旧表结构。
       // 无日期的历史行（last_seen_day='') 不在此删：下次回访会补上日期；功能上线前无生产行。
       const cutoff = dayOffset(day, -VISITOR_SEEN_RETENTION_DAYS);
