@@ -370,3 +370,18 @@
 - 主按钮按下态仍缺下沉位移（见第 5 点），浅深一致，待 002 补 transform 后重核。
 - /admin/ 页无 theme-color meta，js-init 同步时跳过（resolved 仍写入），无报错，不记问题。
 - 待验（不冒充）：真机真实谷歌登录点通、真机触摸、读屏、部署后线上闪白复核、正式页登录按钮实例。
+
+### 主按钮按下位移小修复测（2026-12-27，正式站最新版）
+
+所测 HEAD：远端 main `e264acce99fb9c79b2219c21c8fabb7c13039b8b`（fetch 核对，含小修分支 HEAD `f7dbec9021570355f1422c58d3b2e35c55799ef2` 合入、merge `a5ddcc9`、写回 `e264acc`，三者均在祖先链上；此前登记基线 `75cfdad` 为其祖先）。检出方式：`git worktree add --detach /workspace/work/tools-hub-btnfix origin/main`（detached 独立工作树），本地起站 `public/` 端口 8923 只读量测。相对 `75cfdad` 的 diff 共 6 文件：`public/index.html` 仅按钮 CSS 两行量级（第 89 行 `.btn.primary:active` 补 `transform:translateY(1px) scale(.99);transition-duration:100ms`、第 90 行新增 `.btn.primary:hover:active{transform:translateY(1px) scale(.99)}`，共 +2/-1 行）、CUE.md/CHANGELOG.md 写回、SELFCHECK.md（003 文档分支 97303e2 合入）、证据帧 2 张；`public/js-init.js` 与 `public/_headers` 相对 75cfdad 零改动（内容比对一致：js-init 2792 字节、_headers 640 字节 SHA 不变）。所测 `public/index.html` 44433 字节。探针：`/workspace/probe_btnfix_out.json`、`/workspace/probe_touch2_out.json`、`/workspace/probe_touch3_out.json`。
+
+**通过（该登记销账）**：
+
+1. **桌面 1280 浅色**（主按钮「看看工具」）：默认 transform none、底 rgb(14,124,134)；hover `matrix(1,0,0,1,0,-1)` 上浮 1px、底 rgb(26,99,144)；按下中 `matrix(0.99,0,0,0.99,0,1)`——真下沉 1px + 微缩 0.99、底 rgb(20,82,116)、过渡时长收至 0.1s；松开后回弹 hover 态 `matrix(1,0,0,1,0,-1)`，移开回默认 none。横溢 0。
+2. **桌面 1280 深色**：默认 none、底 rgb(34,115,165)；hover 同为 `matrix(1,0,0,1,0,-1)`；按下中同为 `matrix(0.99,0,0,0.99,0,1)` 下沉 1px+微缩 0.99、0.1s；松开回弹 hover、移开回默认。浅深两路一致，合后复测登记的「按下仍 −1px 无位移」已修复。
+3. **回归抽点（未误伤）**：卡 hover 上浮 `matrix(1,0,0,1,0,-3)`；真 Tab 落到主按钮焦点环 outline rgb(15,111,168) solid 3px、offset 3px；留言折叠收起高 0、visibility hidden、inner inert=true；1280 与 390 横溢均为 0。
+
+**如实登记（不影响销账）**：
+
+4. **手机 390 触摸模拟**：浏览器触摸模拟（has_touch+is_mobile 与 has_touch 非 mobile 两种上下文，CDP touchStart 长按采样 6 次 + 合成 TouchEvent）下按下态 transform 均为 none、未进入 :active（无下沉无变色）；同宽 390 鼠标按下同测得 `matrix(0.99,0,0,0.99,0,1)` 下沉微缩正常、hover 在触摸上下文不触发（细指针门控生效）。即 CSS 的 :active 规则本身正确（鼠标路已证），但本机浏览器触摸模拟未能触发 :active——属模拟环境限制，真机触摸仍列待验清单，不冒充已验、也不据此判页面不通过。
+5. **reduced-motion**：按下态 transform none（第 237–241 行媒体块 `.btn:active{transform:none !important}` + `*{transition:none !important}`），仅底色由默认 rgb(14,124,134) 变 hover rgb(26,99,144)、按下 rgb(20,82,116)，位移已去掉、只留颜色变化，符合配方口径。
