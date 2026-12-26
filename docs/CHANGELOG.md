@@ -1,3 +1,5 @@
+## 2026-12-27 Cue 合入main并推送: /now、工具页、404换肤(被审frontend/restyle-pages-20261227 d48a9ac+补正febab2,基线main 114a009,普通merge 65d72005b752ad19304c2a3ca5b742b6f7986ed4)
+- 三页由旧暖墨深底换成与首页一致的新浅色画风(浅深双令牌、系统字体、js-init 主题接线),只换样式不动内容与脚本; 审计结论需小补后合入无阻断,两处小补为删三页未引用 --serif 定义、工具页补两态 --err 令牌; 本地模拟48组抽测(浅深多规格含320窄屏)无横溢、关JS全显、触控达标、锚点不遮挡; 页内无深浅按钮靠跟随系统/首页记忆登记后续增强; public/_headers SHA-256 0a2e93b7…9963e 不变, functions/ 未动。详见 docs/CUE.md「换肤合入」节。
 ## 2026-12-27 Cue 合入main并推送: 访问统计面板(被审feat/admin-visit-panel-20261227 b6543d1,基线main 66dfde6,普通merge,隔离副本合入)
 - 状态已合入main上线代码; 审计通过无阻断(未登录两口403零查库、三档服务端聚合、POST口径不变); 双Cookie裁决可接受不阻断(方案B否决,后续收敛方案A另开小分支:撤第二枚Cookie、面板只走管理只读口、旧GET恒拒); 非阻断登记280px登录卡溢出基线既有另开小修、旧GET站外消费者无法核实; docs/CUE.md与CHANGELOG冲突保留双方追加去重, public/_headers SHA-256 0a2e93b7…9963e 不变, public/privacy.html保持main现行版(含访客所在地口径与不定期更新句); 真实登录(双Set-Cookie同发/三档真实数字/未登录两口403/30分钟失效/真机窄屏)待站主验收,本次未向正式站发POST测试请求。详见 docs/CUE.md「访问统计面板」合入节。
 ## 2026-12-27 隐私页加不定期更新句(站主要求,分支fix/privacy-update-note-20261227,基线main ef1b4f6)
