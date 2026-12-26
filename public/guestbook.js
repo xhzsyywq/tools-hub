@@ -225,7 +225,7 @@
           if (honeyEl) honeyEl.value = "";
           renderedAt = Date.now();
           updateCount();
-          setStatus("已提交，等站主看过后会显示在这里。", "ok");
+          setStatus("已提交，等站主审核通过后会显示在这里。", "ok");
         } else if (res.status === 429) {
           setStatus("提交太频繁了，已被限流，请稍后再试。你填写的内容已保留，不用重填。", "warn");
         } else {
