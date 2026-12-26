@@ -1686,3 +1686,11 @@ IndieWeb 优先批（/now → /reading → /uses）内容口径定版：先走�
 - **抽验属实**：`results.json` 独立计数 41 条 = 40 通过 / 1 退回 / 0 未测，与结论一致，41 条 evidence 路径全部存在；28 张截图全部入仓（results 直接引用 24 张，另 4 张 GSI 三档登录前后截图在 CUE 节中具名引用），被审节内「截图 27 张」为少计 1 张的笔误，实存 28 张，不影响结论。BUG-A10-1 行号属实：被测 `5c354f5` 的 `admin.js:164-188` `matEditTags()` 仍直写 `msg.textContent`（含 `:168` 无效 ID 分支）未走 `setStatusMsg`（`:30-34`），400 时金色与成功同色仅颜色通道缺失，文案正确含下一步，轻微不阻断。GSI 口径属实：登录成功（本地模拟）后 `#g` `display:none`、0×0 完全隐藏无残留空白；未登录三档为官方蓝色按钮（`admin.js:648` `theme:'filled_blue'`）。R1–R7/R9 只列不测清单属实（R7 待合入部署后线上复核）。A12 本地模拟 9 组原始输出在 `raw-auth-out.json`，本审计未重跑 41 项浏览器回归。
 - **Cue 裁决落地**：① GSI 未登录主题暂不调整，保持 `filled_blue`，待站主选定新配色（白色浅色为主、深色可切换、活泼方向）后与登录框外层容器一并定，只能用 GSI 官方主题选项；② BUG-A10-1 轻微延后不卡合流，与 001 技术审计登记的同一处合并处理，001 下次动后台顺手改走 `setStatusMsg`，003 只抽验该处不全量重跑。
 - **合入说明（范围隔离）**：被审分支父提交 `a26b3ce`（003 /now 与文案独立回归，属另一分支 `retest/now-copy-regression-20261227` 的未审计内容）不在本轮审计范围内、未随本提交合入；本审计仅将 `9726cbf` 的后台巡检章节、CHANGELOG 一行与 adminux 证据目录摘入 `main`，001 代码分支（`fix/admin-ux-inspect-20261227@5c354f5` + 写回 `3df4962`）尚未合入，本文档合并未带入任何代码改动。合流时 `docs/CUE.md` 保留 OBS-2 审计节与本节双方章节去重，`docs/CHANGELOG.md` 保留双方记录。底线守住：CSP 不改、未碰接口/数据库、未删数据、未放密钥、未记录真实隐私明细。
+
+## 003 抽验记录：BUG-X1supp-1 修复复测（2026-12-27 04:05 +0800，分支 retest/now-copy-regression-20261227，待 Cue 快速核对）
+- **范围**：仅 BUG-X1supp-1 后续抽验（首页 641/768px 零溢出、两处残留清理、_headers 未改），未全量重跑 /now 套件。基线 `5286997`；被测 `frontend/now-page-20261227` HEAD `dabae0b`（其后审计写回 `27cf685` 未改写、被审 `4439c16`）；开工 fetch 核远端 main 已至 `308f0b2`（含 OBS-2 合流），本抽验只认被测前端代码 `dabae0b`。
+- **独立实测（本地静态托管 + mock /api，未采信 002 自测）**：`dabae0b` 首页 641px 溢出 0（scrollWidth 641）、768px 溢出 0（768），`.nav-clock` display:none；同口径对照 `4439c16` 641 溢 142、768 溢 15（783），复现原 bug。边界：900px 隐藏、901px 显示（block）、1100px 显示，桌面时钟不变。/now 页 641/768 溢出均为 0。
+- **残留清理**：`dabae0b` diff 仅 `public/index.html` 三处——删 :59 CSS 注释「酒馆」（全文 grep「酒馆」0 命中）、@media(max-width:900px) 追加 `.nav-clock{display:none}`、:638 静态空态改为「还没有留言，来留第一句。」与 `guestbook.js:103` 一致；关 JS 实测静态句已为新句（对照 4439c16 旧句「……来留第一句吧」）。
+- **_headers**：`5286997`/`4439c16`/`dabae0b` 三版 SHA-256 均为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`，diff 为空。
+- **结论**：BUG-X1supp-1 已修复，抽验通过，建议 Cue 核对后合流（合流仍由 Cue 执行，003 不自行合 main）。未混 OBS-2（远端 main 的 `d45b029`/`0d60dc7` 不在被测分支内）。
+- **证据**：docs/evidence/navclock-spotcheck-20261227/（results.json、spotcheck.py、home-641/768-before/after、home-901、now-641/768 截图）。
