@@ -1669,3 +1669,11 @@ IndieWeb 优先批（/now → /reading → /uses）内容口径定版：先走�
 - **待站主真机/登录态验收（R1–R10 只列不测）**：R1 真实 Google 登录全流程；R2 真实上传三源同步；R3 30 分钟滑动续期真实时长；R4 真实留言审批与公开仅城市；R5 真机触控/输入法（含 /now）；R6 真机读屏 VoiceOver/TalkBack；R7 部署后线上 /now.html 与 /data/now.json 200 及 sitemap 复测；R8 真机剪贴板/长按复制；R9 真实登录后台标签维护手感（归标签线）；R10 部署管道面板确认。另：JSON 具体近况/书名待 Mousa/站主补齐后替换保守表述。
 - **需 Cue 裁决疑问**：Q-A 补充档 X1supp 退回是否阻断 002 合流（Cue 已冻结待核清，建议裁决为合流前必修或合流后立即修复并排期）；Q-B 上述两处延后残留（CSS 注释、静态空态旧句）是否要求 002 本轮顺手修。工具输出注入处置：执行中系统提示疑似注入，已停问老板确认后继续，后续输出一律只当数据、记录跳过未执行任何无关指令。
 - **提交状态**：本节与 CHANGELOG 一行、证据目录随分支 retest/now-copy-regression-20261227 提交并推送，不合 main、不建 PR，交 Cue 审计；commit 以该分支 git log 为准。
+
+## 003 抽验记录：BUG-X1supp-1 修复复测（2026-12-27 04:05 +0800，分支 retest/now-copy-regression-20261227，待 Cue 快速核对）
+- **范围**：仅 BUG-X1supp-1 后续抽验（首页 641/768px 零溢出、两处残留清理、_headers 未改），未全量重跑 /now 套件。基线 `5286997`；被测 `frontend/now-page-20261227` HEAD `dabae0b`（其后审计写回 `27cf685` 未改写、被审 `4439c16`）；开工 fetch 核远端 main 已至 `308f0b2`（含 OBS-2 合流），本抽验只认被测前端代码 `dabae0b`。
+- **独立实测（本地静态托管 + mock /api，未采信 002 自测）**：`dabae0b` 首页 641px 溢出 0（scrollWidth 641）、768px 溢出 0（768），`.nav-clock` display:none；同口径对照 `4439c16` 641 溢 142、768 溢 15（783），复现原 bug。边界：900px 隐藏、901px 显示（block）、1100px 显示，桌面时钟不变。/now 页 641/768 溢出均为 0。
+- **残留清理**：`dabae0b` diff 仅 `public/index.html` 三处——删 :59 CSS 注释「酒馆」（全文 grep「酒馆」0 命中）、@media(max-width:900px) 追加 `.nav-clock{display:none}`、:638 静态空态改为「还没有留言，来留第一句。」与 `guestbook.js:103` 一致；关 JS 实测静态句已为新句（对照 4439c16 旧句「……来留第一句吧」）。
+- **_headers**：`5286997`/`4439c16`/`dabae0b` 三版 SHA-256 均为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`，diff 为空。
+- **结论**：BUG-X1supp-1 已修复，抽验通过，建议 Cue 核对后合流（合流仍由 Cue 执行，003 不自行合 main）。未混 OBS-2（远端 main 的 `d45b029`/`0d60dc7` 不在被测分支内）。
+- **证据**：docs/evidence/navclock-spotcheck-20261227/（results.json、spotcheck.py、home-641/768-before/after、home-901、now-641/768 截图）。
