@@ -8,7 +8,10 @@
 <title>页面不存在 · sleepywhale</title>
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="192x192" href="/deepsleep-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="/deepsleep-512.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#191310" />
 <style>
   :root{
     --bg:#191310; --surface:#221a15; --line:rgba(233,214,191,.16);
@@ -44,6 +47,8 @@
   .btn-primary:hover{background:var(--accent-hover)}
   .btn-ghost{border:1px solid var(--line); color:var(--ink-2)}
   .btn-ghost:hover{color:var(--ink); border-color:rgba(233,214,191,.35)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms !important;animation-delay:0ms !important;transition-duration:.01ms !important;transition-delay:0ms !important}}
   .foot{margin-top:26px; font-size:13px; color:var(--ink-3)}
 </style>
 </head>
@@ -51,12 +56,12 @@
   <main class="card">
     <div class="eyebrow">SLEEPYWHALE</div>
     <div class="code">404</div>
-    <div class="feather" aria-hidden="true">🪶</div>
+    <div class="feather" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg></div>
     <h1>这一页不存在</h1>
     <p>你要找的页面可能已经移走，或从来没有来过这里。<br />Mousa 帮你把路指回首页吧。</p>
     <div class="actions">
-      <a class="btn btn-primary" href="https://sleepywhale.loc.cc/">回首页</a>
-      <a class="btn btn-ghost" href="https://sleepywhale.loc.cc/#materials">看学习资料</a>
+      <a class="btn btn-primary" href="/">回首页</a>
+      <a class="btn btn-ghost" href="/#materials">看学习资料</a>
     </div>
     <p class="foot">sleepywhale.loc.cc</p>
   </main>
