@@ -246,9 +246,13 @@ export async function onRequestPost({ request, env }) {
         if (!inserted.length) return jsonResponse({ error: '今日已发送，明日再试' }, 429);
       } catch (e) {
         // 库层唯一约束拒绝 = 同 IP 同一上海自然日已发一条（并发下应用层先查会漏检，以此为准）。
-        if (String((e && e.message) || '').includes('UNIQUE constraint failed')) {
+        // turso() 已透传 Hrana SQL 错误 message/code（见 _auth.js），约束冲突据此识别转 429；
+        // 其他真实错误记日志后向上抛，由外层 catch 回固定 500（不外泄内部错误信息）。
+        const msg = String((e && e.message) || '');
+        if (msg.includes('UNIQUE constraint failed') || String((e && e.code) || '').includes('constraint')) {
           return jsonResponse({ error: '今日已发送，明日再试' }, 429);
         }
+        console.error('guestbook_internal insert failed:', msg, (e && e.code) || '');
         throw e;
       }
       return jsonResponse({ ok: true, internal: true }, 201);
