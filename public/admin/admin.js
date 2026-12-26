@@ -165,7 +165,7 @@ async function matEditTags(item, btn) {
   if (matBusy) return;
   const id = Number(item && item.id);
   if (!Number.isSafeInteger(id) || id <= 0) {
-    document.getElementById('mat-msg').textContent = '操作失败：无效的资料 ID';
+    setStatusMsg(document.getElementById('mat-msg'), '操作失败：无效的资料 ID', true);
     return;
   }
   const current = String(item.tags ?? '');
@@ -174,18 +174,19 @@ async function matEditTags(item, btn) {
   const msg = document.getElementById('mat-msg');
   matBusy = true;
   if (btn) btn.disabled = true;
-  msg.textContent = '保存标签中…';
+  setStatusMsg(msg, '保存标签中…', false);
   try {
     const result = await api('/api/admin/material-tags', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id, tags: input }),
     });
-    msg.textContent = result && result.tags ? `标签已保存：${result.tags}` : '标签已保存。';
+    const savedText = result && result.tags ? `标签已保存：${result.tags}` : '标签已保存。';
+    setStatusMsg(msg, savedText, false);
     await load();
-    msg.textContent = result && result.tags ? `标签已保存：${result.tags}` : '标签已保存。';
+    setStatusMsg(msg, savedText, false);
   } catch (e) {
-    msg.textContent = '保存标签失败：' + uploadErrorText(e);
+    setStatusMsg(msg, '保存标签失败：' + uploadErrorText(e), true);
   } finally {
     matBusy = false;
     if (btn) btn.disabled = false;
