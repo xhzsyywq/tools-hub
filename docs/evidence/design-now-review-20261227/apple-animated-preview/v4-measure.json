@@ -1,0 +1,19 @@
+{
+  "mobile390": {
+    "overflow": 0,
+    "chipBg": "linear-gradient(135deg, rgba(210, 230, 255, 0.78), rgba(160,",
+    "chipBlur": "blur(10px) saturate(1.5)",
+    "navH": [
+      44,
+      44,
+      44,
+      44,
+      44,
+      44
+    ],
+    "themeH": [
+      44,
+      44
+    ]
+  }
+}

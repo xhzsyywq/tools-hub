@@ -1,0 +1,552 @@
+[
+  {
+    "name": "online-home-375",
+    "requested_url": "https://tools.sleepywhale.loc.cc/",
+    "width": 375,
+    "status": 200,
+    "final_url": "https://tools.sleepywhale.loc.cc/",
+    "title": "sleepywhale · Mousa 的酒馆",
+    "metrics": {
+      "sw": 375,
+      "cw": 375,
+      "bodyPaddingBottom": "0px",
+      "nav": {
+        "w": 375,
+        "h": 63,
+        "display": "flex",
+        "fontSize": "16px",
+        "paddingBottom": "0px",
+        "border": "0px none rgb(242, 233, 218)",
+        "color": "rgb(242, 233, 218)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "clock": {
+        "w": 0,
+        "h": 0,
+        "display": "none",
+        "fontSize": "13px",
+        "paddingBottom": "0px",
+        "border": "",
+        "color": "rgb(205, 188, 167)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "guestNickname": {
+        "w": 335,
+        "h": 49.2,
+        "display": "block",
+        "fontSize": "16px",
+        "paddingBottom": "10px",
+        "border": "1px solid rgba(233, 214, 191, 0.14)",
+        "color": "rgb(242, 233, 218)",
+        "background": "rgb(34, 26, 21)"
+      },
+      "guestContent": {
+        "w": 335,
+        "h": 96,
+        "display": "block",
+        "fontSize": "16px",
+        "paddingBottom": "10px",
+        "border": "1px solid rgba(233, 214, 191, 0.14)",
+        "color": "rgb(242, 233, 218)",
+        "background": "rgb(34, 26, 21)"
+      },
+      "guestSubmit": {
+        "w": 112,
+        "h": 48,
+        "display": "flex",
+        "fontSize": "15px",
+        "paddingBottom": "0px",
+        "border": "2px outset rgb(255, 255, 255)",
+        "color": "rgb(33, 21, 3)",
+        "background": "rgb(217, 164, 65)"
+      },
+      "controlsBelow44": [
+        {
+          "tag": "INPUT",
+          "label": "",
+          "width": 28,
+          "height": 49
+        }
+      ],
+      "visibleText": "sleepywhale\n工具\n学习资料\n关于\n留言\nMOUSA'S TAVERN\n\nMousa 守着的酒馆 · 由 Mousa 维护的个人网站\n\nsleepywhale\n\n这里收录小工具与学习资料（图片 / PDF / 表格），无需登录，打开即用。\n\n看看工具\n学习资料\n\n04:08:31\n12月27日 周日 · 酒馆时间\n\nMousa\n缪斯女神 · 个人助手\nMUSE GODDESS — TAVERN KEEPER\n\n工具\n\n日常实用"
+    },
+    "redacted_emails": 0,
+    "screenshot": "/workspace/mobile-review-20261227/online-home-375.png",
+    "blocked_count": 2
+  },
+  {
+    "name": "online-home-390",
+    "requested_url": "https://tools.sleepywhale.loc.cc/",
+    "width": 390,
+    "status": 200,
+    "final_url": "https://tools.sleepywhale.loc.cc/",
+    "title": "sleepywhale · Mousa 的酒馆",
+    "metrics": {
+      "sw": 390,
+      "cw": 390,
+      "bodyPaddingBottom": "0px",
+      "nav": {
+        "w": 390,
+        "h": 63,
+        "display": "flex",
+        "fontSize": "16px",
+        "paddingBottom": "0px",
+        "border": "0px none rgb(242, 233, 218)",
+        "color": "rgb(242, 233, 218)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "clock": {
+        "w": 0,
+        "h": 0,
+        "display": "none",
+        "fontSize": "13px",
+        "paddingBottom": "0px",
+        "border": "",
+        "color": "rgb(205, 188, 167)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "guestNickname": {
+        "w": 350,
+        "h": 49.2,
+        "display": "block",
+        "fontSize": "16px",
+        "paddingBottom": "10px",
+        "border": "1px solid rgba(233, 214, 191, 0.14)",
+        "color": "rgb(242, 233, 218)",
+        "background": "rgb(34, 26, 21)"
+      },
+      "guestContent": {
+        "w": 350,
+        "h": 96,
+        "display": "block",
+        "fontSize": "16px",
+        "paddingBottom": "10px",
+        "border": "1px solid rgba(233, 214, 191, 0.14)",
+        "color": "rgb(242, 233, 218)",
+        "background": "rgb(34, 26, 21)"
+      },
+      "guestSubmit": {
+        "w": 112,
+        "h": 48,
+        "display": "flex",
+        "fontSize": "15px",
+        "paddingBottom": "0px",
+        "border": "2px outset rgb(255, 255, 255)",
+        "color": "rgb(33, 21, 3)",
+        "background": "rgb(217, 164, 65)"
+      },
+      "controlsBelow44": [
+        {
+          "tag": "INPUT",
+          "label": "",
+          "width": 28,
+          "height": 49
+        }
+      ],
+      "visibleText": "sleepywhale\n工具\n学习资料\n关于\n留言\nMOUSA'S TAVERN\n\nMousa 守着的酒馆 · 由 Mousa 维护的个人网站\n\nsleepywhale\n\n这里收录小工具与学习资料（图片 / PDF / 表格），无需登录，打开即用。\n\n看看工具\n学习资料\n\n04:08:34\n12月27日 周日 · 酒馆时间\n\nMousa\n缪斯女神 · 个人助手\nMUSE GODDESS — TAVERN KEEPER\n\n工具\n\n日常实用"
+    },
+    "redacted_emails": 0,
+    "screenshot": "/workspace/mobile-review-20261227/online-home-390.png",
+    "guestbook_screenshot": "/workspace/mobile-review-20261227/online-home-390-guestbook.png",
+    "footer_screenshot": "/workspace/mobile-review-20261227/online-home-390-footer.png",
+    "blocked_count": 2
+  },
+  {
+    "name": "online-home-641",
+    "requested_url": "https://tools.sleepywhale.loc.cc/",
+    "width": 641,
+    "status": 200,
+    "final_url": "https://tools.sleepywhale.loc.cc/",
+    "title": "sleepywhale · Mousa 的酒馆",
+    "metrics": {
+      "sw": 699,
+      "cw": 641,
+      "bodyPaddingBottom": "0px",
+      "nav": {
+        "w": 641,
+        "h": 63,
+        "display": "flex",
+        "fontSize": "16px",
+        "paddingBottom": "0px",
+        "border": "0px none rgb(242, 233, 218)",
+        "color": "rgb(242, 233, 218)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "clock": {
+        "w": 210.1,
+        "h": 23.8,
+        "display": "block",
+        "fontSize": "14px",
+        "paddingBottom": "0px",
+        "border": "",
+        "color": "rgb(205, 188, 167)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "guestNickname": {
+        "w": 577,
+        "h": 49.2,
+        "display": "block",
+        "fontSize": "16px",
+        "paddingBottom": "10px",
+        "border": "1px solid rgba(233, 214, 191, 0.14)",
+        "color": "rgb(242, 233, 218)",
+        "background": "rgb(34, 26, 21)"
+      },
+      "guestContent": {
+        "w": 577,
+        "h": 96,
+        "display": "block",
+        "fontSize": "16px",
+        "paddingBottom": "10px",
+        "border": "1px solid rgba(233, 214, 191, 0.14)",
+        "color": "rgb(242, 233, 218)",
+        "background": "rgb(34, 26, 21)"
+      },
+      "guestSubmit": {
+        "w": 112,
+        "h": 48,
+        "display": "flex",
+        "fontSize": "15px",
+        "paddingBottom": "0px",
+        "border": "2px outset rgb(255, 255, 255)",
+        "color": "rgb(33, 21, 3)",
+        "background": "rgb(217, 164, 65)"
+      },
+      "controlsBelow44": [
+        {
+          "tag": "INPUT",
+          "label": "",
+          "width": 28,
+          "height": 49
+        }
+      ],
+      "visibleText": "sleepywhale\n工具\n学习资料\n关于\n留言\n12月27日 周日04:08:39\nMOUSA'S TAVERN\n\nMousa 守着的酒馆 · 由 Mousa 维护的个人网站\n\nsleepywhale\n\n这里收录小工具与学习资料（图片 / PDF / 表格），无需登录，打开即用。\n\n看看工具\n学习资料\n\n04:08:39\n12月27日 周日 · 酒馆时间\n\nMousa\n缪斯女神 · 个人助手\nMUSE GODDESS — TAVER"
+    },
+    "redacted_emails": 0,
+    "screenshot": "/workspace/mobile-review-20261227/online-home-641.png",
+    "blocked_count": 2
+  },
+  {
+    "name": "online-now-390",
+    "requested_url": "https://tools.sleepywhale.loc.cc/now",
+    "width": 390,
+    "status": 404,
+    "final_url": "https://tools.sleepywhale.loc.cc/now",
+    "title": "页面不存在 · sleepywhale",
+    "metrics": {
+      "sw": 390,
+      "cw": 390,
+      "bodyPaddingBottom": "24px",
+      "nav": null,
+      "clock": null,
+      "guestNickname": null,
+      "guestContent": null,
+      "guestSubmit": null,
+      "controlsBelow44": [],
+      "visibleText": "SLEEPYWHALE\n404\n这一页不存在\n\n你要找的页面可能已经移走，或从来没有来过这里。\nMousa 帮你把路指回首页吧。\n\n回首页\n看学习资料\n\nsleepywhale.loc.cc"
+    },
+    "redacted_emails": 0,
+    "screenshot": "/workspace/mobile-review-20261227/online-now-390.png",
+    "blocked_count": 0
+  },
+  {
+    "name": "online-tools-390",
+    "requested_url": "https://tools.sleepywhale.loc.cc/tools",
+    "width": 390,
+    "status": 200,
+    "final_url": "https://tools.sleepywhale.loc.cc/tools",
+    "title": "小工具 · sleepywhale",
+    "metrics": {
+      "sw": 390,
+      "cw": 390,
+      "bodyPaddingBottom": "0px",
+      "nav": null,
+      "clock": null,
+      "guestNickname": null,
+      "guestContent": {
+        "w": 320,
+        "h": 150,
+        "display": "block",
+        "fontSize": "16px",
+        "paddingBottom": "12px",
+        "border": "1px solid rgba(233, 214, 191, 0.3)",
+        "color": "rgb(242, 233, 218)",
+        "background": "rgb(25, 19, 16)"
+      },
+      "guestSubmit": null,
+      "controlsBelow44": [],
+      "visibleText": "← 回首页\n浏览器里的小工具\n\n简单、直接，输入内容仅在本机页面中处理。\n\n字数统计\n\n输入或粘贴文本，实时查看字符、字节、中文、单词与行数。\n\n待统计文本\n总字符数\n0\n去空格字符数\n0\nUTF-8 字节数\n0\n中文字符数\n0\n英文单词数\n0\n行数\n0\n复制结果\n清空文本\n\n所有处理都在你的浏览器里完成，输入内容不会发送到任何服务器。\n\nBase64 / URL 编解码\n\n在 Base64 与 URL 编码之间转换，支持 Unicod"
+    },
+    "redacted_emails": 0,
+    "screenshot": "/workspace/mobile-review-20261227/online-tools-390.png",
+    "blocked_count": 0
+  },
+  {
+    "name": "online-404-390",
+    "requested_url": "https://tools.sleepywhale.loc.cc/404",
+    "width": 390,
+    "status": 200,
+    "final_url": "https://tools.sleepywhale.loc.cc/404",
+    "title": "页面不存在 · sleepywhale",
+    "metrics": {
+      "sw": 390,
+      "cw": 390,
+      "bodyPaddingBottom": "24px",
+      "nav": null,
+      "clock": null,
+      "guestNickname": null,
+      "guestContent": null,
+      "guestSubmit": null,
+      "controlsBelow44": [],
+      "visibleText": "SLEEPYWHALE\n404\n这一页不存在\n\n你要找的页面可能已经移走，或从来没有来过这里。\nMousa 帮你把路指回首页吧。\n\n回首页\n看学习资料\n\nsleepywhale.loc.cc"
+    },
+    "redacted_emails": 0,
+    "screenshot": "/workspace/mobile-review-20261227/online-404-390.png",
+    "blocked_count": 0
+  },
+  {
+    "name": "preview-home-390",
+    "requested_url": "http://127.0.0.1:8899/",
+    "width": 390,
+    "status": 200,
+    "final_url": "http://127.0.0.1:8899/",
+    "title": "sleepywhale · Mousa 的小站",
+    "metrics": {
+      "sw": 390,
+      "cw": 390,
+      "bodyPaddingBottom": "0px",
+      "nav": {
+        "w": 390,
+        "h": 108,
+        "display": "flex",
+        "fontSize": "16px",
+        "paddingBottom": "6px",
+        "border": "0px none rgb(242, 233, 218)",
+        "color": "rgb(242, 233, 218)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "clock": {
+        "w": 0,
+        "h": 0,
+        "display": "none",
+        "fontSize": "13px",
+        "paddingBottom": "0px",
+        "border": "",
+        "color": "rgb(205, 188, 167)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "guestNickname": {
+        "w": 350,
+        "h": 49.2,
+        "display": "block",
+        "fontSize": "16px",
+        "paddingBottom": "10px",
+        "border": "1px solid rgba(233, 214, 191, 0.14)",
+        "color": "rgb(242, 233, 218)",
+        "background": "rgb(34, 26, 21)"
+      },
+      "guestContent": {
+        "w": 350,
+        "h": 96,
+        "display": "block",
+        "fontSize": "16px",
+        "paddingBottom": "10px",
+        "border": "1px solid rgba(233, 214, 191, 0.14)",
+        "color": "rgb(242, 233, 218)",
+        "background": "rgb(34, 26, 21)"
+      },
+      "guestSubmit": {
+        "w": 112,
+        "h": 48,
+        "display": "flex",
+        "fontSize": "15px",
+        "paddingBottom": "0px",
+        "border": "2px outset rgb(255, 255, 255)",
+        "color": "rgb(33, 21, 3)",
+        "background": "rgb(217, 164, 65)"
+      },
+      "controlsBelow44": [
+        {
+          "tag": "INPUT",
+          "label": "",
+          "width": 28,
+          "height": 49
+        }
+      ],
+      "visibleText": "sleepywhale\n现在\n工具\n学习资料\n关于\n留言\nSLEEPYWHALE\n\n由 Mousa 维护的个人小站\n\nsleepywhale\n\n这里放着小工具和学习资料（图片 / PDF / 表格）。不用登录，打开就能用。\n\n看看工具\n学习资料\n\n04:08:50\n12月27日 周日\n\nMousa\n缪斯女神 · 个人助手\nMUSE GODDESS · 个人助手\n\n工具\n\n几个顺手的小工具，都在浏览器里跑，打开就能用。\n\n小Git书 · "
+    },
+    "redacted_emails": 0,
+    "screenshot": "/workspace/mobile-review-20261227/preview-home-390.png",
+    "guestbook_screenshot": "/workspace/mobile-review-20261227/preview-home-390-guestbook.png",
+    "footer_screenshot": "/workspace/mobile-review-20261227/preview-home-390-footer.png",
+    "blocked_count": 2
+  },
+  {
+    "name": "preview-home-641",
+    "requested_url": "http://127.0.0.1:8899/",
+    "width": 641,
+    "status": 200,
+    "final_url": "http://127.0.0.1:8899/",
+    "title": "sleepywhale · Mousa 的小站",
+    "metrics": {
+      "sw": 641,
+      "cw": 641,
+      "bodyPaddingBottom": "0px",
+      "nav": {
+        "w": 641,
+        "h": 63,
+        "display": "flex",
+        "fontSize": "16px",
+        "paddingBottom": "0px",
+        "border": "0px none rgb(242, 233, 218)",
+        "color": "rgb(242, 233, 218)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "clock": {
+        "w": 0,
+        "h": 0,
+        "display": "none",
+        "fontSize": "14px",
+        "paddingBottom": "0px",
+        "border": "",
+        "color": "rgb(205, 188, 167)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "guestNickname": {
+        "w": 577,
+        "h": 49.2,
+        "display": "block",
+        "fontSize": "16px",
+        "paddingBottom": "10px",
+        "border": "1px solid rgba(233, 214, 191, 0.14)",
+        "color": "rgb(242, 233, 218)",
+        "background": "rgb(34, 26, 21)"
+      },
+      "guestContent": {
+        "w": 577,
+        "h": 96,
+        "display": "block",
+        "fontSize": "16px",
+        "paddingBottom": "10px",
+        "border": "1px solid rgba(233, 214, 191, 0.14)",
+        "color": "rgb(242, 233, 218)",
+        "background": "rgb(34, 26, 21)"
+      },
+      "guestSubmit": {
+        "w": 112,
+        "h": 48,
+        "display": "flex",
+        "fontSize": "15px",
+        "paddingBottom": "0px",
+        "border": "2px outset rgb(255, 255, 255)",
+        "color": "rgb(33, 21, 3)",
+        "background": "rgb(217, 164, 65)"
+      },
+      "controlsBelow44": [
+        {
+          "tag": "A",
+          "label": "未命名",
+          "width": 42,
+          "height": 65
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "width": 28,
+          "height": 49
+        }
+      ],
+      "visibleText": "sleepywhale\n现在\n工具\n学习资料\n关于\n留言\nSLEEPYWHALE\n\n由 Mousa 维护的个人小站\n\nsleepywhale\n\n这里放着小工具和学习资料（图片 / PDF / 表格）。不用登录，打开就能用。\n\n看看工具\n学习资料\n\n04:08:53\n12月27日 周日\n\nMousa\n缪斯女神 · 个人助手\nMUSE GODDESS · 个人助手\n\n工具\n\n几个顺手的小工具，都在浏览器里跑，打开就能用。\n\nT-01\n小Gi"
+    },
+    "redacted_emails": 0,
+    "screenshot": "/workspace/mobile-review-20261227/preview-home-641.png",
+    "blocked_count": 2
+  },
+  {
+    "name": "preview-now-390",
+    "requested_url": "http://127.0.0.1:8899/now",
+    "width": 390,
+    "status": 200,
+    "final_url": "http://127.0.0.1:8899/now",
+    "title": "现在 · sleepywhale",
+    "metrics": {
+      "sw": 390,
+      "cw": 390,
+      "bodyPaddingBottom": "0px",
+      "nav": {
+        "w": 390,
+        "h": 108,
+        "display": "flex",
+        "fontSize": "16px",
+        "paddingBottom": "6px",
+        "border": "0px none rgb(242, 233, 218)",
+        "color": "rgb(242, 233, 218)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "clock": null,
+      "guestNickname": null,
+      "guestContent": null,
+      "guestSubmit": null,
+      "controlsBelow44": [],
+      "visibleText": "sleepywhale\n现在\n工具\n学习资料\n关于\n留言\n\n由 Mousa 维护\n·\n最近更新 2026-12-27\n\n现在\n\n站主眼下在忙什么、在读什么、最近留意什么，都记在这里。不会天天更新，有变化了就续写几句。\n\n正在做的事\n在维护这个小站：把工具和学习资料整理好，方便随时打开来用\n站里有资料要补、留言要看，日常更新都会先过一遍再放上来\n在读的书\n手边放着几本还没读完的书，空下来就接着往下看\n最近的关注\n最近在留意一些顺手的小工具"
+    },
+    "redacted_emails": 0,
+    "screenshot": "/workspace/mobile-review-20261227/preview-now-390.png",
+    "blocked_count": 0
+  },
+  {
+    "name": "preview-tools-390",
+    "requested_url": "http://127.0.0.1:8899/tools",
+    "width": 390,
+    "status": 200,
+    "final_url": "http://127.0.0.1:8899/tools",
+    "title": "小工具 · sleepywhale",
+    "metrics": {
+      "sw": 390,
+      "cw": 390,
+      "bodyPaddingBottom": "0px",
+      "nav": null,
+      "clock": null,
+      "guestNickname": null,
+      "guestContent": {
+        "w": 320,
+        "h": 150,
+        "display": "block",
+        "fontSize": "16px",
+        "paddingBottom": "12px",
+        "border": "1px solid rgba(233, 214, 191, 0.3)",
+        "color": "rgb(242, 233, 218)",
+        "background": "rgb(25, 19, 16)"
+      },
+      "guestSubmit": null,
+      "controlsBelow44": [],
+      "visibleText": "← 回首页\n小工具\n\n就这三个小工具。东西只在你浏览器里处理，不会发出去。\n\n字数统计\n\n把文字粘进来，字符、字节、中文、单词和行数会跟着变。\n\n待统计文本\n总字符数\n0\n去空格字符数\n0\nUTF-8 字节数\n0\n中文字符数\n0\n英文单词数\n0\n行数\n0\n复制结果\n清空文本\n\n都在你浏览器里算，输入的内容不会发到任何服务器。\n\nBase64 / URL 编解码\n\nBase64 和 URL 编码来回转，中文也能直接转。\n\n转换方式\nBas"
+    },
+    "redacted_emails": 0,
+    "screenshot": "/workspace/mobile-review-20261227/preview-tools-390.png",
+    "blocked_count": 0
+  },
+  {
+    "name": "preview-404-390",
+    "requested_url": "http://127.0.0.1:8899/404",
+    "width": 390,
+    "status": 200,
+    "final_url": "http://127.0.0.1:8899/404",
+    "title": "页面不存在 · sleepywhale",
+    "metrics": {
+      "sw": 390,
+      "cw": 390,
+      "bodyPaddingBottom": "24px",
+      "nav": null,
+      "clock": null,
+      "guestNickname": null,
+      "guestContent": null,
+      "guestSubmit": null,
+      "controlsBelow44": [],
+      "visibleText": "SLEEPYWHALE\n404\n这一页不存在\n\n这个地址找不到了。可能是我把页面挪走了，也可能它本来就不在这里。\n先回首页，从头找吧。\n\n回首页\n看学习资料\n\nsleepywhale.loc.cc"
+    },
+    "redacted_emails": 0,
+    "screenshot": "/workspace/mobile-review-20261227/preview-404-390.png",
+    "blocked_count": 0
+  }
+]

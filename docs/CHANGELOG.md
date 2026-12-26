@@ -1,3 +1,5 @@
+## 2026-12-27 Cue 审计合流: 美术评审分支合入main(被审ffa2c698,基线main 5b43e12/merge-base 5286997)
+- --no-ff合并保留ffa2c69历史(未快进/未rebase/普通推送), 5文件冲突按审计解法保留双方(CUE/CHANGELOG去重, guestbook/index保留main侧审核通过文案, now.html保留长标题防溢CSS); 合后public/相对main净diff为零、home.js与main逐字节一致、node --check全过、_headers SHA-256 0a2e93b7…9963e不变; 三关均按最终SHA 26e1053a…c427(001登录288/按下/折叠、002机型矩阵销账、003独立复测、004选图体积, 令牌108/57/51差0), 高清超标单列不写达标且JPEG兜底未接线, 待验(真GSI进容器/真机触摸/正式页闪白)保留。详见 `docs/CUE.md`「Cue 审计合流：美术评审分支合入 main」节。
 ## 2026-12-27 05:02 Cue 审计合流: HIG参考Web译写版通过合入main(被审8c33d4c+f025625,基线18e0f81)
 - 初审退回color-web缺reduced-motion与关JS两项, 作者f025625仅补一行(1 file/1 insertion)复审通过, 七份译写两项齐全与README声明一致; 许可证边界(NOTICE.md: Apple文本不在MIT内)/原文复制抽查0命中/_headers SHA-256 0a2e93b7…9963e不变/diff --check干净, 仅10文档文件无业务代码。详见 `docs/CUE.md`「Cue 审计合流：HIG 参考 Web 译写版通过并合入 main」节。
 ## 2026-12-27 04:56 Cue 审计合流: 设计skill增补入仓通过合入main(被审c873a7c,基线cfb7602)

@@ -1,0 +1,428 @@
+[
+ {
+  "file": "admin-controls-dark.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 92684,
+  "srcPng": "admin-controls-dark.png"
+ },
+ {
+  "file": "admin-controls-light.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 88497,
+  "srcPng": "admin-controls-light.png"
+ },
+ {
+  "file": "card375-dark-1.jpg",
+  "w": 375,
+  "h": 812,
+  "bytes": 53590,
+  "srcPng": "card375-dark-1.png"
+ },
+ {
+  "file": "card375-dark-2.jpg",
+  "w": 375,
+  "h": 812,
+  "bytes": 50617,
+  "srcPng": "card375-dark-2.png"
+ },
+ {
+  "file": "card375-dark-3.jpg",
+  "w": 375,
+  "h": 812,
+  "bytes": 49184,
+  "srcPng": "card375-dark-3.png"
+ },
+ {
+  "file": "card375-light-1.jpg",
+  "w": 375,
+  "h": 812,
+  "bytes": 51378,
+  "srcPng": "card375-light-1.png"
+ },
+ {
+  "file": "card375-light-2.jpg",
+  "w": 375,
+  "h": 812,
+  "bytes": 46595,
+  "srcPng": "card375-light-2.png"
+ },
+ {
+  "file": "card375-light-3.jpg",
+  "w": 375,
+  "h": 812,
+  "bytes": 45522,
+  "srcPng": "card375-light-3.png"
+ },
+ {
+  "file": "card390-dark-1.jpg",
+  "w": 390,
+  "h": 844,
+  "bytes": 57585,
+  "srcPng": "card390-dark-1.png"
+ },
+ {
+  "file": "card390-dark-2.jpg",
+  "w": 390,
+  "h": 844,
+  "bytes": 52226,
+  "srcPng": "card390-dark-2.png"
+ },
+ {
+  "file": "card390-dark-3.jpg",
+  "w": 390,
+  "h": 844,
+  "bytes": 56260,
+  "srcPng": "card390-dark-3.png"
+ },
+ {
+  "file": "card390-light-1.jpg",
+  "w": 390,
+  "h": 844,
+  "bytes": 55039,
+  "srcPng": "card390-light-1.png"
+ },
+ {
+  "file": "card390-light-2.jpg",
+  "w": 390,
+  "h": 844,
+  "bytes": 47946,
+  "srcPng": "card390-light-2.png"
+ },
+ {
+  "file": "card390-light-3.jpg",
+  "w": 390,
+  "h": 844,
+  "bytes": 51732,
+  "srcPng": "card390-light-3.png"
+ },
+ {
+  "file": "cards1280-dark.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 72907,
+  "srcPng": "cards1280-dark.png"
+ },
+ {
+  "file": "cards1280-light.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 66845,
+  "srcPng": "cards1280-light.png"
+ },
+ {
+  "file": "fb-btn-down-dark.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 54097,
+  "srcPng": "fb-btn-down-dark.png"
+ },
+ {
+  "file": "fb-btn-down-light.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 51391,
+  "srcPng": "fb-btn-down-light.png"
+ },
+ {
+  "file": "fb-btn-focus-dark.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 62189,
+  "srcPng": "fb-btn-focus-dark.png"
+ },
+ {
+  "file": "fb-btn-focus-light.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 56649,
+  "srcPng": "fb-btn-focus-light.png"
+ },
+ {
+  "file": "fb-btn-hover-dark.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 54208,
+  "srcPng": "fb-btn-hover-dark.png"
+ },
+ {
+  "file": "fb-btn-hover-light.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 51441,
+  "srcPng": "fb-btn-hover-light.png"
+ },
+ {
+  "file": "fb-btn-tabfocus-dark.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 54560,
+  "srcPng": "fb-btn-tabfocus-dark.png"
+ },
+ {
+  "file": "fb-btn-tabfocus-light.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 51840,
+  "srcPng": "fb-btn-tabfocus-light.png"
+ },
+ {
+  "file": "fb-card-down-dark.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 61663,
+  "srcPng": "fb-card-down-dark.png"
+ },
+ {
+  "file": "fb-card-down-light.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 56176,
+  "srcPng": "fb-card-down-light.png"
+ },
+ {
+  "file": "fb-card-hover-dark.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 62198,
+  "srcPng": "fb-card-hover-dark.png"
+ },
+ {
+  "file": "fb-card-hover-light.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 56807,
+  "srcPng": "fb-card-hover-light.png"
+ },
+ {
+  "file": "fold-closed-390.jpg",
+  "w": 390,
+  "h": 844,
+  "bytes": 88643,
+  "srcPng": "fold-closed-390.png"
+ },
+ {
+  "file": "glass-normal-dark.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 61148,
+  "srcPng": "glass-normal-dark.png"
+ },
+ {
+  "file": "glass-normal-light.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 55721,
+  "srcPng": "glass-normal-light.png"
+ },
+ {
+  "file": "glass-onimage-dark.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 63803,
+  "srcPng": "glass-onimage-dark.png"
+ },
+ {
+  "file": "glass-onimage-light.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 59837,
+  "srcPng": "glass-onimage-light.png"
+ },
+ {
+  "file": "hidpi1920.jpg",
+  "w": 800,
+  "h": 375,
+  "bytes": 40560,
+  "srcPng": "hidpi1920.png"
+ },
+ {
+  "file": "hidpi2560-dpr2.jpg",
+  "w": 800,
+  "h": 281,
+  "bytes": 24820,
+  "srcPng": "hidpi2560-dpr2.png"
+ },
+ {
+  "file": "home1280-dark.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 54187,
+  "srcPng": "home1280-dark.png"
+ },
+ {
+  "file": "home1280-light.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 51393,
+  "srcPng": "home1280-light.png"
+ },
+ {
+  "file": "home375-dark.jpg",
+  "w": 375,
+  "h": 812,
+  "bytes": 60431,
+  "srcPng": "home375-dark.png"
+ },
+ {
+  "file": "home375-light.jpg",
+  "w": 375,
+  "h": 812,
+  "bytes": 58974,
+  "srcPng": "home375-light.png"
+ },
+ {
+  "file": "home390-dark.jpg",
+  "w": 390,
+  "h": 844,
+  "bytes": 68979,
+  "srcPng": "home390-dark.png"
+ },
+ {
+  "file": "home390-light.jpg",
+  "w": 390,
+  "h": 844,
+  "bytes": 67486,
+  "srcPng": "home390-light.png"
+ },
+ {
+  "file": "login-clean-375-dark.jpg",
+  "w": 750,
+  "h": 528,
+  "bytes": 32511,
+  "srcPng": "login-clean-375-dark.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "login-clean-375-light.jpg",
+  "w": 750,
+  "h": 528,
+  "bytes": 36745,
+  "srcPng": "login-clean-375-light.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "login-clean-390-dark.jpg",
+  "w": 780,
+  "h": 528,
+  "bytes": 32877,
+  "srcPng": "login-clean-390-dark.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "login-clean-390-light.jpg",
+  "w": 780,
+  "h": 528,
+  "bytes": 37095,
+  "srcPng": "login-clean-390-light.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "login390-dark.jpg",
+  "w": 390,
+  "h": 844,
+  "bytes": 65503,
+  "srcPng": "login390-dark.png"
+ },
+ {
+  "file": "login390-light.jpg",
+  "w": 390,
+  "h": 844,
+  "bytes": 69194,
+  "srcPng": "login390-light.png"
+ },
+ {
+  "file": "regress-1280dpr2-card1-light.jpg",
+  "w": 712,
+  "h": 222,
+  "bytes": 29583,
+  "srcPng": "regress-1280dpr2-card1-light.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "regress-1920-hero-cards-light.jpg",
+  "w": 800,
+  "h": 375,
+  "bytes": 43197,
+  "srcPng": "regress-1920-hero-cards-light.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "regress-2560dpr2-hero-cards-light.jpg",
+  "w": 800,
+  "h": 562,
+  "bytes": 75685,
+  "srcPng": "regress-2560dpr2-hero-cards-light.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "regress-390-card1-dark.jpg",
+  "w": 800,
+  "h": 652,
+  "bytes": 70494,
+  "srcPng": "regress-390-card1-dark.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "regress-390-card1-light.jpg",
+  "w": 800,
+  "h": 652,
+  "bytes": 70979,
+  "srcPng": "regress-390-card1-light.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "regress-390-hero-cards-dark.jpg",
+  "w": 800,
+  "h": 775,
+  "bytes": 92488,
+  "srcPng": "regress-390-hero-cards-dark.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "regress-390-hero-cards-light.jpg",
+  "w": 800,
+  "h": 775,
+  "bytes": 88753,
+  "srcPng": "regress-390-hero-cards-light.png",
+  "note": "v13新增/重截，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "regress-768-card1-dpr2.jpg",
+  "w": 484,
+  "h": 596,
+  "bytes": 46319,
+  "srcPng": "regress-768-card1-dpr2.png",
+  "note": "v14新增768对账帧，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "regress-768-card1-dpr3.jpg",
+  "w": 726,
+  "h": 894,
+  "bytes": 82399,
+  "srcPng": "regress-768-card1-dpr3.png",
+  "note": "v14新增768对账帧，开图自检通过，宽<=800且<=150KB"
+ },
+ {
+  "file": "switch-0ms.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 31674,
+  "srcPng": "switch-0ms.png"
+ },
+ {
+  "file": "switch-180ms.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 54183,
+  "srcPng": "switch-180ms.png"
+ },
+ {
+  "file": "switch-60ms.jpg",
+  "w": 800,
+  "h": 500,
+  "bytes": 54183,
+  "srcPng": "switch-60ms.png"
+ }
+]

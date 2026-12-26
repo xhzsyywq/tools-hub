@@ -1,0 +1,156 @@
+{
+  "base": "http://127.0.0.1:8943/",
+  "frames": {
+    "login-full": {
+      "box": {
+        "x": 100,
+        "y": 77.125,
+        "width": 1080,
+        "height": 605.59375,
+        "right": 1180,
+        "bottom": 682.71875,
+        "vw": 1280,
+        "vh": 800
+      },
+      "selector": "#console"
+    },
+    "guest-before": {
+      "box": {
+        "x": 100,
+        "y": 88.625,
+        "width": 1080,
+        "height": 70,
+        "right": 1180,
+        "bottom": 158.625,
+        "vw": 1280,
+        "vh": 800
+      },
+      "selector": "#guestCollapse"
+    },
+    "guest-after": {
+      "box": {
+        "x": 100,
+        "y": 88.625,
+        "width": 1080,
+        "height": 424.59375,
+        "right": 1180,
+        "bottom": 513.21875,
+        "vw": 1280,
+        "vh": 800
+      },
+      "selector": "#guestCollapse",
+      "checks": {
+        "bodyVisible": true,
+        "expanded": true,
+        "fields": {
+          "name": {
+            "top": 193.421875,
+            "bottom": 241.421875,
+            "inView": true
+          },
+          "message": {
+            "top": 289.21875,
+            "bottom": 385.21875,
+            "inView": true
+          },
+          "submit": {
+            "top": 444.21875,
+            "bottom": 492.21875,
+            "inView": true
+          }
+        }
+      }
+    },
+    "cards-normal": {
+      "box": {
+        "x": 100,
+        "y": 89.28125,
+        "width": 1080,
+        "height": 639.34375,
+        "right": 1180,
+        "bottom": 728.625,
+        "vw": 1280,
+        "vh": 800
+      },
+      "selector": "#tools"
+    },
+    "cards-reduced": {
+      "box": {
+        "x": 100,
+        "y": 89.28125,
+        "width": 1080,
+        "height": 639.34375,
+        "right": 1180,
+        "bottom": 728.625,
+        "vw": 1280,
+        "vh": 800
+      },
+      "selector": "#tools"
+    },
+    "cards-nojs": {
+      "box": {
+        "x": 100,
+        "y": 89.28125,
+        "width": 1080,
+        "height": 1084.9375,
+        "right": 1180,
+        "bottom": 1174.21875,
+        "vw": 1280,
+        "vh": 800
+      },
+      "selector": "#tools"
+    },
+    "home-light": {
+      "box": {
+        "x": 0,
+        "y": 61,
+        "width": 1280,
+        "height": 2721.859375,
+        "right": 1280,
+        "bottom": 2782.859375,
+        "vw": 1280,
+        "vh": 800
+      },
+      "selector": "main (viewport shot)"
+    },
+    "home-dark": {
+      "box": {
+        "x": 0,
+        "y": 61,
+        "width": 1280,
+        "height": 2721.859375,
+        "right": 1280,
+        "bottom": 2782.859375,
+        "vw": 1280,
+        "vh": 800
+      },
+      "selector": "main (viewport shot)"
+    },
+    "home-mobile-light": {
+      "box": {
+        "x": 0,
+        "y": 114,
+        "width": 390,
+        "height": 4181.71875,
+        "right": 390,
+        "bottom": 4295.71875,
+        "vw": 390,
+        "vh": 844
+      },
+      "selector": "main (viewport shot)"
+    },
+    "home-mobile-dark": {
+      "box": {
+        "x": 0,
+        "y": 114,
+        "width": 390,
+        "height": 4181.71875,
+        "right": 390,
+        "bottom": 4295.71875,
+        "vw": 390,
+        "vh": 844
+      },
+      "selector": "main (viewport shot)"
+    }
+  }
+}

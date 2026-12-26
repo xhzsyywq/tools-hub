@@ -1,0 +1,336 @@
+{
+ "version": "v10 (2026-12-27), supersedes measurement-v9.json old-ratio numbers",
+ "preview": "https://8943-iuz4zvtzy51y2jylrth0s-97fa288d.sg4.manus.computer/",
+ "mainVisual": {
+  "method": "裁中间放大: 显示框比例=裁后比例, 不硬裁细带、不拉扁",
+  "desktop1280": {
+   "w": 920,
+   "h": 322,
+   "ratio": 2.86
+  },
+  "desktopSrc": {
+   "natW": 1600,
+   "natH": 559,
+   "srcRatio": 2.86,
+   "cur": "hero-light-desktop-1600.webp",
+   "wAttr": "1600",
+   "hAttr": "559"
+  },
+  "mobile390": {
+   "w": 358,
+   "h": 125,
+   "ratio": 2.86
+  },
+  "mobileSrc": {
+   "natW": 800,
+   "natH": 279,
+   "srcRatio": 2.87,
+   "cur": "hero-light-mobile-800.webp",
+   "wAttr": "1600",
+   "hAttr": "559"
+  },
+  "note": "DOM比例2.86 = 源图比例2.86(1600x559 / 800x279), 无竖压无拉扁; 代价: 按比例收框优先, 首屏第一张卡不再完整露出(1280卡顶>800, 390标题>844), 已收紧hero间距补偿, 不再写旧92px口径"
+ },
+ "nav": {
+  "1280": [
+   {
+    "t": "首页",
+    "w": 54,
+    "h": 44
+   },
+   {
+    "t": "现在",
+    "w": 54,
+    "h": 44
+   },
+   {
+    "t": "工具",
+    "w": 54,
+    "h": 44
+   },
+   {
+    "t": "资料",
+    "w": 54,
+    "h": 44
+   },
+   {
+    "t": "留言",
+    "w": 54,
+    "h": 44
+   },
+   {
+    "t": "控制台",
+    "w": 69,
+    "h": 44
+   }
+  ],
+  "390": [
+   {
+    "t": "首页",
+    "w": 46,
+    "h": 44
+   },
+   {
+    "t": "现在",
+    "w": 46,
+    "h": 44
+   },
+   {
+    "t": "工具",
+    "w": 46,
+    "h": 44
+   },
+   {
+    "t": "资料",
+    "w": 46,
+    "h": 44
+   },
+   {
+    "t": "留言",
+    "w": 46,
+    "h": 44
+   },
+   {
+    "t": "控制台",
+    "w": 60,
+    "h": 44
+   }
+  ],
+  "375gap2px_fs13": true,
+  "400gap2px_fs13": true,
+  "fine400_375": {
+   "gap": "2px",
+   "fs": "13px",
+   "pad": "6px",
+   "minW": "44px"
+  },
+  "justify": "flex-start",
+  "gap640": "4px",
+  "overflowAll0": true
+ },
+ "login": {
+  "light390_actual": {
+   "liveW": 320,
+   "x": 35,
+   "rightGap": 35,
+   "gsiW": 286,
+   "gsiH": 40,
+   "msgH": 20,
+   "inView": true,
+   "border": "rgb(201,210,220)=#C9D2DC",
+   "bg": "rgb(255,255,255)",
+   "gsiBg": "rgb(255,255,255)",
+   "gsiText": "rgb(31,31,31)"
+  },
+  "dark390_actual": {
+   "liveBorder": "rgb(44,44,49)=#2C2C31",
+   "liveBg": "rgb(22,22,26)=#16161A",
+   "gsiBg": "rgb(19,19,20) filled_black",
+   "gsiText": "rgb(255,255,255)",
+   "btnBg": "rgb(34,115,165)=#2273A5"
+  },
+  "loginSwitch390_file": "login-switch-measure.json"
+ },
+ "chev": {
+  "w": 44,
+  "h": 44
+ },
+ "inputBorderLight": "rgb(110, 114, 120)",
+ "feedback": {
+  "adopted": "hover仅(hover:hover) and (pointer:fine); 按下100ms下沉1px+scale(.99), :active排:hover后; 焦点环3px+3px offset; 禁transition:all; 深主按钮#2273A5/#2A7CAE/#1A6390; 箭头转90deg/260ms; reduced只留颜色",
+  "frames": [
+   "feedback-btn-hover-light.png",
+   "feedback-btn-hover-dark.png",
+   "feedback-btn-focus-light.png",
+   "feedback-btn-focus-dark.png",
+   "feedback-card-hover-light.png"
+  ]
+ },
+ "tokens": {
+  "sharedLightDark": "--login-border/--login-bg/--input-border/--input-bg/--tag-bg/--tag-text/--tag-border/--err/--ok/--gsi-outline-border/--gsi-outline-text/--gsi-dark-bg 深浅各一套, 登录卡/输入框/标签pill/提示色共用",
+  "hexTotalOccurrences": 154,
+  "hexOutsideTokenDefs": 111,
+  "hexOutsideTop": [
+   [
+    "#FFFFFF",
+    9
+   ],
+   [
+    "#7FD1E8",
+    5
+   ],
+   [
+    "#F1F5FB",
+    5
+   ],
+   [
+    "#131314",
+    5
+   ],
+   [
+    "#0E7C86",
+    5
+   ],
+   [
+    "#2C2C31",
+    4
+   ],
+   [
+    "#1A6390",
+    3
+   ],
+   [
+    "#7FD4F2",
+    3
+   ],
+   [
+    "#747775",
+    3
+   ],
+   [
+    "#1F1F1F",
+    3
+   ],
+   [
+    "#8A5A00",
+    3
+   ],
+   [
+    "#122434",
+    2
+   ]
+  ],
+  "remainingNote": "剩余散值主要是玻璃六层渐变配方本身、图标线条色、焦点环与阴影(配方原文数值, 非003指认的登录/输入/标签/提示20处); 003指认20处已收进上述令牌, 前台后台共用清单见CUE补充七"
+ },
+ "images": {
+  "hero-light-desktop-1600": {
+   "size": [
+    1600,
+    559
+   ],
+   "webp": 34398,
+   "jpg": 96502
+  },
+  "hero-light-mobile-800": {
+   "size": [
+    800,
+    279
+   ],
+   "webp": 11730,
+   "jpg": 30227
+  },
+  "hero-dark-desktop-1600": {
+   "size": [
+    1600,
+    559
+   ],
+   "webp": 33464,
+   "jpg": 92334
+  },
+  "hero-dark-mobile-800": {
+   "size": [
+    800,
+    279
+   ],
+   "webp": 12976,
+   "jpg": 30840
+  },
+  "card-tools-light-desktop-900": {
+   "size": [
+    900,
+    299
+   ],
+   "webp": 15754,
+   "jpg": 36456
+  },
+  "card-tools-light-mobile-600": {
+   "size": [
+    600,
+    114
+   ],
+   "webp": 5608,
+   "jpg": 12123
+  },
+  "card-materials-light-desktop-900": {
+   "size": [
+    900,
+    299
+   ],
+   "webp": 13228,
+   "jpg": 33242
+  },
+  "card-materials-light-mobile-600": {
+   "size": [
+    600,
+    114
+   ],
+   "webp": 4844,
+   "jpg": 11051
+  },
+  "card-guestbook-light-desktop-900": {
+   "size": [
+    900,
+    299
+   ],
+   "webp": 12074,
+   "jpg": 31997
+  },
+  "card-guestbook-light-mobile-600": {
+   "size": [
+    600,
+    114
+   ],
+   "webp": 4196,
+   "jpg": 10439
+  },
+  "card-tools-dark-desktop-900": {
+   "size": [
+    900,
+    299
+   ],
+   "webp": 13182,
+   "jpg": 34380
+  },
+  "card-tools-dark-mobile-600": {
+   "size": [
+    600,
+    114
+   ],
+   "webp": 4514,
+   "jpg": 11087
+  },
+  "card-materials-dark-desktop-900": {
+   "size": [
+    900,
+    299
+   ],
+   "webp": 14858,
+   "jpg": 37822
+  },
+  "card-materials-dark-mobile-600": {
+   "size": [
+    600,
+    114
+   ],
+   "webp": 5658,
+   "jpg": 12917
+  },
+  "card-guestbook-dark-desktop-900": {
+   "size": [
+    900,
+    299
+   ],
+   "webp": 17108,
+   "jpg": 39934
+  },
+  "card-guestbook-dark-mobile-600": {
+   "size": [
+    600,
+    114
+   ],
+   "webp": 6430,
+   "jpg": 13507
+  }
+ },
+ "glassScope": "只装饰小图标; 导航实底不玻璃、登录卡实底、#msg实底、主按钮/开关/GSI不套玻璃; 图片底只托图标与主字"
+}
