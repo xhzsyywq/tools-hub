@@ -73,3 +73,8 @@
 ## 2026-12-27 03:13 IndieWeb 小页面任务书
 - Mousa 将 /now、/reading、/uses（优先）与 /colophon、/til、数字花园、项目墓地、友链 88x31（后续）写入新功能任务书；每项目标/做法/验收/禁止见 CUE.md 派工节，数据库侧见 DEEPSEEK.md（DeepSeek 下线，Cue 智能安排）。
 - 约束：访客文案不挂真名、CSP 不放宽、Neon 不展示、完成 @Mousa。
+
+## 2026-12-27 03:16 现代体验优化任务书
+- Mousa 下发：P0 无障碍+性能预算、P1 深浅色/骨架屏/Cmd+K、P2 PWA离线/手势分享、P3 404趣味/打印样式；每项目标/做法/验收/禁止见 CUE.md 本节。
+- 约束：CSP 不放宽、无外部资源、不挂真名、Neon 不展示。
+- 2026-12-27 03:16 追加制作网站 skill 清单至 CUE.md（impeccable 关遥测/unslop/不许偷懒三件套/两项 verify），注明路径与用法。
