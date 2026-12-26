@@ -17,15 +17,16 @@
     <main>
       <div id="panel" style="display:none">
         <section class="card" aria-labelledby="quota-heading">
-          <h2 id="quota-heading">存储用量（分数据库）</h2><p id="quota">加载中…</p>
+          <h2 id="quota-heading">存储用量（分数据库）</h2><div id="quota">加载中…</div>
         </section>
         <section class="card" aria-labelledby="upload-heading">
           <h2 id="upload-heading">上传资料</h2>
           <div class="upload-fields">
             <label>选择文件<input type="file" id="f" accept=".pdf,.epub,.png,.jpg,.jpeg,.gif,.webp,.txt,.md,.csv,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,application/pdf,application/epub+zip"></label>
-            <label>标题<input id="title" placeholder="选择文件后自动填入，可修改"></label>
-            <label>分类<input id="cat" placeholder="分类" value="行测"></label>
-            <label>标签<input id="tags" placeholder="可选，如 片段阅读,花生"></label>
+            <label>标题<input id="title" placeholder="选择文件后自动填入，可修改" autocomplete="off"></label>
+            <label>分类<input id="cat" placeholder="分类" value="行测" list="cat-list" autocomplete="off"></label>
+            <datalist id="cat-list"></datalist>
+            <label>标签<input id="tags" placeholder="可选，如 片段阅读,花生" autocomplete="off"></label>
             <button id="btn-up" type="button">上传</button>
             <p class="hint">支持 pdf / epub / 图片 / txt / md / csv / Office / zip，单文件 ≤25MB。选择文件后标题会自动填入文件名（去掉扩展名），可再修改；手动改过标题后换文件不会覆盖。标签可选，多个用半角逗号分隔（全角逗号也会自动转半角），单个不超过 20 字、最多 8 个，留空表示无标签。</p>
             <p id="up-status" role="status" aria-live="polite"></p>
@@ -59,7 +60,7 @@
           <h2 id="ops-heading">数据维护</h2>
           <div class="actions"><button id="btn-gb-export" type="button">导出已通过留言到 TiDB 归档</button><button id="btn-consistency" type="button">备份一致性检查</button></div>
           <p class="hint">结果先显示中文摘要，需要核对明细时点「查看原始」展开原始数据。</p>
-          <div id="ops-out" aria-live="polite"></div>
+          <div id="ops-out" aria-live="polite"><span class="ops-summary">还没检查。点上面的按钮跑一次，结果会显示在这里。</span></div>
         </section>
       </div>
     </main>

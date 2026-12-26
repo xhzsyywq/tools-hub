@@ -25,7 +25,7 @@ button:hover{background:#5a4227}button:focus-visible,input:focus-visible,a:focus
 .collapse-toggle{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:9px;background:transparent;border:1px solid transparent;border-radius:8px;color:var(--muted)}
 .collapse-toggle:hover{background:rgba(233,214,191,.07);color:var(--text)}
 .collapse-toggle[hidden]{display:none}
-.collapse-chevron{flex:none;transition:transform 200ms ease-in-out}
+.collapse-chevron{flex:none;transition:transform 260ms ease-in-out}
 .collapse-toggle[aria-expanded="true"] .collapse-chevron{transform:rotate(90deg)}
 .collapse-toggle[aria-expanded="false"] .collapse-chevron{transform:rotate(0deg)}
 .collapse-wrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows 260ms ease-in-out,opacity 200ms ease-in-out;opacity:1}
@@ -33,5 +33,8 @@ button:hover{background:#5a4227}button:focus-visible,input:focus-visible,a:focus
 .collapse-inner{overflow:hidden;min-height:0;min-width:0}
 .collapse-inner[aria-hidden="true"]{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.collapse-wrap{transition:none}.collapse-chevron{transition:none}}
-@media(max-width:680px){.shell{width:calc(100% - 32px);padding-top:16px}.page-head{align-items:flex-start;flex-direction:column;gap:20px}.card{padding:18px}.upload-fields{grid-template-columns:minmax(0,1fr)}.upload-fields button{width:100%}.gb-actions button,.actions button{flex:1 1 100%}}
+@media(max-width:680px){.shell{width:calc(100% - 32px);padding-top:16px}.page-head{align-items:flex-start;flex-direction:column;gap:20px}.card{padding:18px}.upload-fields{grid-template-columns:minmax(0,1fr)}.upload-fields button{width:100%}.gb-actions button,.actions button,.mat-actions button{flex:1 1 100%}}
 .ops-summary{display:block;white-space:pre-wrap;overflow-wrap:anywhere}.ops-raw-toggle{margin-top:10px}.ops-raw{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;margin:10px 0 0;padding:10px;border:1px solid var(--line);border-radius:8px;background:#17110e;color:var(--muted);font-size:.85rem}
+.item-list li{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 14px}.item-list .mat-label,.item-list .gb-main{flex:1 1 260px;min-width:0}.mat-actions,.gb-actions{flex:0 0 auto;margin-top:0}.gb-meta{display:block;margin-top:4px;color:var(--muted);font-size:.85rem;overflow-wrap:anywhere}
+#mat-msg.is-error,#gb-msg.is-error,#up-status.is-error{color:#f5c4b6}
+.upload-fields .hint,.upload-fields #up-status,.upload-fields #up-progress-wrap,.upload-fields #up-dup-warning{grid-column:1/-1}

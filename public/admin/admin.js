@@ -16,6 +16,23 @@ function setMsg(text) {
   document.getElementById('msg').textContent = text;
 }
 
+// U2 登录态：已登录隐藏 GSI 按钮只留状态行；403 时收起面板并恢复登录按钮，提示重新登录。
+function setLoggedInUi(loggedIn) {
+  const g = document.getElementById('g');
+  if (g) g.style.display = loggedIn ? 'none' : '';
+  if (!loggedIn) {
+    document.getElementById('panel').style.display = 'none';
+    document.getElementById('gb-panel').style.display = 'none';
+  }
+}
+
+// U5 成败着色：失败文案标 is-error（浅红），成功/进行中恢复金色。
+function setStatusMsg(el, text, isError) {
+  if (!el) return;
+  el.textContent = text;
+  el.classList.toggle('is-error', !!isError);
+}
+
 function setCollapseUi(btnId, wrapId, innerId, expanded, labelExpanded, labelCollapsed) {
   const btn = document.getElementById(btnId);
   const wrap = document.getElementById(wrapId);
@@ -75,7 +92,9 @@ async function api(p, o = {}) {
   if (!r.ok) {
     let msg = '请求失败（' + r.status + '）';
     if (r.status === 403) {
-      msg = '登录已过期或无权访问，请刷新页面重新登录';
+      msg = '登录已过期，请用本人谷歌账号重新登录';
+      setLoggedInUi(false);
+      setMsg('登录已过期，请用本人谷歌账号重新登录');
     } else {
       try {
         const d = await r.json();
@@ -92,13 +111,23 @@ async function api(p, o = {}) {
 
 function renderList(items) {
   cachedMaterials = Array.isArray(items) ? items : [];
+  // U6 分类建议：用已有分类填充 datalist（textContent 写入，防注入），不改分类输入本身。
+  const catList = document.getElementById('cat-list');
+  if (catList) {
+    catList.replaceChildren();
+    for (const c of [...new Set(cachedMaterials.map((x) => String(x.category ?? '').trim()).filter(Boolean))]) {
+      const opt = document.createElement('option');
+      opt.value = c;
+      catList.appendChild(opt);
+    }
+  }
   const ul = document.getElementById('list');
   ul.replaceChildren();
   matListHasItems = Array.isArray(items) && items.length > 0;
   if (!matListHasItems) matListExpanded = true;
   if (!Array.isArray(items) || !items.length) {
     const li = document.createElement('li');
-    li.textContent = '暂无资料';
+    li.textContent = '暂无资料。上传第一份资料后会显示在这里。';
     ul.appendChild(li);
     applyMatListCollapsed();
     return;
@@ -167,7 +196,7 @@ async function matDelete(item) {
   if (matBusy) return;
   const id = Number(item && item.id);
   if (!Number.isSafeInteger(id) || id <= 0) {
-    document.getElementById('mat-msg').textContent = '操作失败：无效的资料 ID';
+    setStatusMsg(document.getElementById('mat-msg'), '操作失败：无效的资料 ID', true);
     return;
   }
   const title = String(item.title ?? '');
@@ -175,7 +204,7 @@ async function matDelete(item) {
   const msg = document.getElementById('mat-msg');
   matBusy = true;
   document.querySelectorAll('.btn-del-mat').forEach((b) => { b.disabled = true; });
-  msg.textContent = '删除中…';
+  setStatusMsg(msg, '删除中…', false);
   try {
     const result = await api('/api/admin/delete', {
       method: 'POST',
@@ -186,11 +215,11 @@ async function matDelete(item) {
     const fileNote = result.file_deleted === false
       ? '数据库记录已删除，但文件本体删除未确认，请稍后核对仓库文件。'
       : '已删除。';
-    msg.textContent = fileNote;
+    setStatusMsg(msg, fileNote, result.file_deleted === false);
     await load();
-    msg.textContent = fileNote;
+    setStatusMsg(msg, fileNote, result.file_deleted === false);
   } catch (e) {
-    msg.textContent = '删除失败：' + e.message;
+    setStatusMsg(msg, '删除失败：' + e.message, true);
   } finally {
     matBusy = false;
     document.querySelectorAll('.btn-del-mat').forEach((b) => { b.disabled = false; });
@@ -214,6 +243,7 @@ async function load() {
   document.getElementById('panel').style.display = 'block';
   document.getElementById('gb-panel').style.display = 'block';
   setMsg('已登录');
+  setLoggedInUi(true);
   const quotaEl = document.getElementById('quota');
   quotaEl.replaceChildren();
   if (q) {
@@ -234,7 +264,7 @@ async function load() {
   try {
     renderList(await api('/api/admin/list'));
   } catch (e) {
-    document.getElementById('mat-msg').textContent = '资料列表加载失败：' + e.message;
+    setStatusMsg(document.getElementById('mat-msg'), '资料列表加载失败：' + e.message, true);
   }
   loadGuestbook();
 }
@@ -249,7 +279,7 @@ function renderGuestbook(items) {
   if (!gbListHasItems) gbListExpanded = true;
   if (!Array.isArray(items) || !items.length) {
     const li = document.createElement('li');
-    li.textContent = '暂无留言';
+    li.textContent = '暂无留言。访客留言后会显示在这里。';
     ul.appendChild(li);
     applyGbListCollapsed();
     return;
@@ -257,12 +287,16 @@ function renderGuestbook(items) {
   for (const x of items) {
     const li = document.createElement('li');
     // 全部走 textContent，避免留言正文中的恶意 HTML 被执行
-    const label = document.createElement('span');
-    label.className = 'gb-label';
+    const main = document.createElement('span');
+    main.className = 'gb-main';
     const statusText = { pending: '待审核', approved: '已通过', rejected: '已拒绝' }[x.status] || x.status || '';
     const geo = [x.geo_country, x.geo_region, x.geo_city].filter(Boolean).join(' / ') || '未知';
-    label.textContent = `${x.nickname ?? ''}：${x.content ?? ''}（${statusText} · ${x.created_at ?? ''} · IP ${x.client_ip || '未知'} · 地理位置 ${geo}）`;
-    li.appendChild(label);
+    main.textContent = `${x.nickname ?? ''}：${x.content ?? ''}`;
+    const meta = document.createElement('span');
+    meta.className = 'gb-meta';
+    meta.textContent = `${statusText} · ${x.created_at ?? ''} · IP ${x.client_ip || '未知'} · 地理位置 ${geo}`;
+    main.appendChild(meta);
+    li.appendChild(main);
     const actions = document.createElement('div');
     actions.className = 'gb-actions';
     const mkBtn = (text, action) => {
@@ -290,7 +324,7 @@ async function loadGuestbook() {
     renderGuestbook(await api('/api/admin/guestbook'));
     return true;
   } catch (e) {
-    document.getElementById('gb-msg').textContent = '留言加载失败：' + e.message;
+    setStatusMsg(document.getElementById('gb-msg'), '留言加载失败：' + e.message, true);
     return false;
   }
 }
@@ -301,7 +335,7 @@ async function gbAction(id, action) {
   const msg = document.getElementById('gb-msg');
   gbBusy = true;
   document.querySelectorAll('#gb-list button').forEach((b) => { b.disabled = true; });
-  msg.textContent = '处理中…';
+  setStatusMsg(msg, '处理中…', false);
   try {
     const numericId = Number(id);
     if (!Number.isSafeInteger(numericId) || numericId <= 0) throw new Error('无效的留言 ID');
@@ -313,9 +347,9 @@ async function gbAction(id, action) {
     if (!result || result.ok !== true) throw new Error('服务器未确认操作');
     const refreshed = await loadGuestbook();
     const label = { approve: '已通过', reject: '已拒绝', delete: '已硬删' }[action] || '已处理';
-    msg.textContent = refreshed ? label + '。' : label + '，但列表刷新失败，请重新加载页面。';
+    setStatusMsg(msg, refreshed ? label + '。' : label + '，但列表刷新失败，请重新加载页面。', !refreshed);
   } catch (e) {
-    msg.textContent = '操作失败：' + e.message;
+    setStatusMsg(msg, '操作失败：' + e.message, true);
   } finally {
     gbBusy = false;
     document.querySelectorAll('#gb-list button').forEach((b) => { b.disabled = false; });
@@ -336,7 +370,7 @@ function setUploadUi(busy, statusText) {
   const text = document.getElementById('up-progress-text');
   btn.disabled = busy;
   btn.textContent = busy ? '上传中…' : '上传';
-  if (statusText != null) status.textContent = statusText;
+  if (statusText != null) setStatusMsg(status, statusText, !busy && statusText !== '上传成功。');
   if (!busy) { wrap.hidden = true; bar.value = 0; text.textContent = ''; }
 }
 
@@ -439,7 +473,7 @@ async function up() {
       const pct = total ? Math.round((loaded / total) * 100) : 0;
       bar.value = pct;
       text.textContent = `${pct}%（${formatBytes(loaded)} / ${formatBytes(total)}）`;
-      document.getElementById('up-status').textContent = `上传中… ${pct}%`;
+      setStatusMsg(document.getElementById('up-status'), `上传中… ${pct}%`, false);
     });
     renewSessionAfterActivity();
     confirmedDuplicate = false;
@@ -594,6 +628,10 @@ async function checkConsistency() {
 }
 
 function initG() {
+  if (!window.google || !window.google.accounts || !window.google.accounts.id) {
+    setMsg('登录组件加载失败，请检查网络后刷新页面重试');
+    return;
+  }
   google.accounts.id.initialize({
     client_id: '967120186435-fnmn21ima3bqfeutr64oabsvno7bhu0d.apps.googleusercontent.com',
     callback: async (r) => {
