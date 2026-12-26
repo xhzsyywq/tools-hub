@@ -1,0 +1,16 @@
+# 改动文档（CHANGELOG）
+
+> 历次改动记录，新改动往上加（日期 + commit + 要点 + 证据）。只记已上线/已入仓的。
+
+## 2026-12-27
+- docs 重构为 4 份核心：AGENT-COLLABORATION / CUE / DEEPSEEK / CHANGELOG，旧文档移 archive 登记。
+- Cue 上报与前端收尾记录（34a58e3、bf55b0f、d14289e）；移动端 CSS（545dca7、99daf24）；留言板四状态+工具页打磨（6f4a0ad）。
+
+## 2026-12-26
+- 多 Agent 合作协议入仓（03af4a5）；派工命令与任务书入仓（a4b07f7）；docs 索引与归档整理（e60a3a2 等）。
+- test 资料三库+文件删除完成（ecf6d43 删除接口、022a419/479670b/57f63ef 删文件、0fc2cee 撤自检），三源各剩 1 条。
+- 数据库任务：访问计数/留言归档/一致性校验（d2bed8d）、索引与容量文档（5745d07）。
+- 留言板上线（c3af417、248a4aa、a307c36）；上传同步备份 Neon+TiDB（f5ceb4c、e65188d）。
+- 工具区三纯前端工具（e3c3b68）、资料搜索筛选（8ae5aa0）、RSS（6b25723）、PWA（a21a0b4）。
+- OG 分享卡（98f41c4）、robots/sitemap（5c192ef）、真 404（961252d）、favicon（c7d2abc）、头像抽文件（284f8a9）。
+- 首页重写上线（Mousa 个人助手主题、访客文案、无真实姓名）、时钟 CSP 修复（脚本抽 home.js）、资料接 Turso、Neon+TiDB 双备份与三源 fallback 实测 200、工具区加入小Git书。
