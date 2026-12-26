@@ -1812,3 +1812,93 @@ IndieWeb 优先批（/now → /reading → /uses）内容口径定版：先走�
 - **合入方式（防整分支盲合）**：以当前远端 main（第一步后 `2f6bd2a`）为基线，逐个 cherry-pick 上述 5 个代码提交（新哈希 `679e356`/`bb8720c`/`5d72b6a`/`4cf03c5`/`c218bf4`），未合审计写回提交（`27cf685`/`d81156d`/`843a6fc`/`1128544`）与写回提交 `4439c16`（其证据已由美术评审文档线入 main）；`dabae0b`/`8f94cfa` 的 docs 冲突均保留双方 CUE/CHANGELOG 章节去重、无强推。代码冲突仅 `public/home.js` 一处自动合并：保留 main 侧 OBS-2 整串 `toLowerCase()` 折叠（`d45b029`/`0d60dc7` 已合入成果），叠加 `1875e6e` 的 6 处文案改动，与原分支逐文件比对仅此一处差异（main 侧更新、更正确）。
 - **合后核对**：`public/` 仅新增 `/now` 三件（`now.html`/`now.js`/`data/now.json`）并改 `index.html`（导航「现在」+≤900px 藏钟 `@media`+静态空态句+留言区说明补「审核通过」）、`home.js`/`guestbook.js`（提交提示补「审核通过」，全仓无旧表述「站主看过后」残留）、`tools.html`/`404.html` 文案、`sitemap.xml` 加 `/now.html`，与原分支除 `home.js` OBS-2 一处外逐字节一致；`public/_headers` 逐字节不变，SHA-256 仍为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`，CSP 未改；`node --check` 对 `now.js`/`home.js`/`guestbook.js`/`tools.js` 均通过；`now.js` 零 `innerHTML`（纯 `textContent`/`createElement` 渲染）、fetch 失败保留静态兜底与重试、纯文本渲染未破坏。`fix/admin-ux-inspect-20261227` 与美术设计分支未动。
 - **未审/延后范围**：真机与真实登录验收、部署后线上核对仍待站主本人做，不卡合流；长标题与藏钟的浏览器实测以 002/003 独立复测证据为准（本审计未重跑浏览器探针，以文件级比对+静态核对为准）。底线守住：CSP 不改、未碰接口/数据库底线、未删数据、未放密钥、未记录真实邮箱/IP。
+
+## 001 后台体验巡检清单（2026-12-27 03:48 +0800，分支 `fix/admin-ux-inspect-20261227`，基线 `origin/main` `5286997`，待 Cue 审计、未合 main）
+
+派工来源：CUE.md 03:45 节第 2 项。标签系统后台已先行收尾交审计（分支 `fix/tag-system-admin-20261227`，`a8f5082`+`77b7439`），本巡检基于最新 main 串行开工，不打断标签分支。已读 skill 沿用标签轮已读仓内 `docs/skills/`：`proof_of_work`、`evidence_code_review`、`unslop`、`root_cause_debugging`、`impeccable`（关遥测）、`frontend-design`/`ui-ux-pro-max`/`taste-skill`/`hallmark`。巡检范围：登录态、上传、资料列表、留言审批、存储展示、维护区、移动端与折叠动效（标签入口本身在标签分支实现，本轮对其代码审读结论见延后项）。
+
+### 清单（逐项标严重度，修复后在本节追加结论）
+
+- U1【高·布局错位】上传区栅格：`.upload-fields` 为 4 列网格，提示文案、上传状态、进度条、重复警告依次落入窄列（进度条被挤进 1fr 列、重复警告被挤进 auto 列），桌面端明显错位挤压。修：四者跨整行（`grid-column: 1 / -1`）。
+- U2【中·状态反馈缺失】登录态反馈：登录成功后 Google 登录按钮仍显示在页面上方；会话过期后各区点击只报「请刷新页面」，面板仍像可用一样留着，用户不知要重新登录。修：`load()` 成功时隐藏 GSI 按钮区只留「已登录」；`api()` 遇 403 时收起面板、恢复登录按钮、提示「登录已过期，请用本人谷歌账号重新登录」。不改鉴权模型与 30 分钟滑动续期。
+- U3【中·布局/移动端】资料与留言行：桌面端操作按钮独占一行、标题与按钮上下分离显空；移动端留言按钮整行大触控而资料「删除」按钮不是，同一页两种节奏。修：桌面行内布局（标题自适应、按钮靠右同行）；移动端 `.mat-actions` 按钮补整行触控与留言区一致。
+- U4【中·可读性】留言行信息过载：昵称、正文、状态、时间、IP、地理位置全挤一行括号内，扫读困难。修：正文一行，状态/时间/IP/地理位置拆为次行弱化小字（内容不变、仍仅后台可见）。
+- U5【中低·状态反馈】成败同色：资料/留言/上传的状态提示成功与失败同为金色，失败不易察觉。修：失败文案加 `is-error` 类显示为浅红，成功恢复金色（仅前端样式与类切换）。
+- U6【低·交互别扭】分类每次手打：已有分类无建议，易打错别字造成同义分类。修：分类输入接 `datalist`，用资料列表已有分类填充建议（不改接口）。
+- U7【低·文案/结构】空状态与初始态：`暂无资料/暂无留言` 无下一步引导；维护区结果区初始空白；存储用量用 `<p>` 包 `<div>` 不合法。修：空状态补一句引导；维护区加初始提示；`#quota` 改 div。
+- U8【低·健壮性】GSI 对象缺失兜底：脚本加载成功但 `google` 对象异常时 `initG` 直接抛错无提示；折叠箭头过渡 200ms 与折叠 260ms 不一致；标题/分类输入无 `autocomplete=off`。修：补对象存在检查与统一提示，箭头过渡统一 260ms，补 autocomplete 属性。
+
+### 明确延后/不修（附理由）
+
+- 原生 `confirm()`/`prompt()` 保留：无外部资源与 CSP 约束下原生确认最可靠，自绘弹窗的收益低于引入的状态/焦点风险；标签行内编辑（替代标签分支的 prompt 输入）待标签分支合入后由 Cue 定版再评估，本轮不改。
+- 文件选择输入字号保留（`.85rem`）：文件输入非文本输入，不触发移动端缩放，改大易挤压布局。
+- 不改：鉴权模型、30 分钟滑动续期、未登录 403、CSP、Neon 不展示、存储仅 Turso+TiDB、折叠小箭头+260ms 动效、四处折叠默认展开、上传失败分型与保留已填、409 force 放行。
+
+修复完成后在本节追加逐项结论（已修/延后）与实测证据（本地模拟 + 线上只读），真实登录验收只列清单不执行。
+
+### 修复结论（2026-12-27 03:55 +0800，已合并最新 main `5e7ac53` 后复验）
+已读 skill：仓内 `docs/skills/` 下 `proof_of_work`、`evidence_code_review`、`unslop`、`root_cause_debugging`、`impeccable`（关遥测 `IMPECCABLE_NO_STALENESS_CHECK=1`）、`frontend-design`/`ui-ux-pro-max`/`taste-skill`/`hallmark`（沿用本轮开工已读，写回注明）。
+严重度按 Cue 03:49 Q4 三档重标：U1、U2、U5 为「明显」，U3、U4 为「明显」，U6、U7、U8 为「轻微」（均已低风险修复）。无阻断项；标签入口只核体验衔接（列表展示、改标签入口、提示文案），功能正确性归标签线，本轮未改标签服务端代码。
+- U1 已修：提示/状态/进度/重复警告 `grid-column:1/-1` 跨整行；实测 computed `1 / -1`。
+- U2 已修：`setLoggedInUi()` 登录成功隐藏 GSI、403 收面板并恢复登录提示；非 403 失败不误判未登录已回归通过。不改鉴权与 30 分钟滑动续期。
+- U3 已修：桌面资料行标题与按钮同行、按钮靠右；移动端资料/留言按钮整行触控、容器纵向整行（合并后因新增「改标签」按钮，补 `@media(max-width:680px)` 纵向规则使两按钮各占整行，截图 `admin-390.png` 已复核）。
+- U4 已修：留言正文 `.gb-main` 一行，状态/时间/IP/地理 `.gb-meta` 次行弱化，内容不变、仍仅后台。
+- U5 已修：`setStatusMsg(...,isError)` 失败切 `is-error` 浅红，成功金色；实测两色不同。
+- U6 已修：分类 `list="cat-list"` + `renderList` 用已有分类填充 datalist（textContent）。
+- U7 已修：空状态引导句、维护区初始提示、`#quota` 改 div。
+- U8 已修：GSI 对象缺失兜底、箭头统一 260ms、标题/分类/标签 `autocomplete="off"`。
+明确延后不变：原生 `confirm()`/`prompt()` 保留；文件输入字号保留；不改鉴权/续期/403/CSP/Neon 展示/存储口径/折叠动效/上传分型保留已填/409 force。
+
+实测证据（合并后代码，本地模拟，未写生产、未真实登录）：
+- 本地模拟 `test_admin.py`：108/108 通过（既有回归 + 标签用例 + U1–U8 新增；桌面同行与移动端整行分端验收）。截图本地留存 `shots/admin-desktop.png`、`admin-390.png`、`admin-ops-390.png`（未入仓）。
+- 服务端单测 `test_tags.mjs`：21/21；全部改动 JS `node --check` 通过；`git diff --check` 干净；`git diff origin/main -- public/_headers` 为零，md5 `39b37fc079ef3e49bf4dd27f261f0707`。
+- 线上只读（2026-12-27 03:55 +0800）：未登录 `quota/list/consistency` 均 403；`material-tags` GET 404（接口仅 POST、未登录 POST 应 403，部署后以标签线记录为准）；线上 `_headers` 可取回（md5 与本地文件不同系响应头格式差异，仓内文件零 diff 为准）。
+
+待站主本人登录验收清单（只列步骤，不执行）：
+1. 真实登录后确认 GSI 按钮隐藏、会话过期（403）时面板收起并提示重新登录、30 分钟滑动续期不变；
+2. 手机端确认资料行两按钮整行触控、留言分行可读、失败提示红字、分类输入有建议；
+3. 标签入口衔接：列表标签展示、「改标签」入口与提示文案（功能问题转标签线）；
+4. 上传/审批/存储展示真机手感与读屏。
+
+提交：清单 `2a9926c`、代码 `343b66e`、合并 `3524da9`（合入 `origin/main` `5e7ac53`）、移动端整行补强与本文档提交见分支 `git log`；推送 `fix/admin-ux-inspect-20261227`，不合 main、不建 PR，交 Cue 审计合流。
+
+## Cue 技术审计 001 后台体验巡检修复（2026-12-27 03:58 +0800，分支 `fix/admin-ux-inspect-20261227`，被审 `5c354f5`，基线 `5e7ac53`）
+
+结论：通过（技术面），不合 main。待美术源码渲染设计评审结论齐后由 Cue 裁决合流。已实际读取仓内 `docs/skills/proof_of_work/SKILL.md` 与 `docs/skills/evidence_code_review/SKILL.md` 原文执行（仓内无 references 子文件，以原文人工 diff/命令留证）。
+
+- 范围与底线：远端分支与隔离副本核对一致，提交链 `2a9926c`→`343b66e`→`3524da9`→`5c354f5` 属实；相对基线 `5e7ac53` 实际 diff 仅 5 文件（`public/admin/admin.js`、`admin.css`、`index.html`、`docs/CUE.md`、`docs/CHANGELOG.md`），无前台/`functions` 标签服务端改动；`public/_headers` 零改动，SHA-256 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`、md5 `39b37fc079ef3e49bf4dd27f261f0707` 与声明一致，CSP 未改；diff 无密钥（Google `client_id` 为既有公开标识）；与当前远端 main `e6589eb` 三方 diff 仍为同 5 文件，合流时 CUE/CHANGELOG 保留双方章节去重即可。
+- U1–U8 逐项对应：U1 上传提示/状态/进度/重复警告 `grid-column:1/-1` 整行，属实；U2 `setLoggedInUi` 登录成功隐藏 GSI、403 收面板并恢复登录提示，非 403 不误判（`api()` 仅 403 分支调用），属实；U3 桌面 `.item-list li` flex 同行靠右、移动端 `.mat-actions`/`.gb-actions` 纵向整行（含合并后「改标签」按钮，两按钮各整行），属实；U4 留言正文 `.gb-main` 与 `.gb-meta` 次行分行、内容不变仍仅后台、仍走 textContent，属实；U5 `setStatusMsg` 失败 `is-error` 浅红、成功/进行中金色，主要路径已覆盖（见非阻断小项）；U6 分类 `list="cat-list"` + `renderList` 以已有分类填充 datalist（`option.value` 写入防注入），与标签输入 `#tags` 并存，属实；U7 空状态引导句、维护区初始提示、`#quota` 改 div，属实；U8 GSI 缺失兜底提示、箭头统一 260ms、`autocomplete="off"`，属实。严重度重标（U1–U5 明显、U6–U8 轻微、无阻断）与 Q4 三档一致。
+- 未动底线：鉴权模型与 30 分钟滑动续期（`renewSessionAfterActivity`）未改，diff 无会话逻辑变更；标签入口只核体验衔接（列表标签展示、「改标签」入口、提示文案均保留且未改标签线代码，合并后 `matEditTags`/`material-tags` 接口调用与 main 一致），功能正确性归标签线；原生 `confirm()`/`prompt()` 保留的延后理由成立。
+- 独立复现：`node --check public/admin/admin.js` 通过、`git diff --check` 干净；线上只读未登录 `tools.sleepywhale.loc.cc` 的 `quota/list/consistency` 本轮实测均 403，与声明一致。本地模拟 108/108 与服务端单测 21/21 的测试脚本未入仓（仓内无 `test_admin.py`/`test_tags.mjs`），以被审记录为准，本轮未独立复跑该两项，登记为证据边界而非退回理由。真实登录验收清单（GSI 隐藏、403 收面板、整行触控、红字、分类建议、标签衔接）只列不执行，归站主本人。
+- 非阻断小项（登记延后，不卡合并）：① `matEditTags` 标签保存路径仍用裸 `textContent`、未切 `setStatusMsg`，失败红字在此入口不生效（标签线代码、体验一致性问题，建议后续小修）；② CSS `.gb-label` 旧类已无 JS 使用、残留无害，可随后续清理；③ `setUploadUi` 以文案相等判成功着色，文案变更时易碎，建议后续改为显式参数。以上均不影响本轮 U1–U8 结论。
+- 待美术确认项：控制台整体设计语言、桌面/移动端视觉节奏、触控与动效观感是否达标（源码渲染评审对准本分支 `5c354f5`）；技术审计与美术结论都齐后 Cue 再裁决合流，本轮不合 main、不建 PR、不写生产数据、不真实登录、不执行 DDL。
+
+## 001 U5 小修：matEditTags 状态提示改走 setStatusMsg（2026-12-27 04:11 +0800，分支 `fix/admin-ux-inspect-20261227`，基于远端 HEAD `3df4962`，待 003 快速复核、未合 main）
+Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 一处；登录框外层容器与 GSI 主题待老板选定配色后另行定版，本轮不改。
+改动（仅 `public/admin/admin.js` 的 `matEditTags()`，约 164–193 行，其余 U 项与被审主体 `5c354f5` 不改）：无效 ID、保存中、保存成功（`load()` 前后两次）、保存失败四处提示由直写 `textContent` 改走 `setStatusMsg(el, text, isError)`——失败标红 `is-error`，进行中/成功传 `false` 清掉旧红字并恢复金色。成功文案与失败分型文案不变。
+轻量验证（本地定向模拟，未跑重型全量、未写生产、未真实登录）：`node --check public/admin/admin.js` 通过；`git diff --check` 干净；`git diff -- public/_headers` 为零。定向模拟 3/3 通过：改标签失败（mock 400 超 20 字）提示含「保存标签失败/超过 20 字」且 `is-error=true`、色 `rgb(245,196,182)`；随后成功提示「标签已保存：花生」且 `is-error=false`、色恢复 `rgb(224,180,94)`，成败两色不同。真实登录验收仍按 03:48 节清单只列不执行（本轮新增核对：真实登录后改标签失败红字、成功后红字清除）。
+提交：本行所在代码提交 + 本文档提交见分支 `git log`；推送 `fix/admin-ux-inspect-20261227`，不合 main，交 003 只抽验这一处后由 Cue 裁决合流。
+
+## Cue 审计 001 U5 小修（2026-12-27 04:14 +0800，分支 `fix/admin-ux-inspect-20261227`，被审 `40f6a26`+`ea8ca30`，基于 `3df4962`）
+结论：通过（技术面，approve），不合 main。待 003 只抽验这一处通过后由 Cue 裁决整巡检分支合流。已实际读取仓内 `docs/skills/proof_of_work/SKILL.md` 与 `docs/skills/evidence_code_review/SKILL.md` 原文执行。
+- 范围核对（隔离副本，远端 HEAD `ea8ca30`）：相对 `3df4962` 实际 diff 仅 3 文件——`public/admin/admin.js`（`40f6a26`，6+/5-）、`docs/CUE.md`、`docs/CHANGELOG.md`（`ea8ca30`，纯文档新增）；`admin.js` 仅两处 hunk 均在 `matEditTags()`（164–193 行）：无效 ID、保存中、保存成功（`load()` 前后）、保存失败四处由裸 `textContent` 改走 `setStatusMsg(el,text,isError)`，失败传 `true` 标红 `is-error`、进行中/成功传 `false` 清旧红字，成功文案以 `savedText` 复用、失败分型文案不变，属实。`setStatusMsg` 定义（30–34 行 `classList.toggle('is-error',!!isError)`）与 CSS `#mat-msg.is-error{color:#f5c4b6}` 为既有实现，本轮未改定义。
+- 未动项：相对被审主体 `5c354f5` 的 diff 仍仅上述 3 文件，`admin.css`/`index.html` 零改动，U1–U4/U6–U8 与 `5c354f5` 一致未动；diff 无登录框外层容器/GSI 主题代码改动（仅文档注明待配色选定后定版）；`public/_headers` 零改动，SHA-256 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e` 不变，CSP 未改；diff 无密钥。远端 `main` 现为 `9231853`，本轮未合 main、未建 PR。
+- 独立复现：`node --check public/admin/admin.js` 通过、`git diff --check` 干净；定向模拟独立复跑 6/6（在被审 3/3 基础上加测无效 ID 与进行中清红）：失败 `is-error=true` 且文案含「保存标签失败/超过 20 字」、进行中清红、成功后 `is-error=false` 且文案「标签已保存：花生」恢复、无效 ID 标红，均过；旧版（`3df4962`）同函数五处裸 `textContent` 已核对，确为修复前状态。本轮未真实登录、未写生产数据；真实登录改标签失败红字/成功清红已列入待站主验收清单，只列不执行。
+- 非阻断登记（不卡本轮）：① `matDelete` 等同文件其余路径本轮未动，属既有 `setStatusMsg` 覆盖范围，不在本小修裁决内；② 真机红字观感待站主真实登录验收。无阻断项，无安全发现（变更行无密钥、无新输入边界，`prompt` 输入仍走既有 `api()` 与服务端校验）。
+- 下一步：003 只抽验 `matEditTags` 这一处（不全量重跑）；通过后由 Cue 裁决整巡检分支合流。本轮只写回本节+CHANGELOG 一行并推送分支核对远端 HEAD，未改被审代码。
+
+## 003 U5 小修定向抽验：matEditTags 改走 setStatusMsg（2026-12-27 04:15 +0800，分支 `retest/adminux-regression-20261227`，只抽验一处、不全量重跑，交 Cue 审计）
+- **基线与被测**：主回归基线 `5e7ac53`、被测主体 `5c354f5` 不变；本轮被测代码 `40f6a26ee03ee3adc522a03ec0a5bab03e55e589`（父 `3df4962`），文档 `ea8ca30`，开工 fetch 实测远端 HEAD `86cb5f4f245e5aa88a10da426d986b3c1ca3ec9e`（`ea8ca30` 后仅 Cue 审计写回两文档，`admin.js` blob 与 `ea8ca30` 一致 `3b00514…`，`public/`+`functions/` 零 diff）；远端 `main` 仍 `9231853` 未动，被测分支未合 main。
+- **diff 独立核对**：`40f6a26^..40f6a26` 仅 `public/admin/admin.js` 1 文件（+6/-5），仅 `matEditTags()`：无效 ID（`:168`）、进行中（`:177`）、成功两次（`:185`/`:187`，`load()` 前后）、失败（`:189`）五处直写全改走 `setStatusMsg`，失败/无效 ID 传 `true`、进行中/成功传 `false` 清红字；字符串字面量与旧版 `5c354f5` 逐字一致（成功文案抽为 `savedText` 变量、内容不变）。`5c354f5..86cb5f4` 代码面仍仅此 1 文件，其余 U 项（`admin.css`/`index.html`/`functions/`）零改动，登录框容器与 GSI 主题未改（已知状态、本轮不判）；`public/_headers` diff 为 0，SHA-256 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e` 不变；`node --check public/admin/admin.js` 通过。
+- **方法与已读 skill**：源码渲染本地 mock（隔离副本检出 `ea8ca30`、同源 mock API、假邮箱 `owner@example.com`），不真实登录、不记录真实账号信息；不采信 001 自测 3/3 与 Cue 审计定向 6/6 作通过依据，本轮独立脚本复测三态+无效 ID 分支。已读 skill 沿主回归名单：仓内 `proof_of_work`、`evidence_code_review`、`root_cause_debugging`、`frontend-design`、`taste-skill`、`ui-ux-pro-max`、`hallmark`、`impeccable`、`unslop` 原文（主回归已通读，本轮未重读、未凭记忆自创）。
+- **定向实测 6/6 通过（BUG-A10-1 关闭）**：① 失败标红——mock 400 `tag too long` 后 `#mat-msg` `is-error=true`、色 `rgb(245,196,182)`（浅红 `#f5c4b6`），文案「保存标签失败：有标签超过 20 字，本次未保存。请把超长标签删短后重新提交；标题、分类和标签已保留。」与旧版逐字一致；② 进行中清红——慢响应在途时 `is-error=false`、色恢复 `rgb(224,180,94)`、文案「保存标签中…」；③ 成功清红——`is-error=false`、金色恢复、文案「标签已保存：花生」不变；④ 无效 ID 分支——`is-error=true` 浅红、文案「操作失败：无效的资料 ID」不变。截图见失败标红时资料列表区红字已可见（`U5-fail-red-390.png`）。
+- **结论**：**通过**。`BUG-A10-1`（轻微）已修复，四处提示覆盖完整、文案零变化、其余 U 项与 CSP 未动；本轮不全量重跑 A1–A13/X1–X6（主回归 40 通过结论不变，仅此子项由退回转通过）。待站主验收（只列不执行）：真实登录后改标签失败红字、成功后红字清除、进行中过渡的真实手感。需 Cue 裁决疑问：无新增（GSI 主题仍待老板配色选定后另行定版，属已知状态）。
+- **证据与提交状态**：证据目录 `docs/evidence/regression-adminux-u5spot-20261227/`（`run-u5spot.py`、`results.json` 6/6、`U5-fail-red-390.png`/`U5-pending-clear-390.png`/`U5-success-clear-390.png`）。本节与 `docs/CHANGELOG.md` 一行、证据目录随分支 `retest/adminux-regression-20261227` 提交并推送，交 Cue 审计；未合 main、未建 PR，未改业务代码/`_headers`/接口/数据库，未写生产数据。
+
+## Cue 合流审计：001 后台体验巡检代码线合入 main（2026-12-27 04:44 +0800，被审 `5c354f5`/`40f6a26`，基线 `5e7ac53`，合流基线 `66a0116`）
+
+- **合流前核对**：远端 `main` 实测 `66a0116`（/now 已合入至此）；001 分支远端 HEAD `86cb5f4` 代码线为 `343b66e`（U1–U8，父 `2a9926c`）+合并 `3524da9`+`5c354f5` 写回（含 `admin.css` 移动端整行 1 行代码）+`40f6a26` U5 小修。003 主回归 `9726cbf`（40 通过/1 退回 BUG-A10-1）已由既往合流以 `3e638ff` 摘入 main、证据 `docs/evidence/regression-adminux-20261227/` 与 main 逐字节一致，本轮不重复带入；`a26b3ce`/`e22db18` 未审计部分不带入。003 定向抽验 `72db0c6` 经核仅 `docs/` 纯文档与证据（`regression-adminux-u5spot-20261227/` 6/6、BUG-A10-1 关闭），本轮整目录逐字节摘入；其 `docs/` 外零改动已核。
+- **合流步骤（隔离副本逐个重放，未整分支盲合、未改写已审历史）**：① 在 `66a0116` 上 cherry-pick `343b66e`，`public/admin/index.html` 一处冲突——main 侧标签输入行（标签线已入 main）与 001 侧标题/分类 `autocomplete`+`cat-list` datalist 同点相邻，解法保留双方：标题/分类取 001 版、标签行保留 main 版并补 `autocomplete="off"`（与 001 审定版逐字一致）；② 单独应用 `5c354f5` 的 `admin.css` 移动端整行规则 1 行（其余为文档写回，按惯例不重放原文）；③ cherry-pick `40f6a26` 无冲突。文档侧按惯例处理不重放 `ea8ca30`/`86cb5f4`/`3df4962` 原文：001 清单节（含 03:55 修复结论）、技术审计节（03:58）、U5 小修节（04:11）与 U5 审计节（04:14）四节原文去重追加至本节之前，003 抽验节原文随后追加；登录框容器/GSI 主题改造不在本笔，diff 已核未动该部分。
+- **合后核对（硬项全过才推 main）**：`public/admin/` 三文件与 001 审定版（`86cb5f4`）逐字节一致（SHA-256 前缀 `admin.js 6c052696…`、`admin.css d441198f…`、`index.html 95858013…`，三方哈希两两相等）；相对合流前 `main` 仅此三文件变更（`admin.js`/`admin.css`/`index.html`），`functions/` 与前台零改动。`public/_headers` 逐字节不变，SHA-256 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`，CSP 未改。`node --check` 全仓 JS（25 文件）通过。U5 三态静态核对：`matEditTags` 失败/无效 ID 走 `setStatusMsg(...,true)` 标红、进行中/成功走 `false` 清红，四处文案字面量与旧版逐字一致（以 003 抽验 6/6 与 001 审定版逐字节一致双证，本轮未重跑浏览器探针、未真实登录）。
+- **遗留待站主验收清单（只列不执行）**：真实 Google 登录全流程（登录成功 GSI 隐藏、403 收面板重登、30 分钟滑动续期手感）；真实上传（成功/409 force/三源同步）；真实改标签失败红字、成功清红、进行中过渡；真实留言审批与详细地理可见性；真机触控/输入法与读屏。部署后线上只读复核待部署后执行。
+- **结论**：通过，001 后台巡检 U1–U8 与 U5 小修合入 main；GSI 主题/登录框容器待配色选定另行落码，不在本笔。
