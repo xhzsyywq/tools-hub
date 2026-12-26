@@ -39,7 +39,28 @@ export function deny() {
   return jsonResponse({ error: 'forbidden' }, 403);
 }
 
+// Hrana / Turso HTTP pipeline 参数编码：
+// - null/undefined -> null
+// - boolean -> integer 1/0（Hrana 无 boolean 类型）
+// - safe integer -> integer（value 为字符串）
+// - 有限非整数 number -> float（value 必须是 JSON number，不能是字符串）
+// - string -> text
+// - 其它类型（object/array/function/symbol/bigint）-> 明确抛 TypeError，避免静默变成 "[object Object]"
+export function encodeTursoArg(value) {
+  if (value === null || value === undefined) return { type: 'null' };
+  const t = typeof value;
+  if (t === 'boolean') return { type: 'integer', value: value ? '1' : '0' };
+  if (t === 'number') {
+    if (!Number.isFinite(value)) throw new TypeError('turso arg: non-finite number');
+    if (Number.isSafeInteger(value)) return { type: 'integer', value: String(value) };
+    return { type: 'float', value };
+  }
+  if (t === 'string') return { type: 'text', value };
+  throw new TypeError('turso arg: unsupported type ' + t);
+}
+
 export async function turso(env, sql, args = []) {
+  if (!Array.isArray(args)) throw new TypeError('turso args must be an array');
   const host = env.TURSO_DATABASE_URL.replace(/^libsql:\/\//, 'https://').replace(/\/$/, '');
   const r = await fetch(host + '/v2/pipeline', {
     method: 'POST',
@@ -53,9 +74,7 @@ export async function turso(env, sql, args = []) {
           type: 'execute',
           stmt: {
             sql,
-            args: args.map((a) =>
-              typeof a === 'number' ? { type: 'integer', value: String(a) } : { type: 'text', value: String(a) }
-            ),
+            args: args.map(encodeTursoArg),
           },
         },
         { type: 'close' },

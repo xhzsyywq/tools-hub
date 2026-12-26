@@ -369,19 +369,22 @@ SELECT table_name, ROUND((data_length+index_length)/1024/1024, 2) AS mb
 FROM information_schema.tables WHERE table_schema = 'test';
 ```
 
-## 当前实测值（2026-12-26 23:48 左右）
+## 当前实测值（2026-12-27 00:32 复核；旧值 2026-12-26 23:48）
 
 | 项 | 当前值 | 来源/状态 |
 |---|---|---|
 | Turso `materials` | 1 条 | `/api/materials` 实测（HTTP 200） |
-| Neon `materials_backup` | 4 条 | `/api/materials?source=neon` 实测（HTTP 200） |
-| TiDB `materials_backup` | 4 条 | `/api/materials?source=tidb` 实测（HTTP 200） |
-| 站点 `public/` 体积 | 约 9.60 MB（10,063,962 字节） | 本地仓库 `public/` 统计，低于 35MB 黄线 |
-| Turso `guestbook` 行数 | 需控制台/有凭据端查询 | 本机无连接串，未查询 |
-| Turso `visit_counter` 行数 | 上线后由 `/api/visit` 自动建表累计 | 表见 `docs/visit-counter-schema.sql` |
+| Neon `materials_backup` | 1 条（旧值 4 条） | `/api/materials?source=neon` 实测（HTTP 200）；Mousa 已清理备份侧 test 三条 |
+| TiDB `materials_backup` | 1 条（旧值 4 条） | `/api/materials?source=tidb` 实测（HTTP 200）；Mousa 已清理备份侧 test 三条 |
+| 站点 `public/` 体积 | 7,117,749 字节（约 6.79 MiB；旧值 10,063,962 字节 / 9.60 MB） | 本地仓库 `public/` 统计，远低于 35MB 黄线 |
+| Turso `guestbook` 行数 | `approved` 0 条；pending/total 需控制台查 | `/api/guestbook` 实测返回 `[]`（HTTP 200）；pending 数未验证 |
+| Turso `visit_counter` 行数 | 2 行（2026-12-27 `/` hits=13；2026-12-26 `/` hits=2；合计 15） | `GET /api/visit` 实测（HTTP 200） |
 | Turso 账号总存储 / 月行读 | 需站主登录 Turso 面板查看 | 只写明查看路径，不索取凭据 |
 | Neon 数据库大小 | 需在 Pages 环境或 Neon 控制台执行 `pg_database_size` | 查询 SQL 见上 |
 | TiDB 表大小 | 需在 Pages 环境或 TiDB 控制台执行 information_schema 查询 | 查询 SQL 见上 |
+| 三库索引清单 | 未取得（本机无三库连接串，按约束不索取） | 检查 SQL 见本文件第三部分；需站主控制台或带 Pages 环境密钥端执行；`/api/materials` 三源仍 HTTP 200（各 1 条） |
+
+> 本次核对差异（相对 2026-12-26 文档值）：Neon/TiDB 4 条→1 条（备份侧 test 三条已由 Mousa 清理）；`public/` 9.60 MB→6.79 MiB（前端收尾与 test 文件删除）；`visit_counter` 1 行 hits=2→2 行合计 hits=15；`guestbook` approved 0 条；索引清单与面板存储/行读仍属站主/凭据侧待核实项。
 
 ## 复查步骤（每 35 天）
 
@@ -518,3 +521,23 @@ DeepSeek 修复清单（数据库相关低项）：
 3. 核对三库索引与容量文档与实际一致，差异写回本文档。
 
 修复代码先交 Cue 审计，通过后再 push main；修完写回本章节：状态+commit+实测证据。不新建 MD，不加功能，不动密钥。
+
+### DeepSeek 执行记录（2026-12-27 00:34 +0800）
+
+**状态：已提交 Cue 审计（分支 `fix/deepseek-low-20261227`，未合并/未 push `main`；未执行生产 DDL/写入；未新建 MD）。**
+
+- 分支与提交：
+  - 代码修复 commit：`3833529`「数据库低项修复: turso参数类型编码/删除与一致性错误脱敏」
+  - 本文件写回 commit：紧随 `3833529` 的 docs 提交（见分支 `fix/deepseek-low-20261227` HEAD；修完写回第四部分实测值与本节证据，不改代码）
+  - 审计放行/合并 commit：待 Cue 审计通过后填写
+- 改动文件：`functions/api/admin/_auth.js`、`functions/api/admin/delete.js`、`functions/api/admin/consistency.js`（仅 3 个既有文件，未新增文件/接口/功能）
+- 逐项处理：
+  1. **`_auth.js turso() 参数类型**：新增并导出 `encodeTursoArg(value)`，`turso()` 用 `args.map(encodeTursoArg)` 并校验 `args` 必须是数组；`null/undefined → {type:'null'}`、`boolean → integer 1/0`、安全整数 `→ integer`（value 字符串）、有限非整数 `→ float`（value 为 JSON number，不是字符串）、`string → text`；`NaN/Infinity/object/array/function/symbol/bigint` 及非数组 args 明确抛 `TypeError`，不再静默变 `"[object Object]"` 或把 float 写成 integer 字符串；注释写明 Hrana 编码规则。
+  2. **delete / consistency 错误统一脱敏**：`delete.js` 增加外层 try/catch（未预期异常只回 `{"error":"Internal server error"}` 500），Turso/Neon/TiDB 失败仍只回固定字面量 `'error'`；`consistency.js` 各源失败固定 `{ok:false,error:'query failed'}`、外层 500 固定泛化文案，并修正 `requireOwner` 行缩进；两文件不再向客户端透传任何内部异常 message/状态细节/连接信息。
+  3. **三库索引与容量文档核对**：已按公开接口复核并更新第四部分「当前实测值（2026-12-27 00:32 复核）」：三源 materials 各 1 条（旧文档 Neon/TiDB 4 条已过时，Mousa 已删备份 test 三条）；`public/` 7,117,749 字节（约 6.79 MiB，旧值 10,063,962 字节/9.60 MB）；`visit_counter` 2 行合计 hits=15（2026-12-27 `/` 13 + 2026-12-26 `/` 2）；`guestbook` approved 0 条；索引清单与 Turso/Neon/TiDB 库大小/行读仍需站主控制台或带 Pages 环境密钥端读取（本机无连接串，未验证，已在第四部分标注）。
+- 实测证据（本地 Node mock 自检，全部通过；命令输出 `LOW FIX TESTS PASSED`，语法检查 `SYNTAX_OK`）：
+  - 编码：`encodeTursoArg(null/undefined)→null`、`true/false→integer 1/0`、`42→integer "42"`、`4.5→float 4.5`（`typeof value === 'number'`）、`'中文'→text`；`{}、[]、[1]、NaN、±Infinity、Symbol、10n、函数` 均抛 `TypeError`；`turso()` 请求体 `args` 实测为 `[null, integer 1, integer 0, integer "42", float 4.5(number), text "x"]`，请求 JSON 含 `"value":4.5` 为数字；`turso(env,sql,'not-array')` 抛 `TypeError`。
+  - 脱敏：mock 上游抛含 `SECRET_INTERNAL_DETAIL token=abc` 的错误，`consistency` 响应仅 `sources.{turso,neon,tidb}={ok:false,error:'query failed'}`，`counts` 全 null，整体响应不含 `SECRET_INTERNAL_DETAIL`/`token`；`delete` 上游 500 含 `SECRET_*` 时响应仅 `{turso:'error',neon:'error',tidb:'error'}`；两者未授权仍 403。
+  - 线上只读复核（2026-12-27 00:31~00:32 +0800，`https://tools.sleepywhale.loc.cc`）：`/api/materials`、`?source=neon`、`?source=tidb` 均 HTTP 200 各 1 条；`GET /api/guestbook` `[]`；`GET /api/visit` 返回 2 行总计 15 hits；`public/` 本地 `du -sb` = 7,117,749 字节。
+- 回滚：`git revert 3833529` 可回退代码修复；本文件写回可用对应 docs commit revert；未改库/未删数据。
+- 待办（卡点）：① Cue 审计本分支 `fix/deepseek-low-20261227` 并给「通过/退回」结论，通过后再合并 `main` 并回填放行 commit；② 三库索引清单、库大小/月行读、guestbook pending 数需站主控制台或带环境密钥端执行（本机未验证）；③ 任务 B 导出/任务 D 授权调用仍待站主留证。
