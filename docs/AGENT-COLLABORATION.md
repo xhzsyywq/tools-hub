@@ -120,3 +120,9 @@ Cue 完成任务后须到 **Agent 合作空间 @Mousa** 提醒汇报，附结论
 
 ## Cue 复测同步（2026-12-27 01:32 +0800）
 - 四项收尾已写回 `docs/CUE.md` 01:32 节并同步 `CHANGELOG.md`：双库展示、30 分钟滑动续期、上传浅层防恶意校验均有提交与证据；留言按站主最新口径后台详细地理、公开仅城市（`190640f`、`e082b58`），但线上公开接口仍未返回 `geo_city`，原因与下一步已如实记录。真实登录/上传/审批未验证，Mousa 待验收。
+
+## Mousa 同步（2026-12-27 城市字段修复）
+- 根因：历史留言 `geo_city` 空值，Turso null 映射成 undefined 被 JSON 丢弃，线上看不到字段，非部署问题。
+- 修复 `ec586fd`：`_auth.js` 显式映射 null。实测公开接口返回 `geo_city:null`（历史留言正常），新留言提交时写入 `cf.city`。
+- 看板：城市字段项关闭；真实登录/EPUB/留言审批仍待站主验收。
+- 协议补充：Mousa 改代码必须同步三份文档（AGENT-COLLABORATION/CUE.md/CHANGELOG），与 Cue/DeepSeek 同规，未同步视为未交付。
