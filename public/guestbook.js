@@ -7,6 +7,7 @@
   var contentEl = document.getElementById("guestbookContent");
   var countEl = document.getElementById("guestbookCount");
   var honeyEl = document.getElementById("guestbookWebsite");
+  var internalEl = document.getElementById("guestbookInternal");
   if (!listEl || !formEl || !contentEl) return;
 
   var renderedAt = Date.now();
@@ -206,6 +207,8 @@
       website: honeyEl ? honeyEl.value : "",
       ts: renderedAt,
     };
+    var isInternal = !!(internalEl && internalEl.checked);
+    if (isInternal) payload.internal = true;
     setSubmitting(true);
     setStatus("提交中，请稍候…");
     fetch("/api/guestbook", {
@@ -223,11 +226,20 @@
           contentEl.value = "";
           if (nickEl) nickEl.value = "";
           if (honeyEl) honeyEl.value = "";
+          if (internalEl) internalEl.checked = false;
           renderedAt = Date.now();
           updateCount();
-          setStatus("已提交，等站主审核通过后会显示在这里。", "ok");
+          if (isInternal) {
+            setStatus("站内留言已提交，仅站长可见，不会公开显示。", "ok");
+          } else {
+            setStatus("已提交，等站主审核通过后会显示在这里。", "ok");
+          }
         } else if (res.status === 429) {
-          setStatus("提交太频繁了，已被限流，请稍后再试。你填写的内容已保留，不用重填。", "warn");
+          if (isInternal) {
+            setStatus("今日已发送，明日再试。你填写的内容已保留，不用重填。", "warn");
+          } else {
+            setStatus("提交太频繁了，已被限流，请稍后再试。你填写的内容已保留，不用重填。", "warn");
+          }
         } else {
           setStatus("校验未通过：" + String(res.data.error || "提交失败，请稍后再试") + "。你填写的内容已保留，修改后直接重提即可。", "error");
         }
