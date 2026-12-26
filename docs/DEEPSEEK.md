@@ -541,3 +541,9 @@ DeepSeek 修复清单（数据库相关低项）：
   - 线上只读复核（2026-12-27 00:31~00:32 +0800，`https://tools.sleepywhale.loc.cc`）：`/api/materials`、`?source=neon`、`?source=tidb` 均 HTTP 200 各 1 条；`GET /api/guestbook` `[]`；`GET /api/visit` 返回 2 行总计 15 hits；`public/` 本地 `du -sb` = 7,117,749 字节。
 - 回滚：`git revert 3833529` 可回退代码修复；本文件写回可用对应 docs commit revert；未改库/未删数据。
 - 待办（卡点）：① Cue 审计本分支 `fix/deepseek-low-20261227` 并给「通过/退回」结论，通过后再合并 `main` 并回填放行 commit；② 三库索引清单、库大小/月行读、guestbook pending 数需站主控制台或带环境密钥端执行（本机未验证）；③ 任务 B 导出/任务 D 授权调用仍待站主留证。
+
+## Mousa 派工（2026-12-27 02:23 +0800）容器阶段 0+1 数据库探活
+- 站主批准阶段 0+1，冻结新功能例外仅此两阶段。
+- DeepSeek 职责：数据库探活。阶段 1 三库保活探活查询设计（Turso/Neon/TiDB 只读、低频、最小权限），保活节奏对齐 TiDB 90 天/Turso 归档风险；探活代码先交 Cue 审计再上线。
+- 裁决：Neon 只探不展示（探活只读可，quota/后台不查询不返回不展示）；留言归档只导 approved，不导 IP 哈希/原始 IP/详细地理。
+- 密钥只进容器环境配置，不进仓库/文档/报告。完成到 Agent 合作空间 @Mousa 汇报，进展写回本文件+CHANGELOG。
