@@ -28,3 +28,5 @@
 - 2026-12-27 修复冻结：站主定不再加功能；Mousa 下发低项修复任务至 CUE.md/DEEPSEEK.md，看板同步。
 - 2026-12-27 Mousa 合并 fix/deepseek-low-20261227 入 main（0d87a2d，审查通过：参数编码+错误脱敏，无后门）；Cue 低项修复 420caa4 已在 main；部署实测首页200/三源各1/admin403/feed200/404/CSP未放宽；CUE.md 下发复测清单。audit 分支仍退回不合并。
 - 2026-12-27 后台存储分数据库展示：quota 接口扩展三库用量（Turso 5120MB/Neon 1024MB/TiDB 5120MB，已用为 size_kb 合计估算），admin 页分三块展示。
+
+- 2026-12-27 修复公开城市字段未生效：Turso null 值映射为 undefined 被 JSON 丢弃，_auth.js 显式映射 null，geo_city 历史留言返回 null、新留言返回城市。
