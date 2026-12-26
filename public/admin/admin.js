@@ -3,11 +3,14 @@ let lastSessionRenewal = 0;
 let sessionRenewalPending = null;
 let uploading = false;
 let matBusy = false;
+let opsBusy = false;
 let cachedMaterials = [];
 let lastAutoTitle = '';
 let matListExpanded = true;
 let gbListExpanded = true;
+let matListHasItems = false;
 let gbListHasItems = false;
+let confirmedDuplicate = false;
 
 function setMsg(text) {
   document.getElementById('msg').textContent = text;
@@ -28,6 +31,8 @@ function setCollapseUi(btnId, wrapId, innerId, expanded, labelExpanded, labelCol
 }
 
 function applyMatListCollapsed() {
+  const btn = document.getElementById('btn-mat-toggle');
+  if (btn) btn.hidden = !matListHasItems;
   setCollapseUi('btn-mat-toggle', 'mat-collapse-wrap', 'mat-collapse-inner', matListExpanded, '收起资料列表', '展开资料列表');
 }
 
@@ -69,11 +74,17 @@ async function api(p, o = {}) {
   const r = await fetch(p, o);
   if (!r.ok) {
     let msg = '请求失败（' + r.status + '）';
-    try {
-      const d = await r.json();
-      if (d && typeof d.error === 'string') msg = d.error;
-    } catch (e) {}
-    throw new Error(msg);
+    if (r.status === 403) {
+      msg = '登录已过期或无权访问，请刷新页面重新登录';
+    } else {
+      try {
+        const d = await r.json();
+        if (d && typeof d.error === 'string') msg = d.error;
+      } catch (e) {}
+    }
+    const err = new Error(msg);
+    err.status = r.status;
+    throw err;
   }
   renewSessionAfterActivity();
   return r.json();
@@ -83,9 +94,11 @@ function renderList(items) {
   cachedMaterials = Array.isArray(items) ? items : [];
   const ul = document.getElementById('list');
   ul.replaceChildren();
+  matListHasItems = Array.isArray(items) && items.length > 0;
+  if (!matListHasItems) matListExpanded = true;
   if (!Array.isArray(items) || !items.length) {
     const li = document.createElement('li');
-    li.textContent = '暂无';
+    li.textContent = '暂无资料';
     ul.appendChild(li);
     applyMatListCollapsed();
     return;
@@ -146,13 +159,25 @@ async function matDelete(item) {
 }
 
 async function load() {
+  // 存储用量与列表/留言解耦：quota 失败（非 403）只影响存储区文案，
+  // 不能把已登录会话误判为未登录而隐藏整个面板；仅 403 才判定无权访问。
+  let q = null;
+  let quotaErr = null;
   try {
-    const q = await api('/api/admin/quota');
-    document.getElementById('panel').style.display = 'block';
-    document.getElementById('gb-panel').style.display = 'block';
-    setMsg('已登录');
-    const quotaEl = document.getElementById('quota');
-    quotaEl.replaceChildren();
+    q = await api('/api/admin/quota');
+  } catch (e) {
+    quotaErr = e;
+  }
+  if (quotaErr && quotaErr.status === 403) {
+    setMsg('无权访问');
+    return;
+  }
+  document.getElementById('panel').style.display = 'block';
+  document.getElementById('gb-panel').style.display = 'block';
+  setMsg('已登录');
+  const quotaEl = document.getElementById('quota');
+  quotaEl.replaceChildren();
+  if (q) {
     const dbs = Array.isArray(q.databases) ? q.databases : [{ name: 'Turso 主库', status: 'ok', count: q.count, used_mb: q.used_mb, limit_mb: q.limit_mb }];
     for (const db of dbs) {
       const line = document.createElement('div');
@@ -162,11 +187,17 @@ async function load() {
       quotaEl.appendChild(line);
     }
     if (q.note) { const n = document.createElement('div'); n.textContent = q.note; quotaEl.appendChild(n); }
-    renderList(await api('/api/admin/list'));
-    loadGuestbook();
-  } catch (e) {
-    setMsg('无权访问');
+  } else {
+    const line = document.createElement('div');
+    line.textContent = '存储用量加载失败，资料与留言列表不受影响，可稍后刷新页面重试。';
+    quotaEl.appendChild(line);
   }
+  try {
+    renderList(await api('/api/admin/list'));
+  } catch (e) {
+    document.getElementById('mat-msg').textContent = '资料列表加载失败：' + e.message;
+  }
+  loadGuestbook();
 }
 
 function renderGuestbook(items) {
@@ -315,14 +346,18 @@ async function up() {
   dupWarn.textContent = '';
   if (!file) { setUploadUi(false, '请先选择文件'); return; }
   const dup = findDuplicate(file, document.getElementById('title').value);
-  if (dup.length && !confirm(`资料列表中已有同名同大小的资料（${dup.map((x) => String(x.title ?? '')).join('；')}），仍要再上传一份吗？`)) {
-    setUploadUi(false, '已取消上传（检测到同名同大小资料已存在）。');
-    return;
+  if (dup.length && !confirmedDuplicate) {
+    if (!confirm(`资料列表中已有同名同大小的资料（${dup.map((x) => String(x.title ?? '')).join('；')}），仍要再上传一份吗？`)) {
+      setUploadUi(false, '已取消上传（检测到同名同大小资料已存在）。');
+      return;
+    }
+    confirmedDuplicate = true;
   }
   const fd = new FormData();
   fd.append('file', file);
   fd.append('title', document.getElementById('title').value || file.name);
   fd.append('category', document.getElementById('cat').value);
+  if (confirmedDuplicate) fd.append('force', 'true');
   uploading = true;
   setUploadUi(true, '上传中…');
   const wrap = document.getElementById('up-progress-wrap');
@@ -339,6 +374,7 @@ async function up() {
       document.getElementById('up-status').textContent = `上传中… ${pct}%`;
     });
     renewSessionAfterActivity();
+    confirmedDuplicate = false;
     bar.value = 100;
     text.textContent = `100%（${formatBytes(file.size)} / ${formatBytes(file.size)}）`;
     setUploadUi(false, '上传成功。');
@@ -346,7 +382,8 @@ async function up() {
     await load();
   } catch (e) {
     if (e && e.isDuplicate) {
-      dupWarn.textContent = `检测到同名同大小资料已存在（${e.duplicateTitle || '已有资料'}），已取消本次重复上传。如确需再传一份，请再次点击上传并确认。`;
+      confirmedDuplicate = true;
+      dupWarn.textContent = `检测到同名同大小资料已存在（${e.duplicateTitle || '已有资料'}），本次未上传。如确需再传一份，请再次点击「上传」直接上传。`;
       dupWarn.hidden = false;
       setUploadUi(false, '已取消：资料已存在，未重复上传。');
     } else {
@@ -357,7 +394,15 @@ async function up() {
   }
 }
 
+function setOpsBusy(busy) {
+  document.getElementById('btn-gb-export').disabled = busy;
+  document.getElementById('btn-consistency').disabled = busy;
+}
+
 async function exportGuestbook() {
+  if (opsBusy) return;
+  opsBusy = true;
+  setOpsBusy(true);
   const out = document.getElementById('ops-out');
   out.textContent = '导出中…';
   try {
@@ -366,10 +411,16 @@ async function exportGuestbook() {
     loadGuestbook();
   } catch (e) {
     out.textContent = '导出失败：' + e.message;
+  } finally {
+    opsBusy = false;
+    setOpsBusy(false);
   }
 }
 
 async function checkConsistency() {
+  if (opsBusy) return;
+  opsBusy = true;
+  setOpsBusy(true);
   const out = document.getElementById('ops-out');
   out.textContent = '检查中…';
   try {
@@ -377,6 +428,9 @@ async function checkConsistency() {
     out.textContent = JSON.stringify(r, null, 2);
   } catch (e) {
     out.textContent = '检查失败：' + e.message;
+  } finally {
+    opsBusy = false;
+    setOpsBusy(false);
   }
 }
 
@@ -410,7 +464,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     gbListExpanded = !gbListExpanded;
     applyGbListCollapsed();
   });
-  document.getElementById('f').addEventListener('change', syncTitleFromFile);
+  document.getElementById('f').addEventListener('change', () => {
+    confirmedDuplicate = false;
+    syncTitleFromFile();
+  });
+  document.getElementById('title').addEventListener('input', () => { confirmedDuplicate = false; });
   applyMatListCollapsed();
   applyGbListCollapsed();
   // 动态引入 GSI，避免依赖内联 onload 属性（便于开启严格 CSP）
@@ -419,5 +477,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   s.async = true;
   s.defer = true;
   s.onload = initG;
+  s.onerror = () => setMsg('登录组件加载失败，请检查网络后刷新页面重试');
   document.head.appendChild(s);
 });
