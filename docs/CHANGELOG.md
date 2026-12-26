@@ -1,3 +1,5 @@
+## 2026-12-27 Cue 合入main并推送: 访客Cookie后端数据库改动报告(被审feat/visitor-cookie-20261227 3f64a93,基线main e32ce32,普通merge)
+- 状态已合入上线代码,首次同意访问时幂等建表; 主库Turso新增visit_device_counter(day/path/device/width/dpr/touch/theme/lang/stay/browser/returning/hits,主键为维度全列,枚举口径与代码一致,只存汇总计数不存明细)与visit_seen(visitor_hash只存SHA-256截断前32位、last_seen_day,90天过期删除、恰第90天保留、只删过期哈希不动汇总); 不改不删现有表与数据,visit_counter口径不变; 附带限流固定窗改滑动窗、GET返回{totals,devices}; 审计结论首审因returning列名未加引号被阻断,修复5处后复审通过(真实引擎建表/写入/读取实测); public/_headers未动。详见 docs/CUE.md「访客 Cookie 后端数据库改动报告」节。
 ## 2026-12-27 06:27 审计阻断修复 returning列名加引号(001,同分支 feat/visitor-cookie-20261227,上一版fed50bd,未合main正式站未动)
 - visit_device_counter 列 returning 为保留字裸写建表语法错误致同意上报恒失败,本笔仅5处列名引用加双引号(列定义/主键/插入列清单/冲突目标/读取列清单,行70/72/269/271/296),列名与接口输出字段不变其他逻辑枚举90天口径不动; 真实引擎实测(node:sqlite真实SQLite 3.53.4执行真实SQL非字符串桩,不连真库不写生产): 修复前裸写报 near returning syntax error 且上报 ok:false 设备表未建成,修复后建表三表齐/写入同意回访拒绝总量3/读取GET两行 returning 0/1 全过,_headers SHA-256 0a2e93b7…9963e 不变; 待审计复看此修复通过后合main,上线后Cue亲查线上。详见 docs/CUE.md「2026-12-27 06:27 审计阻断修复」节。
 ## 2026-12-27 06:23 保留期改90天(001,同分支 feat/visitor-cookie-20261227,站主定版覆盖180天,未合main正式站未动)
