@@ -202,8 +202,7 @@
       mHasItems = true;
       var query = mSearch ? mSearch.value : "";
       var filteredRows = filterMaterials(allRows, query, activeCategory);
-      var hasFilter = String(query || "").trim() !== "" || activeCategory !== "全部";
-      mCount.textContent = hasFilter ? filteredRows.length + " / " + allRows.length + " 份" : allRows.length + " 份";
+      mCount.textContent = filteredRows.length + " / " + allRows.length + " 份";
       applyMatHomeCollapsed();
       if (!filteredRows.length){
         var empty = document.createElement("li");

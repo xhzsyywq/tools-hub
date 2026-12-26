@@ -14,6 +14,7 @@
   var MAX_NICK = 20;
   var submitBtn = formEl.querySelector('button[type="submit"]');
   var submitting = false;
+  var lengthError = false;
   var loadSequence = 0;
   var toggleBtn = document.getElementById("btn-gb-toggle-home");
   var wrapEl = document.getElementById("guestbook-collapse-wrap");
@@ -72,6 +73,7 @@
     if (!statusEl) return;
     statusEl.textContent = text;
     statusEl.className = "gb-status" + (kind ? " is-" + kind : "");
+    lengthError = false;
   }
 
   function setSubmitting(on) {
@@ -86,7 +88,7 @@
     if (!countEl) return;
     var n = Array.from(contentEl.value).length;
     var atLimit = n >= MAX_CONTENT;
-    countEl.textContent = n + " / " + MAX_CONTENT + (atLimit ? " · 已达上限" : "");
+    countEl.textContent = n + " / " + MAX_CONTENT + (n > MAX_CONTENT ? " · 已超出上限，请删减" : atLimit ? " · 已达上限" : "");
     countEl.classList.toggle("is-near", n > MAX_CONTENT - 50 && !atLimit);
     countEl.classList.toggle("is-limit", atLimit);
   }
@@ -169,21 +171,26 @@
       });
   }
 
-  contentEl.addEventListener("input", updateCount);
+  contentEl.addEventListener("input", function () {
+    updateCount();
+    if (lengthError && Array.from(contentEl.value).length <= MAX_CONTENT) setStatus("");
+  });
   updateCount();
 
   formEl.addEventListener("submit", function (e) {
     e.preventDefault();
     if (submitting) return;
-    var content = contentEl.value.trim();
+    var rawContent = contentEl.value;
+    var content = rawContent.trim();
     // 前端先拦：空正文 / 超长 / 昵称超长，文案与服务端校验结果一致。
-    if (!content) {
-      setStatus("留言不能为空，请先写一句话再提交。", "error");
+    if (Array.from(rawContent).length > MAX_CONTENT) {
+      setStatus("留言太长了（最多 500 个 Unicode 码点），内容已保留，请删减后再提交。", "error");
+      lengthError = true;
       contentEl.focus();
       return;
     }
-    if (Array.from(content).length > MAX_CONTENT) {
-      setStatus("留言太长了（最多 500 字），请删减后再提交，删减后直接重提即可。", "error");
+    if (!content) {
+      setStatus("留言不能为空，请先写一句话再提交。", "error");
       contentEl.focus();
       return;
     }
