@@ -434,15 +434,15 @@
   function ckStored() { try { return localStorage.getItem(CK_KEY); } catch (e) { return null; } }
   /* 字段与枚举对齐 001 后端定版（feat/visitor-cookie-20261227）：consent 仅 "accepted" 算同意，
      后端据此发 sw_visitor Cookie（180天/HttpOnly/Secure/SameSite=Lax）并按设备档汇总；
-     stay/browser 为前端拟报字段（停留粗档、浏览器大类），待 001 后端补定版后对齐，
-     后端未接收前多带会被忽略，不影响计数。 */
+     stay/browser 已对齐 001 补定版（stay=lt10|10to60|gt60，browser=chrome|safari|firefox|edge|samsung|other）。 */
   function stayBucket(ms) {
     var sec = ms / 1000;
-    return sec < 10 ? "lt10s" : (sec < 60 ? "10to60s" : (sec < 300 ? "1to5min" : "gt5min"));
+    return sec < 10 ? "lt10" : (sec <= 60 ? "10to60" : "gt60");
   }
   function browserClass() {
     var ua = navigator.userAgent || "";
     if (/Edg\//.test(ua)) return "edge";
+    if (/SamsungBrowser\//.test(ua)) return "samsung";
     if (/OPR\/|Opera/.test(ua)) return "other";
     if (/Chrome\//.test(ua) || /CriOS\//.test(ua)) return "chrome";
     if (/Firefox\/|FxiOS\//.test(ua)) return "firefox";

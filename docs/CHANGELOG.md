@@ -184,3 +184,5 @@
 - 按老板意见把隐私页改成纯访客向：删除后台登录、会话 Cookie、退出按钮、Google 核验等站长控制台内容；Cookie 节改为「访客不设登录 Cookie、主题偏好存本地存储」；留言段只留收集与审核公开口径、防刷只说安全与审核不公开原始 IP；禁止内容只写访客不能发什么、违规不予显示。访问计数单列说明保留。另把隐私页页脚两链接点按高度补到 47px（原 24px）。详见 `docs/CUE.md`「隐私页访客向删改」节。
 ## 2026-12-27 Cookie 可拒绝横幅 + 设备档上报对齐 001 定版（frontend/privacy-20261227，待 Cue 审计）
 - 首页加底部 Cookie 横幅（接受/拒绝，选择只存本地、清数据重问）；接受后才发访客 Cookie（后端 `sw_visitor`，001 分支）并上报粗粒度设备档，字段/枚举已对齐 001 定版（consent/device/width/dpr/touch/theme/lang）；停留粗档 stay 与浏览器大类 browser 前端已按语义准备、待后端补定版后对齐。拒绝不发不报、不影响浏览留言切主题。隐私页 Cookie 一节收口为两类用途（记住主题偏好、回访与汇总统计改进体验）。详见 `docs/CUE.md`「Cookie 可拒绝横幅」节。
+## 2026-12-27 stay/browser 对齐 001 补定版 + 保留期文案改 90 天（frontend/privacy-20261227，待 Cue 审计）
+- 前端上报 stay 改后端三档枚举（lt10|10to60|gt60）、browser 改六类枚举（chrome|safari|firefox|edge|samsung|other），与 001 补定版 c3379f8 一致；隐私页访客 Cookie 有效期文案由 180 天改为 90 天（以 001 的 90 天新版为准）。详见 `docs/CUE.md`「Cookie 可拒绝横幅」节更新。
