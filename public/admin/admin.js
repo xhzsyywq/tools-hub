@@ -182,13 +182,15 @@ function initG() {
     client_id: '967120186435-fnmn21ima3bqfeutr64oabsvno7bhu0d.apps.googleusercontent.com',
     callback: (r) => {
       token = r.credential;
+      fetch('/api/admin/session',{method:'POST',headers:{Authorization:'Bearer '+token}}).catch(()=>{});
       load();
     },
   });
   google.accounts.id.renderButton(document.getElementById('g'), { theme: 'filled_blue', size: 'large' });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  try{ const r=await fetch('/api/admin/session'); if(r.ok){ setMsg('已登录（会话保持中）'); load(); } }catch(e){}
   document.getElementById('btn-up').addEventListener('click', up);
   document.getElementById('btn-gb-export').addEventListener('click', exportGuestbook);
   document.getElementById('btn-consistency').addEventListener('click', checkConsistency);

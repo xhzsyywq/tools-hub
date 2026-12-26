@@ -10,8 +10,42 @@ export function jsonResponse(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: JSON_HEADERS });
 }
 
+const SESSION_COOKIE = 'admin_session';
+export const SESSION_MAX_AGE = 7 * 24 * 3600; // 7 天滑动过期
+
+function b64url(bytes){let b='';new Uint8Array(bytes).forEach(c=>b+=String.fromCharCode(c));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function unb64url(str){const b=atob(str.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0));}
+async function hmac(env, data){
+  const secret = env.SESSION_SECRET || env.TURSO_AUTH_TOKEN || '';
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), {name:'HMAC',hash:'SHA-256'}, false, ['sign','verify']);
+  return {key, sig: await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(data))};
+}
+export async function makeSessionCookie(env){
+  const exp = Math.floor(Date.now()/1000) + SESSION_MAX_AGE;
+  const payload = b64url(new TextEncoder().encode(JSON.stringify({email:String(env.OWNER_EMAIL||'').toLowerCase(), exp})));
+  const {sig} = await hmac(env, payload);
+  return `${SESSION_COOKIE}=${payload}.${b64url(sig)}; Path=/api/admin; Max-Age=${SESSION_MAX_AGE}; HttpOnly; Secure; SameSite=Lax`;
+}
+export async function checkSession(request, env){
+  try{
+    const m = (request.headers.get('Cookie')||'').match(new RegExp(SESSION_COOKIE+'=([^;]+)'));
+    if(!m) return null;
+    const [payload, sig] = m[1].split('.');
+    if(!payload||!sig) return null;
+    const {key} = await hmac(env, payload);
+    const ok = await crypto.subtle.verify('HMAC', key, unb64url(sig), new TextEncoder().encode(payload));
+    if(!ok) return null;
+    const info = JSON.parse(new TextDecoder().decode(unb64url(payload)));
+    if(info.email !== String(env.OWNER_EMAIL||'').toLowerCase()) return null;
+    if(!(info.exp > Math.floor(Date.now()/1000))) return null;
+    return info;
+  }catch(e){ return null; }
+}
+
 export async function requireOwner(request, env) {
   try {
+    const sess = await checkSession(request, env);
+    if (sess) return sess;
     const auth = request.headers.get('Authorization') || '';
     if (!auth.startsWith('Bearer ')) return null;
     const token = auth.slice(7).trim();
