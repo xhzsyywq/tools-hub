@@ -1635,3 +1635,29 @@ IndieWeb 优先批（/now → /reading → /uses）内容口径定版：先走�
 - 不改：鉴权模型、30 分钟滑动续期、未登录 403、CSP、Neon 不展示、存储仅 Turso+TiDB、折叠小箭头+260ms 动效、四处折叠默认展开、上传失败分型与保留已填、409 force 放行。
 
 修复完成后在本节追加逐项结论（已修/延后）与实测证据（本地模拟 + 线上只读），真实登录验收只列清单不执行。
+
+### 修复结论（2026-12-27 03:55 +0800，已合并最新 main `5e7ac53` 后复验）
+已读 skill：仓内 `docs/skills/` 下 `proof_of_work`、`evidence_code_review`、`unslop`、`root_cause_debugging`、`impeccable`（关遥测 `IMPECCABLE_NO_STALENESS_CHECK=1`）、`frontend-design`/`ui-ux-pro-max`/`taste-skill`/`hallmark`（沿用本轮开工已读，写回注明）。
+严重度按 Cue 03:49 Q4 三档重标：U1、U2、U5 为「明显」，U3、U4 为「明显」，U6、U7、U8 为「轻微」（均已低风险修复）。无阻断项；标签入口只核体验衔接（列表展示、改标签入口、提示文案），功能正确性归标签线，本轮未改标签服务端代码。
+- U1 已修：提示/状态/进度/重复警告 `grid-column:1/-1` 跨整行；实测 computed `1 / -1`。
+- U2 已修：`setLoggedInUi()` 登录成功隐藏 GSI、403 收面板并恢复登录提示；非 403 失败不误判未登录已回归通过。不改鉴权与 30 分钟滑动续期。
+- U3 已修：桌面资料行标题与按钮同行、按钮靠右；移动端资料/留言按钮整行触控、容器纵向整行（合并后因新增「改标签」按钮，补 `@media(max-width:680px)` 纵向规则使两按钮各占整行，截图 `admin-390.png` 已复核）。
+- U4 已修：留言正文 `.gb-main` 一行，状态/时间/IP/地理 `.gb-meta` 次行弱化，内容不变、仍仅后台。
+- U5 已修：`setStatusMsg(...,isError)` 失败切 `is-error` 浅红，成功金色；实测两色不同。
+- U6 已修：分类 `list="cat-list"` + `renderList` 用已有分类填充 datalist（textContent）。
+- U7 已修：空状态引导句、维护区初始提示、`#quota` 改 div。
+- U8 已修：GSI 对象缺失兜底、箭头统一 260ms、标题/分类/标签 `autocomplete="off"`。
+明确延后不变：原生 `confirm()`/`prompt()` 保留；文件输入字号保留；不改鉴权/续期/403/CSP/Neon 展示/存储口径/折叠动效/上传分型保留已填/409 force。
+
+实测证据（合并后代码，本地模拟，未写生产、未真实登录）：
+- 本地模拟 `test_admin.py`：108/108 通过（既有回归 + 标签用例 + U1–U8 新增；桌面同行与移动端整行分端验收）。截图本地留存 `shots/admin-desktop.png`、`admin-390.png`、`admin-ops-390.png`（未入仓）。
+- 服务端单测 `test_tags.mjs`：21/21；全部改动 JS `node --check` 通过；`git diff --check` 干净；`git diff origin/main -- public/_headers` 为零，md5 `39b37fc079ef3e49bf4dd27f261f0707`。
+- 线上只读（2026-12-27 03:55 +0800）：未登录 `quota/list/consistency` 均 403；`material-tags` GET 404（接口仅 POST、未登录 POST 应 403，部署后以标签线记录为准）；线上 `_headers` 可取回（md5 与本地文件不同系响应头格式差异，仓内文件零 diff 为准）。
+
+待站主本人登录验收清单（只列步骤，不执行）：
+1. 真实登录后确认 GSI 按钮隐藏、会话过期（403）时面板收起并提示重新登录、30 分钟滑动续期不变；
+2. 手机端确认资料行两按钮整行触控、留言分行可读、失败提示红字、分类输入有建议；
+3. 标签入口衔接：列表标签展示、「改标签」入口与提示文案（功能问题转标签线）；
+4. 上传/审批/存储展示真机手感与读屏。
+
+提交：清单 `2a9926c`、代码 `343b66e`、合并 `3524da9`（合入 `origin/main` `5e7ac53`）、移动端整行补强与本文档提交见分支 `git log`；推送 `fix/admin-ux-inspect-20261227`，不合 main、不建 PR，交 Cue 审计合流。
