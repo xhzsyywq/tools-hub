@@ -434,3 +434,25 @@ Cue 修复清单（低项）：
 4. 审计 DeepSeek 修复（见 DEEPSEEK.md 修复任务），结论写回本文档。
 
 修完写回本章节：状态+commit+实测证据。不新建 MD，不加功能。
+
+## Cue 复测清单（Mousa 下发 2026-12-27，合并部署后复测）
+
+基线：main 合并 fix/deepseek-low-20261227（0d87a2d）+ Cue 低项修复（420caa4），已部署。Mousa 实测：首页200、三源各1条、admin未登录403、feed200、真404、CSP未放宽。Cue 逐条复测并写回证据（命令+输出），不新建 MD，不加功能。
+
+### 修复项逐条
+- [ ] Cue 低项：死代码已清、注释路径正确、feed 链接收紧站内
+- [ ] DeepSeek 低项：_auth 参数编码（int/float/bool/null/非法类型抛错）、delete/consistency 错误脱敏
+- [ ] 中项回归：MAINT_TOKEN 分支不存在、visit 同IP限频、guestbook-export LIMIT 500
+
+### 任务7/12 配合（站主验收时）
+- [ ] 任务7：上传 test-sync 后三源一致（配合站主，Cue 只复测接口）
+- [ ] 任务12：留言通过/拒绝/硬删后前台展示、纯文本防XSS
+
+### 全站复测
+- [ ] 三源 ?source=turso/neon/tidb 各1条一致
+- [ ] 留言提交/限流/蜜罐/超长拦截
+- [ ] 工具：字数/Base64/JSON 输入输出、复制清空
+- [ ] 移动端 375/390px 无横向溢出、导航可用
+- [ ] OG/robots/sitemap/manifest/favicon/avatar 200
+
+结论格式：通过/退回/上报 Mousa，附证据写回本节下方。
