@@ -1916,3 +1916,12 @@ Cue 裁决（03:59–04:10）：合流前做 U5 小修，仅动 `matEditTags()` 
 - 与上游 diff：三份 SKILL.md 仅文件头来源行、文内「本仓」标注（Motion/React 示例改为参数语义参考并标注本仓不引入、未入仓引用文件注记）、文末本仓检查项（prefers-reduced-motion 降级、关 JS 后内容仍成立）；无 CDN/字体/@import/script 运行时外部引入，vercel 未原文入仓、gsap 暂缓均未出现于三文件。相对基线仅 5 个文档文件（+682 行），无业务代码与数据库改动，`git diff --check` 干净。
 - `public/_headers` 零改动，SHA-256 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`（main/基线/分支三方一致），CSP 未改。
 - **结论**：通过，快进合入 main 并追加本审计结论节；后续页面/动效/无障碍工作按三份 skill 与各自本仓检查项执行。
+
+### Cue 审计合流：HIG 参考 Web 译写版通过并合入 main（2026-12-27 05:02 +0800，被审 `8c33d4c`+`f025625`，基线 `18e0f81`）
+- 远端核对：`origin/main` = `18e0f8186e0d333a9e70124bbc48542c9ae6eb0f`，`origin/docs/skills-hig-web-translation-20261227` 初审 `8c33d4c`、复审 `f025625657a3d916e223d5c9608d1a48e2c20ce2` 与交审一致，merge-base = 基线，直连无分叉，快进合入。
+- 初审退回一项：`color-web.md` 自检清单缺 reduced-motion 与关 JS 两项，与 README「保留在每份文件的自检清单里」声明不符；作者以 `f025625` 在清单末尾补一行（1 file changed, 1 insertion，其余内容未动），复审确认七份译写两项齐全、声明一致。
+- 许可证：上游 dickwu/apple-design-skill `LICENSE` 为 MIT（Copyright (c) 2026 Peilin Wu），`NOTICE.md`「Apple's text」节明确 `references/hig/` 为转录的 Apple HIG 文本、MIT 不覆盖；README 边界表述与之相符，来源仓 URL、上游 HEAD `1a49b2289d23e34be196334786c8d176827586a5` 与 MIT 署名齐全，README 所列七份上游文件大小与实测字节数一致。
+- 原文复制抽查：与上游七份原文做规范化长行（≥40 字符）与英文 8 词短语比对均 0 命中；译写内无 hex 色值、无 Dynamic Type 规格表数值（仅 1pt≈1px、44pt 等通用原则），每份文件头注明「本站译写，非 Apple 原文」。
+- 范围与硬底线：相对基线仅 10 个文档文件（+332 行），无业务代码改动；译写内 URL 仅为 Apple 出处与来源仓注释引用，无外部字体/CDN/脚本加载；`accessibility-web.md` 与已入仓 `accessibility-engineering` 分工表述无冲突；`git diff --check` 干净。
+- `public/_headers` 与基线 diff 为 0，SHA-256 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e` 不变，CSP 未改。
+- **结论**：复审通过，快进合入 main 并追加本审计结论节；后续按七份译写改页面时逐项走现有审计流程。

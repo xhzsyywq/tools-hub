@@ -1,3 +1,5 @@
+## 2026-12-27 05:02 Cue 审计合流: HIG参考Web译写版通过合入main(被审8c33d4c+f025625,基线18e0f81)
+- 初审退回color-web缺reduced-motion与关JS两项, 作者f025625仅补一行(1 file/1 insertion)复审通过, 七份译写两项齐全与README声明一致; 许可证边界(NOTICE.md: Apple文本不在MIT内)/原文复制抽查0命中/_headers SHA-256 0a2e93b7…9963e不变/diff --check干净, 仅10文档文件无业务代码。详见 `docs/CUE.md`「Cue 审计合流：HIG 参考 Web 译写版通过并合入 main」节。
 ## 2026-12-27 04:56 Cue 审计合流: 设计skill增补入仓通过合入main(被审c873a7c,基线cfb7602)
 - 远端commit/两上游MIT许可证原文/与上游diff仅标注三核通过, 仅5文档文件(+682行)无业务代码改动, _headers SHA-256 0a2e93b7…9963e不变, git diff --check干净。详见 `docs/CUE.md`「Cue 审计合流：设计 skill 增补入仓」节。
 ## 2026-12-27 04:55 设计 skill 增补入仓: apple-design/animate/accessibility-engineering(待Cue审计合流)
