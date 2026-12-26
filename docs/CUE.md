@@ -2417,3 +2417,9 @@ DDL 前 Mousa 确认已给：站内留言口径已确认（Turso 新增、每 IP
 - **修复（仅错误透传两处，不改前台、不改公开口径）**：`functions/api/admin/_auth.js` 的 `turso()` 先识别 Hrana error 响应，透传 `error.message` 为 Error message、`error.code` 为 `err.code` 后抛出；无结构化错误时仍抛原 `turso error`。`functions/api/guestbook.js` 站内分支按透传的 message 含 `UNIQUE constraint failed` 或 code 含 `constraint` 转 429，其余错误 `console.error` 记日志后向上抛，由外层回固定 500 字面量（不外泄内部错误）。对外响应形状与公开路径口径未变；`public/_headers` SHA-256 仍 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`。
 - **复测（真实 SQLite + 本地 Hrana 管道服务 + 仓库真实 turso()/guestbook.js 代码路径，9 项全过；此前 23 项回归全过）**：第一条站内 201；同 IP 同日第二条经真实管道为 429 且文案「今日已发送，明日再试」、站内仍一条；临时改名新表制造非约束 SQL 错误（no such table）时站内插入仍 500 且响应为固定字面量不外泄内部错误（日志可见 `guestbook_internal insert failed: no such table...`）；非严格 internal 走公开、公开列表不显示站内行、未登录后台口 403、登录后后台口 200 含 IP 与地理均正常。`node --check` 三文件通过。
 - **状态**：两支先不合入，推本分支新 HEAD 供重新联调超限这一条；其余五项仍等本支审计合入后放行。
+
+## 2026-12-27 07:50 站内留言错误形状修正：按 Hrana v2 规范顶层 error 透传（feat/guestbook-internal-20261227，上一版 b93054f，待 Cue 复跑超限一条后合入两支）
+- **冲突裁决（Cue 核官方 HTTP_V2_SPEC）**：上一版按 `response.type==='error'` 形状透传在真实 Turso 上永远命不中——Hrana v2 错误结果是顶层 `{type:"error", error:{message,code}}`（无 `response` 字段），成功才是 `{type:"ok", response:{...}}`。前台审计按规范形状测得第二条仍回 500 为正确结论，此前按旧形状测的「通过」结论作废。
+- **修复（只改这一处判定，其余不动）**：`functions/api/admin/_auth.js` 的 `turso()` 改判 `first.type==='error' && first.error` 透传 message/code（旧 `response.error` 形状顺带兼容）；站内分支转 429 的识别、其他错误记日志后固定 500 不外泄、002 前台（`97291d9`）与公开口径均未动。`public/_headers` SHA-256 仍 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`。
+- **复测（本地 Hrana 管道按 v2 规范顶层错误形状返回 + 真实 SQLite 真执行 + 仓库真实 turso()/guestbook.js 路径，9 项全过；此前 23 项回归全过）**：同 IP 同日第二条回 429 定版文案「今日已发送，明日再试」且站内仍一条；非约束错误（no such table）仍回固定 500 字面量不外泄内部信息；非严格 internal 走公开、公开列表不显示站内行、未登录后台口 403、登录后后台口 200 均正常。`node --check` 通过。
+- **状态**：推本分支新 HEAD 报群供 Cue 复跑超限这一条；按老板自动合入指令，复跑通过后立刻合入两支部署（新建表为已入仓报告 Mousa 已确认的幂等建表，除此之外不做别的数据库操作），不再逐项等确认。
