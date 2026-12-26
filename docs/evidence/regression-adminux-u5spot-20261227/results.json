@@ -1,0 +1,60 @@
+{
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "失败标红 is-error+浅红色",
+      "pass": true,
+      "detail": {
+        "text": "保存标签失败：有标签超过 20 字，本次未保存。请把超长标签删短后重新提交；标题、分类和标签已保留。",
+        "isError": true,
+        "color": "rgb(245, 196, 182)"
+      }
+    },
+    {
+      "check": "失败文案与旧版逐字一致",
+      "pass": true,
+      "detail": {
+        "got": "保存标签失败：有标签超过 20 字，本次未保存。请把超长标签删短后重新提交；标题、分类和标签已保留。",
+        "expected": "保存标签失败：有标签超过 20 字，本次未保存。请把超长标签删短后重新提交；标题、分类和标签已保留。"
+      }
+    },
+    {
+      "check": "进行中清旧红字",
+      "pass": true,
+      "detail": {
+        "text": "保存标签中…",
+        "isError": false,
+        "color": "rgb(224, 180, 94)"
+      }
+    },
+    {
+      "check": "成功清旧红字",
+      "pass": true,
+      "detail": {
+        "text": "标签已保存：花生",
+        "isError": false,
+        "color": "rgb(224, 180, 94)"
+      }
+    },
+    {
+      "check": "成功文案不变（标签已保存：花生）",
+      "pass": true,
+      "detail": {
+        "text": "标签已保存：花生",
+        "isError": false,
+        "color": "rgb(224, 180, 94)"
+      }
+    },
+    {
+      "check": "无效ID分支标红+文案不变",
+      "pass": true,
+      "detail": {
+        "text": "操作失败：无效的资料 ID",
+        "isError": true,
+        "color": "rgb(245, 196, 182)"
+      }
+    }
+  ]
+}

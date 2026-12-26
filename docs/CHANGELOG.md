@@ -1,5 +1,7 @@
 ## 2026-12-27 04:15 003抽验合流前两项修正: 8f94cfa长标题三档溢出0+留言双处补审核通过, 通过待合流
 - 毒标题对照4439c16(390溢2966); _headers四版哈希不变; 证据 docs/evidence/nowlongtitle-spotcheck-20261227/。
+## 2026-12-27 04:15 003 U5小修定向抽验通过: 40f6a26 matEditTags四处改走setStatusMsg失败标红/成功清红文案不变(远端HEAD 86cb5f4仅文档追加), BUG-A10-1关闭, 未合main待Cue审计
+- 独立本地mock 6/6(失败浅红rgb(245,196,182)+文案逐字一致/进行中与成功清红恢复金色/无效ID标红); 代码diff仅admin.js一文件,_headers SHA不变; 证据 docs/evidence/regression-adminux-u5spot-20261227/。详见 CUE.md「003 U5 小修定向抽验」节。
 ## 2026-12-27 03:58 003独立回归/now与文案: 通过32+补充档退回1(641/768横溢,基线已有加重), 待Cue审计
 - 被测 frontend/now-page-20261227@4439c16(基线5286997), /now14+文案12+横切6通过; 线上未部署; A13+R10未测只列。证据 docs/evidence/regression-now-copy-20261227/。
 # 改动文档（CHANGELOG）
