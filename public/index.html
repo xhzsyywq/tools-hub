@@ -368,6 +368,18 @@
   .mat-filter-btn{min-height:44px;padding:9px 16px;background:var(--raise);border:1px solid var(--line);border-radius:999px;color:var(--ink-2);font:inherit;font-size:14px;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease}
   .mat-filter-btn:hover{border-color:var(--accent);color:var(--ink)}
   .mat-filter-btn.active{background:var(--accent);color:#211503;border-color:transparent}
+  /* 标签区：派生自 /api/materials 返回的 tags，单选与分类/关键词叠加；无标签数据整区隐藏 */
+  .mat-tag-wrap{margin:0 0 14px}
+  .mat-tag-wrap[hidden]{display:none}
+  .mat-tag-label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink-3);margin:0 0 8px}
+  .mat-tag-filters{display:flex;flex-wrap:wrap;gap:8px}
+  .mat-tag-btn{min-height:44px;max-width:100%;padding:9px 16px;background:transparent;border:1px dashed rgba(233,214,191,.35);border-radius:999px;color:var(--ink-2);font:inherit;font-size:14px;cursor:pointer;overflow-wrap:anywhere;transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease}
+  .mat-tag-btn:hover{border-color:var(--accent);color:var(--ink)}
+  .mat-tag-btn.active{background:var(--accent);color:#211503;border-color:transparent;border-style:solid}
+  .mat-row-tags{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%;min-width:0}
+  .mat-chip{min-height:44px;max-width:100%;padding:8px 13px;background:transparent;border:1px solid rgba(217,164,65,.4);border-radius:999px;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;overflow-wrap:anywhere;transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease}
+  .mat-chip:hover{background:rgba(217,164,65,.12);color:var(--ink)}
+  .mat-chip.active{background:var(--accent);color:#211503;border-color:transparent}
   .mat-empty{color:var(--ink-3)}
   .gb-list{list-style:none;margin:0 0 28px;padding:0;border-top:1px solid var(--line)}
   .gb-item{padding:20px 16px;border-bottom:1px solid var(--line)}
@@ -412,6 +424,7 @@
     .btn{transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease,transform 160ms ease}
     .btn:hover{transform:translateY(-1px)}
     .mat-filter-btn:hover{transform:translateY(-1px)}
+    .mat-tag-btn:hover,.mat-chip:hover{transform:translateY(-1px)}
     .mat-clear:hover{transform:translateY(-1px)}
     .type-rows li{transition:background-color 180ms ease}
     .type-rows li:hover{background:rgba(233,214,191,.045)}
@@ -419,7 +432,7 @@
     .gb-item:hover{background:rgba(233,214,191,.03)}
   }
   @media (prefers-reduced-motion:reduce){
-    .rows li:hover,.btn:hover,.mat-filter-btn:hover,.mat-clear:hover{transform:none}
+    .rows li:hover,.btn:hover,.mat-filter-btn:hover,.mat-tag-btn:hover,.mat-chip:hover,.mat-clear:hover{transform:none}
   }
 </style>
 </head>
@@ -565,6 +578,10 @@
           <button id="materialsClear" type="button" class="mat-clear">清除筛选</button>
         </div>
         <div id="materialsFilters" class="mat-filters" role="group" aria-label="按分类筛选资料"></div>
+        <div id="materialsTagWrap" class="mat-tag-wrap" hidden>
+          <p class="mat-tag-label" id="materialsTagLabel">按标签</p>
+          <div id="materialsTagFilters" class="mat-tag-filters" role="group" aria-labelledby="materialsTagLabel"></div>
+        </div>
         <div class="collapse-wrap" id="materials-collapse-wrap"><div class="collapse-inner" id="materials-collapse-inner"><ul class="type-rows" id="materialsList">
           <li>
             <span class="type-name">图片</span>
@@ -660,7 +677,7 @@
   </div>
 </footer>
 
-<script src="/home.js"></script>
+<script src="/home.js?v=20261227-tag1"></script>
 <script src="/guestbook.js?v=20261227-1"></script>
 </body>
 </html>
