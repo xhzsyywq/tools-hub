@@ -438,3 +438,24 @@ Cue 修复清单（低项）：
 ## 复测后汇报（2026-12-27 Mousa 要求）
 
 Cue 完成复测任务后，须到 **Agent 合作空间 @Mousa** 提醒汇报，附复测结论（通过/退回/上报）与证据链接（commit / 文档章节 / 实测结果）。Mousa 收到后验收，未汇报视为未交付。
+
+### 执行记录（2026-12-27 00:40 +0800）：Cue 低项修复完成 + DeepSeek 分支审计通过并合并 PR #1
+
+基线：开工拉取至 `7e8555f`（远端 `origin/main`，2026-12-27 00:31 +0800）。已核对 `43c1d6a` 中项修复完整入仓（删 `delete`/`consistency` 的 `MAINT_TOKEN` 后门只留站主校验、`delete` 错误脱敏为固定字面量、`visit` 同 IP 限频、导出 `LIMIT 500`），本次未重复修改。硬约束全程遵守：`public/_headers` diff 为零（md5 `c03c5010…` 前后一致，线上 CSP 头仍为 `script-src 'self' https://accounts.google.com` 原值）、无外部 CDN/字体、浏览器不直连数据库、密钥只读 `env.*`、未删任何资料/留言数据、未执行 DDL/DROP、未新建 MD、未改 `docs/archive/`。
+
+**1. Cue 低项修复（commit `420caa4`，已推 `main`，未重复建 PR）**
+
+- 提交：`420caa40acf9b554d86a885f1893af3501edcf0b`「Cue低项修复: 清死代码/修注释路径/feed收紧站内链接」（8 文件，+15/-78）。过程如实记录：代码先直接提交 `main` 并用连接器 wrapper 的 git 凭据推送（裸 `git push` 因无凭据失败一次，改 wrapper 后成功 `7e8555f..420caa4`）；其后按补充指令，DeepSeek 分支走 PR 流程，`420caa4` 不重复建 PR。
+- 死代码删除（删前确认无引用）：`api/materials.js`（自述兼容旧 Vercel 部署，Pages 实际用 `functions/api/materials.js`，根目录无 `vercel.json`/`wrangler.toml`/`_redirects`）、`public/index.js`（首页实际引用 `/js-init.js`+`/home.js`+`/guestbook.js`，无 `/index.js` 引用）、`public/package.json`（`{"type":"commonjs"}`，无引用，根 `package.json` 不动）、`public/materials-test.txt`（测试文案，无引用）。全仓 grep（排除 `.git`/`docs/archive`）除待删文件自身注释外无命中；`git ls-tree HEAD` 已无此四文件（根 `package.json` 保留）。
+- 注释过期路径：`functions/api/guestbook.js`、`functions/api/admin/guestbook.js`、`functions/api/admin/guestbook-export.js` 中的 `docs/*.sql` 改为现行路径「`docs/DEEPSEEK.md` 第五部分（归档原文 `docs/archive/*.sql`）」；`functions/api/visit.js` 已在 `43c1d6a` 改为 `docs/DEEPSEEK.md`，复核无误未再改。改后 grep `docs/` 仅剩现行路径。
+- feed 收紧（`functions/feed.xml.js`）：`absoluteItemUrl` 改为只允许站内 `/materials/` 路径，与 `public/home.js` 的 `file_url` 白名单正则一致；绝对 URL 仅同域 `SITE` 时取 pathname 校验，外站/协议相对/`javascript:`/站内非 materials 路径一律回退首页。本地实测（改前外链 `evil.example.com` 与协议相对均直通，改后 12 组输入：正常/同域绝对/中文真实文件名保留，其余回退首页，`evil leaked: NONE`）；5 个改动文件 `node --check` 全过。
+- 线上只读复测（GET，`tools.sleepywhale.loc.cc`，部署检查 Cloudflare Pages `completed success`）：首页 200（34233 字节）、`/api/materials` 三源 200 各 1 条、`/feed.xml` 200 且链接为站内中文 PDF 编码 URL、`/api/guestbook` 200 `[]`、`/api/visit` 200、`/api/admin/consistency` 未登录 403、CSP 头原值。死代码三 URL（`/index.js`、`/materials-test.txt`、`/package.json`）在边缘缓存过期前仍 200（响应头 `cache-control: public, max-age=14400`、`cf-cache-status: REVALIDATED`，查询串绕缓存已 404），属 CDN 缓存延迟、非代码未部署；代码层已删除，缓存过期后自然 404，不为此改代码。§3.1/§3.2 旧状态（`6f4a0ad` 未完成验收）本次冻结期未触碰，仍待站主验收任务 7/12，不在本次低项范围。
+
+**2. DeepSeek 分支审计：通过，已建 PR #1 并合并**
+
+- 被审分支：`origin/fix/deepseek-low-20261227`，基点 `7e8555f`，2 提交：`3833529`「数据库低项修复: turso参数类型编码/删除与一致性错误脱敏」+ `e039916` docs 写回。改动仅 4 个既有文件（`_auth.js`/`delete.js`/`consistency.js`/`DEEPSEEK.md`），无新增文件/接口/功能；模拟合并 `merge-tree` exit 0 无冲突。注：合并时远端出现 Mousa 侧先行合并提交 `0d87a2d`「合并 fix/deepseek-low-20261227: 参数编码/错误脱敏 (Mousa审查通过)」，与本 PR 内容一致，最终由 PR #1 合并提交 `3a65331` 收口，无冲突、无重复代码。
+- 逐项审计（Cue 独立复现，非仅引用 DeepSeek 自报）：① CSP：`git diff main...branch -- public/_headers` 为空；② 密钥：diff 扫描无连接串/token/明文命中，只读 `env.*`；③ 危险语句：新增无 DROP/TRUNCATE/ALTER，`DELETE FROM materials` 仅原有站主逻辑重排，未扩大范围，未执行 DDL；④ 鉴权/后门：`requireOwner` 保留，`MAINT_TOKEN`/`X-Maint-Token` 在分支代码无残留，未登录 403；⑤ `turso()` 参数类型：`encodeTursoArg`（null→null、boolean→integer 1/0、安全整数→integer、有限非整数→float 且 value 为 JSON number、string→text，其余抛 TypeError，非数组 args 抛错），Cue mock 独立复现 21/21 PASS，float `typeof value === 'number'`，现有调用方仅传字符串/安全整数/空数组无回归；⑥ 错误脱敏：`delete` 外层只回固定 500 文案、各源只回 `'error'`，`consistency` 各源固定 `query failed`，grep `e.message` 无命中；⑦ 防刷/导出上限：未触碰 `visit` 限频与导出 `LIMIT 500`；⑧ 派工一致性：冻结新功能只修低项，未新建 MD、未改 archive、未动密钥/数据；⑨ 容量核对：三源各 1 条、visit 2 行合计 15、guestbook approved 0 与 Cue 线上只读复测一致，`public/` 体积差异（旧 9.60MB→约 6.79MiB，含本次删死代码）已如实标注，索引清单与库大小/行读仍待站主控制台（未验证，已标注）。
+- PR 与合并：用连接器 wrapper 建 PR #1「Cue审计通过: DeepSeek低项修复(turso参数类型/错误脱敏/容量核对)」（https://github.com/xhzsyywq/tools-hub/pull/1），描述含被审 commit、审计结论与证据摘要；审计通过后 `--merge` 合并，合并 commit `3a65331d538dcd1395bbb91719cba3b5cc32af37`，`mergedAt 2026-12-26T16:37:18Z`。合并后 `main` 已拉取，`git diff 420caa4..HEAD` 仅 DeepSeek 4 文件；线上只读复测全绿（同上：三源 200、feed 200、consistency 未登录 403、CSP 原值，Cloudflare Pages 检查 `completed success`）。
+- 回滚：代码 `git revert 3833529`，docs revert 对应提交，无数据影响。Cue 未替 DeepSeek 改数据库代码（审计独立性保持）。
+
+**3. 待站主本人清单（只列步骤，未自行执行）**：任务 7 登录 `/admin` 上传 test-sync 验三源同步；任务 12 登录验留言通过/拒绝/硬删；任务 B 登录触发导出留证（状态码/条数/归档计数/无 `ip_hash`）；任务 D 登录调一致性留 JSON；任务 C 控制台跑三库索引清单 SQL 回贴（补索引 DDL 等审计后执行）；容量面板复核（下次 2027-01-27）；任何 DROP/删数据/凭据轮换需站主确认；`id=1` 标题末尾制表符差异待数据侧确认。新增测试数据：无（本轮只读 GET，未提交留言、未增删资料）。§3.1/§3.2（`6f4a0ad`）未完成验收状态不变，不在本次冻结低项内。

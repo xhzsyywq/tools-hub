@@ -3,6 +3,7 @@
 > 历次改动记录，新改动往上加（日期 + commit + 要点 + 证据）。只记已上线/已入仓的。
 
 ## 2026-12-27
+- Cue 低项修复 + DeepSeek 审计合并（2026-12-27 00:40 +0800）：Cue 提交 `420caa4` 清死代码（`api/materials.js`、`public/index.js`、`public/package.json`、`public/materials-test.txt`，删前确认无引用）、修 3 处过期注释路径至 `DEEPSEEK.md` 第五部分/archive、feed 链接收紧为站内 `/materials/` 白名单（本地 12 组验证外链回退首页）；DeepSeek 分支 `fix/deepseek-low-20261227`（`3833529`+`e039916`）经 Cue 独立审计通过（CSP 未改/无密钥/无新增危险语句/无 MAINT_TOKEN 残留、`encodeTursoArg` mock 21/21、错误脱敏、容量核对与线上一致），建 PR #1 合并，合并 commit `3a65331`。线上只读复测：首页/feed/三源 materials/visit/guestbook 200、consistency 未登录 403、CSP 原值（死代码 URL 边缘缓存未过期属 CDN 延迟）。仅修低项，未加功能、未删数据、未执行 DDL。详见 `docs/CUE.md` 修复任务执行记录。
 - Mousa 总指挥合并与修复：无开放 PR；task5/task6 已在 main；audit 分支退回不合并（会回退前端）；删 delete/consistency 的 MAINT_TOKEN 后门分支只留站主校验、delete 错误脱敏、visit 同 IP 限频、guestbook-export LIMIT 500。
 - Cue 逐分支审计与合并处理（2026-12-27 00:26 +0800）：`task5-tools`（`e3c3b68`）、`task6-filter`（`8ae5aa0`）已在 `main` 历史中，追溯审计通过，无需合并、无 PR；`audit/deepseek-db-20261226`（`2ba8894`、`4a03280`）审计退回不合并——模拟合并会回退已上线的 `/api/visit` 上报与后台数据维护区，数据库代码已在 `main`（`d2bed8d`），回滚 SQL 已由 `099ed5a` 修正关闭。线上只读复测：materials/visit 200、consistency 未登录 403、CSP 原值。详见 `docs/CUE.md` 第四部分。仅文档改动，未改代码、未执行 DDL、未删数据。
 - Cue 按新结构写回 CUE.md 第四部分并同步本看板（2026-12-27 00:17 +0800）：§3.3 完成（545dca7、99daf24）、§3.1/§3.2 未完成验收待 Mousa 裁决后修复（6f4a0ad）、DeepSeek 审计退回+上报（被审 d2bed8d、5745d07）。本条随本次文档提交入仓，commit 以本次提交为准。
