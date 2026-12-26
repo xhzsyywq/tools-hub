@@ -1,5 +1,5 @@
-- Cue 快速审计 002 合流前两项小修正 `8f94cfa`：通过（2026-12-27 04:15 +0800，分支 `frontend/now-page-20261227`，基线 `d81156d`，未合 main）：实际 diff 仅 `public/now.html`（`.now-section h2 span` 加 `min-width:0;overflow-wrap:anywhere`）+ `public/guestbook.js:228`、`public/index.html:635` 两处补回「审核通过」+ docs 写回/证据，无其他代码改动；`public/_headers` SHA-256 仍为 `0a2e93b7…9963e`；独立复跑毒标题探针改前 390 ow597/375 ow612/1100 ow133、改后三档 ow0，正常短标题几何逐键不变，与仓内证据一致（复跑存 `docs/evidence/audit-8f94cfa-20261227/`）；一处数字出入：CUE 上文称 1100px 改前 ow165，证据与复跑为 133，不阻塞建议顺手更正。详见 `docs/CUE.md`「Cue 快速审计：002 合流前两项小修正 8f94cfa」节。
 # 改动文档（CHANGELOG）
+- Cue 快速审计 002 合流前两项小修正 `8f94cfa`：通过（2026-12-27 04:15 +0800，分支 `frontend/now-page-20261227`，基线 `d81156d`，未合 main）：实际 diff 仅 `public/now.html`（`.now-section h2 span` 加 `min-width:0;overflow-wrap:anywhere`）+ `public/guestbook.js:228`、`public/index.html:635` 两处补回「审核通过」+ docs 写回/证据，无其他代码改动；`public/_headers` SHA-256 仍为 `0a2e93b7…9963e`；独立复跑毒标题探针改前 390 ow597/375 ow612/1100 ow133、改后三档 ow0，正常短标题几何逐键不变，与仓内证据一致（复跑存 `docs/evidence/audit-8f94cfa-20261227/`）；一处数字出入：CUE 上文称 1100px 改前 ow165，证据与复跑为 133，不阻塞建议顺手更正。详见 `docs/CUE.md`「Cue 快速审计：002 合流前两项小修正 8f94cfa」节。
 
 > 历次改动记录，新改动往上加（日期 + commit + 要点 + 证据）。只记已上线/已入仓的。
 
