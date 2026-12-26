@@ -206,6 +206,9 @@
   .gb-form input[type="text"],.gb-form textarea{width:100%;min-height:44px;padding:10px 12px;background:var(--input-bg);border:1px solid var(--input-border);border-radius:10px;color:var(--text);font:inherit;font-size:16px}
   .gb-form textarea{min-height:96px;resize:vertical;line-height:1.6}
   .gb-form input[type="text"]::placeholder,.gb-form textarea::placeholder{color:var(--faint)}
+  .gb-internal{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;padding:6px 2px;cursor:pointer;font-size:14px;color:var(--sub);line-height:1.5}
+  .gb-internal input[type="checkbox"]{width:20px;height:20px;flex:none;margin:0;accent-color:var(--accent);cursor:pointer}
+  .gb-internal:hover{color:var(--text)}
   .gb-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
   .gb-count{color:var(--faint);font-size:13px}
   .gb-count.is-near{color:var(--accent-text)}
@@ -507,6 +510,7 @@
         <div class="gb-honey" aria-hidden="true">
           <label>网站<input type="text" id="guestbookWebsite" tabindex="-1" autocomplete="off" /></label>
         </div>
+        <label class="gb-internal" for="guestbookInternal"><input type="checkbox" id="guestbookInternal" />仅站长可见，不公开</label>
         <div class="gb-row">
           <button type="submit" class="btn primary">提交留言</button>
           <span class="gb-count" id="guestbookCount">0 / 500</span>
@@ -553,6 +557,6 @@
 </footer>
 
 <script src="/home.js?v=20261227-settings1"></script>
-<script src="/guestbook.js?v=20261227-1"></script>
+<script src="/guestbook.js?v=20261227-internal1"></script>
 </body>
 </html>
