@@ -1217,3 +1217,32 @@ CSP 不放宽（`public/_headers` 原值，SHA-256 同上；本轮实测线上 C
 IndieWeb 优先批（/now → /reading → /uses）内容口径定版：先走仓内 JSON 数据文件静态渲染（能静态不建表、改版走仓库发布），后台可编辑留到确有高频更新需求再加。访客文案不挂真名、纯文本防 XSS、进 sitemap 约束不变。
 
 定版后 Cue 派工开工，进展写回本文档与 CHANGELOG，完成后到 Agent 合作空间 @Mousa 汇报结论与证据，未汇报视为未交付。
+
+## 001 标签系统后台三项执行记录（2026-12-27 03:46 +0800，分支 `fix/tag-system-admin-20261227`，基线 `86690cc`，待 Cue 审计、未合 main）
+
+已读 skill：开工前已读仓内 `docs/skills/` 下 `proof_of_work`、`evidence_code_review`、`unslop`、`root_cause_debugging` 全文，`impeccable/SKILL.md`（仓内仅此一文件、无 `reference/craft-floor.md`，已核实，遥测关 `IMPECCABLE_NO_STALENESS_CHECK=1`），页面/表单相关 `frontend-design`/`ui-ux-pro-max`/`taste-skill`/`hallmark` 各读前 60 行；按 Operate 模式「精修保留现行身份」处理后台表单，不重设计。定版口径：Mousa 03:31 七项 + Cue 03:36 Q1–Q4（零 DDL 复用现有 tags 字段；整串 200 码点按规范化后存储整串含半角分隔逗号计；控制字符剔除后去重校验、剔除后为空丢弃不整单报错；含列表展示与改标签入口）。远端新提交 `836616f`（03:32 建表补充定版）仅文档，与本轮零 DDL 路线不冲突。
+
+改动（仅 `functions/api/admin/*` 与后台 `public/admin/*`，未碰前台、`public/_headers` 零改动 md5 `39b37fc079ef3e49bf4dd27f261f0707`、零 DDL、无外部资源）：
+1. 新建 `functions/api/admin/_tags.js` 共享规范化 `normalizeTags`：全角逗号转半角→剔控制字符 U+0000–001F/U+007F→逗号切分→trim（含全角空格 U+3000）→丢空段→单段超 20 码点报错→拉丁小写折叠去重保留首次→超 8 个报错→整串超 200 码点报错；错误文案固定 `tag too long (max 20 characters per tag)`/`too many tags (max 8)`/`tags too long (max 200 characters)`，空存空串；码点用 `[...s].length`。
+2. `functions/api/admin/upload.js`：魔数检查后、GitHub PUT 前调用 `normalizeTags(fd.get('tags'))`，失败 400 不存不截断（避免孤儿文件）；INSERT 参数由恒 `''` 改为规范化 tags，响应形状不变；备份整行 upsert（`_backup.js` `syncMaterialBackup`）未改。
+3. 新建 `functions/api/admin/material-tags.js`：`POST /api/admin/material-tags`，`requireOwner` 未登录 403；JSON 失败 400 `invalid json`、id 非正安全整数 400 `invalid id`、tags 非字符串 400 `invalid tags`、规范化失败 400 透传固定 error、无行 404 `material not found`，全部错误路径不写库；成功 `UPDATE … RETURNING` 后 `syncMaterialBackup` 再返回 `{ok,id,tags}`。
+4. `functions/api/admin/consistency.js`：三源查询增 `tags` 列（TiDB 数组行新增 `tagsIdx`、缺列报 shape 错误），`compare()` 新增 `tags_mismatch:[{id,main,backup}]` 原样字符串比对、只报告不修复，其余差异形状不变。
+5. `functions/api/admin/list.js`：SELECT 补 `tags` 列（管理接口专用，公开读接口字段集不变）。
+6. 后台前端：`index.html` 上传区加标签输入与提示（半角/全角逗号、单≤20 字、最多 8 个、留空无标签）；`admin.js` 列表非空标签展示「标签：xxx」+「改标签」按钮+`matEditTags()`（prompt→POST 新接口、防连点、成功提示规范化值并重拉、失败分型）；`up()` 提交 `tags` 字段；`uploadErrorText()` 新增三组分型（超 20 字/超 8 个/总超 200，均含下一步且明示标题分类标签保留）；一致性摘要展示 `tags_mismatch` 两侧原文（空侧「（空）」）并计入差异总数。
+
+实测证据（2026-12-27 03:35–03:46 +0800，本地模拟、未写生产、未真实登录）：
+- 服务端单测（`_tags.js` 复制为 `.mjs` 后 import）：21/21 通过（全角转半角、trim 含全角空格、空段丢弃、拉丁小写折叠、去重保留首次、中文不变、控制字符剔除、单标签 21/20 码点边界含 emoji 码点计数、9/8 个边界、去重后 9→8 通过、空/null/undefined 存空串、样本 id=1 不变）。注：单≤20 且最多 8 个时整串最大 167 码点，200 上限为定版保留的兜底校验（Q2 口径），单测已如实记录。
+- 本地模拟（`test_admin.py` 静态服务+路由拦截，扩展 tags 用例）：87/87 通过（既有 72 项回归含三档无横溢/触控≥44/输入 16px/存储仅 Turso+TiDB/折叠与 reduced-motion/维护区四态/上传分型/409 force；新增列表标签展示与改标签按钮、上传带 tags 请求体、tags 超限三组分型文案各异且保留已填、改标签成功规范化提示与失败分型、一致性 `tags_mismatch` 两侧展示与总数计入、390 无横溢）。截图留存本地 `shots/admin-desktop.png`、`admin-390.png`、`admin-ops-390.png`（未入仓）。
+- 静态核查：全部改动 JS `node --check` 通过、`git diff --check` 干净、`git diff origin/main -- public/_headers` 为零；`proof_of_work` skill 无自带 `scripts/verify.py`（仅 SKILL.md），该项记 INCONCLUSIVE。
+- 线上只读（2026-12-27 03:46 +0800）：未登录 `quota/list/consistency` 均 403 `forbidden`；`material-tags` 未部署返回 404 `not found`（本分支未合 main，符合预期，合入部署后应为 403）；线上 CSP 响应头为原值。
+
+未验证项：生产真实登录态全流程（真实上传带标签、存量改标签、备份同步、三源 tags 一致）、真机手感与读屏，均按约束只列清单不执行。
+
+待站主本人登录验收清单（只列步骤，不执行）：
+1. 登录后台，上传一份带标签文件（如 `片段阅读，花生`），确认列表展示规范化后 `片段阅读,花生` 且前台筛选可命中；
+2. 对存量资料点「改标签」，输入全角逗号与大写拉丁，确认保存后回显小写折叠值，清空标签确认空串保存；
+3. 上传时分别填单标签 21 字、9 个标签，确认明确报错且标题/分类/标签保留、未产生新资料；
+4. 点一致性检查，确认无标签不一致误报；如有差异行，确认显示 id 与两侧原文且数据未被自动修改；
+5. 30 分钟滑动会话保持与未登录 403 复核。
+
+提交：代码提交 + 本文档提交，推送 `fix/tag-system-admin-20261227`，不合 main、不建 PR，交 Cue 审计合流。
