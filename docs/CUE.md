@@ -2589,3 +2589,13 @@ DDL 前 Mousa 确认已给：站内留言口径已确认（Turso 新增、每 IP
 - **顺手去重（Cue 补充不阻断项）**：面板 `initPanel()` 内重复绑定的设置浮层（开/关、Escape、外点）与深浅主题监听删除，只保留壳侧在页内单份绑定，面板初始化仅同步一次开关 UI 态；版式与触控区未动。
 - **本地验证（真实接口代码路径 + 本地 mock 会话，不连生产库、不登录真实账号、不冒充真实登录态）**：接口级断言 52/52 全过（未登录 403 无管理名、已登录 200+no-store、public grep 零命中、旧名已删、SHA 不变、新增 script-src 加载与 readyState/去重断言）；真实浏览器（Chromium + 现行 CSP 头 + 本地 mock 会话）模拟自测 26/26 全过：登录成功后 panel-js 经 script 元素加载、面板与留言区初始化可见、列表/容量等功能可达、无 CSP 内联拦截错误、设置单次点击只切换一次、深浅切换可达、失败路径（panel-js 403）回壳原提示、320/375/390 无横溢。脚本在仓外 `/tmp` 运行，未入仓。
 - **待站主验收（只列不执行）**：真实谷歌登录全流程后面板完整可用性、真机触摸与窄屏横溢、读屏、加载中不跳版/不闪白真机观感。
+
+---
+## 2026-12-27 Cue 重审通过合入 main：authgate 两项阻断修复（feat/admin-js-authgate-20261227@82335759，基线 main 3d738dc，merge 8acc439e）
+- **结论：审计通过，无阻断，普通 merge 合入 main 并推送部署**。隔离副本 pull 核远端 HEAD=`82335759d88fd104c2af685036964e8ae2792899`、main=`3d738dcc8c3370c9b91bc9bd511b61c7f67f01ba` 与派工一致。相对基线恰 7 文件（`docs/CHANGELOG.md`、`docs/CUE.md`、`functions/api/admin/panel-js.js`、`functions/api/admin/panel-source.js`、删 `public/admin/admin.ca552b9e7c3c.js`、`public/admin/index.html`、`public/admin/login-shell.js`）；相对上一版 `b21d678`（d4477ff 对应提交）恰 4 文件，无额外文件；`public/_headers` 零 diff，SHA-256 仍 `63d2556daac972126b87bcdda15c779367aa6af4171a9106024d605a3eb9b28d`，CSP 未放宽（仍 `script-src 'self'`）。
+- **阻断1复核**：`login-shell.js:loadPanelJs()` 已改同源 `<script src="/api/admin/panel-js">` 元素加载，`onload` 判成功、`onerror` 回壳原提示「登录会话建立失败，请重试」不露接口名，无 `textContent` 内联注入。`panel-js.js` 复用 `requireOwner` 失败关闭、未登录通用 403、已登录 `no-store`。
+- **阻断2复核**：面板源码尾部抽 `initPanel()` + `panelInitDone` 只跑一次，`readyState!=='loading'` 立即初始化否则等 `DOMContentLoaded`；设置/主题监听已去重只留登录壳单份（面板仅 `syncThemeSwitchUi()` 一次）。
+- **未登录可下载面**：`public/` 全量 grep 管理路径全名（list/upload/delete/guestbook/guestbook-export/visit/quota/material-tags/consistency）零命中，仅 session 与 panel-js 下发口自身除外；旧静态名 `admin.js` 与 hash 名源站文件已删，`index.html` 只引 `login-shell.js`。
+- **真实浏览器复测（Chromium + 现行 CSP 头 + 本地 mock 合法会话，仓外脚本）**：登录后 script 元素加载面板、`readyState=complete` 时立即初始化、已登录文案与面板接管可见、无内联脚本被拒（仅 GSI 样式在本地源下被拒的既有本地现象，与本支无关）、设置单次点击只切换一次且二次点击回切、失败路径（panel-js 403）回壳原提示不露接口名、320/375/390 无横溢。
+- **线上抽查（tools.sleepywhale.loc.cc，merge 推送后）**：`/admin/` 200 外壳引 `login-shell.js`；未登录 `panel-js` 403 且响应体 `{"error":"forbidden"}` 无任何管理接口名；未登录 session 403；首页、`/privacy`、security.txt 均 200；CSP 头含 `upgrade-insecure-requests` 且三页一致。旧名/hash 名：源站新部署已删（破缓存随机参数 404、随机不存在路径 404），裸路径仍经 Cloudflare 边缘缓存返回旧文件 200（`Age≈44600s`、新部署后未即时清除，破缓存即 404）——属边缘缓存传播延迟、非源站残留，后续随缓存过期/清除收敛，抽查时如实登记不作源站未删误报。
+- **范围外**：logout 与 delete 顺序两项不在本支，按派工待本支合入后另开支处理，本次未顺带改动。真实谷歌登录全流程仍待站主本人验收。
