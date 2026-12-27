@@ -1,3 +1,5 @@
+## 2026-12-27 Cue 审计通过合入 main：容量黄线四项修复（frontend/capacity-export-display-20261227@0eee72f，基线 3bd9d1a，merge 7076ca2）
+- 审计通过无阻断：恰 5 文件、面板逻辑只在鉴权下发 panel-source、`_headers` SHA 不变 CSP 未放宽；独立复现恰 80% 两库整数比较、缺真值不标总数、真值1200/本批500/归档1200 不误报、quota 缺字段不显 undefined 全过，保留项不回归。普通 merge 推送部署，线上未登录 panel-js/session/list/quota/logout 均 403 仅 forbidden、首页/privacy/security.txt 与 CSP 正常。impl2（80d96dc）须重基最新 main 解决 docs/quota 文本冲突与 admin.js 复活冲突后再审，前端已预留 turso_approved_total/cursor_complete 兼容。详见 `docs/CUE.md` 尾部审计节。真实登录态待站主验收。
 ## 2026-12-27 Cue 审计通过合入 main：退出清双 Cookie + 删除主库优先（fix/logout-and-delete-order-20261227@0b78cfe4，基线 086234a，merge 3bac406）
 - 审计通过无阻断：恰 6 文件、`_headers` SHA 不变 CSP 未放宽；logout 复用 requireOwner 失败关闭、未登录仅 forbidden，已登录清两枚 Cookie 属性与签发一致，退出按钮只在鉴权后 panel-source；delete 主库失败跳过文件本体与 Neon/TiDB 并只在返回体标记待补偿。本地接口模拟 39/39 与浏览器退出复测通过，普通 merge 推送部署，线上未登录 logout/session/panel-js/list 均 403 仅 forbidden、首页/privacy/security.txt 与 CSP 正常（传播窗口内 logout 短暂 404 后收敛 403）。详见 `docs/CUE.md` 尾部审计节。真实登录后退出效果待站主验收。
 ## 2026-12-27 退出登录 + 删除主库优先顺序（fix/logout-and-delete-order-20261227，基线 main 086234a，待 Cue 审计）
