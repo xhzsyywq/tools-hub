@@ -2551,3 +2551,6 @@ DDL 前 Mousa 确认已给：站内留言口径已确认（Turso 新增、每 IP
 - **源站暴露面（004 只读核对）**：`tools` 与根域解析指向 Cloudflare 边缘，响应头 `server: cloudflare`，未发现源站 IP 直连线索；测试方「源站拿到了」若无 IP 级依据，不据此改源站配置，需举证。
 - **仍待办（只登记，不在本单执行）**：测试留言按前缀在后台由站长本人硬删（报告原 39 条 + `PROBE-SEC-P1-01`～04、`PROBE-SEC-TS2`，站内表 `PROBE-SEC-P1I-01`）；测试谷歌号口令已发群里，建议站长改密；昵称 null 是否改默认匿名待站长定；数据库四项其余在途（impl2 `80d96dc` 导出续导、002 capacity `cb35acd` 待修四项）未合 `main`，与本轮安全修复无关、不混写；真机/真实登录其余验收待站长本人。
 - **站长纪律定版**：小组只向 Cue 汇报、不单独找老板；已定版事项不再反问老板；增量合入附实测证据。
+## 2026-12-27 Cue 审计通过合入 main：CSP 补强 upgrade-insecure-requests（被审 fix/csp-upgrade-20261227@5179d921，基线 main e9cb922，merge 1631cf86）
+- **审计结论（通过，无阻断）**：连接器 wrapper 核远端分支 HEAD `5179d921b5f37b4a677d30cfc2f6af585383e509` 与自报一致、远端 main 仍为基线 `e9cb922`；隔离副本逐字 diff 恰 1 文件 `public/_headers`、1 行变化，仅第 7 行 CSP 在 `frame-ancestors 'none'` 后追加 `; upgrade-insecure-requests`，其余指令/安全头/文件未动、未改文档；改后 SHA-256 `63d2556daac972126b87bcdda15c779367aa6af4171a9106024d605a3eb9b28d` 与 001 自报及 003 合入前核对一致。普通 merge（非 force）合入 main，merge commit `1631cf86afadc011a6e85d5151f32665076bcd1b` 并推送，远端 main 已核为该值；无数据库改动。
+- **线上抽查（tools.sleepywhale.loc.cc）**：推送后短暂收敛期已过，最终普通与破缓存双路复查一致——首页 `/`、`/privacy`、`/admin/`、`/.well-known/security.txt` 均 200 且响应头 CSP 已带 `upgrade-insecure-requests`，`script-src`/`frame-src`/`connect-src` 的 `accounts.google.com` 三指令完整未受影响；未登录 `/api/admin/session` 仍 403 `{"error":"forbidden"}`。

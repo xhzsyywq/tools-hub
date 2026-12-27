@@ -1,3 +1,5 @@
+## 2026-12-27 Cue 审计通过合入 main：CSP 补强 upgrade-insecure-requests（fix/csp-upgrade-20261227@5179d921，基线 e9cb922，merge 1631cf86）
+- 审计通过无阻断：恰 1 文件 `public/_headers` 第 7 行追加 `upgrade-insecure-requests`，SHA-256 `63d2556d…9b28d` 一致；普通 merge 合入并推送；线上首页、/privacy、/admin/、security.txt 普通与破缓存均已带新指令且 Google 三指令完整，未登录 session 仍 403。详见 `docs/CUE.md` 尾部安全小节。
 ## 2026-12-27 安全测试修复收尾：逐项复现结论与两批修复合入登记（docs/security-closeout-20261227，基线 main 5246f31，仅文档）
 - 本轮只补文档收尾：P1 限流、P2 校验经复现不属实，P4 只报首页、P5 字面 /404 直达 200 按定版接受登记，P3 接口均 403 鉴权；第一批（merge 54f4035/018f7eb）移除临时白名单并补四处 429 Retry-After、昵称非字符串 400、后台 noindex，第二批（merge 0d8bcac/5246f31）后台脚本改 hash 名并新增 security.txt，`_headers` 零改不变；测试留言硬删、测试号改密、昵称 null 口径与真机验收仍待站长本人。详见 `docs/CUE.md`「安全测试修复收尾（2026-12-27）」节。
 ## 2026-12-27 Cue 审计通过合入第二批安全修复: 后台脚本改内容hash名+security.txt(fix/admin-asset-hash-20261227 a6706b6,基线018f7eb,普通merge 0d8bcacf435f550fb61de73c8fb52a12427457bc)
