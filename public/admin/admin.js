@@ -836,10 +836,15 @@ function formatConsistencySummary(r) {
   }
   const diffs = (r && r.differences) || {};
   if (diffs.tidb) lines.push(...opsDiffLines('Turso 与 TiDB 备份比对', diffs.tidb, 'Turso 主库', 'TiDB 备份'));
+  // 备份失败状态（只存 Turso、不进一致性比对）：仅提示计数，不计入 totalDiff；total 为 null 表示读取失败。
+  const backupFailures = (r && r.backup_failures) || {};
+  if (backupFailures.total === null || backupFailures.total === undefined) lines.push('备份同步失败记录：读取失败，计数未知（状态表只存 Turso，不参与一致性比对）。');
+  else if (backupFailures.total > 0) lines.push(`备份同步失败记录：${backupFailures.total} 条（同步失败留痕，只存 Turso、不参与一致性比对；处理完再次同步成功后自动清行）。`);
+  else lines.push('备份同步失败记录：0 条（状态表只存 Turso，不参与一致性比对）。');
   const totalDiff = [diffs.tidb].reduce((sum, d) => sum + (d ? (d.only_in_main || []).length + (d.only_in_backup || []).length + (d.title_mismatch || []).length + (d.tags_mismatch || []).length : 0), 0);
   const failedCount = ['turso', 'tidb'].filter((k) => !(sources[k] && sources[k].ok)).length;
   const anySourceFailed = failedCount > 0;
-  if (totalDiff === 0 && !anySourceFailed) lines.push('结论：Turso 主库与 TiDB 备份条数与标题一致，未发现差异。');
+  if (totalDiff === 0 && !anySourceFailed) lines.push('结论：Turso 主库与 TiDB 备份条数、标题与标签一致，未发现差异。');
   else if (failedCount === 2) lines.push('结论：Turso 主库与 TiDB 备份均读取失败，本次未能比对，请稍后重试；如反复失败，把这行文案发给 Cue 排查。检查只读，未改动任何数据。');
   else if (totalDiff === 0) lines.push('结论：有库读取失败，本次未能完整比对，完整结论待该库恢复后重查。');
   else lines.push(`结论：发现差异共 ${totalDiff} 项（明细见上）；备份里仅有而主库没有的记录也可能是已删未同步，需人工确认，本检查不自动删改任何数据。`);

@@ -1,5 +1,7 @@
-// GET /api/admin/consistency — 只读校验三库 materials/materials_backup 的 count、id 集合与标题。
+// GET /api/admin/consistency — 只读校验三库 materials/materials_backup 的 count、id 集合、标题与标签（tags）。
 // 只报告差异，不自动删改任何数据。未登录（且无维护令牌）403。
+// backup_sync_failures 只存 Turso、不同步 Neon/TiDB、不进一致性比对：本接口仅读其计数（backup_failures）做摘要提示，
+// 不把该表纳入三库 compare。
 import { requireOwner, deny, turso, jsonResponse } from './_auth.js';
 
 function parseId(row) {
@@ -124,6 +126,30 @@ export async function onRequestGet({ request, env }) {
       if (rows.tidb) out.differences.tidb = compare(rows.turso, rows.tidb);
     }
     if (rows.neon && rows.tidb) out.differences.neon_vs_tidb = compare(rows.neon, rows.tidb);
+
+    // 备份失败可见：只读 Turso 状态表计数（幂等建表后查询；表不存在或查询失败时计数为 null，不影响比对结论）。
+    try {
+      await turso(
+        env,
+        "CREATE TABLE IF NOT EXISTS backup_sync_failures (" +
+          'material_id INTEGER NOT NULL, source TEXT NOT NULL, ' +
+          "failed_at TEXT NOT NULL DEFAULT (datetime('now')), PRIMARY KEY (material_id, source))",
+        []
+      );
+      const failureRows = await turso(env, 'SELECT source, COUNT(*) AS c FROM backup_sync_failures GROUP BY source', []);
+      const bySource = {};
+      let total = 0;
+      for (const r of failureRows) {
+        const n = Number(r && r.c);
+        if (Number.isFinite(n) && n >= 0) {
+          bySource[String(r.source || '')] = n;
+          total += n;
+        }
+      }
+      out.backup_failures = { total, by_source: bySource };
+    } catch (_) {
+      out.backup_failures = { total: null, by_source: {} };
+    }
 
     return jsonResponse(out);
   } catch (e) {
