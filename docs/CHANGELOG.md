@@ -327,3 +327,5 @@
 
 ## 2026-12-27 20:36 后台面板 JS 鉴权下发 authgate（001，feat/admin-js-authgate-20261227，基线 main e6340475，待 Cue 审计）
 - 新增鉴权下发口 `GET /api/admin/panel-js`（复用 requireOwner，未登录通用 403 无管理名泄露，`Cache-Control: no-store`）；面板 JS 移出静态目录改为同目录字符串源码鉴权下发，旧 hash 名与旧名静态文件删除；登录页只留登录壳（GSI/session/深浅/设置浮层），登录成功卡内加载反馈后动态加载面板，失败回原提示文案。`public/` 管理路径全名 grep 零命中，`public/_headers`（SHA 63d2556d…9b28d）未动。本地隔离验证 48/48（不连生产库、不冒充真实登录），真实登录后面板可用性待站主验收。详见 `docs/CUE.md`「001 后台面板 JS 鉴权下发 authgate」节。
+
+- 2026-12-27 002 容量与导出展示四项修复（frontend/capacity-export-display-20261227，基线 main 3bd9d1a，待 Cue 审计，不合 main、不部署）：面板逻辑迁入 panel-source.js；黄线恰 80% 整数交叉乘不再漏报、缺真值不把本批数标为总数、三数按真值 vs 归档判对齐、quota 缺字段显示读取失败不显 undefined；quota 仅增 warn_mb/materials_count/guestbook_count 向后兼容，_headers 哈希 63d2556d… 不变。详见 docs/CUE.md 同日记录。

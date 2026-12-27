@@ -119,6 +119,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,.switch:focus-visible{o
 .gb-label{display:block;white-space:pre-wrap;overflow-wrap:anywhere}.gb-actions,.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.gb-actions button:last-child{border-color:var(--danger-border);color:var(--danger-text);background:var(--card)}#gb-pending-count{color:var(--accent-text);font-size:.9rem}#gb-msg:not(:empty){margin:10px 0;color:var(--ok)}
 #ops-out{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;margin:12px 0 0;color:var(--sub)}
 #up-status:not(:empty){margin-top:10px;color:var(--ok)}#up-dup-warning{margin-top:10px;color:var(--err)}
+#quota .quota-warn{color:var(--ok)}#quota .quota-warn-hit{color:var(--err)}
 #up-progress-wrap{display:flex;align-items:center;gap:10px;margin-top:8px}#up-progress-wrap[hidden]{display:none}#up-progress{flex:1 1 auto;min-width:0;height:14px;accent-color:var(--accent)}#up-progress-text{color:var(--sub);font-size:.9rem;white-space:nowrap}
 #mat-msg:not(:empty){margin:10px 0;color:var(--ok)}.mat-label{display:block;overflow-wrap:anywhere}.mat-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.mat-actions .btn-del-mat{border-color:var(--danger-border);color:var(--danger-text);background:var(--card)}
 /* 访问统计面板：吃双主题令牌；总量小块一排、按天/按页面两列、手机单列；筛选按钮 44px 热区 */
