@@ -2471,3 +2471,7 @@ DDL 前 Mousa 确认已给：站内留言口径已确认（Turso 新增、每 IP
 - 已核对提案 docs/DB-PROPOSALS-001-20261227.md：一致性只报不修（文案小修）、备份失败可见+重试+游标续导、索引先查后补、容量对齐黄线。
 - 批准范围：备份状态表 backup_sync_failures 建表（只存 Turso、不同步不进一致性比对）、索引补建（先跑检查 SQL 留痕、缺失才幂等补建，含 idx_materials_created 等 created_at 条，category 索引不建）可执行。
 - 先审后推：Cue 审计后合 main，DDL 幂等、回滚 SQL 与验收查询写回本文档+CHANGELOG。Neon 不展示、CSP 不放宽、密钥不进仓。
+## 2026-12-27 08:10 001 状态表部分增量合入 main 并部署（feat/db-proposals-impl-20261227，HEAD 8f23fea，审计通过）
+- **合入记录**：分支 `feat/db-proposals-impl-20261227` HEAD `8f23fea497811b68b926ae44f5741346e09066d8`（基线 main `06ffc608bb3c2a74e01126a3e3aa537e7798d72f`）经审计通过后以普通 merge 合入 `main`，合并 commit `78a123dcb3dbd9253ccc18296fb4b0882dde77c6`（父提交含并行临时维护口 `657d0a6`，本次仅带入状态表 3 文件，无冲突、未 force）。相对基线仅改 `functions/api/admin/_backup.js`、`functions/api/admin/consistency.js`、`public/admin/admin.js`；组长裁决追认 `admin.js` 失败计数行与全绿文案补「与标签」随本支合入。`public/_headers` SHA-256 仍为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`。
+- **状态表口径**：`_backup.js` 每源同次请求重试 1 次（短退避 300ms）后仍失败才留痕 Turso `backup_sync_failures`（`CREATE TABLE IF NOT EXISTS` 代码幂等触发兜底），成功清行；状态表只存 Turso、不同步 Neon/TiDB、不进一致性比对；`consistency.js` 仅只读计数（`backup_failures`）做摘要提示，未登录 403 不变。
+- **DDL 待办**：DDL 清单待 Mousa 在各库控制台执行（状态表建表语句见代码内 `FAILURES_DDL`，代码幂等触发兜底）；本轮未连生产库执行任何 DDL/DML。余下导出游标续导、quota 展示对齐、索引补建后续分支另行派工。

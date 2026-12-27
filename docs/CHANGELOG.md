@@ -278,3 +278,6 @@
 - 分支 `docs/db-proposals-001-20261227@87a6a57` 经组长审计附条件通过、两轮补正（状态表边界与 COUNT 真值、四处表述改正）后普通 merge 合入 `main`，仅文档（提案全文 + CUE/CHANGELOG 记录），`public/_headers` 未动。DDL 待 Mousa 确认，未落码、未动库。详见 `docs/CUE.md`「001 数据库提案合入 main」节。
 
 - 2026-12-27 08:03 Mousa 批准数据库四项提案：备份状态表建表、索引补建可执行，先审后推。
+## 2026-12-27 001 状态表部分增量合入 main（feat/db-proposals-impl-20261227，HEAD 8f23fea，审计通过）
+- 状态表部分审计通过普通 merge 合入 `main`（合并 commit `78a123dcb3dbd9253ccc18296fb4b0882dde77c6`，含并行临时维护口 `657d0a6` 父提交）：`_backup.js` 每源重试 1 次后留痕 `backup_sync_failures`（幂等建表代码触发）、成功清行；状态表只存 Turso 不进一致性比对，一致性只读计数；`admin.js` 失败计数行与全绿文案补「与标签」经组长裁决追认随本支合入。`public/_headers` 哈希不变。
+- DDL 清单待 Mousa 在各库控制台执行，代码幂等触发兜底；未连生产库执行 DDL/DML。余下导出游标续导、quota 展示、索引补建后续分支。详见 `docs/CUE.md`「001 状态表部分增量合入 main 并部署」节。
