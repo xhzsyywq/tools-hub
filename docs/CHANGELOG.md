@@ -1,3 +1,5 @@
+## 2026-12-27 08:25 Neon/TiDB 索引执行证据补记（补 DDL 四条收尾）
+- Neon `idx_mb_created(created_at DESC)` 08:15 执行，`pg_indexes` 复查 indexdef 正确、行数 2；TiDB 原语句因 TEXT 列报 Error 1170，改 `idx_mb_created(created_at(32))` 前缀版 08:19 执行，`SHOW INDEX` 复查 `Sub_part=32`、行数 2；两库执行前均只有主键索引、无同义索引。临时维护口无 token 403，执行后接口已删（`8333fa1`，线上 404）、一次性 secret 已删（env 键清单无该键）；首页 200、三源 materials 均 200 各 2 条。详见 `docs/CUE.md`「Neon/TiDB 索引执行证据补记」节。
 ## 2026-12-27 数据库 DDL 交 Mousa 执行表入仓（docs/db-ddl-mousa-20261227，基线 main 06ffc60，待 Mousa 执行）
 - 新建 `docs/DB-DDL-MOUSA-20261227.md`：Mousa 已批准四条 DDL 的可直接执行清单——Turso 状态表 `backup_sync_failures`（只存 Turso、不同步不进一致性比对）与索引 `idx_materials_created`、Neon 索引 `idx_mb_created`（DESC）、TiDB 索引 `idx_mb_created`（正序），含对应库/执行顺序/幂等说明、回滚 SQL 与三库验收查询（`sqlite_master`/`pg_indexes`/`SHOW INDEX`）；`category` 索引不建。本轮只写表、不连生产库、不执行 DDL，`public/_headers` 未动。详见 `docs/CUE.md`「数据库 DDL 交 Mousa 执行表入仓」节。
 ## 2026-12-27 Cue 快速复审通过并合入main: 登录页方向B第二轮补改(被审feat/admin-login-settings-20261227 bcf5e05,基线114a009,普通merge 5cf4356bd999e29ac867a7568b8e5648e607350b)

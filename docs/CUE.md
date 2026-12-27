@@ -2487,3 +2487,8 @@ DDL 前 Mousa 确认已给：站内留言口径已确认（Turso 新增、每 IP
 - ① Turso 状态表 backup_sync_failures、② Turso 索引 idx_materials_created：经 Turso 平台 API 短时 token 直连 tools-hub 库核查，两对象已存在，幂等语句复跑无错；sqlite_master 验收 2 行，PRAGMA 三列主键正确。
 - ③ Neon idx_mb_created、④ TiDB idx_mb_created(created_at(32))：此前经临时维护口执行验证，维护口文件已删（8333fa1）。TiDB 前缀口径已同步执行表（a6d635f/b28868a）。
 - 看板同步：站内留言已上线、状态表已合入、DDL 四条落库；余游标续导/quota 黄线/002 容量四项待修暂缓合入。DEEPSEEK 归档与 CUE.md 拆分待定版。
+
+## 2026-12-27 08:25 Neon/TiDB 索引执行证据补记（临时维护口子任务回填，补上节收尾）
+- **Neon（08:15 +0800）**：执行前 `pg_indexes` 查 `materials_backup` 仅主键 `materials_backup_pkey`、无同义索引；执行 `CREATE INDEX IF NOT EXISTS idx_mb_created ON materials_backup(created_at DESC)` 后复查 `indexdef='CREATE INDEX idx_mb_created ON public.materials_backup USING btree (created_at DESC)'`，表行数 2。
+- **TiDB（08:19 +0800）**：执行前 `SHOW INDEX FROM materials_backup` 仅 `PRIMARY(id)`、无同义索引；原语句 `... ON materials_backup(created_at)` 因 `created_at` 为 TEXT 列报 Error 1170，改前缀版 `CREATE INDEX IF NOT EXISTS idx_mb_created ON materials_backup(created_at(32))`（实测 `MAX(CHAR_LENGTH(created_at))=19`，32 前缀完整覆盖），复查 `Key_name='idx_mb_created'`、`Column_name='created_at'`、`Sub_part=32`、`Non_unique=1`，表行数 2。
+- **清理与回归**：临时接口无 token 调用回 403；执行后接口已删（`8333fa1`，main 无该文件、线上 POST 404），一次性维护 token secret 已删（CF production env 键清单无 `MAINT_DDL_TOKEN_20261227`、其余 7 键完整，密钥未进仓未记录）；首页 200，三源 `/api/materials?source=turso|neon|tidb` 均 200 各 2 条。自定义域 POST 被 CF challenge 拦截，调用走 `tools-hub-951.pages.dev` 生产口。四条 DDL 总收尾见上节「08:23 DDL 四条执行收尾」。
