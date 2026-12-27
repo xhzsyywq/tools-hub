@@ -1,3 +1,5 @@
+## 2026-12-27 Cue 审计通过合入第二批安全修复: 后台脚本改内容hash名+security.txt(fix/admin-asset-hash-20261227 a6706b6,基线018f7eb,普通merge 0d8bcacf435f550fb61de73c8fb52a12427457bc)
+- 审计通过无阻断: rename 100%内容不变(SHA-256 ca552b9e7c3c…b0926/45523字节)、index.html仅引用行改hash名(noindex保留)、新增/.well-known/security.txt 3行无私人邮箱、_headers零diff SHA-256 0a2e93b7…9963e不变、非docs明文引用为零; 本地新名200旧名404/security.txt 200 text/plain、node --check与375/390无横溢无pageerror通过。详见 docs/CUE.md「审计通过合入第二批安全修复」节。
 ## 2026-12-27 Cue 审计通过合入 main：移除临时邮箱白名单+安全三修复（被审 feat/security-fixes-20261227@063089b，基线 main b59368d，merge 54f4035）
 - 审计通过无阻断：远端 HEAD 与自报一致，改动恰 6 文件，`public/_headers` SHA-256 不变，`functions/`、`public/` 内 `TEMP_WHITELIST` 零残留，两认证文件与白名单合入前版本（60bdb8f）逐字一致仅剩正式站长一条路径；四处 429 补 Retry-After（公开 600、站内 3600）文案不变，昵称非字符串 400、缺省默认匿名、公开站内共用，后台页补 noindex 不动 _headers/CSP。隔离复跑 mock 29/29（站长放行、临时邮箱拒绝、未登录 403、昵称五类 400、两类 429 带头、noindex），与 001 自报 25/25 核心一致；普通 merge 合入并推送，旧白名单分支随后删除，详见 docs/CUE.md「Cue 审计通过合入 main：移除临时邮箱白名单+安全三修复」节。
 ## 2026-12-27 Cue 审计通过合入 main：临时邮箱白名单（被审 feat/temp-whitelist-20261227@cc0aa33，基线 main 60bdb8f，merge 521051c）
