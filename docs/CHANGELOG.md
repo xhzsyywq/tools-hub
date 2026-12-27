@@ -296,4 +296,5 @@
 ## 2026-12-27 08:51 002 前端服务器错误文案与 sitemap/canonical（待审，未合 main）
 - 从 `origin/main@60bdb8f767cb3f75da02610cbe73b0b30b2b6718` 新开 `frontend/sitemap-canonical-display-20261227`。留言非 429 的 500 以上错误固定中文，不拼接后端 error；400、429、网络失败文案不变。正式域统一 tools 子域，sitemap 包含无扩展名 `/`、`/now`、`/tools`、`/privacy`；robots、feed SITE、四页 canonical/og:url 对齐，tools/privacy 补 OG。
 - `node --check`、XML/标签核对、375/390 本地渲染无横溢及 500/599、400、两类 429、网络失败 mock 验证通过。源码 SEO 声明无根域 URL 或 `.html` 路径；旧文档留历史记录，正文相对 `.html` 链接不在本单范围。`_headers` 与 404 页未动；无生产写入/DDL。
+- 现有先解析 JSON 的逻辑下，HTML 等非 JSON 5xx 会走原网络失败文案而非新服务器文案；本地模拟 HTML 502 已验证，待审计决定是否另改解析逻辑。
 - Cue 转达 004 已确认未知路径真 404；仅直达 `/404` 静态页 200 接受并记 P5，不阻断、不改状态。Cue 转达站主已实证正文模拟 IP 未入库、后台保存真实边缘 IP 与地理，P2 的 client_ip/geo 可注入不成立。合入部署后正式站及真机验收待站主；详见本轮 `docs/CUE.md` 记录。
