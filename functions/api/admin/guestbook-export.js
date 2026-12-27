@@ -1,6 +1,10 @@
 // POST /api/admin/guestbook-export — 站主触发：把 Turso guestbook 中已审核通过的留言
 // 按 id upsert 到 TiDB 归档表 guestbook_archive。只导出必要字段，IP 哈希不导出；
 // pending/rejected 不导出；不改动任何现有数据。表结构见 docs/DEEPSEEK.md 第五部分（归档原文 docs/archive/guestbook-archive-schema.sql）。
+// 续导口径（已批准提案）：按 id 游标分页循环（每批 LIMIT 500，WHERE id > 游标）直至取尽 approved，
+// 不再用单次 LIMIT 500 截断；三数一律用无 LIMIT 的 COUNT(*) 真值，不用截断行数充当真值。
+// 返回字段双写兼容 002 前端：turso_approved_total（真值）与 turso_approved（同真值，向后兼容）、
+// cursor_complete（游标已取尽标志）；归档表是 approved 子集快照，archive_count 可小于真值（历史已删行不在导出范围）。
 import { requireOwner, deny, turso, jsonResponse } from './_auth.js';
 
 function mysqlText(value) {
@@ -72,34 +76,52 @@ export async function onRequestPost({ request, env }) {
     }
 
     // 只读 Turso：仅 approved，且不查询 ip_hash 列。
-    const rows = await turso(
-      env,
-      "SELECT id, nickname, content, status, created_at FROM guestbook WHERE status = 'approved' ORDER BY id LIMIT 500",
-      []
-    );
-
     // 幂等建表（首次触发时），归档表没有 ip_hash 列。
     await tidbQuery(env, ARCHIVE_DDL);
 
+    // 主库 approved 真值（无 LIMIT 的 COUNT），续导循环与最终对齐校验共用。
+    const trueRows = await turso(
+      env,
+      "SELECT COUNT(*) AS c FROM guestbook WHERE status = 'approved'",
+      []
+    );
+    const tursoApprovedTrue = Number(trueRows[0] && trueRows[0].c);
+
+    // 按 id 游标分页续导：每批取 id > 游标的最小 500 条，逐条 upsert 后推进游标，直至不足一批（取尽）。
+    let cursor = 0;
     let exported = 0;
-    for (const row of rows) {
-      const id = Number(row.id);
-      if (!Number.isSafeInteger(id) || id <= 0) continue;
-      const query =
-        'INSERT INTO guestbook_archive (id, nickname, content, status, created_at) VALUES (' +
-        `${id}, ${mysqlText(row.nickname)}, ${mysqlText(row.content)}, ${mysqlText('approved')}, ${mysqlDatetime(row.created_at)}) ` +
-        'ON DUPLICATE KEY UPDATE nickname=VALUES(nickname), content=VALUES(content), status=VALUES(status), created_at=VALUES(created_at), archived_at=CURRENT_TIMESTAMP';
-      await tidbQuery(env, query);
-      exported += 1;
+    let cursorComplete = false;
+    for (;;) {
+      const rows = await turso(
+        env,
+        "SELECT id, nickname, content, status, created_at FROM guestbook WHERE status = 'approved' AND id > ? ORDER BY id LIMIT 500",
+        [cursor]
+      );
+      if (!rows.length) { cursorComplete = true; break; }
+      for (const row of rows) {
+        const id = Number(row.id);
+        if (!Number.isSafeInteger(id) || id <= 0) continue;
+        const query =
+          'INSERT INTO guestbook_archive (id, nickname, content, status, created_at) VALUES (' +
+          `${id}, ${mysqlText(row.nickname)}, ${mysqlText(row.content)}, ${mysqlText('approved')}, ${mysqlDatetime(row.created_at)}) ` +
+          'ON DUPLICATE KEY UPDATE nickname=VALUES(nickname), content=VALUES(content), status=VALUES(status), created_at=VALUES(created_at), archived_at=CURRENT_TIMESTAMP';
+        await tidbQuery(env, query);
+        exported += 1;
+        if (id > cursor) cursor = id;
+      }
+      if (rows.length < 500) { cursorComplete = true; break; }
     }
 
     const countData = await tidbQuery(env, 'SELECT COUNT(*) AS c FROM guestbook_archive');
     const archiveCount = Number(firstScalar(countData));
+    const approvedTrue = Number.isFinite(tursoApprovedTrue) ? tursoApprovedTrue : null;
     return jsonResponse({
       ok: true,
-      turso_approved: rows.length,
+      turso_approved: approvedTrue,
+      turso_approved_total: approvedTrue,
       exported,
       archive_count: Number.isFinite(archiveCount) ? archiveCount : null,
+      cursor_complete: cursorComplete,
     });
   } catch (e) {
     return jsonResponse({ error: 'Internal server error' }, 500);
