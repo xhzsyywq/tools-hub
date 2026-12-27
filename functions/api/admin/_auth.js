@@ -13,20 +13,6 @@ export function jsonResponse(data, status = 200) {
 const SESSION_COOKIE = 'admin_session';
 export const SESSION_MAX_AGE = 30 * 60; // 30 分钟滑动过期（≥10分钟，退出短时间回来不重登）
 
-// 临时邮箱白名单（限时测试账号，env 注入，不硬编码邮箱）：TEMP_WHITELIST_EMAIL（单个测试邮箱）、
-// TEMP_WHITELIST_EXPIRES_AT（到期时刻，ISO 8601 UTC，如 2026-12-27T10:30:00Z）。
-// fail-closed：两变量缺一、到期格式非法、已到期一律不放行；邮箱比对严格全等（不 trim、不做大小写折叠、
-// 不做点号/加号归一化），伪造/大小写/空格绕过均拒绝。正式白名单（OWNER_EMAIL）逻辑不放宽。
-function tempWhitelistAllows(email, env) {
-  const tempEmail = env.TEMP_WHITELIST_EMAIL;
-  const expiresAt = env.TEMP_WHITELIST_EXPIRES_AT;
-  if (typeof tempEmail !== 'string' || tempEmail === '') return false;
-  if (typeof expiresAt !== 'string' || expiresAt === '') return false;
-  const expiresMs = Date.parse(expiresAt);
-  if (!Number.isFinite(expiresMs) || expiresMs <= Date.now()) return false;
-  return String(email) === tempEmail;
-}
-
 function b64url(bytes){let b='';new Uint8Array(bytes).forEach(c=>b+=String.fromCharCode(c));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function unb64url(str){const b=atob(str.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0));}
 async function hmac(env, data){
@@ -34,19 +20,17 @@ async function hmac(env, data){
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), {name:'HMAC',hash:'SHA-256'}, false, ['sign','verify']);
   return {key, sig: await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(data))};
 }
-async function makeSessionCookieForPath(env, path, email){
+async function makeSessionCookieForPath(env, path){
   const exp = Math.floor(Date.now()/1000) + SESSION_MAX_AGE;
-  // 会话内邮箱用实际登录邮箱（正式站长或临时白名单账号）；checkSession 同口径校验，临时账号到期后会话亦失效（见下）。
-  const sessionEmail = typeof email === 'string' && email !== '' ? email : String(env.OWNER_EMAIL||'').toLowerCase();
-  const payload = b64url(new TextEncoder().encode(JSON.stringify({email:sessionEmail, exp})));
+  const payload = b64url(new TextEncoder().encode(JSON.stringify({email:String(env.OWNER_EMAIL||'').toLowerCase(), exp})));
   const {sig} = await hmac(env, payload);
   return `${SESSION_COOKIE}=${payload}.${b64url(sig)}; Path=${path}; Max-Age=${SESSION_MAX_AGE}; HttpOnly; Secure; SameSite=Lax`;
 }
-export async function makeSessionCookie(env, email){
-  return makeSessionCookieForPath(env, '/api/admin', email);
+export async function makeSessionCookie(env){
+  return makeSessionCookieForPath(env, '/api/admin');
 }
-export async function makeVisitSessionCookie(env, email){
-  return makeSessionCookieForPath(env, '/api/visit', email);
+export async function makeVisitSessionCookie(env){
+  return makeSessionCookieForPath(env, '/api/visit');
 }
 export async function checkSession(request, env){
   const tokens = [];
@@ -63,10 +47,7 @@ export async function checkSession(request, env){
       const ok = await crypto.subtle.verify('HMAC', key, unb64url(sig), new TextEncoder().encode(payload));
       if (!ok) continue;
       const info = JSON.parse(new TextDecoder().decode(unb64url(payload)));
-      if (!(info.exp > Math.floor(Date.now() / 1000))) continue;
-      // 正式站长会话照旧；临时白名单会话须在到期窗口内（到期即失效，与登录口同口径 fail-closed）。
-      if (info.email === String(env.OWNER_EMAIL || '').toLowerCase()) return info;
-      if (tempWhitelistAllows(info.email, env)) return info;
+      if (info.email === String(env.OWNER_EMAIL || '').toLowerCase() && info.exp > Math.floor(Date.now() / 1000)) return info;
     } catch (e) {
       // Ignore malformed duplicate cookie values and continue with other exact-name values.
     }
@@ -89,10 +70,7 @@ export async function requireOwner(request, env) {
 
     if (info.aud !== env.GOOGLE_CLIENT_ID) return null;
     if (!['accounts.google.com', 'https://accounts.google.com'].includes(info.iss)) return null;
-    // 邮箱白名单：正式站长 OWNER_EMAIL（既有口径，小写比对）或限时临时白名单（严格全等 fail-closed）。
-    // 其余谷歌邮箱一律拒绝；email_verified 与 token exp 校验不变。
-    const isOwner = String(info.email).toLowerCase() === String(env.OWNER_EMAIL || '').toLowerCase();
-    if (!isOwner && !tempWhitelistAllows(info.email, env)) return null;
+    if (String(info.email).toLowerCase() !== String(env.OWNER_EMAIL || '').toLowerCase()) return null;
     if (String(info.email_verified) !== 'true') return null;
 
     const now = Math.floor(Date.now() / 1000);
