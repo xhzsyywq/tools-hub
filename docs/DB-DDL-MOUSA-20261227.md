@@ -47,7 +47,7 @@ CREATE INDEX IF NOT EXISTS idx_mb_created ON materials_backup(created_at DESC);
 - 幂等说明：TiDB/MySQL 不支持 `CREATE INDEX IF NOT EXISTS`，本条为普通 `CREATE INDEX`——执行前先用下方验收查询确认同名索引不存在，缺失才执行；已存在则跳过本条（重复执行普通 `CREATE INDEX` 会报「索引已存在」错误，属预期提示，不影响其他条）。其余三条均为真正的幂等语句，可无条件重复执行。
 
 ```sql
-CREATE INDEX idx_mb_created ON materials_backup(created_at);
+CREATE INDEX idx_mb_created ON materials_backup(created_at(32));
 ```
 
 ## 回滚 SQL（逐条对应，执行前请先确认需要回滚的条目）
@@ -106,7 +106,7 @@ SELECT tablename, indexname, indexdef FROM pg_indexes WHERE tablename = 'materia
 SHOW INDEX FROM materials_backup WHERE Key_name = 'idx_mb_created';
 ```
 
-期望结果：1 行，`Key_name='idx_mb_created'`、`Column_name='created_at'`（TiDB 本条为正序建索引，不带 DESC）。`SHOW INDEX` 无结果即索引缺失、执行第 ④ 条；有结果即已存在、跳过第 ④ 条。
+期望结果：1 行，`Key_name='idx_mb_created'`、`Column_name='created_at'`、`Sub_part=32`（TiDB 本条为正序前缀索引，不带 DESC；`created_at` 为 TEXT，须带 32 前缀长度，核对时确认 `Sub_part` 为 32）。`SHOW INDEX` 无结果即索引缺失、执行第 ④ 条；有结果即已存在、跳过第 ④ 条。
 
 ## 执行记录（Mousa 执行后回填）
 
