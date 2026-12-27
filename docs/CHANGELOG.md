@@ -1,3 +1,5 @@
+## 2026-12-27 09:55 Cue 审计通过合入 main：002 服务器错误文案与 sitemap/canonical（frontend/sitemap-canonical-display-20261227 efbfbe5，基线 60bdb8f，merge 3ef94df）
+- 审计通过无阻断：远端 HEAD 与自报一致，10 文件与自报一致，`public/_headers` SHA-256 不变、404 页未改、无数据库结构改动；四页 canonical/og、sitemap（`/`、`/now`、`/tools`、`/privacy`）、robots、feed SITE 统一正式域无扩展名路径，源码 SEO 无裸根域/.html 残留；本地浏览器 mock 验证 JSON 500 固定中文不外泄后端 error、400 定版文案维持、HTML 502 非 JSON 显示「网络异常」不外泄，`node --check` 与 375/390 渲染无横溢/pageerror 通过。普通 merge 合入并推送，直达 `/404` 200 仍 P5 接受。详见 `docs/CUE.md`「Cue 审计通过合入 main：002 服务器错误文案与 sitemap/canonical」节。
 ## 2026-12-27 DDL 收尾对齐顺延补记（基线 main 3eb1def，docs/closeout-align-20261227）
 - Mousa 08:23–08:25 三条收尾（9ced3af/6eb2d9f/3eb1def）已回填四条执行记录与看板后，本单顺延补齐哈希与排队项：站内留言已上线（4806e1d）、状态表已合入（78a123d）、DDL 表入仓（52ff8c0）且 TiDB 前缀 (32) 已同步（7842b5d/a6d635f/b28868a）；impl2（80d96dc）/capacity（cb35acd）仍在途未合 main，布局/说说/相册仍排队，R1–R9 真机仍待站主验收。维护口文件与一次性 secret 均已删（8333fa1，见 08:25 节），本单不恢复、不连生产库、不执行 DDL，public/_headers 未动。详见 docs/CUE.md「DDL 收尾对齐」节。
 ## 2026-12-27 08:25 Neon/TiDB 索引执行证据补记（补 DDL 四条收尾）
