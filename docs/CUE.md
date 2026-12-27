@@ -2466,3 +2466,8 @@ DDL 前 Mousa 确认已给：站内留言口径已确认（Turso 新增、每 IP
 ## 2026-12-27 08:01 001 数据库提案合入 main（仅文档，87a6a57）
 - **合入记录**：组长审计附条件通过，补正后合入。分支 `docs/db-proposals-001-20261227` HEAD `87a6a57d2264fcfe52ba01765b4048195850c2a4`（含 aad58ff 提案、ad6924b 状态表边界与 COUNT 真值补正、87a6a57 四处表述改正）以普通 merge 合入 `main`（基线 4806e1d），仅 3 个文档文件（`docs/DB-PROPOSALS-001-20261227.md`、`docs/CUE.md`、`docs/CHANGELOG.md`），无冲突。合入前核对：状态表只存 Turso 不同步不进一致性比对、COUNT(*) 真值、游标续导、三数增强、索引三点、文件头滞后登记、字段统一 `material_id` 均到位；`public/_headers` SHA-256 仍为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`，无密钥入仓。
 - **边界**：DDL 待 Mousa 确认，未落码、未动库、未连生产库；备份状态表与索引补建仅为提案草案，确认后另行派工。
+
+## 2026-12-27 08:03 Mousa 批准数据库四项提案 DDL 执行
+- 已核对提案 docs/DB-PROPOSALS-001-20261227.md：一致性只报不修（文案小修）、备份失败可见+重试+游标续导、索引先查后补、容量对齐黄线。
+- 批准范围：备份状态表 backup_sync_failures 建表（只存 Turso、不同步不进一致性比对）、索引补建（先跑检查 SQL 留痕、缺失才幂等补建，含 idx_materials_created 等 created_at 条，category 索引不建）可执行。
+- 先审后推：Cue 审计后合 main，DDL 幂等、回滚 SQL 与验收查询写回本文档+CHANGELOG。Neon 不展示、CSP 不放宽、密钥不进仓。
