@@ -316,3 +316,6 @@
 
 ## 2026-12-27 09:44 移除临时邮箱白名单并合入三项安全修复（001，feat/security-fixes-20261227，基线 main b59368d，待 Cue 审计）
 - 临时邮箱白名单逻辑从 `_auth.js`/`session.js` 移除干净（与合入前逐字一致，仅正式站长一条放行路径，`functions/`、`public/` 零残留）；`guestbook.js` 四处 429 补 Retry-After（公开 600 秒、站内 3600 秒）、昵称非字符串返回 400 且缺省仍默认匿名；后台页补 noindex 元标记。本地隔离验证 25/25，`public/_headers` 未动，不合 main、不部署，面板临时变量删除留 Mousa 仓外执行。详见 `docs/CUE.md`「001 移除临时邮箱白名单并合入三项安全修复代码」节。
+
+## 2026-12-27 20:36 后台面板 JS 鉴权下发 authgate（001，feat/admin-js-authgate-20261227，基线 main e6340475，待 Cue 审计）
+- 新增鉴权下发口 `GET /api/admin/panel-js`（复用 requireOwner，未登录通用 403 无管理名泄露，`Cache-Control: no-store`）；面板 JS 移出静态目录改为同目录字符串源码鉴权下发，旧 hash 名与旧名静态文件删除；登录页只留登录壳（GSI/session/深浅/设置浮层），登录成功卡内加载反馈后动态加载面板，失败回原提示文案。`public/` 管理路径全名 grep 零命中，`public/_headers`（SHA 63d2556d…9b28d）未动。本地隔离验证 48/48（不连生产库、不冒充真实登录），真实登录后面板可用性待站主验收。详见 `docs/CUE.md`「001 后台面板 JS 鉴权下发 authgate」节。

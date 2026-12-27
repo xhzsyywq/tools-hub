@@ -2572,3 +2572,11 @@ DDL 前 Mousa 确认已给：站内留言口径已确认（Turso 新增、每 IP
 - 验收：模拟主库删除失败时备份不被删；正常删除三源一致；一致性检查仍只报告不修复。
 
 硬约束不变：CSP 不放宽、Neon 后台不展示、密钥不进仓库、真实登录验收站长本人做。
+## 2026-12-27 20:36 001 后台面板 JS 鉴权下发 authgate（feat/admin-js-authgate-20261227，基线 main e6340475，待 Cue 审计，不合 main、不部署）
+- **基线核对**：`main=e6340475e10ad6271ee82c17b47cb56dd51af1e9`（含 CSP 合入 merge 1631cf86），`public/_headers` SHA-256 为 `63d2556daac972126b87bcdda15c779367aa6af4171a9106024d605a3eb9b28d`，本单一行未动。
+- **下发接口**：新增 `GET /api/admin/panel-js`（`functions/api/admin/panel-js.js`），复用现有 `requireOwner`（OWNER_EMAIL + 会话校验链）失败关闭；未登录回通用 403 `{error:'forbidden'}`，响应体不含管理接口名与面板代码片段；已登录回面板 JS 全文并带 `Cache-Control: no-store`。面板源码以字符串常量存同目录 `panel-source.js`（仅鉴权后代码路径含管理路径全名），`panel-js.js` 本身不含管理路径全名。
+- **登录壳拆分**：新增未登录可见的 `public/admin/login-shell.js`（只含登录必需：GSI 初始化/渲染、session 换会话、深浅切换、右上设置浮层、已有会话探测），仅暴露 `/api/admin/session` 与下发口自身路径，其余管理路径零出现。登录成功先隐藏谷歌按钮并在卡内提示行显示「登录成功，正在加载控制台…」加载反馈（不整页刷新、不跳版、不闪白），动态注入面板 JS 执行；下发失败回登录壳显示原「登录会话建立失败，请重试」文案、不露管理接口名。登录壳页版式（320 卡、GSI 按钮、设置浮层、页脚）与窄屏触控区未改尺寸；面板 DOMContentLoaded 不再重复引入 GSI/二次 initialize（壳已初始化、load() 接管已登录隐藏态）。
+- **删除旧静态**：`public/admin/admin.ca552b9e7c3c.js` 已删，旧名 `admin.js` 不存在；`public/admin/index.html` 改引 `/admin/login-shell.js`。仓内 grep：`public/` 全部文件管理路径全名（list/upload/delete/guestbook/guestbook-export/visit/quota/material-tags/consistency）零命中。
+- **功能保留口径**：面板源码除登录初始化段移交壳、尾部去重复 GSI 引入外逐行保留（列表/上传/删除/标签/留言审核与导出/访问面板/容量/一致性/30 分钟续期接线全在）；现行面板本无退出按钮，未新增。CSP 不放宽（仍 `script-src 'self'`，下发走同源接口注入执行）。
+- **本地隔离验证（真实接口代码路径 + 本地会话 Cookie，不连生产库、不登录真实账号、不冒充真实登录态）48/48 全过**：未登录 403 且体无管理名/无代码片段、已登录 200 取全文含九管理路径与十功能入口且 `no-store`、public 全量 grep 零命中、旧名/hash 名已删、index 引用与版式元素保留、加载反馈与失败回壳文案可达、`_headers` SHA 不变。脚本在仓外 `/tmp` 运行，未入仓。
+- **待站主验收（只列不执行）**：真实谷歌登录后完整面板可用性（列表/上传/删除/留言/导出/访问/容量/标签/一致性全流程）、真机触摸与窄屏（320/375/390）横溢、读屏；加载中不跳版/不闪白的真机观感。
