@@ -1,3 +1,5 @@
+## 2026-12-27 DDL 收尾对齐顺延补记（基线 main 3eb1def，docs/closeout-align-20261227）
+- Mousa 08:23–08:25 三条收尾（9ced3af/6eb2d9f/3eb1def）已回填四条执行记录与看板后，本单顺延补齐哈希与排队项：站内留言已上线（4806e1d）、状态表已合入（78a123d）、DDL 表入仓（52ff8c0）且 TiDB 前缀 (32) 已同步（7842b5d/a6d635f/b28868a）；impl2（80d96dc）/capacity（cb35acd）仍在途未合 main，布局/说说/相册仍排队，R1–R9 真机仍待站主验收。维护口文件与一次性 secret 均已删（8333fa1，见 08:25 节），本单不恢复、不连生产库、不执行 DDL，public/_headers 未动。详见 docs/CUE.md「DDL 收尾对齐」节。
 ## 2026-12-27 08:25 Neon/TiDB 索引执行证据补记（补 DDL 四条收尾）
 - Neon `idx_mb_created(created_at DESC)` 08:15 执行，`pg_indexes` 复查 indexdef 正确、行数 2；TiDB 原语句因 TEXT 列报 Error 1170，改 `idx_mb_created(created_at(32))` 前缀版 08:19 执行，`SHOW INDEX` 复查 `Sub_part=32`、行数 2；两库执行前均只有主键索引、无同义索引。临时维护口无 token 403，执行后接口已删（`8333fa1`，线上 404）、一次性 secret 已删（env 键清单无该键）；首页 200、三源 materials 均 200 各 2 条。详见 `docs/CUE.md`「Neon/TiDB 索引执行证据补记」节。
 ## 2026-12-27 数据库 DDL 交 Mousa 执行表入仓（docs/db-ddl-mousa-20261227，基线 main 06ffc60，待 Mousa 执行）
