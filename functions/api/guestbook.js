@@ -11,6 +11,13 @@ const GLOBAL_DAY = 200;       // 全站当日新增兜底上限
 const MAX_LINKS = 2;          // 正文外链超过此数拦截
 const MAX_REPEAT = 20;        // 连续相同字符超过此数拦截
 const MIN_FILL_MS = 2000;     // 渲染到提交不足 2 秒视为脚本
+const RETRY_AFTER_PUBLIC = 600;   // 公开限流 429 的 Retry-After（秒）：最短窗口 10 分钟（RATE_10MIN），到点再试
+const RETRY_AFTER_INTERNAL = 3600; // 站内每日一条 429 的 Retry-After（秒）：上限按 1 小时提示，明日（上海自然日）再试
+function tooManyResponse(message, retryAfterSeconds) {
+  const res = jsonResponse({ error: message }, 429);
+  res.headers.set('Retry-After', String(retryAfterSeconds));
+  return res;
+}
 // 敏感词黑名单（小词表，站主可增删；命中直接 400）
 const BLOCK_WORDS = [
   '博彩', '赌场', '赌博', '代孕', '发票代开', '办证', '刻章',
@@ -212,6 +219,10 @@ export async function onRequestPost({ request, env }) {
     if (!content) {
       return jsonResponse({ error: '留言不能为空' }, 400);
     }
+    // 昵称存在但非字符串（数字/对象/数组/布尔/null 等）→ 400；字段缺省才走下方默认匿名。
+    if (body.nickname !== undefined && typeof body.nickname !== 'string') {
+      return jsonResponse({ error: '昵称格式不正确' }, 400);
+    }
     const rawNick = typeof body.nickname === 'string' ? body.nickname : '';
     if (Array.from(rawNick).length > MAX_NICK) {
       return jsonResponse({ error: '昵称太长了（最多 20 字）' }, 400);
@@ -243,14 +254,14 @@ export async function onRequestPost({ request, env }) {
           'INSERT INTO guestbook_internal(nickname, content, ip_hash, client_ip, geo_country, geo_region, geo_city, sent_day) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING id',
           [nickname, content, hash, adminGeo.clientIp, adminGeo.country, adminGeo.region, adminGeo.city, sentDay]
         );
-        if (!inserted.length) return jsonResponse({ error: '今日已发送，明日再试' }, 429);
+        if (!inserted.length) return tooManyResponse('今日已发送，明日再试', RETRY_AFTER_INTERNAL);
       } catch (e) {
         // 库层唯一约束拒绝 = 同 IP 同一上海自然日已发一条（并发下应用层先查会漏检，以此为准）。
         // turso() 已透传 Hrana SQL 错误 message/code（见 _auth.js），约束冲突据此识别转 429；
         // 其他真实错误记日志后向上抛，由外层 catch 回固定 500（不外泄内部错误信息）。
         const msg = String((e && e.message) || '');
         if (msg.includes('UNIQUE constraint failed') || String((e && e.code) || '').includes('constraint')) {
-          return jsonResponse({ error: '今日已发送，明日再试' }, 429);
+          return tooManyResponse('今日已发送，明日再试', RETRY_AFTER_INTERNAL);
         }
         console.error('guestbook_internal insert failed:', msg, (e && e.code) || '');
         throw e;
@@ -283,7 +294,7 @@ export async function onRequestPost({ request, env }) {
     );
     const c = cnt[0] || {};
     if (Number(c.c10 || 0) >= RATE_10MIN || Number(c.c24 || 0) >= RATE_24H || Number(c.cday || 0) >= GLOBAL_DAY) {
-      return jsonResponse({ error: '提交太频繁了，请稍后再试' }, 429);
+      return tooManyResponse('提交太频繁了，请稍后再试', RETRY_AFTER_PUBLIC);
     }
 
     // 原子写入：条件插入，超限时不插入（与 upload.js 相同的防并发写法）。原始 IP/地理字段仅供鉴权后台读取。
@@ -303,7 +314,7 @@ export async function onRequestPost({ request, env }) {
         "SELECT id FROM guestbook WHERE ip_hash = ? AND content = ? AND created_at > datetime('now','-10 minutes') LIMIT 1",
         [hash, content]);
       if (duplicate.length) return jsonResponse({ error: '留言含不允许的内容' }, 400);
-      return jsonResponse({ error: '提交太频繁了，请稍后再试' }, 429);
+      return tooManyResponse('提交太频繁了，请稍后再试', RETRY_AFTER_PUBLIC);
     }
 
     return jsonResponse({ ok: true, pending: true }, 201);
