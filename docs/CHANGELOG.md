@@ -339,3 +339,7 @@
 - 导出改 id 游标续导至 COUNT 真值对齐，双写 turso_approved_total/turso_approved 与 cursor_complete；quota 增 warn_mb(3072/3584)、materials_count、guestbook_count（5120 不变）；留言后台幂等确保三条 created_at 索引（category 不建）。索引断言未过根因为测试漏传参，已定位修复后 16/16 全过。详见 `docs/CUE.md`「impl2」节。
 ## 2026-12-27 上传安全与维护文档（docs/upload-security-guide-20261227，基线 main 7442a0f）
 - 新增 `docs/UPLOAD-SECURITY-GUIDE-20261227.md`（详见 `docs/CUE.md` 同日记录）：按真实代码写清上传入口与鉴权、数据流顺序、安全校验逐项出处、接口契约（含 forbidden/400/409/429 与补偿字段、Cookie 的 Path 与属性）、维护方法与上线检查；不含密钥值，不改代码。
+## 2026-12-27 晚进度汇总入仓（docs/progress-evening-20261227，基线 main f7ab37e）
+- 本轮唯一新上线事项：上传安全与维护指南（`docs/UPLOAD-SECURITY-GUIDE-20261227.md`，346 行）审计通过随 `50ddbe7` 合入 main（merge `f7ab37e`）；其余已上线条目（CSP、authgate、logout/delete、002 容量四项、impl2 与 003 复测 60/60 闭环）见上文对应记录，不重复记账。详见 `docs/CUE.md`「2026-12-27 晚进度汇总」节。
+- 美术两支审计未过暂停合入：欣赏合集支（远端 HEAD `f8ac893`）4 件 mobile 天空斑驳、36 张中文元数据乱码、原参数行已删待更新图片重交；隐藏水印 48 件支（`7406e70`）多张 mobile 斑驳与 28 件未匹配重合、48 件中文元数据乱码，等 003 逐件回炉清单后回炉复验，隐私页「资源使用」节随该支尚未上线。
+- 遗留尾巴（旧 URL 边缘缓存仍 200，待 Cloudflare 清缓存后复探关单）与站主侧清单（测试留言硬删、测试号改密、昵称 null 口径、真实登录与真机验收）仅在 CUE.md 本节登记，不代做。
