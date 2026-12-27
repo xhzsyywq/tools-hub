@@ -2554,3 +2554,21 @@ DDL 前 Mousa 确认已给：站内留言口径已确认（Turso 新增、每 IP
 ## 2026-12-27 Cue 审计通过合入 main：CSP 补强 upgrade-insecure-requests（被审 fix/csp-upgrade-20261227@5179d921，基线 main e9cb922，merge 1631cf86）
 - **审计结论（通过，无阻断）**：连接器 wrapper 核远端分支 HEAD `5179d921b5f37b4a677d30cfc2f6af585383e509` 与自报一致、远端 main 仍为基线 `e9cb922`；隔离副本逐字 diff 恰 1 文件 `public/_headers`、1 行变化，仅第 7 行 CSP 在 `frame-ancestors 'none'` 后追加 `; upgrade-insecure-requests`，其余指令/安全头/文件未动、未改文档；改后 SHA-256 `63d2556daac972126b87bcdda15c779367aa6af4171a9106024d605a3eb9b28d` 与 001 自报及 003 合入前核对一致。普通 merge（非 force）合入 main，merge commit `1631cf86afadc011a6e85d5151f32665076bcd1b` 并推送，远端 main 已核为该值；无数据库改动。
 - **线上抽查（tools.sleepywhale.loc.cc）**：推送后短暂收敛期已过，最终普通与破缓存双路复查一致——首页 `/`、`/privacy`、`/admin/`、`/.well-known/security.txt` 均 200 且响应头 CSP 已带 `upgrade-insecure-requests`，`script-src`/`frame-src`/`connect-src` 的 `accounts.google.com` 三指令完整未受影响；未登录 `/api/admin/session` 仍 403 `{"error":"forbidden"}`。
+
+---
+
+## 派工 2026-12-27 20:36 Mousa：审计两项修复（登出 + 删除顺序）
+
+来源：外部代码审计（基线 e9cb922，21 个函数文件约 2100 行，无高危/中危）。站长批准修以下两项，其余加固项本轮不做。冻结新功能，只修这两项；未审不 push main，Cue 审计后合并，写回本文 + CHANGELOG，完成后在 Agent 合作空间 @Mousa 报告 commit 与实测证据。
+
+### 1. 登出与会话撤销（中低）
+- 现状：无 logout 实现、后台无退出按钮；会话 Cookie HttpOnly，30 分钟滑动过期，关标签页 Cookie 仍在，共用电脑可复用。
+- 要求：新增 `POST /api/admin/logout`，清除 `/api/admin` 与 `/api/visit` 两个 Cookie（Max-Age=0，属性与原 Cookie 一致：HttpOnly; Secure; SameSite=Lax，Path 对应）；后台页面加退出按钮，点击调用接口后回到登录态。
+- 验收：登录后点退出，再访问后台接口返回 403；未登录调用 logout 不报错、不泄露信息；CSP 不放宽、无内联脚本。
+
+### 2. 删除顺序：主库成功后才删备份（低，数据完整性）
+- 现状：`functions/api/admin/delete.js` 约 66-77 行，Turso 主库删除抛错后仍继续 neonDelete/tidbDelete，主库还在备份先丢，三库不一致。
+- 要求：确认 Turso 主库删除成功后再删 Neon/TiDB；主库失败则跳过备份删除并标记待补偿（返回中明确 turso error、备份未删），不得静默。
+- 验收：模拟主库删除失败时备份不被删；正常删除三源一致；一致性检查仍只报告不修复。
+
+硬约束不变：CSP 不放宽、Neon 后台不展示、密钥不进仓库、真实登录验收站长本人做。
