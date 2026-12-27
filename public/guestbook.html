@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="sleepywhale 留言板：有话就留一句，站主审核通过后会显示出来，由 Mousa 维护。" />
+<link rel="canonical" href="https://tools.sleepywhale.loc.cc/guestbook" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="sleepywhale" />
+<meta property="og:title" content="留言 · sleepywhale" />
+<meta property="og:description" content="有话就留一句，站主审核通过后会显示出来，由 Mousa 维护。" />
+<meta property="og:url" content="https://tools.sleepywhale.loc.cc/guestbook" />
+<meta property="og:image" content="https://tools.sleepywhale.loc.cc/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="留言 · sleepywhale" />
+<meta name="twitter:description" content="有话就留一句，站主审核通过后会显示出来，由 Mousa 维护。" />
+<meta name="twitter:image" content="https://tools.sleepywhale.loc.cc/og.png" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="192x192" href="/deepsleep-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="/deepsleep-512.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#F5F5F7" />
+<title>留言 · sleepywhale</title>
+<script src="/js-init.js"></script>
+<style>
+  :root{
+    --bg:#F5F5F7; --surface:#FFFFFF; --surface2:#FBFBFD; --text:#1D1D1F; --sub:#6E6E73; --faint:#86868B;
+    --line:#E3E3E6; --accent:#0E7C86; --accent-text:#0A6E78; --card:#FFFFFF; --navbg:rgba(251,251,253,.88);
+    --input-border:#6E7278; --input-bg:#FFFFFF; --err:#B3261E; --ok:#8A5A00; --focus-ring:#0F6FA8; --btn-hover:#1A6390; --btn-active:#145274; --glass-sh:rgba(21,36,58,.10);
+    --ink:#1D1D1F; --ink-2:#6E6E73; --ink-3:#86868B; --raise:#FBFBFD; --line-strong:#C9CDD3; --accent-hover:#1A6390; --accent-ink:#FFFFFF;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --ease:cubic-bezier(.16,1,.3,1);
+    --nav-h:64px;
+  }
+  html[data-theme="dark"]{
+    --bg:#0A141F; --surface:#122434; --surface2:#0D1D2E; --text:#EAF6FB; --sub:#A8C5D4; --faint:#7E9BB0;
+    --line:#263449; --accent:#2273A5; --accent-text:#7FD4F2; --card:#122434; --navbg:rgba(10,20,31,.72);
+    --input-border:#5A6B84; --input-bg:#101827; --err:#FFB4A8; --ok:#FFCF8A; --focus-ring:#7FD4F2; --btn-hover:#1A6390; --btn-active:#145274; --glass-sh:rgba(0,0,0,.35);
+    --ink:#EAF6FB; --ink-2:#A8C5D4; --ink-3:#7E9BB0; --raise:#1B344D; --line-strong:#3A5578; --accent-hover:#1A6390; --accent-ink:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),0px);
+  }
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+  html[data-theme="dark"] body{background:linear-gradient(165deg,#132A40 0%,var(--bg) 52%,#08111C 100%);background-attachment:fixed}
+  a{color:var(--accent-text)}
+  :focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+  .feather{flex:none;color:var(--accent-text)}
+  /* ---------- 吸顶导航（与首页一致） ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;height:var(--nav-h);
+    border-bottom:1px solid transparent;
+    transition:background-color 300ms ease,border-color 300ms ease;
+  }
+  .nav.scrolled{
+    background:var(--navbg);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-bottom-color:var(--line);
+    box-shadow:0 10px 30px var(--glass-sh);
+  }
+  html:not(.js) .nav{background:var(--surface2);border-bottom-color:var(--line)}
+  .nav-inner{height:100%;display:flex;align-items:center;gap:28px}
+  .wordmark{
+    font-weight:700;font-size:19px;letter-spacing:.01em;
+    text-decoration:none;display:inline-flex;align-items:center;gap:9px;min-height:44px;
+    white-space:nowrap;
+  }
+  .nav-links{display:flex;gap:4px;margin-left:auto}
+  .nav-links a{
+    position:relative;text-decoration:none;color:var(--ink-2);font-size:15px;white-space:nowrap;
+    padding:8px 14px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+    transition:color 160ms ease;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:14px;right:14px;bottom:4px;height:1px;
+    background:var(--accent);transform:scaleX(0);transform-origin:left;
+    transition:transform 240ms var(--ease);
+  }
+  .nav-links a:hover{color:var(--ink);background:var(--surface2);border-radius:999px}
+  .nav-links a:hover::after{transform:scaleX(1)}
+  .nav-links a[aria-current="page"]{color:var(--ink);background:var(--surface2);border-radius:999px}
+  .nav-links a[aria-current="page"]::after{transform:scaleX(1)}
+  /* ---------- 页头 ---------- */
+  .page-head{padding:56px 0 8px}
+  .page-meta{
+    font-family:var(--mono);font-size:13px;color:var(--ink-3);letter-spacing:.06em;
+    display:flex;align-items:center;gap:12px;margin:0 0 16px;flex-wrap:wrap;
+  }
+  .page-meta::before{content:"";width:32px;height:1px;background:var(--accent);flex:none}
+  h1{
+    font-weight:700;
+    font-size:clamp(34px,5vw,46px);line-height:1.15;letter-spacing:-.01em;
+    margin:0 0 14px;text-wrap:balance;
+  }
+  .page-lede{color:var(--ink-2);margin:0;max-width:38em}
+  /* ---------- 留言（自首页原样迁入） ---------- */
+  .collapse-wrap{display:grid;grid-template-rows:1fr;overflow:hidden;visibility:visible;transition:grid-template-rows .26s cubic-bezier(.2,0,0,1),visibility 0s linear 0s}
+  .collapse-wrap.is-collapsed{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .26s cubic-bezier(.2,0,0,1),visibility 0s linear .26s}
+  .collapse-inner{overflow:hidden;min-height:0;min-width:0}
+  .collapse-head{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+  .collapse-toggle{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:50%;color:var(--sub);font:inherit;cursor:pointer;box-shadow:0 2px 6px var(--glass-sh);transition:transform .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease}
+  .collapse-toggle[hidden]{display:none}
+  .collapse-chevron{flex:none;transition:transform 260ms cubic-bezier(.2,0,0,1)}
+  .collapse-toggle[aria-expanded="true"] .collapse-chevron{transform:rotate(90deg)}
+  .collapse-toggle[aria-expanded="false"] .collapse-chevron{transform:rotate(0deg)}
+  @media (hover:hover) and (pointer:fine){.collapse-toggle:hover{border-color:var(--accent-text);color:var(--text)}}
+  .collapse-toggle:active,.gb-retry:active{transform:translateY(1px) scale(.99);transition-duration:100ms}
+  html:not(.js) .collapse-wrap{grid-template-rows:1fr}
+  .gb-section{padding:28px 0 0}
+  .gb-section h2{
+    font-weight:700;font-size:clamp(24px,3.4vw,30px);
+    line-height:1.3;margin:0 0 14px;text-wrap:balance;
+    display:flex;align-items:center;gap:12px;
+  }
+  .gb-list{list-style:none;margin:0;padding:0}
+  .gb-item{padding:14px 4px;border-bottom:1px solid var(--line);transition:background-color .18s ease}
+  @media (hover:hover) and (pointer:fine){.gb-item:hover{background:var(--surface2)}}
+  .gb-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .gb-name{font-weight:600}
+  .gb-city{color:var(--faint);font-size:13px}
+  .gb-time{color:var(--faint);font-size:13px}
+  .gb-content{margin:6px 0 0;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap}
+  .gb-empty{color:var(--faint);padding:12px 4px}
+  .gb-form{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+  .gb-form input[type="text"],.gb-form textarea{width:100%;min-height:44px;padding:10px 12px;background:var(--input-bg);border:1px solid var(--input-border);border-radius:10px;color:var(--text);font:inherit;font-size:16px}
+  .gb-form textarea{min-height:96px;resize:vertical;line-height:1.6}
+  .gb-form input[type="text"]::placeholder,.gb-form textarea::placeholder{color:var(--faint)}
+  .gb-internal{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;padding:6px 2px;cursor:pointer;font-size:14px;color:var(--sub);line-height:1.5}
+  .gb-internal input[type="checkbox"]{width:20px;height:20px;flex:none;margin:0;accent-color:var(--accent);cursor:pointer}
+  .gb-internal:hover{color:var(--text)}
+  .gb-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
+  .gb-count{color:var(--faint);font-size:13px}
+  .gb-count.is-near{color:var(--accent-text)}
+  .gb-count.is-limit{color:var(--err);font-weight:600}
+  .gb-status{color:var(--sub);font-size:14px;margin:10px 0 0;min-height:20px}
+  .gb-status.is-ok{color:var(--ok);font-weight:600}
+  .gb-status.is-warn{color:var(--accent-text)}
+  .gb-status.is-error{color:var(--err);font-weight:600}
+  .gb-hint{color:var(--faint);font-size:13px;margin:10px 0 0;line-height:1.6}
+  .gb-retry{min-height:44px;padding:9px 15px;background:transparent;border:1px solid var(--line-strong);border-radius:8px;color:var(--accent-text);font:inherit;font-size:14px;cursor:pointer;transition:transform .18s ease,border-color .18s ease}
+  @media (hover:hover) and (pointer:fine){.gb-retry:hover{border-color:var(--accent)}}
+  .gb-form button[type="submit"]:disabled{opacity:.6;cursor:wait}
+  .gb-honey{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden}
+  .btn{border-radius:10px;padding:0 24px;font-size:15px;border:1px solid var(--accent);min-height:48px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,filter .18s ease;font-family:inherit}
+  .btn.primary{background:var(--accent);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px rgba(14,124,134,.28)}
+  @media (hover:hover) and (pointer:fine){.btn.primary:hover{transform:translateY(-1px);background:var(--btn-hover)}.btn.primary:hover:active{transform:translateY(1px) scale(.99)}}
+  .btn.primary:active{background:var(--btn-active);transform:translateY(1px) scale(.99);transition-duration:100ms}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  /* ---------- 页脚（与首页一致） ---------- */
+  footer{margin-top:96px;border-top:1px solid var(--line)}
+  .footer-inner{
+    display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+    padding-top:32px;padding-bottom:40px;
+  }
+  .footer-brand{
+    font-weight:700;font-size:17px;
+    display:inline-flex;align-items:center;gap:9px;
+  }
+  .footer-note{color:var(--ink-3);font-size:14px}
+  .footer-links{margin-left:auto;display:flex;gap:8px}
+  .footer-links a{
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;
+    color:var(--ink-2);text-decoration:none;font-size:15px;border-radius:8px;white-space:nowrap;
+    transition:color 160ms ease,background-color 160ms ease;
+  }
+  .footer-links a:hover{color:var(--ink);background:var(--surface2)}
+  .footer-links svg{transition:transform 200ms var(--ease)}
+  .footer-links a:hover svg{transform:translate(2px,-2px)}
+  /* ---------- 响应式 ---------- */
+  @media (max-width:640px){
+    .wrap{padding:0 20px}
+    .nav{height:auto}
+    .nav-inner{gap:14px;height:auto;flex-wrap:wrap;row-gap:2px;padding-top:6px;padding-bottom:6px}
+    .nav-links{flex-wrap:wrap}
+    .wordmark{font-size:17px}
+    .nav-links a{padding:8px 9px;font-size:14px}
+    .nav-links a::after{left:9px;right:9px}
+    .page-head{padding-top:40px}
+    .footer-links{margin-left:0}
+  }
+  @media (max-width:400px){
+    .nav-inner{gap:8px}
+    .wordmark{font-size:15px}
+    .nav-links{flex-basis:100%;margin-left:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+    .nav-links a{padding:8px 2px;font-size:13px;min-width:0;min-height:44px}
+    .nav-links a::after{left:5px;right:5px}
+  }
+  html.theme-anim body{transition:background-color .18s ease,color .18s ease}
+  html.theme-anim .nav,html.theme-anim .gb-form{transition:background-color .18s ease,border-color .18s ease,color .18s ease}
+  @media print{
+    .nav-links,.footer-links{display:none !important}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{
+      animation-duration:.01ms !important;animation-delay:0ms !important;
+      transition-duration:.01ms !important;transition-delay:0ms !important;
+    }
+  }
+  @media (hover:hover) and (pointer:fine){
+    .btn-hover{transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease,transform 160ms ease}
+  }
+  footer{border-top:1px solid var(--line);margin-top:40px}
+  .footer-inner{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;padding-bottom:26px;color:var(--faint);font-size:13px}
+  .footer-brand{display:inline-flex;align-items:center;gap:8px;color:var(--sub);font-weight:600}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="wordmark" href="/" aria-label="sleepywhale 回首页">
+      <svg class="feather" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+      sleepywhale
+    </a>
+    <nav class="nav-links" aria-label="站内导航">
+      <a href="/now.html">现在</a>
+      <a href="/#tools">工具</a>
+      <a href="/materials.html">学习资料</a>
+      <a href="/art.html">美术欣赏</a>
+      <a href="/guestbook.html" aria-current="page">留言</a>
+      <a href="/about.html">关于</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="page-head">
+    <p class="page-meta"><span>由 Mousa 维护</span><span aria-hidden="true">·</span><span>审核后显示</span></p>
+    <h1>留言</h1>
+    <p class="page-lede">有话就留一句，站主审核通过后会显示出来。</p>
+  </div>
+
+  <section class="gb-section" id="guestbook" aria-label="留言板">
+    <h2>留言板 <span class="collapse-head"><button id="btn-gb-toggle-home" type="button" class="collapse-toggle" aria-expanded="true" aria-controls="guestbook-collapse-wrap" aria-label="收起留言" title="收起留言" hidden><svg class="collapse-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button></span></h2>
+    <div class="collapse-wrap" id="guestbook-collapse-wrap">
+      <div class="collapse-inner" id="guestbook-collapse-inner">
+        <ul class="gb-list" id="guestbookList">
+          <li class="gb-empty">还没有留言，来留第一句。</li>
+        </ul>
+    <form class="gb-form" id="guestbookForm" novalidate>
+      <input type="text" id="guestbookNickname" placeholder="昵称（选填）" maxlength="20" autocomplete="off" aria-label="昵称（选填）" />
+      <p class="gb-hint" id="guestbookHint">昵称选填，不填将显示为“匿名访客”；正文最多 500 个 Unicode 码点，组合 emoji 可能计为多个。</p>
+      <p class="gb-hint">提交留言即表示同意<a href="/privacy.html#prohibited">禁止内容</a>说明，请勿发布涉政、违法、色情暴力、赌博毒品、侮辱诽谤、人肉隐私、广告引流、恶意代码欺诈或侵权等禁止内容；违规可不经通知删除或拒绝显示。详见<a href="/privacy.html#privacy">隐私政策</a>。</p>
+      <textarea id="guestbookContent" placeholder="说点什么…" aria-label="留言内容" aria-describedby="guestbookHint guestbookCount"></textarea>
+      <div class="gb-honey" aria-hidden="true">
+        <label>网站<input type="text" id="guestbookWebsite" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <label class="gb-internal" for="guestbookInternal"><input type="checkbox" id="guestbookInternal" />仅站长可见，不公开</label>
+      <div class="gb-row">
+        <button type="submit" class="btn primary">提交留言</button>
+        <span class="gb-count" id="guestbookCount">0 / 500</span>
+      </div>
+      <p class="gb-status" id="guestbookStatus" role="status"></p>
+    </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <span class="footer-brand">
+      <svg class="feather" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+      sleepywhale
+    </span>
+    <span class="footer-note">由 Mousa 维护的个人网站 · 不用登录</span>
+    <div class="footer-links">
+      <a href="/">回首页
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m0 0-6 6m6-6 6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+<script src="/guestbook-page.js?v=20261227-pagination1"></script>
+</body>
+</html>
