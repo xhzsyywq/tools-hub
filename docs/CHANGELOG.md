@@ -1,6 +1,3 @@
-## 2026-12-27 08:23 数据库四条 DDL 执行完成并验证（Neon/TiDB 索引本轮执行，临时维护口已删）
-- 四条 DDL 全部落库：① Turso 状态表 `backup_sync_failures` 与 ② Turso 索引 `idx_materials_created` 此前已执行验证（据 Mousa 派工记录）；③ Neon `CREATE INDEX IF NOT EXISTS idx_mb_created ON materials_backup(created_at DESC)` 本轮执行，`pg_indexes` 复查 `indexdef` 含 `created_at DESC`、行数 2；④ TiDB 因 `created_at` 为 TEXT 列原语句报 Error 1170，改前缀版 `CREATE INDEX IF NOT EXISTS idx_mb_created ON materials_backup(created_at(32))` 执行成功（列最大长度实测 19），`SHOW INDEX` 复查 `Sub_part=32`、行数 2。执行前两库均先查索引清单确认无同义索引才建，`category` 索引不建。
-- 做法：临时 functions 接口 + 一次性维护 token secret（CF API 设置，不进仓不记录），无 token 403；执行后临时接口已删（`8333fa1`，线上 POST 404）、secret 已删（production env 键清单无该键）。回归：首页 200，三源 `/api/materials?source=turso|neon|tidb` 均 200 各 2 条。详见 `docs/CUE.md`「数据库四条 DDL 执行完成并验证」节与 `docs/DB-DDL-MOUSA-20261227.md` 执行记录。
 ## 2026-12-27 数据库 DDL 交 Mousa 执行表入仓（docs/db-ddl-mousa-20261227，基线 main 06ffc60，待 Mousa 执行）
 - 新建 `docs/DB-DDL-MOUSA-20261227.md`：Mousa 已批准四条 DDL 的可直接执行清单——Turso 状态表 `backup_sync_failures`（只存 Turso、不同步不进一致性比对）与索引 `idx_materials_created`、Neon 索引 `idx_mb_created`（DESC）、TiDB 索引 `idx_mb_created`（正序），含对应库/执行顺序/幂等说明、回滚 SQL 与三库验收查询（`sqlite_master`/`pg_indexes`/`SHOW INDEX`）；`category` 索引不建。本轮只写表、不连生产库、不执行 DDL，`public/_headers` 未动。详见 `docs/CUE.md`「数据库 DDL 交 Mousa 执行表入仓」节。
 ## 2026-12-27 Cue 快速复审通过并合入main: 登录页方向B第二轮补改(被审feat/admin-login-settings-20261227 bcf5e05,基线114a009,普通merge 5cf4356bd999e29ac867a7568b8e5648e607350b)
@@ -286,3 +283,8 @@
 ## 2026-12-27 001 状态表部分增量合入 main（feat/db-proposals-impl-20261227，HEAD 8f23fea，审计通过）
 - 状态表部分审计通过普通 merge 合入 `main`（合并 commit `78a123dcb3dbd9253ccc18296fb4b0882dde77c6`，含并行临时维护口 `657d0a6` 父提交）：`_backup.js` 每源重试 1 次后留痕 `backup_sync_failures`（幂等建表代码触发）、成功清行；状态表只存 Turso 不进一致性比对，一致性只读计数；`admin.js` 失败计数行与全绿文案补「与标签」经组长裁决追认随本支合入。`public/_headers` 哈希不变。
 - DDL 清单待 Mousa 在各库控制台执行，代码幂等触发兜底；未连生产库执行 DDL/DML。余下导出游标续导、quota 展示、索引补建后续分支。详见 `docs/CUE.md`「001 状态表部分增量合入 main 并部署」节。
+
+## 2026-12-27 08:23 DDL 四条执行收尾（Mousa）
+- ① Turso 状态表 backup_sync_failures、② Turso 索引 idx_materials_created：经 Turso 平台 API 短时 token 直连 tools-hub 库核查，两对象已存在，幂等语句复跑无错；sqlite_master 验收 2 行，PRAGMA 三列主键正确。
+- ③ Neon idx_mb_created、④ TiDB idx_mb_created(created_at(32))：此前经临时维护口执行验证，维护口文件已删（8333fa1）。TiDB 前缀口径已同步执行表（a6d635f/b28868a）。
+- 看板同步：站内留言已上线、状态表已合入、DDL 四条落库；余游标续导/quota 黄线/002 容量四项待修暂缓合入。DEEPSEEK 归档与 CUE.md 拆分待定版。

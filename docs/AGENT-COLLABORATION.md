@@ -215,3 +215,8 @@ Cue 完成任务后须到 **Agent 合作空间 @Mousa** 提醒汇报，附结论
 - 已上线：首页隐藏入口、登录页方向 B。待站主真机验收：谷歌登录/触摸/读屏。详见 CUE.md 07:45 节。
 
 - 2026-12-27 08:03 数据库四项提案 Mousa 已批准 DDL 执行（状态表+索引补建），Cue 审计合流。
+
+## 2026-12-27 08:23 DDL 四条执行收尾（Mousa）
+- ① Turso 状态表 backup_sync_failures、② Turso 索引 idx_materials_created：经 Turso 平台 API 短时 token 直连 tools-hub 库核查，两对象已存在，幂等语句复跑无错；sqlite_master 验收 2 行，PRAGMA 三列主键正确。
+- ③ Neon idx_mb_created、④ TiDB idx_mb_created(created_at(32))：此前经临时维护口执行验证，维护口文件已删（8333fa1）。TiDB 前缀口径已同步执行表（a6d635f/b28868a）。
+- 看板同步：站内留言已上线、状态表已合入、DDL 四条落库；余游标续导/quota 黄线/002 容量四项待修暂缓合入。DEEPSEEK 归档与 CUE.md 拆分待定版。
