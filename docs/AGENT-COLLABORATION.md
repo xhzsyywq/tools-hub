@@ -220,3 +220,9 @@ Cue 完成任务后须到 **Agent 合作空间 @Mousa** 提醒汇报，附结论
 - ① Turso 状态表 backup_sync_failures、② Turso 索引 idx_materials_created：经 Turso 平台 API 短时 token 直连 tools-hub 库核查，两对象已存在，幂等语句复跑无错；sqlite_master 验收 2 行，PRAGMA 三列主键正确。
 - ③ Neon idx_mb_created、④ TiDB idx_mb_created(created_at(32))：此前经临时维护口执行验证，维护口文件已删（8333fa1）。TiDB 前缀口径已同步执行表（a6d635f/b28868a）。
 - 看板同步：站内留言已上线、状态表已合入、DDL 四条落库；余游标续导/quota 黄线/002 容量四项待修暂缓合入。DEEPSEEK 归档与 CUE.md 拆分待定版。
+
+## 2026-12-27 收尾对齐（基线 main 3eb1def，顺延 08:23/08:25 节）
+- 本节只补上节未写全的哈希与排队项，不改写 08:23/08:25 原文：站内留言已上线（合入部署后核对 4806e1d，07:45 节「未合入未上线」已由本节与上节取代）；备份状态表已合入（78a123d，代码 8f23fea）；DDL 执行表已入仓（52ff8c0），TiDB 条目已同步前缀 (32)（7842b5d 代码、a6d635f/b28868a 文档），四条执行证据见 CUE.md「08:25 Neon/TiDB 索引执行证据补记」节与 DB-DDL 执行记录区。
+- 数据库四项其余仍在途未合 main：导出游标续导等在 impl2（feat/db-proposals-impl2-20261227@80d96dc）、002 容量黄线在 capacity（frontend/capacity-export-display-20261227@cb35acd，暂缓合入待修四项）；本单不合这两支。
+- 布局巡检（P0）/说说相册（P1）仍排队（03:48 节口径不变）；真机与真实登录验收 R1–R9 仍待站主本人（清单见 CUE.md R 节，含谷歌登录/触摸/读屏）。DEEPSEEK.md 归档与 CUE.md 拆分仓内无定版，待 Mousa 定版，本单不动。
+- 口径不变：除建表外直接合并部署，建表联系 Mousa。维护口文件已删、一次性 secret 已删（08:25 节已记），本单不恢复、不改已删维护口，不连生产库、不执行 DDL/DML。
