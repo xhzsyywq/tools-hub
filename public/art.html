@@ -69,6 +69,7 @@
     border-bottom-color:var(--line);
     box-shadow:0 10px 30px var(--glass-sh);
   }
+  html:not(.js) .nav{background:var(--navbg);border-bottom-color:var(--line)}
   .nav-inner{height:100%;display:flex;align-items:center;gap:28px}
   .wordmark{
     font-weight:700;font-size:19px;letter-spacing:.01em;
@@ -169,8 +170,8 @@
   @media (max-width:400px){
     .nav-inner{gap:8px}
     .wordmark{font-size:15px}
-    .nav-links{gap:1px}
-    .nav-links a{padding:6px 5px;font-size:13px;min-width:0;min-height:44px}
+    .nav-links{flex-basis:100%;margin-left:0;gap:1px}
+    .nav-links a{padding:6px 5px;font-size:13px;min-width:44px;min-height:44px}
     .nav-links a::after{left:5px;right:5px}
   }
   html.theme-anim body{transition:background-color .18s ease,color .18s ease}
@@ -402,6 +403,6 @@
     </div>
   </div>
 </footer>
-<script src="/art.js?v=20261227-1"></script>
+<script src="/art.js?v=20261227-2"></script>
 </body>
 </html>
