@@ -110,6 +110,6 @@ SHOW INDEX FROM materials_backup WHERE Key_name = 'idx_mb_created';
 
 ## 执行记录（Mousa 执行后回填）
 
-- 执行人/日期：待 Mousa 执行后填写（执行日期、实际执行的条号）。
-- 验收结果：三库验收查询各贴一次结果（或注明已确认存在），与上表期望结果比对。
-- 备注：本表 DDL 由 Cue 写入仓库交接，Cue 未连生产库、未执行任何语句；业务代码（失败留痕写入、重试、一致性摘要计数）待 DDL 落库后另行派工。
+- 执行人/日期：Mousa 侧 2026-12-27 执行四条：①② Turso 两条此前已执行验证（据 Mousa 派工记录）；③ Neon 于 08:15 +0800 执行、④ TiDB 于 08:19 +0800 执行（临时维护口 + 一次性 token，执行后接口与 secret 均已删除，见 `docs/CUE.md`「数据库四条 DDL 执行完成并验证」节）。
+- 验收结果：③ Neon `pg_indexes` 复查得 `idx_mb_created`，`indexdef='CREATE INDEX idx_mb_created ON public.materials_backup USING btree (created_at DESC)'`，行数 2；④ TiDB 原语句无长度报 Error 1170（`created_at` 为 TEXT），改 `created_at(32)` 前缀版执行，`SHOW INDEX` 复查 `Key_name='idx_mb_created'`、`Column_name='created_at'`、`Sub_part=32`、`Non_unique=1`，列最大长度实测 19，行数 2；①② 此前已验证。执行前 Neon/TiDB 均只有主键索引、无同义索引。回归：首页 200，三源 `/api/materials` 均 200 各 2 条。
+- 备注：本表 DDL 由 Cue 写入仓库交接；执行由 Mousa 侧临时维护口完成并清理（接口删除 commit `8333fa1`、一次性 secret 已删、线上 POST 404），密钥未进仓。
