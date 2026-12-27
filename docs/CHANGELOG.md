@@ -1,3 +1,5 @@
+## 2026-12-27 数据库 DDL 交 Mousa 执行表入仓（docs/db-ddl-mousa-20261227，基线 main 06ffc60，待 Mousa 执行）
+- 新建 `docs/DB-DDL-MOUSA-20261227.md`：Mousa 已批准四条 DDL 的可直接执行清单——Turso 状态表 `backup_sync_failures`（只存 Turso、不同步不进一致性比对）与索引 `idx_materials_created`、Neon 索引 `idx_mb_created`（DESC）、TiDB 索引 `idx_mb_created`（正序），含对应库/执行顺序/幂等说明、回滚 SQL 与三库验收查询（`sqlite_master`/`pg_indexes`/`SHOW INDEX`）；`category` 索引不建。本轮只写表、不连生产库、不执行 DDL，`public/_headers` 未动。详见 `docs/CUE.md`「数据库 DDL 交 Mousa 执行表入仓」节。
 ## 2026-12-27 Cue 快速复审通过并合入main: 登录页方向B第二轮补改(被审feat/admin-login-settings-20261227 bcf5e05,基线114a009,普通merge 5cf4356bd999e29ac867a7568b8e5648e607350b)
 - 桌面浮层落点改到登录卡左侧按钮下方、500px改到设置按钮上方后, 浅深六档面板与GSI按钮交叠全0且按钮中心命中自身, 设置按钮与开关不被盖, 三种收起与卡位移0全过, 320卡内宽288留白与页脚单线维持; 相对上一版仅样式表2行与文档记录, functions/前台/访问面板零diff, _headers SHA-256 0a2e93b7…9963e不变; 本地主题重渲的403/GSI来源报错经基线同环境对比为本地静态服务噪声非分支引入(pageerror为0); 真机谷歌登录/真机触摸/读屏待站主验收。详见 docs/CUE.md「登录页方向B第二轮补改」合入节。
 ## 2026-12-27 首页设置连点5次隐藏入口合入 main（frontend/home-settings-hidden-entry-20261227 e4f1d88，Cue 审计通过）

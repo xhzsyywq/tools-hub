@@ -2471,3 +2471,8 @@ DDL 前 Mousa 确认已给：站内留言口径已确认（Turso 新增、每 IP
 - 已核对提案 docs/DB-PROPOSALS-001-20261227.md：一致性只报不修（文案小修）、备份失败可见+重试+游标续导、索引先查后补、容量对齐黄线。
 - 批准范围：备份状态表 backup_sync_failures 建表（只存 Turso、不同步不进一致性比对）、索引补建（先跑检查 SQL 留痕、缺失才幂等补建，含 idx_materials_created 等 created_at 条，category 索引不建）可执行。
 - 先审后推：Cue 审计后合 main，DDL 幂等、回滚 SQL 与验收查询写回本文档+CHANGELOG。Neon 不展示、CSP 不放宽、密钥不进仓。
+
+## 2026-12-27 08:07 数据库 DDL 交 Mousa 执行表入仓（docs/db-ddl-mousa-20261227，基线 main 06ffc60，待 Mousa 在各库控制台执行，不合 main）
+- **交接文件**：新建 `docs/DB-DDL-MOUSA-20261227.md`，把 Mousa 已批准的四条 DDL 写成可直接在各库控制台逐条粘贴执行的完整清单（定版依据 `docs/DB-PROPOSALS-001-20261227.md`，批准记录见上节「08:03 Mousa 批准」）：①Turso 状态表 `CREATE TABLE IF NOT EXISTS backup_sync_failures (material_id INTEGER NOT NULL, source TEXT NOT NULL, failed_at TEXT NOT NULL DEFAULT (datetime('now')), PRIMARY KEY (material_id, source))`；②Turso 索引 `CREATE INDEX IF NOT EXISTS idx_materials_created ON materials(created_at DESC)`；③Neon 索引 `CREATE INDEX IF NOT EXISTS idx_mb_created ON materials_backup(created_at DESC)`；④TiDB 索引 `CREATE INDEX idx_mb_created ON materials_backup(created_at)`。每条注明对应库、执行顺序（Turso 两条 → Neon → TiDB）与幂等说明；附回滚 SQL（`DROP TABLE`/`DROP INDEX` 逐条对应）与执行后验收查询（Turso `sqlite_master`、Neon `pg_indexes`、TiDB `SHOW INDEX`）。
+- **口径**：`backup_sync_failures` 只存 Turso、不同步 Neon/TiDB、不进一致性比对；`category` 索引不建；全部语句幂等（④TiDB 为 MySQL 方言无 `IF NOT EXISTS`，已在表中注明先查验收查询、缺失才执行）。本轮只写表交接：不连生产库、不执行任何 DDL/DML、密钥不入仓，`public/_headers` 一行不改（SHA-256 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`）。
+- **状态**：DDL 待 Mousa 在各库控制台执行（执行后回填文件末「执行记录」节）；业务代码（失败留痕写入、重试、一致性摘要计数）待 DDL 落库后另行派工。本分支只交 docs 分支不合 main。
