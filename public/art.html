@@ -246,16 +246,15 @@
   .footer-inner{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;padding-bottom:26px;color:var(--faint);font-size:13px}
   .footer-brand{display:inline-flex;align-items:center;gap:8px;color:var(--sub);font-weight:600}
 
-  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;padding-top:32px;padding-bottom:8px}
-  .footer-note{color:var(--sub);font-size:14px;line-height:1.7;margin:10px 0 0;max-width:24em}
-  .footer-title{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--ink-2);margin:0 0 10px}
-  .footer-col{display:flex;flex-direction:column;align-items:flex-start}
-  .footer-col a{display:inline-flex;align-items:center;min-height:44px;padding:4px 6px;margin-left:-6px;color:var(--sub);font-size:14px;text-decoration:none}
-  .footer-col a:hover{color:var(--accent-text);text-decoration:underline}
-  .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;padding-bottom:28px;margin-top:16px;color:var(--faint);font-size:13px}
+  .footer-bar{display:flex;align-items:flex-start;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding-top:28px}
+  .footer-note{color:var(--sub);font-size:14px;line-height:1.7;margin:10px 0 0;max-width:26em}
+  .footer-rules{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px}
+  .footer-rules a{display:inline-flex;align-items:center;min-height:44px;padding:4px 2px;color:var(--sub);font-size:14px;text-decoration:none}
+  .footer-rules a:hover{color:var(--accent-text);text-decoration:underline}
+  .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;padding-bottom:26px;margin-top:18px;color:var(--faint);font-size:13px}
   .footer-bottom a{display:inline-flex;align-items:center;min-height:44px;padding:4px 6px;color:var(--sub);font-size:14px;text-decoration:none}
   .footer-bottom a:hover{color:var(--accent-text);text-decoration:underline}
-  @media (max-width:760px){.footer-grid{grid-template-columns:1fr;gap:8px}}
+  @media (max-width:760px){.footer-bar{flex-direction:column;gap:6px}.footer-rules{gap:2px 16px}}
 </style>
 </head>
 <body>
@@ -409,21 +408,12 @@
 </dialog>
 <footer>
   <div class="wrap footer-inner">
-    <div class="footer-grid">
-      <div class="footer-col">
+    <div class="footer-bar">
+      <div class="footer-brand-col">
         <span class="footer-brand"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg> sleepywhale</span>
         <p class="footer-note">由 Mousa 维护的个人网站，整理小工具与学习资料，内容不用登录就能看。</p>
       </div>
-      <nav class="footer-col" aria-label="站点地图">
-        <p class="footer-title">站点地图</p>
-        <a href="/now.html">现在</a>
-        <a href="/#tools">工具</a>
-        <a href="/materials">学习资料</a>
-        <a href="/art.html">美术欣赏</a>
-        <a href="/guestbook">留言</a>
-      </nav>
-      <nav class="footer-col" aria-label="隐私与规则">
-        <p class="footer-title">隐私与规则</p>
+      <nav class="footer-rules" aria-label="隐私与规则">
         <a href="/privacy.html#privacy">隐私政策</a>
         <a href="/privacy.html#cookie">Cookie</a>
         <a href="/privacy.html#prohibited">禁止内容</a>
