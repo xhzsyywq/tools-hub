@@ -169,8 +169,9 @@
   @media (max-width:400px){
     .nav-inner{gap:8px}
     .wordmark{font-size:15px}
-    .nav-links{gap:2px}
-    .nav-links a{padding:8px 6px;font-size:13px}
+    .nav-links{gap:1px}
+    .nav-links a{padding:6px 5px;font-size:13px;min-width:0;min-height:44px}
+    .nav-links a::after{left:5px;right:5px}
   }
   html.theme-anim body{transition:background-color .18s ease,color .18s ease}
   html.theme-anim .nav,html.theme-anim .now-list li{transition:background-color .18s ease,border-color .18s ease,color .18s ease}

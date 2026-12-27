@@ -2,6 +2,16 @@
 (function(){
   "use strict";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* 吸顶导航滚动态（与 /now、首页一致）：滚动后加磨砂底，避免文字透叠 */
+  var navEl = document.getElementById("nav");
+  function onScroll() {
+    if (!navEl) return;
+    var y = window.scrollY || window.pageYOffset || 0;
+    navEl.classList.toggle("scrolled", y > 8);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
 var artTrack = document.getElementById("artCarouselTrack");
   var artControls = document.getElementById("artCarouselControls");
   var artPrev = document.getElementById("artCarouselPrev");
