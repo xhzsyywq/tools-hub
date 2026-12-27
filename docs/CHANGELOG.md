@@ -337,3 +337,5 @@
 - 2026-12-27 002 容量与导出展示四项修复（frontend/capacity-export-display-20261227，基线 main 3bd9d1a，待 Cue 审计，不合 main、不部署）：面板逻辑迁入 panel-source.js；黄线恰 80% 整数交叉乘不再漏报、缺真值不把本批数标为总数、三数按真值 vs 归档判对齐、quota 缺字段显示读取失败不显 undefined；quota 仅增 warn_mb/materials_count/guestbook_count 向后兼容，_headers 哈希 63d2556d… 不变。详见 docs/CUE.md 同日记录。
 ## 2026-12-27 08:13 数据库提案余下后端 impl2：导出游标续导、quota 黄线、索引确保（001，feat/db-proposals-impl2-20261227，基线 main 8c12266）
 - 导出改 id 游标续导至 COUNT 真值对齐，双写 turso_approved_total/turso_approved 与 cursor_complete；quota 增 warn_mb(3072/3584)、materials_count、guestbook_count（5120 不变）；留言后台幂等确保三条 created_at 索引（category 不建）。索引断言未过根因为测试漏传参，已定位修复后 16/16 全过。详见 `docs/CUE.md`「impl2」节。
+## 2026-12-27 上传安全与维护文档（docs/upload-security-guide-20261227，基线 main 7442a0f）
+- 新增 `docs/UPLOAD-SECURITY-GUIDE-20261227.md`（详见 `docs/CUE.md` 同日记录）：按真实代码写清上传入口与鉴权、数据流顺序、安全校验逐项出处、接口契约（含 forbidden/400/409/429 与补偿字段、Cookie 的 Path 与属性）、维护方法与上线检查；不含密钥值，不改代码。
