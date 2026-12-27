@@ -2462,3 +2462,7 @@ DDL 前 Mousa 确认已给：站内留言口径已确认（Turso 新增、每 IP
 - **改正 2（三数已有展示）**：前端 `formatExportSummary` 已并排展示三数（`turso_approved/exported/archive_count`），建议方案改述为在现有展示上增强口径与无续传提醒，不写成新增展示。
 - **改正 3（索引收紧）**：后台留言列表 `ORDER BY created_at DESC` 实际无 created_at 索引覆盖（复合索引首列为 status/ip_hash）；全站当日计数 `WHERE created_at >= start of day` 无覆盖；category 索引撤下（资料读均无 WHERE category，分类仅前端内存过滤），拟 DDL 只留 `idx_materials_created` 等 created_at 条。
 - **改正 4（文件头滞后登记）**：`consistency.js` 第 1 行注释仍只写 count/id/标题、未提 tags，与代码实际已比 tags（`parseTags`/`tags_mismatch`）不一致，本轮登记为仅注释缺口。其余提案内容不动；DDL 未确认前不落码不动库，`public/_headers` 一行未改。
+
+## 2026-12-27 08:01 001 数据库提案合入 main（仅文档，87a6a57）
+- **合入记录**：组长审计附条件通过，补正后合入。分支 `docs/db-proposals-001-20261227` HEAD `87a6a57d2264fcfe52ba01765b4048195850c2a4`（含 aad58ff 提案、ad6924b 状态表边界与 COUNT 真值补正、87a6a57 四处表述改正）以普通 merge 合入 `main`（基线 4806e1d），仅 3 个文档文件（`docs/DB-PROPOSALS-001-20261227.md`、`docs/CUE.md`、`docs/CHANGELOG.md`），无冲突。合入前核对：状态表只存 Turso 不同步不进一致性比对、COUNT(*) 真值、游标续导、三数增强、索引三点、文件头滞后登记、字段统一 `material_id` 均到位；`public/_headers` SHA-256 仍为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`，无密钥入仓。
+- **边界**：DDL 待 Mousa 确认，未落码、未动库、未连生产库；备份状态表与索引补建仅为提案草案，确认后另行派工。
