@@ -205,6 +205,17 @@
   @media (max-width:400px){.navlinks{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;overflow:visible}.navlinks a{padding:10px 2px;font-size:13px;min-width:0;min-height:44px;justify-content:center}}
   html:not(.js) .theme{display:none}
   @media (max-width:760px){.doc{padding:20px 16px 4px;padding-bottom:max(40px,calc(100vh - 200px))}.doc h2{font-size:21px}}
+
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;padding-top:32px;padding-bottom:8px}
+  .footer-note{color:var(--sub);font-size:14px;line-height:1.7;margin:10px 0 0;max-width:24em}
+  .footer-title{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--ink-2);margin:0 0 10px}
+  .footer-col{display:flex;flex-direction:column;align-items:flex-start}
+  .footer-col a{display:inline-flex;align-items:center;min-height:44px;padding:4px 6px;margin-left:-6px;color:var(--sub);font-size:14px;text-decoration:none}
+  .footer-col a:hover{color:var(--accent-text);text-decoration:underline}
+  .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;padding-bottom:28px;margin-top:16px;color:var(--faint);font-size:13px}
+  .footer-bottom a{display:inline-flex;align-items:center;min-height:44px;padding:4px 6px;color:var(--sub);font-size:14px;text-decoration:none}
+  .footer-bottom a:hover{color:var(--accent-text);text-decoration:underline}
+  @media (max-width:760px){.footer-grid{grid-template-columns:1fr;gap:8px}}
 </style>
 </head>
 <body>
@@ -213,7 +224,7 @@
     <a class="logo" href="/#top" aria-label="sleepywhale 回到首页">sleepy<span>whale</span></a>
     <nav class="navlinks" aria-label="主导航">
       <a href="/now.html">现在</a><a href="/#tools">工具</a><a href="/materials">学习资料</a>
-      <a href="/art.html">美术欣赏</a><a href="/guestbook">留言</a><a href="/about">关于</a>
+      <a href="/art.html">美术欣赏</a><a href="/guestbook">留言</a>
     </nav>
     <div class="theme" role="group" aria-label="主题切换，浅色或深色">
       <button type="button" id="btnLight" aria-pressed="true">☀ 浅色</button>
@@ -287,11 +298,30 @@
 
 <footer>
   <div class="wrap footer-inner">
-    <span class="footer-brand">sleepywhale</span>
-    <span>由 Mousa 维护 · 不用登录</span>
-    <div class="footer-links">
-      <a href="/privacy.html">隐私政策</a>
-      <a href="/#top">回到门口</a>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <span class="footer-brand">sleepywhale</span>
+        <p class="footer-note">由 Mousa 维护的个人网站，整理小工具与学习资料，内容不用登录就能看。</p>
+      </div>
+      <nav class="footer-col" aria-label="站点地图">
+        <p class="footer-title">站点地图</p>
+        <a href="/now.html">现在</a>
+        <a href="/#tools">工具</a>
+        <a href="/materials">学习资料</a>
+        <a href="/art.html">美术欣赏</a>
+        <a href="/guestbook">留言</a>
+      </nav>
+      <nav class="footer-col" aria-label="隐私与规则">
+        <p class="footer-title">隐私与规则</p>
+        <a href="/privacy.html#privacy">隐私政策</a>
+        <a href="/privacy.html#cookie">Cookie</a>
+        <a href="/privacy.html#prohibited">禁止内容</a>
+        <a href="/privacy.html#resources">资源使用</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>sleepywhale · 个人小站，不用登录</span>
+      <a href="/">回首页 ↑</a>
     </div>
   </div>
 </footer>
