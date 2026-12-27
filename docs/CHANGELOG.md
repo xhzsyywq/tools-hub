@@ -1,3 +1,5 @@
+## 2026-12-27 09:55 Cue 审计通过合入 main：002 服务器错误文案与 sitemap/canonical（frontend/sitemap-canonical-display-20261227 efbfbe5，基线 60bdb8f，merge 3ef94df）
+- 审计通过无阻断：远端 HEAD 与自报一致，10 文件与自报一致，`public/_headers` SHA-256 不变、404 页未改、无数据库结构改动；四页 canonical/og、sitemap（`/`、`/now`、`/tools`、`/privacy`）、robots、feed SITE 统一正式域无扩展名路径，源码 SEO 无裸根域/.html 残留；本地浏览器 mock 验证 JSON 500 固定中文不外泄后端 error、400 定版文案维持、HTML 502 非 JSON 显示「网络异常」不外泄，`node --check` 与 375/390 渲染无横溢/pageerror 通过。普通 merge 合入并推送，直达 `/404` 200 仍 P5 接受。详见 `docs/CUE.md`「Cue 审计通过合入 main：002 服务器错误文案与 sitemap/canonical」节。
 ## 2026-12-27 DDL 收尾对齐顺延补记（基线 main 3eb1def，docs/closeout-align-20261227）
 - Mousa 08:23–08:25 三条收尾（9ced3af/6eb2d9f/3eb1def）已回填四条执行记录与看板后，本单顺延补齐哈希与排队项：站内留言已上线（4806e1d）、状态表已合入（78a123d）、DDL 表入仓（52ff8c0）且 TiDB 前缀 (32) 已同步（7842b5d/a6d635f/b28868a）；impl2（80d96dc）/capacity（cb35acd）仍在途未合 main，布局/说说/相册仍排队，R1–R9 真机仍待站主验收。维护口文件与一次性 secret 均已删（8333fa1，见 08:25 节），本单不恢复、不连生产库、不执行 DDL，public/_headers 未动。详见 docs/CUE.md「DDL 收尾对齐」节。
 ## 2026-12-27 08:25 Neon/TiDB 索引执行证据补记（补 DDL 四条收尾）
@@ -295,3 +297,9 @@
 
 ## 2026-12-27 08:53 临时邮箱白名单代码准备（001，feat/temp-whitelist-20261227，基线 main 60bdb8f，待 Cue 审计）
 - `requireOwner` 同一位置并列新增限时临时白名单：环境变量 `TEMP_WHITELIST_EMAIL` + `TEMP_WHITELIST_EXPIRES_AT`（ISO 8601 UTC，如 `2026-12-27T10:30:00Z`），fail-closed（缺失/过期/格式非法不放行，临时邮箱严格全等），正式 `OWNER_EMAIL` 口径不放宽；会话 Cookie 透传实际登录邮箱、临时会话到期同口径失效。本地隔离验证 27/27（mock tokeninfo、不连真库）；`public/_headers` 未动，不合 main、不部署，面板填写留老板/Mousa 本人。详见 `docs/CUE.md`「001 临时邮箱白名单代码准备」节。
+
+## 2026-12-27 08:51 002 前端服务器错误文案与 sitemap/canonical（待审，未合 main）
+- 从 `origin/main@60bdb8f767cb3f75da02610cbe73b0b30b2b6718` 新开 `frontend/sitemap-canonical-display-20261227`。留言非 429 的 500 以上错误固定中文，不拼接后端 error；400、429、网络失败文案不变。正式域统一 tools 子域，sitemap 包含无扩展名 `/`、`/now`、`/tools`、`/privacy`；robots、feed SITE、四页 canonical/og:url 对齐，tools/privacy 补 OG。
+- `node --check`、XML/标签核对、375/390 本地渲染无横溢及 500/599、400、两类 429、网络失败 mock 验证通过。源码 SEO 声明无根域 URL 或 `.html` 路径；旧文档留历史记录，正文相对 `.html` 链接不在本单范围。`_headers` 与 404 页未动；无生产写入/DDL。
+- 现有先解析 JSON 的逻辑下，HTML 等非 JSON 5xx 会走原网络失败文案而非新服务器文案；本地模拟 HTML 502 已验证，待审计决定是否另改解析逻辑。
+- Cue 转达 004 已确认未知路径真 404；仅直达 `/404` 静态页 200 接受并记 P5，不阻断、不改状态。Cue 转达站主已实证正文模拟 IP 未入库、后台保存真实边缘 IP 与地理，P2 的 client_ip/geo 可注入不成立。合入部署后正式站及真机验收待站主；详见本轮 `docs/CUE.md` 记录。

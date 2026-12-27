@@ -240,6 +240,8 @@
           } else {
             setStatus("提交太频繁了，已被限流，请稍后再试。你填写的内容已保留，不用重填。", "warn");
           }
+        } else if (res.status >= 500) {
+          setStatus("服务器暂时不可用，请稍后再试。你填写的内容已保留，修改后直接重提即可。", "error");
         } else {
           setStatus("校验未通过：" + String(res.data.error || "提交失败，请稍后再试") + "。你填写的内容已保留，修改后直接重提即可。", "error");
         }

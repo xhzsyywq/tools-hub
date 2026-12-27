@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: https://sleepywhale.loc.cc/sitemap.xml
+Sitemap: https://tools.sleepywhale.loc.cc/sitemap.xml
