@@ -292,3 +292,6 @@
 - ① Turso 状态表 backup_sync_failures、② Turso 索引 idx_materials_created：经 Turso 平台 API 短时 token 直连 tools-hub 库核查，两对象已存在，幂等语句复跑无错；sqlite_master 验收 2 行，PRAGMA 三列主键正确。
 - ③ Neon idx_mb_created、④ TiDB idx_mb_created(created_at(32))：此前经临时维护口执行验证，维护口文件已删（8333fa1）。TiDB 前缀口径已同步执行表（a6d635f/b28868a）。
 - 看板同步：站内留言已上线、状态表已合入、DDL 四条落库；余游标续导/quota 黄线/002 容量四项待修暂缓合入。DEEPSEEK 归档与 CUE.md 拆分待定版。
+
+## 2026-12-27 08:53 临时邮箱白名单代码准备（001，feat/temp-whitelist-20261227，基线 main 60bdb8f，待 Cue 审计）
+- `requireOwner` 同一位置并列新增限时临时白名单：环境变量 `TEMP_WHITELIST_EMAIL` + `TEMP_WHITELIST_EXPIRES_AT`（ISO 8601 UTC，如 `2026-12-27T10:30:00Z`），fail-closed（缺失/过期/格式非法不放行，临时邮箱严格全等），正式 `OWNER_EMAIL` 口径不放宽；会话 Cookie 透传实际登录邮箱、临时会话到期同口径失效。本地隔离验证 27/27（mock tokeninfo、不连真库）；`public/_headers` 未动，不合 main、不部署，面板填写留老板/Mousa 本人。详见 `docs/CUE.md`「001 临时邮箱白名单代码准备」节。

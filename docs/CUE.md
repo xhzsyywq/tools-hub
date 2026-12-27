@@ -2498,3 +2498,11 @@ DDL 前 Mousa 确认已给：站内留言口径已确认（Turso 新增、每 IP
 - **已上线/已合入（仓内可证）**：站内留言已合入部署（核对提交 `4806e1d1259785b7af9aee20c8cceb7b019a31a2`，在 main 祖先链内）；备份状态表已合入（合并 `78a123d`，代码 `8f23fea`）；DDL 执行表已入仓（合并 `52ff8c0`），TiDB 条目已同步 `created_at(32)` 前缀（代码 `7842b5d`、文档 `a6d635f`/`b28868a`）。
 - **仍在途未合 main**：导出游标续导等在 `feat/db-proposals-impl2-20261227@80d96dc1b2592325ee88d524df5482fec8386e10`、002 容量黄线在 `frontend/capacity-export-display-20261227@cb35acd857f8ee79a7a2f1ba73bd867a0e9fc70e`（暂缓合入待修四项）；两支均不在 main 祖先链，本单不合入。布局巡检（P0）/说说相册（P1）仍排队；真机与真实登录验收 R1–R9 仍待站主本人（清单见上文 R 节）。
 - **维护口与待定版**：临时维护口文件已删（`8333fa1`，main 无该文件）、一次性 secret 已删（08:25 节已记 CF env 键清单无 `MAINT_DDL_TOKEN_20261227`）；仓外若有残留清理由 Mousa/站主操作，不在本单执行。`docs/DEEPSEEK.md` 归档与否、CUE.md 是否拆分仓内无定版，仅登记为待 Mousa 定版事项，本单不动这两份文档。口径不变：除建表外直接合并部署，建表联系 Mousa。本单只改文档，不连生产库、不执行 DDL/DML，`public/_headers` 未动。
+
+## 2026-12-27 08:53 001 临时邮箱白名单代码准备（feat/temp-whitelist-20261227，基线 main 60bdb8f，待 Cue 审计，不合 main、不部署）
+- **落点**：`functions/api/admin/_auth.js` 的 `requireOwner` 现行谷歌邮箱白名单校验同一位置（tokeninfo 校验通过后、email_verified/token exp 校验不变）：正式站长 `OWNER_EMAIL` 小写比对口径一行未放宽，新增临时判定与之并列（或关系）。
+- **环境变量（完整名，与现行全大写下划线风格对齐）**：`TEMP_WHITELIST_EMAIL`（单个测试邮箱，面板填入）、`TEMP_WHITELIST_EXPIRES_AT`（到期时刻，ISO 8601 UTC，如 `2026-12-27T10:30:00Z`，`Date.parse` 解析）。只写变量名与格式，示例用占位符 `temp@example.com`，测试邮箱明文不入仓。
+- **fail-closed 口径**：两变量缺一、到期格式非法、已到期（含恰等于当前时刻）一律不放行；临时邮箱严格全等比对（不 trim、不做大小写折叠、不做点号/加号归一化），大小写/空格/加号变体均拒绝；正式站长账号不受临时变量影响。
+- **会话 Cookie 边界（本轮一并处理，不默默放宽）**：`session.js` 发会话 Cookie 时透传实际登录邮箱（`info.email`），`checkSession` 对非站长邮箱按同一临时口径复检到期，临时账号到期后既有 30 分钟滑动会话亦失效；站长会话校验不变。无新增登录路径、无密码字段。
+- **本地隔离验证（真实 `_auth.js` 代码路径 + mock tokeninfo fetch，不连真库、不冒充真实登录态）27/27 全过**：未过期临时邮箱放行、过期/恰到期拒绝、未配置拒绝、到期格式非法拒绝、正式站长放行（临时已配/未配）、站长大小写现行口径放行、伪造邮箱拒绝、临时大小写/空格/加号变体拒绝、aud/iss/email_verified/token exp 任一失败拒绝、临时会话窗口内有效且到期后失效、站长会话不受临时变量影响、无凭据拒绝。脚本在仓外 `/tmp` 运行，未入仓。
+- **约束核对**：`public/_headers` SHA-256 仍为 `0a2e93b734f93f17939f9da1f3ec69d44097d5199e7792e29a439bc7ccf9963e`；零 DDL、不连生产库、未部署；30 分钟窗口待代码审计合入部署后、老板在 Cloudflare 面板填好两变量那一刻起算，面板填写留老板/Mousa 本人点，agent 未碰面板与凭据。
