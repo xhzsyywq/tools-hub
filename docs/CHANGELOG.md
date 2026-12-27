@@ -1,3 +1,5 @@
+## 2026-12-27 安全测试修复收尾：逐项复现结论与两批修复合入登记（docs/security-closeout-20261227，基线 main 5246f31，仅文档）
+- 本轮只补文档收尾：P1 限流、P2 校验经复现不属实，P4 只报首页、P5 字面 /404 直达 200 按定版接受登记，P3 接口均 403 鉴权；第一批（merge 54f4035/018f7eb）移除临时白名单并补四处 429 Retry-After、昵称非字符串 400、后台 noindex，第二批（merge 0d8bcac/5246f31）后台脚本改 hash 名并新增 security.txt，`_headers` 零改不变；测试留言硬删、测试号改密、昵称 null 口径与真机验收仍待站长本人。详见 `docs/CUE.md`「安全测试修复收尾（2026-12-27）」节。
 ## 2026-12-27 Cue 审计通过合入第二批安全修复: 后台脚本改内容hash名+security.txt(fix/admin-asset-hash-20261227 a6706b6,基线018f7eb,普通merge 0d8bcacf435f550fb61de73c8fb52a12427457bc)
 - 审计通过无阻断: rename 100%内容不变(SHA-256 ca552b9e7c3c…b0926/45523字节)、index.html仅引用行改hash名(noindex保留)、新增/.well-known/security.txt 3行无私人邮箱、_headers零diff SHA-256 0a2e93b7…9963e不变、非docs明文引用为零; 本地新名200旧名404/security.txt 200 text/plain、node --check与375/390无横溢无pageerror通过。详见 docs/CUE.md「审计通过合入第二批安全修复」节。
 ## 2026-12-27 Cue 审计通过合入 main：移除临时邮箱白名单+安全三修复（被审 feat/security-fixes-20261227@063089b，基线 main b59368d，merge 54f4035）
