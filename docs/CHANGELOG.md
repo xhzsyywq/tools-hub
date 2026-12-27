@@ -358,3 +358,6 @@
 - 横幅按穿插顺序扩为 10 张（新增少女入选 5 张三档共 30 件、7,376,513 字节，中文元数据常规可读、mobile 档只留元数据），竖幅单独一行；`public/` 总量 45,653,796 字节（43.54MiB） 守 50MB，sitemap 加 /art，`_headers` 未动。
 
 - 导航窄屏收口（HEAD 4d67d71）：≤400px 六入口三列网格两行全部初始可见、每项 ≥44×44px，关 JS 时吸顶栏实底不透明，art.js 版本号 20261227-2。
+## 2026-12-27 分页独立页：学习资料、留言、关于拆页（002，feat/pagination-pages-20261227，基线 main eeff833，待 Cue 审计，不合 main、不部署）
+- 新增独立页 `/materials`、`/guestbook`、`/about`（含独立脚本 materials.js、guestbook-page.js、about.js，均换新版本号）；导航全站同步，首页只留导航、主视觉、工具区与各页入口，学习资料/留言/关于整块迁出并清理孤儿样式与脚本引用。
+- 资料接口 `/api/materials`、留言接口（GET/POST `/api/guestbook`、`internal===true`、429 提示）与现行口径不变；sitemap 加三条新页，`public/_headers` 未动（SHA-256 63d2556d…9b28d），`public/` 实测总量 45700893 字节守 50MB。顺手修正 CUE.md 导航收口措辞为「Logo 行 + 导航两行」。详见 `docs/CUE.md` 同日分页节。
