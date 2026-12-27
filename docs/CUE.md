@@ -2456,3 +2456,9 @@ DDL 前 Mousa 确认已给：站内留言口径已确认（Turso 新增、每 IP
 - **补正一（状态表定版边界）**：`backup_sync_failures` 只存 Turso（主库本地留痕），不同步 Neon/TiDB、不进一致性比对——记录的是同步失败本身，再同步或纳入比对会扩散失败状态并污染比对结论；一致性检查仅读其计数做摘要提示。
 - **补正二（归档三数真值）**：校验改用无 LIMIT 的 `COUNT(*)` 真值（主库 approved 数与归档总数各查 COUNT），不能用 `LIMIT 500` 截断后的行数假相等；approved 超 500 时以真值差额提示补导。
 - **字段统一**：状态表字段名统一为 `material_id`（正文列举与拟 DDL 一致）。DDL 未确认前不落码、不动库，`public/_headers` 一行未改。
+
+## 2026-12-27 08:00 提案四处表述改正：补导改游标续导、三数增强、索引收紧、文件头滞后（docs/db-proposals-001-20261227，上一版 ad6924b，待 003 最终窄核后合入文档分支）
+- **改正 1（补导不成立）**：现行导出每次取 id 最小前 500（`ORDER BY id LIMIT 500`）、无续传，重复点击仍是同一批幂等重写，差额可见但补不完。提案删除「再次点击补导」承诺，选定**改游标续导**（按 id 游标分页循环至与 COUNT 真值对齐），落地前文案不得暗示重复点击即可补齐；缺口 3 与建议方案 2 句 2 同步改正。
+- **改正 2（三数已有展示）**：前端 `formatExportSummary` 已并排展示三数（`turso_approved/exported/archive_count`），建议方案改述为在现有展示上增强口径与无续传提醒，不写成新增展示。
+- **改正 3（索引收紧）**：后台留言列表 `ORDER BY created_at DESC` 实际无 created_at 索引覆盖（复合索引首列为 status/ip_hash）；全站当日计数 `WHERE created_at >= start of day` 无覆盖；category 索引撤下（资料读均无 WHERE category，分类仅前端内存过滤），拟 DDL 只留 `idx_materials_created` 等 created_at 条。
+- **改正 4（文件头滞后登记）**：`consistency.js` 第 1 行注释仍只写 count/id/标题、未提 tags，与代码实际已比 tags（`parseTags`/`tags_mismatch`）不一致，本轮登记为仅注释缺口。其余提案内容不动；DDL 未确认前不落码不动库，`public/_headers` 一行未改。
