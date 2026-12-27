@@ -1,3 +1,5 @@
+## 2026-12-27 Cue 审计通过合入 main：退出清双 Cookie + 删除主库优先（fix/logout-and-delete-order-20261227@0b78cfe4，基线 086234a，merge 3bac406）
+- 审计通过无阻断：恰 6 文件、`_headers` SHA 不变 CSP 未放宽；logout 复用 requireOwner 失败关闭、未登录仅 forbidden，已登录清两枚 Cookie 属性与签发一致，退出按钮只在鉴权后 panel-source；delete 主库失败跳过文件本体与 Neon/TiDB 并只在返回体标记待补偿。本地接口模拟 39/39 与浏览器退出复测通过，普通 merge 推送部署，线上未登录 logout/session/panel-js/list 均 403 仅 forbidden、首页/privacy/security.txt 与 CSP 正常（传播窗口内 logout 短暂 404 后收敛 403）。详见 `docs/CUE.md` 尾部审计节。真实登录后退出效果待站主验收。
 ## 2026-12-27 退出登录 + 删除主库优先顺序（fix/logout-and-delete-order-20261227，基线 main 086234a，待 Cue 审计）
 - 新增鉴权后 `POST /api/admin/logout` 清两枚会话 Cookie 并在面板加退出按钮，未登录只回通用 forbidden；删除改主库成功后才删文件本体与 Neon/TiDB 备份，主库失败只在返回体标记待补偿（pending_compensation/backup_deleted）不写库。本地接口断言 30/30 与浏览器退出复测 7/7 全过，`_headers` 一行未改；真实登录后退出是否生效待站主验收。详见 `docs/CUE.md` 尾部本节。
 ## 2026-12-27 Cue 重审通过合入 main：authgate 两项阻断修复 script 元素加载 + readyState 初始化（feat/admin-js-authgate-20261227@82335759，基线 3d738dc，merge 8acc439e）
