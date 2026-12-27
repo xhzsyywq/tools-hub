@@ -1,3 +1,5 @@
+## 2026-12-27 Cue 复审补合：分页新页链接统一无扩展名（feat/pagination-pages-20261227@a9f718e，基线 merge 144ee81）
+- 003 复验阻断修正：相对 2b833ae 恰 8 文件 22 行，404 与全站导航三新页改 `/materials`、`/guestbook`、`/about` 无扩展名口径，`.html` 旧链接清零；复审通过补合入 main 推送部署，线上核 404 指向与停留页无扩展名。初次分页合入 merge 144ee81 在先。详见 `docs/CUE.md` 尾部审计节。
 ## 2026-12-27 Cue 审计通过合入 main：分页独立页（feat/pagination-pages-20261227@2b833ae，基线 main eeff833，merge 见远端 main 头）
 - 审计通过无阻断：恰 15 文件（含 404 一行修正）、相对上一版仅 404 改指 /materials.html、全站旧锚点清零（仅剩有效 /#tools）；资料/留言逐字迁移接口口径不变、关于为首页原文、首页整块移除彻底、脚本换版、sitemap 加三条、`_headers` SHA 不变、`public/` 守 50MB；42 例浏览器实测（320/390/1280×开关JS）全过、404 点击直达资料页、未提交真实留言。五连点与基线逐字一致按既有口径不阻断。普通 merge 推送部署，线上抽查见 CUE.md 尾部审计节。详见 `docs/CUE.md` 尾部审计节。
 ## 2026-12-27 Cue 审计通过合入 main：数据库余下后端 impl2 重基版（feat/db-proposals-impl2-20261227@05ebf94b，基线 main 4eb1688，merge 19f33c8）
