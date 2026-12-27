@@ -1,3 +1,4 @@
+2026-12-27 Cue 审计未通过：后台 JS 鉴权下发 `d4477ff` 有 CSP 阻止内联脚本及错过 DOMContentLoaded 两项阻断；未合入部署，详见 `docs/CUE.md` 尾部审计记录。
 ## 2026-12-27 Cue 审计通过合入 main：CSP 补强 upgrade-insecure-requests（fix/csp-upgrade-20261227@5179d921，基线 e9cb922，merge 1631cf86）
 - 审计通过无阻断：恰 1 文件 `public/_headers` 第 7 行追加 `upgrade-insecure-requests`，SHA-256 `63d2556d…9b28d` 一致；普通 merge 合入并推送；线上首页、/privacy、/admin/、security.txt 普通与破缓存均已带新指令且 Google 三指令完整，未登录 session 仍 403。详见 `docs/CUE.md` 尾部安全小节。
 ## 2026-12-27 安全测试修复收尾：逐项复现结论与两批修复合入登记（docs/security-closeout-20261227，基线 main 5246f31，仅文档）
