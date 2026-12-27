@@ -1,3 +1,5 @@
+## 2026-12-27 Cue 审计通过合入 main：数据库余下后端 impl2 重基版（feat/db-proposals-impl2-20261227@05ebf94b，基线 main 4eb1688，merge 19f33c8）
+- 审计通过无阻断：恰 6 文件、_headers SHA 不变、静态 admin.js 未复活、panel-source 仅游标说明一行；独立复现 27/27（导出游标三批取尽双写真值对齐、quota 字段与 002 前端对齐、索引幂等三条）。普通 merge 推送部署，线上未登录面抽查正常。idx_mb_created 待 Mousa 控制台。详见 docs/CUE.md 尾部审计节。真实登录态待站主验收。
 ## 2026-12-27 impl2 重基到最新 main 交审（feat/db-proposals-impl2-20261227@0e0f653，基线 main 4eb1688，待 Cue 审计）
 - 旧 impl2（80d96dc）重基至 4eb1688，相对基线恰 6 文件：导出游标续导+COUNT 真值双写、quota 单版口径（3072/3584/5120）仅计数防御收紧、索引幂等三条；静态 `public/admin/admin.js` 已丢弃不复活，导出游标说明迁入鉴权后 `panel-source.js`（仅一行）；`_headers` 零改动 SHA 不变。隔离接口 21/21 与浏览器模拟会话 6/6 全过（不冒充真实登录态），未合 main 未部署，真实登录态导出待站长验收。详见 `docs/CUE.md` 尾部重基节。
 ## 2026-12-27 Cue 审计通过合入 main：容量黄线四项修复（frontend/capacity-export-display-20261227@0eee72f，基线 3bd9d1a，merge 7076ca2）
