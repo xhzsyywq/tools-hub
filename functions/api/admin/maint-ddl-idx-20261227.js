@@ -69,7 +69,7 @@ export async function onRequestPost({ env, request }) {
   // TiDB
   try {
     const before = tidbIndexRows(await tidb(env, 'SHOW INDEX FROM materials_backup'));
-    const slim = (rows) => rows.map((r) => ({ Key_name: r.Key_name ?? r.key_name, Column_name: r.Column_name ?? r.column_name, Seq_in_index: r.Seq_in_index ?? r.seq_in_index, Non_unique: r.Non_unique ?? r.non_unique }));
+    const slim = (rows) => rows.map((r) => ({ Key_name: r.Key_name ?? r.key_name, Column_name: r.Column_name ?? r.column_name, Seq_in_index: r.Seq_in_index ?? r.seq_in_index, Non_unique: r.Non_unique ?? r.non_unique, Sub_part: r.Sub_part ?? r.sub_part ?? null }));
     out.tidb_before = slim(before);
     const hasNamed = before.some((r) => String(r.Key_name ?? r.key_name) === 'idx_mb_created');
     // synonymous: another index whose only/first column is created_at
@@ -78,8 +78,14 @@ export async function onRequestPost({ env, request }) {
     if (hasNamed) out.tidb_action = 'already_exists';
     else if (firstCols.length) out.tidb_action = 'skipped_synonymous_exists';
     else {
-      await tidb(env, 'CREATE INDEX IF NOT EXISTS idx_mb_created ON materials_backup(created_at)');
-      out.tidb_action = 'created';
+      // created_at is TEXT in TiDB (Error 1170 without key length); timestamps are 19 chars,
+      // so a 32-char prefix index covers the full value. Record column type/max length as evidence.
+      const colRows = tidbIndexRows(await tidb(env, "SHOW COLUMNS FROM materials_backup LIKE 'created_at'"));
+      out.tidb_created_at_column = colRows.map((r) => ({ Field: r.Field ?? r.field, Type: r.Type ?? r.type }));
+      const lenRows = tidbIndexRows(await tidb(env, 'SELECT MAX(CHAR_LENGTH(created_at)) AS max_len FROM materials_backup'));
+      out.tidb_created_at_max_len = lenRows[0] ? (lenRows[0].max_len ?? Object.values(lenRows[0])[0]) : null;
+      await tidb(env, 'CREATE INDEX IF NOT EXISTS idx_mb_created ON materials_backup(created_at(32))');
+      out.tidb_action = 'created_prefix32';
     }
     const after = tidbIndexRows(await tidb(env, 'SHOW INDEX FROM materials_backup'));
     out.tidb_after = slim(after);
