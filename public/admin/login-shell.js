@@ -48,24 +48,24 @@ function shellShowGsi() {
   const g = document.getElementById('g');
   if (g) { g.dataset.loggedIn = '0'; g.style.display = ''; }
 }
-// 已登录才走这里：拉鉴权下发的面板 JS 并执行。失败回登录壳原提示，不露管理接口名。
+// 已登录才走这里：用同源 script 元素加载鉴权下发的面板 JS（接口返回 JS，
+// 现行 CSP script-src 'self' 放行外部脚本但拦截内联注入，故禁止 textContent 内联）。
+// 成功以 onload 判定（脚本已执行、面板已接管）、失败以 onerror 判定并回登录壳原提示，不露管理接口名。
 function loadPanelJs() {
   if (panelLoadPromise) return panelLoadPromise;
   shellSetMsg('登录成功，正在加载控制台…', '');
-  panelLoadPromise = fetch('/api/admin/panel-js', { cache: 'no-store' })
-    .then((r) => { if (!r.ok) throw new Error('panel load failed'); return r.text(); })
-    .then((code) => {
-      const s = document.createElement('script');
-      s.textContent = code;
-      document.head.appendChild(s);
-      return true;
-    })
-    .catch(() => {
+  panelLoadPromise = new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = '/api/admin/panel-js';
+    s.onload = () => resolve(true);
+    s.onerror = () => {
       panelLoadPromise = null;
       shellShowGsi();
       shellSetMsg('登录会话建立失败，请重试', 'error');
-      return false;
-    });
+      resolve(false);
+    };
+    document.head.appendChild(s);
+  });
   return panelLoadPromise;
 }
 function shellInitG() {

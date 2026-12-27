@@ -1,3 +1,5 @@
+## 2026-12-27 authgate 审计两项阻断修复：面板改 script 元素加载 + readyState 兼容初始化（feat/admin-js-authgate-20261227，基线 main 3d738dc，待 Cue 重审）
+- 登录壳不再内联注入面板代码，改同源 script 元素加载鉴权下发口（CSP 不放宽）；面板初始化兼容 DOMContentLoaded 已触发（readyState 非 loading 立即初始化、只跑一次）；顺手去重设置/主题监听只留壳侧单份；加载失败仍回壳原提示、不露接口名。本地接口断言 52/52 与真实浏览器模拟会话自测 26/26 全过（登录后初始化与列表可达、无内联拦截、窄屏无横溢），`_headers` 一行未改。真实谷歌登录全流程仍待站主验收。详见 `docs/CUE.md` 尾部修复节。
 ## 2026-12-27 Cue 审计通过合入 main：CSP 补强 upgrade-insecure-requests（fix/csp-upgrade-20261227@5179d921，基线 e9cb922，merge 1631cf86）
 - 审计通过无阻断：恰 1 文件 `public/_headers` 第 7 行追加 `upgrade-insecure-requests`，SHA-256 `63d2556d…9b28d` 一致；普通 merge 合入并推送；线上首页、/privacy、/admin/、security.txt 普通与破缓存均已带新指令且 Google 三指令完整，未登录 session 仍 403。详见 `docs/CUE.md` 尾部安全小节。
 ## 2026-12-27 安全测试修复收尾：逐项复现结论与两批修复合入登记（docs/security-closeout-20261227，基线 main 5246f31，仅文档）
