@@ -39,14 +39,14 @@
       var img = pic.querySelector("img");
       if (!source || !img || !kind) return;
       if (kind === "hero") {
-        source.setAttribute("srcset", "/assets/img/hero-" + theme + "-mobile-800.webp 800w, /assets/img/hero-" + theme + "-desktop-1600.webp 1600w, /assets/img/hero-" + theme + "-hidpi-3200.webp 3200w");
-        img.setAttribute("src", "/assets/img/hero-" + theme + "-desktop-1600.jpg");
-        img.setAttribute("srcset", "/assets/img/hero-" + theme + "-mobile-800.jpg 800w, /assets/img/hero-" + theme + "-desktop-1600.jpg 1600w, /assets/img/hero-" + theme + "-hidpi-3200.jpg 3200w");
+        source.setAttribute("srcset", "/assets/img/hero-" + theme + "-mobile-800.webp?v=20261227wm 800w, /assets/img/hero-" + theme + "-desktop-1600.webp?v=20261227wm 1600w, /assets/img/hero-" + theme + "-hidpi-3200.webp?v=20261227wm 3200w");
+        img.setAttribute("src", "/assets/img/hero-" + theme + "-desktop-1600.jpg?v=20261227wm");
+        img.setAttribute("srcset", "/assets/img/hero-" + theme + "-mobile-800.jpg?v=20261227wm 800w, /assets/img/hero-" + theme + "-desktop-1600.jpg?v=20261227wm 1600w, /assets/img/hero-" + theme + "-hidpi-3200.jpg?v=20261227wm 3200w");
         img.setAttribute("alt", theme === "dark" ? "主视觉插画：夜晚窗边，台灯下戴耳机的人影与窗外城市灯火" : "主视觉插画：浅色海岸浪花");
       } else if (kind.indexOf("card-") === 0) {
-        source.setAttribute("srcset", "/assets/img/" + kind + "-" + theme + "-mobile-600.webp 600w, /assets/img/" + kind + "-" + theme + "-desktop-900.webp 900w, /assets/img/" + kind + "-" + theme + "-hidpi-1800.webp 1800w");
-        img.setAttribute("src", "/assets/img/" + kind + "-" + theme + "-desktop-900.jpg");
-        img.setAttribute("srcset", "/assets/img/" + kind + "-" + theme + "-mobile-600.jpg 600w, /assets/img/" + kind + "-" + theme + "-desktop-900.jpg 900w, /assets/img/" + kind + "-" + theme + "-hidpi-1800.jpg 1800w");
+        source.setAttribute("srcset", "/assets/img/" + kind + "-" + theme + "-mobile-600.webp?v=20261227wm 600w, /assets/img/" + kind + "-" + theme + "-desktop-900.webp?v=20261227wm 900w, /assets/img/" + kind + "-" + theme + "-hidpi-1800.webp?v=20261227wm 1800w");
+        img.setAttribute("src", "/assets/img/" + kind + "-" + theme + "-desktop-900.jpg?v=20261227wm");
+        img.setAttribute("srcset", "/assets/img/" + kind + "-" + theme + "-mobile-600.jpg?v=20261227wm 600w, /assets/img/" + kind + "-" + theme + "-desktop-900.jpg?v=20261227wm 900w, /assets/img/" + kind + "-" + theme + "-hidpi-1800.jpg?v=20261227wm 1800w");
       }
       img.classList.remove("loaded");
       if (img.complete && img.naturalWidth > 0) img.classList.add("loaded");
