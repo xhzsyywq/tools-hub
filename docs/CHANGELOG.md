@@ -1,3 +1,5 @@
+## 2026-12-27 authgate 审计两项阻断修复：面板改 script 元素加载 + readyState 兼容初始化（feat/admin-js-authgate-20261227，基线 main 3d738dc，待 Cue 重审）
+- 登录壳不再内联注入面板代码，改同源 script 元素加载鉴权下发口（CSP 不放宽）；面板初始化兼容 DOMContentLoaded 已触发（readyState 非 loading 立即初始化、只跑一次）；顺手去重设置/主题监听只留壳侧单份；加载失败仍回壳原提示、不露接口名。本地接口断言 52/52 与真实浏览器模拟会话自测 26/26 全过（登录后初始化与列表可达、无内联拦截、窄屏无横溢），`_headers` 一行未改。真实谷歌登录全流程仍待站主验收。详见 `docs/CUE.md` 尾部修复节。
 ## 2026-12-27 Cue 审计通过合入 main：CSP 补强 upgrade-insecure-requests（fix/csp-upgrade-20261227@5179d921，基线 e9cb922，merge 1631cf86）
 - 审计通过无阻断：恰 1 文件 `public/_headers` 第 7 行追加 `upgrade-insecure-requests`，SHA-256 `63d2556d…9b28d` 一致；普通 merge 合入并推送；线上首页、/privacy、/admin/、security.txt 普通与破缓存均已带新指令且 Google 三指令完整，未登录 session 仍 403。详见 `docs/CUE.md` 尾部安全小节。
 ## 2026-12-27 安全测试修复收尾：逐项复现结论与两批修复合入登记（docs/security-closeout-20261227，基线 main 5246f31，仅文档）
@@ -316,3 +318,6 @@
 
 ## 2026-12-27 09:44 移除临时邮箱白名单并合入三项安全修复（001，feat/security-fixes-20261227，基线 main b59368d，待 Cue 审计）
 - 临时邮箱白名单逻辑从 `_auth.js`/`session.js` 移除干净（与合入前逐字一致，仅正式站长一条放行路径，`functions/`、`public/` 零残留）；`guestbook.js` 四处 429 补 Retry-After（公开 600 秒、站内 3600 秒）、昵称非字符串返回 400 且缺省仍默认匿名；后台页补 noindex 元标记。本地隔离验证 25/25，`public/_headers` 未动，不合 main、不部署，面板临时变量删除留 Mousa 仓外执行。详见 `docs/CUE.md`「001 移除临时邮箱白名单并合入三项安全修复代码」节。
+
+## 2026-12-27 20:36 后台面板 JS 鉴权下发 authgate（001，feat/admin-js-authgate-20261227，基线 main e6340475，待 Cue 审计）
+- 新增鉴权下发口 `GET /api/admin/panel-js`（复用 requireOwner，未登录通用 403 无管理名泄露，`Cache-Control: no-store`）；面板 JS 移出静态目录改为同目录字符串源码鉴权下发，旧 hash 名与旧名静态文件删除；登录页只留登录壳（GSI/session/深浅/设置浮层），登录成功卡内加载反馈后动态加载面板，失败回原提示文案。`public/` 管理路径全名 grep 零命中，`public/_headers`（SHA 63d2556d…9b28d）未动。本地隔离验证 48/48（不连生产库、不冒充真实登录），真实登录后面板可用性待站主验收。详见 `docs/CUE.md`「001 后台面板 JS 鉴权下发 authgate」节。
