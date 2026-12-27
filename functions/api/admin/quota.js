@@ -30,12 +30,13 @@ export async function onRequestGet({ request, env }) {
     const rows = await turso(env, 'SELECT COUNT(*) c, COALESCE(SUM(size_kb),0) kb FROM materials');
     const tursoUsed = Math.round((rows[0].kb / 1024) * 100) / 100;
     const tidb = await tidbUsage(env).catch(() => ({ status: 'error' }));
-    // 行数提示用留言总数（只读计数；查询失败时为 null，前端不显示虚构数字）。
+    // 留言总数真值（全状态 COUNT(*)）；单查失败或非有限数置 null，由前端防御式不显示。
     let guestbookCount = null;
     try {
-      const gb = await turso(env, 'SELECT COUNT(*) c FROM guestbook');
-      guestbookCount = Number(gb[0].c);
-    } catch (e) {}
+      const gbRows = await turso(env, 'SELECT COUNT(*) c FROM guestbook');
+      const n = Number(gbRows[0] && gbRows[0].c);
+      if (Number.isFinite(n)) guestbookCount = n;
+    } catch (_) { guestbookCount = null; }
     return jsonResponse({
       count: Number(rows[0].c), used_mb: tursoUsed, limit_mb: 5120, warn_mb: 3072,
       materials_count: Number(rows[0].c), guestbook_count: guestbookCount,
