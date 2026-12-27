@@ -1,3 +1,5 @@
+## 2026-12-27 退出登录 + 删除主库优先顺序（fix/logout-and-delete-order-20261227，基线 main 086234a，待 Cue 审计）
+- 新增鉴权后 `POST /api/admin/logout` 清两枚会话 Cookie 并在面板加退出按钮，未登录只回通用 forbidden；删除改主库成功后才删文件本体与 Neon/TiDB 备份，主库失败只在返回体标记待补偿（pending_compensation/backup_deleted）不写库。本地接口断言 30/30 与浏览器退出复测 7/7 全过，`_headers` 一行未改；真实登录后退出是否生效待站主验收。详见 `docs/CUE.md` 尾部本节。
 ## 2026-12-27 Cue 重审通过合入 main：authgate 两项阻断修复 script 元素加载 + readyState 初始化（feat/admin-js-authgate-20261227@82335759，基线 3d738dc，merge 8acc439e）
 - 审计通过无阻断：相对基线恰 7 文件、相对上一版恰 4 文件，`_headers` SHA 不变 CSP 未放宽；panel-js 复用 requireOwner 失败关闭，未登录 public 管理路径全名零命中；真实浏览器 mock 会话复测登录后 script 元素加载、DOMContentLoaded 后立即初始化、设置单次切换、失败回壳、窄屏无横溢；普通 merge 合入推送，线上 /admin/、panel-js 未登录 403 无泄漏、session 403、首页/privacy/security.txt 与 CSP 头正常（旧名裸路径边缘缓存延迟、破缓存 404，源站已删）。详见 `docs/CUE.md` 尾部重审节。logout/delete 另开支未顺带改。
 ## 2026-12-27 authgate 审计两项阻断修复：面板改 script 元素加载 + readyState 兼容初始化（feat/admin-js-authgate-20261227，基线 main 3d738dc，待 Cue 重审）

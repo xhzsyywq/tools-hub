@@ -62,19 +62,32 @@ export async function onRequestPost({ env, request }) {
       const rows = await turso(env, `SELECT id,file_url FROM materials WHERE id IN (${ids.join(',')})`);
       fileUrls = rows.map((r) => r.file_url).filter(Boolean);
     } catch (e) { fileUrls = []; }
+    // 删除顺序定版：主库 Turso 成功后才删文件本体与 Neon/TiDB 备份；主库失败一律跳过三者。
+    // 待补偿标记只在返回体（pending_compensation:true + backup_deleted:false + turso:'error'），
+    // 不写库、不新建表、不复用 backup_sync_failures（主库未删时三源一致、无分歧，用户重试即可）。
     // 错误信息统一脱敏：只返回固定字面量，不向客户端透传内部异常 message/堆栈/连接信息。
     try { await turso(env, `DELETE FROM materials WHERE id IN (${ids.join(',')})`); out.turso = 'ok'; }
     catch (e) { out.turso = 'error'; }
-    if (out.turso === 'ok') {
-      let allOk = true;
-      for (const url of fileUrls) {
-        try { if (!(await deleteGithubFile(env, url))) allOk = false; }
-        catch (e) { allOk = false; }
-      }
-      out.file_deleted = allOk;
+    if (out.turso !== 'ok') {
+      out.pending_compensation = true;
+      out.backup_deleted = false;
+      out.file_deleted = false;
+      out.neon_deleted = 0;
+      out.tidb_deleted = 0;
+      out.neon = 'skipped';
+      out.tidb = 'skipped';
+      return jsonResponse(out);
     }
+    let allOk = true;
+    for (const url of fileUrls) {
+      try { if (!(await deleteGithubFile(env, url))) allOk = false; }
+      catch (e) { allOk = false; }
+    }
+    out.file_deleted = allOk;
     try { out.neon_deleted = await neonDelete(env, ids); } catch (e) { out.neon = 'error'; }
     try { out.tidb_deleted = await tidbDelete(env, ids); } catch (e) { out.tidb = 'error'; }
+    out.backup_deleted = !(out.neon === 'error' || out.tidb === 'error');
+    out.pending_compensation = !out.backup_deleted;
     return jsonResponse(out);
   } catch (e) {
     return jsonResponse({ error: 'Internal server error' }, 500);
