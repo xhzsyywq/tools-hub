@@ -1,6 +1,6 @@
 import { loadMaterials } from './_materials.js';
 
-const SITE = 'https://sleepywhale.loc.cc';
+const SITE = 'https://tools.sleepywhale.loc.cc';
 const CHANNEL_TITLE = 'sleepywhale · Mousa 的酒馆 | 学习资料';
 const CHANNEL_DESCRIPTION = 'sleepywhale 收录的学习资料。';
 

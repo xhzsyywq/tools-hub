@@ -292,3 +292,8 @@
 - ① Turso 状态表 backup_sync_failures、② Turso 索引 idx_materials_created：经 Turso 平台 API 短时 token 直连 tools-hub 库核查，两对象已存在，幂等语句复跑无错；sqlite_master 验收 2 行，PRAGMA 三列主键正确。
 - ③ Neon idx_mb_created、④ TiDB idx_mb_created(created_at(32))：此前经临时维护口执行验证，维护口文件已删（8333fa1）。TiDB 前缀口径已同步执行表（a6d635f/b28868a）。
 - 看板同步：站内留言已上线、状态表已合入、DDL 四条落库；余游标续导/quota 黄线/002 容量四项待修暂缓合入。DEEPSEEK 归档与 CUE.md 拆分待定版。
+
+## 2026-12-27 08:51 002 前端服务器错误文案与 sitemap/canonical（待审，未合 main）
+- 从 `origin/main@60bdb8f767cb3f75da02610cbe73b0b30b2b6718` 新开 `frontend/sitemap-canonical-display-20261227`。留言非 429 的 500 以上错误固定中文，不拼接后端 error；400、429、网络失败文案不变。正式域统一 tools 子域，sitemap 包含无扩展名 `/`、`/now`、`/tools`、`/privacy`；robots、feed SITE、四页 canonical/og:url 对齐，tools/privacy 补 OG。
+- `node --check`、XML/标签核对、375/390 本地渲染无横溢及 500/599、400、两类 429、网络失败 mock 验证通过。源码 SEO 声明无根域 URL 或 `.html` 路径；旧文档留历史记录，正文相对 `.html` 链接不在本单范围。`_headers` 与 404 页未动；无生产写入/DDL。
+- Cue 转达 004 已确认未知路径真 404；仅直达 `/404` 静态页 200 接受并记 P5，不阻断、不改状态。Cue 转达站主已实证正文模拟 IP 未入库、后台保存真实边缘 IP 与地理，P2 的 client_ip/geo 可注入不成立。合入部署后正式站及真机验收待站主；详见本轮 `docs/CUE.md` 记录。
