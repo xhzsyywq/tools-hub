@@ -105,18 +105,6 @@
   }
   .page-lede{color:var(--ink-2);margin:0;max-width:38em}
   /* ---------- 留言（自首页原样迁入） ---------- */
-  .collapse-wrap{display:grid;grid-template-rows:1fr;overflow:hidden;visibility:visible;transition:grid-template-rows .26s cubic-bezier(.2,0,0,1),visibility 0s linear 0s}
-  .collapse-wrap.is-collapsed{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .26s cubic-bezier(.2,0,0,1),visibility 0s linear .26s}
-  .collapse-inner{overflow:hidden;min-height:0;min-width:0}
-  .collapse-head{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
-  .collapse-toggle{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:50%;color:var(--sub);font:inherit;cursor:pointer;box-shadow:0 2px 6px var(--glass-sh);transition:transform .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease}
-  .collapse-toggle[hidden]{display:none}
-  .collapse-chevron{flex:none;transition:transform 260ms cubic-bezier(.2,0,0,1)}
-  .collapse-toggle[aria-expanded="true"] .collapse-chevron{transform:rotate(90deg)}
-  .collapse-toggle[aria-expanded="false"] .collapse-chevron{transform:rotate(0deg)}
-  @media (hover:hover) and (pointer:fine){.collapse-toggle:hover{border-color:var(--accent-text);color:var(--text)}}
-  .collapse-toggle:active,.gb-retry:active{transform:translateY(1px) scale(.99);transition-duration:100ms}
-  html:not(.js) .collapse-wrap{grid-template-rows:1fr}
   .gb-section{padding:28px 0 0}
   .gb-section h2{
     font-weight:700;font-size:clamp(24px,3.4vw,30px);
@@ -229,6 +217,29 @@
   .health-modal-close:hover{background:var(--surface2,rgba(0,0,0,.04))}
   .health-modal-mail{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:44px;margin-top:4px;color:var(--sub,#666);font-size:13px;word-break:break-all}
   .footer-rules a[href^="https://deepsleep"]{font-weight:700;color:var(--accent-text)}
+
+  /* 统一折叠口径（样板定版）：标题行整行按钮、16px 小箭头无圆框、摘要在标题下一行、220ms ease-out、关 JS 全展开 */
+  .fold-head{margin:0}
+  .fold-head-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 2px;background:transparent;border:0;border-radius:8px;color:var(--text);font:inherit;font-size:1rem;font-weight:700;text-align:left;cursor:pointer;transition:background-color 220ms ease-out,color 220ms ease-out}
+  .fold-head-title{flex:none;white-space:nowrap}
+  .fold-head-summary{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sub);font-size:.85rem;font-weight:400}
+  .fold-head-btn .collapse-chevron{flex:none;color:var(--sub);transition:transform 220ms ease-out}
+  .fold-head-btn[aria-expanded="true"] .collapse-chevron{transform:rotate(90deg)}
+  .fold-head-btn[aria-expanded="false"] .collapse-chevron{transform:rotate(0deg)}
+  @media (hover:hover) and (pointer:fine){.fold-head-btn:hover{background:var(--surface2)}}
+  .fold-head-btn:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+  .collapse-wrap{display:grid;grid-template-rows:1fr;overflow:hidden;visibility:visible;transition:grid-template-rows 220ms ease-out,visibility 0s linear 0s}
+  .collapse-wrap.is-collapsed{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 220ms ease-out,visibility 0s linear 220ms}
+  .collapse-inner{overflow:hidden;min-height:0;min-width:0}
+  .collapse-inner[aria-hidden="true"]{visibility:hidden}
+  .collapse-chevron{flex:none;transition:transform 220ms ease-out}
+  html:not(.js) .collapse-wrap{grid-template-rows:1fr;visibility:visible}
+  @media (prefers-reduced-motion:reduce){.collapse-wrap,.collapse-wrap.is-collapsed{transition:none}.collapse-chevron,.fold-head-btn .collapse-chevron{transition:none}}
+  @media(max-width:680px){.fold-head-btn{flex-wrap:wrap;align-items:center}.fold-head-title{order:1}.fold-head-btn .collapse-chevron{order:2;margin-left:auto}.fold-head-summary{order:3;flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip}}
+
+  .gb-item .fold-head-title{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;white-space:normal}
+  .gb-item .fold-head-summary{flex:1 1 auto}
+  .gb-content{margin:4px 2px 12px}
 </style>
 </head>
 <body>
@@ -257,10 +268,8 @@
   </div>
 
   <section class="gb-section" id="guestbook" aria-label="留言板">
-    <h2>留言板 <span class="collapse-head"><button id="btn-gb-toggle-home" type="button" class="collapse-toggle" aria-expanded="true" aria-controls="guestbook-collapse-wrap" aria-label="收起留言" title="收起留言" hidden><svg class="collapse-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button></span></h2>
-    <div class="collapse-wrap" id="guestbook-collapse-wrap">
-      <div class="collapse-inner" id="guestbook-collapse-inner">
-        <ul class="gb-list" id="guestbookList">
+    <h2>留言板</h2>
+    <ul class="gb-list" id="guestbookList">
           <li class="gb-empty">还没有留言，来留第一句。</li>
         </ul>
     <form class="gb-form" id="guestbookForm" novalidate>
@@ -278,8 +287,6 @@
       </div>
       <p class="gb-status" id="guestbookStatus" role="status"></p>
     </form>
-      </div>
-    </div>
   </section>
 </main>
 <footer>

@@ -132,7 +132,28 @@
       .theme{gap:6px}
       .theme button{padding:8px 8px;font-size:12px}
     }
-  </style>
+  
+  /* 统一折叠口径（样板定版）：标题行整行按钮、16px 小箭头无圆框、摘要在标题下一行、220ms ease-out、关 JS 全展开 */
+  .fold-head{margin:0}
+  .fold-head-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 2px;background:transparent;border:0;border-radius:8px;color:var(--text);font:inherit;font-size:1rem;font-weight:700;text-align:left;cursor:pointer;transition:background-color 220ms ease-out,color 220ms ease-out}
+  .fold-head-title{flex:none;white-space:nowrap}
+  .fold-head-summary{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sub);font-size:.85rem;font-weight:400}
+  .fold-head-btn .collapse-chevron{flex:none;color:var(--sub);transition:transform 220ms ease-out}
+  .fold-head-btn[aria-expanded="true"] .collapse-chevron{transform:rotate(90deg)}
+  .fold-head-btn[aria-expanded="false"] .collapse-chevron{transform:rotate(0deg)}
+  @media (hover:hover) and (pointer:fine){.fold-head-btn:hover{background:var(--surface2)}}
+  .fold-head-btn:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+  .collapse-wrap{display:grid;grid-template-rows:1fr;overflow:hidden;visibility:visible;transition:grid-template-rows 220ms ease-out,visibility 0s linear 0s}
+  .collapse-wrap.is-collapsed{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 220ms ease-out,visibility 0s linear 220ms}
+  .collapse-inner{overflow:hidden;min-height:0;min-width:0}
+  .collapse-inner[aria-hidden="true"]{visibility:hidden}
+  .collapse-chevron{flex:none;transition:transform 220ms ease-out}
+  html:not(.js) .collapse-wrap{grid-template-rows:1fr;visibility:visible}
+  @media (prefers-reduced-motion:reduce){.collapse-wrap,.collapse-wrap.is-collapsed{transition:none}.collapse-chevron,.fold-head-btn .collapse-chevron{transition:none}}
+  @media(max-width:680px){.fold-head-btn{flex-wrap:wrap;align-items:center}.fold-head-title{order:1}.fold-head-btn .collapse-chevron{order:2;margin-left:auto}.fold-head-summary{order:3;flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip}}
+
+  .tool .fold-head-btn{font-size:clamp(20px,3vw,24px)}
+</style>
 </head>
 <body>
   <header class="top" id="nav">
@@ -154,7 +175,7 @@
   </div>
   <main class="wrap">
     <section class="tool" id="word-count" aria-labelledby="wcTitle">
-      <h2 id="wcTitle">字数统计</h2>
+      <h2 class="fold-head" id="wcTitle"><button type="button" class="fold-head-btn" id="btn-word-count-toggle" aria-expanded="false" aria-controls="word-count-collapse-wrap" aria-label="展开字数统计"><span class="fold-head-title">字数统计</span><svg class="collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button></h2><div class="collapse-wrap" id="word-count-collapse-wrap"><div class="collapse-inner" id="word-count-collapse-inner">
       <p class="tool-desc">把文字粘进来，字符、字节、中文、单词和行数会跟着变。</p>
       <label for="wcInput">待统计文本</label>
       <textarea id="wcInput" placeholder="在这里输入或粘贴文本…"></textarea>
@@ -168,10 +189,11 @@
       </div>
       <div class="actions"><button type="button" class="secondary" id="wcCopy">复制结果</button><button type="button" class="secondary" id="wcClear">清空文本</button></div>
       <p class="privacy">都在你浏览器里算，输入的内容不会发到任何服务器。</p>
+    </div></div>
     </section>
 
     <section class="tool" id="codec" aria-labelledby="codecTitle">
-      <h2 id="codecTitle">Base64 / URL 编解码</h2>
+      <h2 class="fold-head" id="codecTitle"><button type="button" class="fold-head-btn" id="btn-codec-toggle" aria-expanded="false" aria-controls="codec-collapse-wrap" aria-label="展开Base64 / URL 编解码"><span class="fold-head-title">Base64 / URL 编解码</span><svg class="collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button></h2><div class="collapse-wrap" id="codec-collapse-wrap"><div class="collapse-inner" id="codec-collapse-inner">
       <p class="tool-desc">Base64 和 URL 编码来回转，中文也能直接转。</p>
       <label for="codecMode">转换方式</label>
       <select id="codecMode">
@@ -187,10 +209,11 @@
       <label for="codecOutput">输出</label>
       <textarea id="codecOutput" readonly aria-label="编解码结果"></textarea>
       <p class="privacy">都在你浏览器里算，输入的内容不会发到任何服务器。</p>
+    </div></div>
     </section>
 
     <section class="tool" id="json" aria-labelledby="jsonTitle">
-      <h2 id="jsonTitle">JSON 格式化</h2>
+      <h2 class="fold-head" id="jsonTitle"><button type="button" class="fold-head-btn" id="btn-json-toggle" aria-expanded="false" aria-controls="json-collapse-wrap" aria-label="展开JSON 格式化"><span class="fold-head-title">JSON 格式化</span><svg class="collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button></h2><div class="collapse-wrap" id="json-collapse-wrap"><div class="collapse-inner" id="json-collapse-inner">
       <p class="tool-desc">先看看 JSON 有没有写错，再排整齐，或者压成一行。</p>
       <label for="jsonInput">JSON 输入</label>
       <textarea id="jsonInput" placeholder='例如：{"name":"sleepywhale"}'></textarea>
@@ -204,6 +227,7 @@
       <label for="jsonOutput">输出</label>
       <textarea id="jsonOutput" readonly aria-label="JSON 处理结果"></textarea>
       <p class="privacy">都在你浏览器里算，输入的内容不会发到任何服务器。</p>
+    </div></div>
     </section>
   </main>
   <footer>

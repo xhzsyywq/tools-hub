@@ -56,12 +56,74 @@
     return svg;
   }
 
+  function chevronSvg() {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("width", "16"); svg.setAttribute("height", "16");
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor"); svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
+    svg.setAttribute("class", "collapse-chevron");
+    var path = document.createElementNS(ns, "path");
+    path.setAttribute("d", "M9 5l7 7-7 7");
+    svg.appendChild(path);
+    return svg;
+  }
+  var nowFoldSeq = 0;
+  function applyNowFold(btn, wrap, inner, expanded, titleText) {
+    btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+    var lbl = expanded ? ("收起" + titleText) : ("展开" + titleText);
+    btn.setAttribute("aria-label", lbl); btn.title = lbl;
+    wrap.classList.toggle("is-collapsed", !expanded);
+    inner.setAttribute("aria-hidden", expanded ? "false" : "true");
+    inner.inert = !expanded;
+  }
+  function enhanceNowSection(section, titleText) {
+    var ul = section.querySelector("ul.now-list");
+    if (!ul || section.querySelector("[data-now-toggle]")) return;
+    nowFoldSeq += 1;
+    var wrapId = "now-collapse-" + nowFoldSeq;
+    var innerId = "now-inner-" + nowFoldSeq;
+    var h2 = section.querySelector("h2");
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "fold-head-btn";
+    btn.setAttribute("data-now-toggle", "");
+    btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", wrapId);
+    btn.setAttribute("aria-label", "展开" + titleText); btn.title = "展开" + titleText;
+    if (h2) {
+      while (h2.firstChild) btn.appendChild(h2.firstChild);
+      h2.className = "fold-head";
+      h2.appendChild(btn);
+    }
+    btn.appendChild(chevronSvg());
+    var wrap = document.createElement("div");
+    wrap.className = "collapse-wrap is-collapsed"; wrap.id = wrapId;
+    var inner = document.createElement("div");
+    inner.className = "collapse-inner"; inner.id = innerId;
+    inner.setAttribute("aria-hidden", "true"); inner.inert = true;
+    if (ul.parentNode) ul.parentNode.removeChild(ul);
+    inner.appendChild(ul); wrap.appendChild(inner); section.appendChild(wrap);
+    var expandedNow = false;
+    btn.addEventListener("click", function(){
+      expandedNow = !expandedNow;
+      applyNowFold(btn, wrap, inner, expandedNow, titleText);
+    });
+  }
+  function enhanceAllNowSections() {
+    var sections = bodyEl.querySelectorAll(".now-section");
+    for (var i = 0; i < sections.length; i++) {
+      var span = sections[i].querySelector("[data-now-title]");
+      enhanceNowSection(sections[i], span ? span.textContent : "现在");
+    }
+  }
   /* 数据不可用时：保留静态兜底，只补一条可重试的提示，不整页清空 */
   function showLoadFailed() {
     if (bodyEl.querySelector("[data-now-fallback]")) return;
     var p = document.createElement("p");
     p.className = "now-failed";
     p.setAttribute("data-now-fallback", "");
+    enhanceAllNowSections();
     p.textContent = "最新内容暂时没读到，先看这里已有的版本。";
     var btn = document.createElement("button");
     btn.type = "button";
@@ -132,6 +194,7 @@
         });
       }
       section.appendChild(ul);
+      enhanceNowSection(section, title);
       bodyEl.appendChild(section);
     });
 
@@ -165,5 +228,6 @@
       });
   }
 
+  enhanceAllNowSections();
   load(false);
 })();

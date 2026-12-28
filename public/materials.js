@@ -75,29 +75,29 @@
 	  var mFilters = document.getElementById("materialsFilters");
 	  var mTagFilters = document.getElementById("materialsTagFilters");
 	  var mTagWrap = document.getElementById("materialsTagWrap");
-			  var mToggle = document.getElementById("btn-mat-toggle-home");
-			  var mWrap = document.getElementById("materials-collapse-wrap");
-			  var mInner = document.getElementById("materials-collapse-inner");
 			  var mExpanded = true;
-			  var mHasItems = false;
-		  function applyMatHomeCollapsed(){
-		    if (!mToggle || !mWrap || !mInner) return;
-		    mToggle.hidden = !mHasItems;
-		    mToggle.setAttribute("aria-expanded", mExpanded ? "true" : "false");
-		    var lbl = mExpanded ? "收起资料" : "展开资料";
-		    mToggle.setAttribute("aria-label", lbl);
-		    mToggle.title = lbl;
-		    mWrap.classList.toggle("is-collapsed", !mExpanded);
-		    mInner.setAttribute("aria-hidden", mExpanded ? "false" : "true");
-		    mInner.inert = !mExpanded;
-		  }
-		  if (mToggle) mToggle.addEventListener("click", function(){
-		    mExpanded = !mExpanded;
-		    applyMatHomeCollapsed();
-		  });
-		  function expandMatHomeForFilter(){
-		    if (!mExpanded){ mExpanded = true; applyMatHomeCollapsed(); }
-		  }
+  var mHasItems = false;
+  var matItemSeq = 0;
+  function applyMatHomeCollapsed(){ /* 区级折叠收编为条目折叠：列表常显，搜索/筛选不受影响 */ }
+  function matChevronSvg(){
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("class", "collapse-chevron"); svg.setAttribute("width", "16"); svg.setAttribute("height", "16");
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2"); svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
+    var path = document.createElementNS(ns, "path"); path.setAttribute("d", "M9 5l7 7-7 7"); svg.appendChild(path);
+    return svg;
+  }
+  function applyMatItemCollapsed(btn, wrap, inner, expanded, titleText){
+    btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+    var lbl = expanded ? ("收起" + titleText) : ("展开" + titleText);
+    btn.setAttribute("aria-label", lbl); btn.title = lbl;
+    wrap.classList.toggle("is-collapsed", !expanded);
+    inner.setAttribute("aria-hidden", expanded ? "false" : "true");
+    inner.inert = !expanded;
+  }
+  function expandMatHomeForFilter(){}
   if (mList) {
     var allRows = [];
     var activeCategory = "全部";
@@ -212,43 +212,63 @@
         return;
       }
       filteredRows.forEach(function(row){
+        var titleText = String(row.title || "未命名").trim();
         var li = document.createElement("li");
-        var a = document.createElement("a");
-        var rawHref = row.file_url;
-        a.href = typeof rawHref === "string" && /^\/materials\/[A-Za-z0-9._\-%\u4e00-\u9fa5【】]+$/.test(rawHref) ? rawHref : "#";
-        a.target = "_blank"; a.rel = "noopener";
-        a.className = "type-name"; a.textContent = String(row.title || "未命名").trim();
+        li.className = "mat-item";
+        matItemSeq += 1;
+        var wrapId = "mat-item-collapse-" + matItemSeq;
+        var innerId = "mat-item-inner-" + matItemSeq;
+        var head = document.createElement("h3");
+        head.className = "fold-head";
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "fold-head-btn";
+        btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", wrapId);
+        btn.setAttribute("aria-label", "展开" + titleText); btn.title = "展开" + titleText;
+        var titleEl = document.createElement("span");
+        titleEl.className = "fold-head-title type-name"; titleEl.textContent = titleText;
+        var kb0 = parseInt(row.size_kb, 10);
+        var sizeText0 = kb0 ? (kb0 >= 1024 ? (kb0/1024).toFixed(1) + " MB" : kb0 + " KB") : "";
+        var metaText = [row.category, row.type && String(row.type).toUpperCase(), sizeText0].filter(Boolean).join(" · ");
         var meta = document.createElement("span");
-        meta.className = "type-desc";
-        meta.textContent = [row.category, row.type && String(row.type).toUpperCase()].filter(Boolean).join(" · ");
+        meta.className = "fold-head-summary type-desc"; meta.textContent = metaText;
+        btn.appendChild(titleEl); btn.appendChild(meta); btn.appendChild(matChevronSvg());
+        head.appendChild(btn); li.appendChild(head);
+        var wrap = document.createElement("div");
+        wrap.className = "collapse-wrap is-collapsed"; wrap.id = wrapId;
+        var inner = document.createElement("div");
+        inner.className = "collapse-inner"; inner.id = innerId;
+        inner.setAttribute("aria-hidden", "true"); inner.inert = true;
+        var detail = document.createElement("div"); detail.className = "mat-item-detail";
+        var detailMeta = document.createElement("div"); detailMeta.textContent = metaText || "学习资料";
+        detail.appendChild(detailMeta);
         var rowTags = parseTags(row.tags);
         if (rowTags.length){
-          var tagsWrap = document.createElement("span");
-          tagsWrap.className = "mat-row-tags";
+          var tagsWrap = document.createElement("div"); tagsWrap.className = "mat-row-tags";
           rowTags.forEach(function(tag){
             var chip = document.createElement("button");
-            chip.type = "button";
-            chip.className = "mat-chip";
-            chip.setAttribute("data-tag-key", tag.key);
-            /* 安全展示：仅 textContent 写入标签文本，标签内 HTML 不解析 */
-            chip.textContent = tag.display;
+            chip.type = "button"; chip.className = "mat-chip";
+            chip.setAttribute("data-tag-key", tag.key); chip.textContent = tag.display;
             chip.setAttribute("aria-pressed", activeTagKey === tag.key ? "true" : "false");
             if (activeTagKey === tag.key) chip.classList.add("active");
             chip.addEventListener("click", function(){
               activeTagKey = activeTagKey === tag.key ? "" : tag.key;
-              setTagButtonState();
-              expandMatHomeForFilter();
-              renderMaterials();
+              setTagButtonState(); renderMaterials();
             });
             tagsWrap.appendChild(chip);
           });
-          li.appendChild(tagsWrap);
+          detail.appendChild(tagsWrap);
         }
-        var size = document.createElement("span");
-        size.className = "type-count";
-        var kb = parseInt(row.size_kb, 10);
-        size.textContent = kb ? (kb >= 1024 ? (kb/1024).toFixed(1) + " MB" : kb + " KB") : "";
-        li.appendChild(a); li.appendChild(meta); li.appendChild(size);
+        var a = document.createElement("a");
+        var rawHref = row.file_url;
+        a.href = typeof rawHref === "string" && /^\/materials\/[A-Za-z0-9._\-%\u4e00-\u9fa5【】]+$/.test(rawHref) ? rawHref : "#";
+        a.target = "_blank"; a.rel = "noopener"; a.className = "mat-open"; a.textContent = "打开资料";
+        detail.appendChild(a);
+        inner.appendChild(detail); wrap.appendChild(inner); li.appendChild(wrap);
+        var itemExpanded = false;
+        btn.addEventListener("click", function(){
+          itemExpanded = !itemExpanded;
+          applyMatItemCollapsed(btn, wrap, inner, itemExpanded, titleText);
+        });
         mList.appendChild(li);
       });
     }
