@@ -110,6 +110,10 @@
       <div id="login-msg" class="msg" role="alert"></div>
       <button class="btn primary wide" type="submit" id="login-btn">进入</button>
     </form>
+    <div class="toolbar" style="margin-top:12px">
+      <span class="spacer"></span>
+      <button class="btn small" type="button" id="open-admin-login-btn">站长颁发管理</button>
+    </div>
   </section>
 
   <section id="view-search" class="hidden">
@@ -293,7 +297,10 @@
       });
     }).catch(fallback);
   }
+  var loggedIn = false;
   function showView(name){
+    if(name === "search" || name === "reader") loggedIn = true;
+    else if(name === "login") loggedIn = false;
     ["login","search","reader","admin"].forEach(function(v){
       if(v===name) show("view-"+v); else hide("view-"+v);
     });
@@ -818,11 +825,15 @@
     options.headers = adminHeaders(options.headers);
     return api(path, options);
   }
-  $("open-admin-btn").addEventListener("click", function(){
+  function openAdmin(){
+    var back = $("admin-back-btn");
+    if(back) back.textContent = loggedIn ? "← 返回搜索" : "← 返回登录";
     showView("admin");
     if(adminToken){ $("admin-panel").classList.remove("hidden"); loadAdminList(); }
-  });
-  $("admin-back-btn").addEventListener("click", function(){ showView("search"); });
+  }
+  $("open-admin-btn").addEventListener("click", openAdmin);
+  $("open-admin-login-btn").addEventListener("click", openAdmin);
+  $("admin-back-btn").addEventListener("click", function(){ showView(loggedIn ? "search" : "login"); });
   $("admin-login-form").addEventListener("submit", function(ev){
     ev.preventDefault();
     adminToken = $("admin-token-input").value.trim();
