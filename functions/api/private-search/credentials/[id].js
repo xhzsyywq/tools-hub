@@ -40,26 +40,11 @@ export async function onRequestPost({ request, env, params }) {
     if (body === null) {
       return jsonResponse({ error: 'bad_request', message: '请求体不是合法 JSON' }, 400);
     }
-    const picked = pickBody(body);
-    // 换发 = 吊销旧凭证 + 按原备注/档位签发新凭证；任一步失败即停，不产生半成品新密钥裸奔。
-    const revoked = await forwardToUpstream(request, env, {
-      upstreamPath: `/api/admin/credentials/${encodeURIComponent(id)}/revoke`,
-      method: 'POST',
-      body: {},
-    });
-    if (revoked.status < 200 || revoked.status >= 300) return revoked;
-    let revokedData = null;
-    try { revokedData = await revoked.clone().json(); } catch (e) { /* 非 JSON 时继续，签发结果仍会透传 */ }
-    const issueBody = {};
-    if (picked.note !== undefined) issueBody.note = picked.note;
-    else if (revokedData && typeof revokedData.note === 'string') issueBody.note = revokedData.note;
-    if (picked.tier !== undefined) issueBody.tier = picked.tier;
-    else if (picked.days !== undefined) issueBody.days = picked.days;
-    else if (revokedData && typeof revokedData.tier === 'string') issueBody.tier = revokedData.tier;
+    // 换发单次直通 Altare 原生 rotate（同锁吊销旧签发新）；请求体经 pickBody 白名单透传（tier 等）。
     return forwardToUpstream(request, env, {
-      upstreamPath: '/api/admin/credentials',
+      upstreamPath: `/api/admin/credentials/${encodeURIComponent(id)}/rotate`,
       method: 'POST',
-      body: issueBody,
+      body: pickBody(body),
     });
   }
 
