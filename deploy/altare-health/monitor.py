@@ -153,11 +153,17 @@ def probe(name, url):
 def loop():
     while True:
         res = [probe(n, u) for n, u in TARGETS]
+        prev_results = STATE["results"]
         STATE["ts"] = int(time.time())
+        for r in res:
+            prev = next((x for x in prev_results if x["name"] == r["name"]), None)
+            # 同状态续算、状态翻转重置：绿项累计正常时长，红项从变红起算
+            if prev and prev.get("up") == r["up"] and "since" in prev:
+                r["since"] = prev["since"]
+            else:
+                r["since"] = STATE["ts"]
         STATE["results"] = res
         for r in res:
-            prev = next((x for x in STATE["results"] if x["name"] == r["name"]), None)
-            r["since"] = prev.get("since", STATE["ts"]) if (prev and prev["up"] and r["up"]) else STATE["ts"]  # 转红轮重置，红项从变红时起算
             alert_step(r)
         if PENDING_NIGHT and not (0 <= datetime.fromtimestamp(STATE["ts"], tz=timezone.utc).hour < 8):
             send_mail("健康检查：夜间汇总", "\n".join(PENDING_NIGHT))
@@ -243,7 +249,7 @@ def render_public():
             f'<li class="card"><span class="name">{r["name"]}</span>'
             f'<span class="{cls}">{dot} {label}</span>'
             f'<span class="delay">延迟 {delay}</span>'
-            f'<span class="meta">已持续正常：<span class="dur" data-since="{since_ts}">{since}</span></span>'
+            f'<span class="meta">{"已持续正常" if r["up"] else "已持续不正常"}：<span class="dur" data-since="{since_ts}">{since}</span></span>'
             f'<span class="meta">最后检查：{last}</span></li>')
     body = "\n".join(rows) or '<li class="card">探测中…</li>'
     days = max(0, (STATE["ts"] - START_TS) // 86400) if STATE["ts"] else 0
