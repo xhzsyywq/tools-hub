@@ -79,10 +79,15 @@
     };
   }
 
-  /* 关键脚本加载失败时显示（脚本在文档流中排在弹窗脚本之后时生效） */
+  /* 本站同源关键脚本/样式加载失败时显示；跨域脚本（如边缘统计 beacon）失败不弹 */
   document.addEventListener('error', function (e) {
     var t = e.target;
-    if (t && (t.tagName === 'SCRIPT' || t.tagName === 'LINK') && t.src) showModal();
+    if (!t) return;
+    var url = '';
+    if (t.tagName === 'SCRIPT') url = t.src || '';
+    else if (t.tagName === 'LINK') url = t.href || '';
+    else return;
+    if (url && sameOrigin(url)) showModal();
   }, true);
 
   window.sleepywhaleHealthBanner = { show: showModal, url: HEALTH_URL };
