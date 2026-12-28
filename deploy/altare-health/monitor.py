@@ -285,8 +285,10 @@ def render_public():
             "</style></head><body><main class=\"layout\">"
             f'<section class="left"><h1>健康检查</h1><p class="headline {hcls}">{headline}</p>'
             f'<p>服务持续日期：自 {fmt_ts(START_TS)} 起已运行 <span class="dur" data-since="{START_TS}">{fmt_duration(STATE["ts"] - START_TS)}</span>（持续监控中）</p>'
-            f"<p>最后检查时间：{last_top}</p><ul>{body}</ul>"
-            '<p class="foot">每分钟检查一次，这里只显示状态，不含内部信息。</p></section>'
+            f"<p>最后检查时间：{last_top}</p>"
+            '<p><a href="https://tools.sleepywhale.loc.cc" style="color:#0a7a33;font-size:14px">返回主站</a></p>'
+            f"<ul>{body}</ul>"
+            '<p class="foot">每分钟检查一次，这里只显示状态，不含内部信息。 <a href="https://tools.sleepywhale.loc.cc" style="color:#0a7a33">返回主站</a></p></section>'
             f'<aside class="right"><h2>服务器状态</h2><p>容器已运行：<span class="dur" data-since="{START_TS}">{fmt_duration(STATE["ts"] - START_TS)}</span>（自 {fmt_ts(START_TS)}）</p>'
             f'{_bar("CPU 使用率", cpu)}{_bar("内存使用率", mem_pct)}{_bar("磁盘使用率", disk_pct)}'
             f'{proc_rows}</aside>'
@@ -301,10 +303,25 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
+            # 安全响应头（只收紧不放宽）：页面是单文件内联样式+内联脚本、
+            # 无外部资源、无子页面；CSP 按此实际需要写，脚本仍为内联，
+            # 故 script-src 只放 'self' 并保留内联执行所需的 'unsafe-inline'
+            # （与现行内联脚本兼容，不改页面结构）。HSTS 经反代/Cloudflare
+            # 的 HTTPS 入口生效；nosniff 防 MIME 嗅探；Referrer 收紧为同源。
+            self.send_header("Content-Security-Policy",
+                             "default-src 'self'; script-src 'self' 'unsafe-inline'; "
+                             "style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+                             "font-src 'self'; connect-src 'self'; object-src 'none'; "
+                             "base-uri 'self'; frame-ancestors 'none'; form-action 'self'")
+            self.send_header("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Referrer-Policy", "same-origin")
+            self.send_header("X-Frame-Options", "DENY")
             self.end_headers()
             self.wfile.write(body)
         else:
             self.send_response(404)
+            self.send_header("X-Content-Type-Options", "nosniff")
             self.end_headers()
 
     def log_message(self, *args):
