@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>私有搜索 · 测试功能</title>
+<style>
+  :root{
+    --bg:#f5f5f7; --surface:#ffffff; --surface2:#ececf0; --text:#1d1d1f; --sub:#6e6e73;
+    --line:#d9d9de; --accent:#0f7a7d; --accent-ink:#ffffff; --danger:#b3261e; --warn:#8a5a00;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141416; --surface:#1e1e21; --surface2:#2a2a2e; --text:#f2f2f4; --sub:#a7a7ad;
+      --line:#3a3a3f; --accent:#2aa5a8; --danger:#ff8a80; --warn:#ffcf7d;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{width:min(920px,100%);margin:0 auto;padding:20px 16px 64px}
+  header.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .brand{font-weight:700;font-size:18px}
+  .tag{font-size:12px;color:var(--warn);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+  .spacer{flex:1}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+  .btn:hover{background:var(--surface2)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn.primary:hover{opacity:.92}
+  .btn.small{min-height:44px;padding:10px 14px;font-size:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .login-box{max-width:440px;margin:8vh auto 0}
+  h1{font-size:22px;margin:0 0 6px}
+  .hint{color:var(--sub);font-size:14px;margin:0 0 16px}
+  label.f{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+  input[type="password"],input[type="search"],input[type="text"],select{
+    width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);
+    background:var(--surface);color:var(--text);font:inherit}
+  input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .msg{display:none;margin:14px 0 0;padding:10px 14px;border-radius:12px;font-size:14px}
+  .msg.err{display:block;background:var(--surface2);color:var(--danger);border:1px solid var(--line)}
+  .msg.ok{display:block;background:var(--surface2);color:var(--text);border:1px solid var(--line)}
+  .wide{width:100%;margin-top:18px}
+  .search-row{display:flex;gap:10px;flex-wrap:wrap}
+  .search-row input[type="search"]{flex:1 1 180px;min-width:0}
+  .search-row .btn{flex:0 0 auto}
+  .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .quick button{min-height:40px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+  .quick button:hover{background:var(--surface2)}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 4px}
+  .toolbar .spacer{flex:1}
+  .status{color:var(--sub);font-size:14px;margin:10px 0 0;min-height:22px}
+  .result{padding:16px 0;border-bottom:1px solid var(--line)}
+  .result:last-child{border-bottom:none}
+  .result h3{margin:0 0 4px;font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+  .result h3 a{color:var(--text);text-decoration:none}
+  .result h3 a:hover{text-decoration:underline}
+  .meta{color:var(--sub);font-size:13px;margin:0 0 6px;word-break:break-all}
+  .snippet{margin:0 0 10px;font-size:15px;overflow-wrap:anywhere;overflow-x:clip}
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
+  .reader-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .reader-meta{color:var(--sub);font-size:13px;margin:0 0 12px;word-break:break-all}
+  .reader-body{font-size:var(--reader-size,17px);line-height:1.85;overflow-wrap:anywhere}
+  .reader-body p{margin:0 0 1em}
+  .reader-body img{max-width:100%;height:auto;border-radius:10px}
+  .reader-body a{color:var(--accent)}
+  .reader-body h1,.reader-body h2,.reader-body h3,.reader-body h4,.reader-body h5,.reader-body h6{line-height:1.4;overflow-wrap:anywhere}
+  #reader-title{overflow-wrap:anywhere}
+  .card{min-width:0}
+  .reader-body pre{white-space:pre-wrap;word-break:break-word;background:var(--surface2);padding:12px;border-radius:10px;overflow:auto}
+  .reader-body blockquote{margin:0 0 1em;padding:4px 0 4px 14px;border-left:4px solid var(--line);color:var(--sub)}
+  .fontctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .fontctl button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;cursor:pointer}
+  .fontctl button:hover{background:var(--surface2)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;word-break:break-all}
+  th{color:var(--sub);font-weight:600}
+  .row-actions{display:flex;gap:6px;flex-wrap:wrap}
+  .row-actions .btn{min-height:44px;padding:10px 12px;font-size:14px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+  .secret-once{word-break:break-all;background:var(--surface2);border:1px dashed var(--line);border-radius:12px;padding:12px;margin-top:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:640px){.grid2{grid-template-columns:1fr}}
+  .hidden{display:none !important}
+  .tr-row{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+  .tr-row label{font-weight:600;font-size:14px}
+  .tr-row select{width:auto;min-height:44px}
+  .tr-para-btn{min-height:44px;padding:10px 12px;margin-left:6px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--sub);font:inherit;font-size:12px;cursor:pointer;vertical-align:middle}
+  .tr-para-btn:hover{color:var(--text)}
+  footer.note{color:var(--sub);font-size:13px;margin-top:28px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="brand">私有搜索</span>
+    <span class="tag">测试功能</span>
+    <span class="spacer"></span>
+    <span id="top-actions"></span>
+  </header>
+
+  <section id="view-login" class="card login-box">
+    <h1>输入访问凭证</h1>
+    <p class="hint">没有凭证无法使用搜索与正文阅读。凭证由站长颁发，只在你这里输入，不会发给任何第三方页面。</p>
+    <form id="login-form" autocomplete="off">
+      <label class="f" for="token-input">访问凭证</label>
+      <input id="token-input" type="password" autocomplete="off" placeholder="粘贴站长发给你的凭证">
+      <div id="login-msg" class="msg" role="alert"></div>
+      <button class="btn primary wide" type="submit" id="login-btn">进入</button>
+    </form>
+  </section>
+
+  <section id="view-search" class="hidden">
+    <form id="search-form" class="card" autocomplete="off">
+      <div class="search-row">
+        <input id="q-input" type="search" placeholder="搜点什么…" aria-label="搜索关键词">
+        <button class="btn primary" type="submit" id="search-btn">搜索</button>
+      </div>
+      <div class="tr-row"><label for="tr-mode">翻译</label><select id="tr-mode"><option value="off">不翻译</option><option value="smart">智能翻译（前10条重点）</option><option value="manual">手动单条翻译</option></select><span class="hint" style="margin:0">只翻标题与摘要重点，原文可切回</span></div>
+      <div class="quick" id="quick-row" aria-label="快捷站点"></div>
+      <p class="hint" style="margin:12px 0 0">结果来自站内搜索服务。每条结果可点「读正文」在站内阅读，或点「原文」新标签直连。</p>
+    </form>
+    <div class="toolbar">
+      <button class="btn small" type="button" id="clear-history-btn">清空搜索历史</button>
+      <span class="spacer"></span>
+      <button class="btn small" type="button" id="open-admin-btn">站长颁发管理</button>
+    </div>
+    <p class="status" id="search-status" role="status"></p>
+    <div class="card" id="results-box" style="margin-top:10px">
+      <p class="hint" id="results-empty" style="margin:0">输入关键词开始搜索。</p>
+      <div id="results"></div>
+    </div>
+  </section>
+
+  <section id="view-reader" class="hidden">
+    <div class="reader-head">
+      <button class="btn small" type="button" id="reader-back-btn">← 返回结果</button>
+      <a class="btn small" id="reader-origin-btn" href="#" target="_blank" rel="noopener noreferrer">原文</a>
+      <button class="btn small" type="button" id="tr-all-btn">翻译全文</button>
+      <span class="spacer"></span>
+      <span class="fontctl" aria-label="字号调节">
+        <button type="button" id="font-down-btn" aria-label="减小字号">A−</button>
+        <button type="button" id="font-up-btn" aria-label="增大字号">A+</button>
+      </span>
+    </div>
+    <article class="card">
+      <h1 id="reader-title" style="margin-top:0">正文</h1>
+      <p class="reader-meta" id="reader-meta"></p>
+      <div id="reader-msg" class="msg" role="alert"></div>
+      <div class="reader-body" id="reader-body"></div>
+    </article>
+  </section>
+
+  <section id="view-admin" class="hidden">
+    <div class="reader-head">
+      <button class="btn small" type="button" id="admin-back-btn">← 返回搜索</button>
+    </div>
+    <div class="card">
+      <h1 style="margin-top:0">站长颁发管理</h1>
+      <p class="hint">先输入站长口令（只存在于本机浏览器当次会话，关页即忘）。口令未在容器环境变量里设置时，后台会拒绝使用。</p>
+      <form id="admin-login-form" autocomplete="off">
+        <label class="f" for="admin-token-input">站长口令</label>
+        <input id="admin-token-input" type="password" autocomplete="off" placeholder="PRIVATE_ADMIN_TOKEN">
+        <div id="admin-login-msg" class="msg" role="alert"></div>
+        <button class="btn wide" type="submit">连接后台</button>
+      </form>
+      <div id="admin-panel" class="hidden">
+        <hr style="border:none;border-top:1px solid var(--line);margin:22px 0">
+        <form id="issue-form" autocomplete="off">
+          <div class="grid2">
+            <div>
+              <label class="f" for="issue-note">备注（可选）</label>
+              <input id="issue-note" type="text" maxlength="60" placeholder="给谁用的、什么用途">
+            </div>
+            <div>
+              <label class="f" for="issue-days">有效期</label>
+              <select id="issue-days">
+                <option value="3">3 天</option>
+                <option value="7">7 天</option>
+                <option value="15">15 天</option>
+                <option value="30" selected>30 天</option>
+                <option value="180">6 个月</option>
+                <option value="365">1 年</option>
+              </select>
+            </div>
+          </div>
+          <div id="issue-msg" class="msg" role="alert"></div>
+          <button class="btn primary wide" type="submit" id="issue-btn">颁发新凭证</button>
+        </form>
+        <div id="issue-once" class="secret-once hidden">
+          <div style="font-weight:700;margin-bottom:6px">新凭证（只显示这一次，请立刻保存）</div>
+          <div class="mono" id="issue-once-value"></div>
+          <div style="margin-top:8px"><button class="btn small" type="button" id="issue-once-close">我已保存，关闭</button></div>
+        </div>
+        <hr style="border:none;border-top:1px solid var(--line);margin:22px 0">
+        <div class="toolbar" style="margin-top:0">
+          <strong>已颁发凭证</strong><span class="spacer"></span>
+          <button class="btn small" type="button" id="admin-refresh-btn">刷新列表</button>
+        </div>
+        <div id="admin-list-msg" class="msg" role="alert"></div>
+        <div>
+          <table>
+            <thead><tr><th>备注</th><th>有效期</th><th>最后使用</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody id="admin-list-body"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="admin-list-empty">暂无记录。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="note">私有搜索为测试功能，仅持凭证者可用。搜索历史只存本机浏览器，可随时清空。</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var BASE = "/private-search";
+  var HISTORY_KEY = "ps_history_v1";
+  var QUICK_KEY = "ps_quick_v1";
+  var FONT_KEY = "ps_reader_font_v1";
+  var ADMIN_KEY = "ps_admin_token_session";
+
+  function $(id){ return document.getElementById(id); }
+  function show(id){ $(id).classList.remove("hidden"); }
+  function hide(id){ $(id).classList.add("hidden"); }
+  function setMsg(el, text, kind){
+    el.textContent = text || "";
+    el.className = "msg" + (text ? (kind==="ok" ? " ok" : " err") : "");
+  }
+  function api(path, options){
+    options = options || {};
+    options.credentials = "same-origin";
+    return fetch(BASE + path, options).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        return {status: res.status, ok: res.ok, data: data};
+      });
+    });
+  }
+  var TR_KEY = "ps_translate_mode_v1";
+  var trMode = "off";
+  try { var savedMode = localStorage.getItem(TR_KEY); if(savedMode==="smart"||savedMode==="manual") trMode = savedMode; } catch(e){}
+  function isChineseLike(text){
+    var t = String(text == null ? "" : text);
+    var cjk = 0, latin = 0;
+    for(var i = 0; i < t.length; i++){
+      var c = t.charCodeAt(i);
+      if((c >= 0x4e00 && c <= 0x9fff) || (c >= 0x3040 && c <= 0x30ff) || (c >= 0xac00 && c <= 0xd7af)) cjk++;
+      else if((c >= 65 && c <= 90) || (c >= 97 && c <= 122)) latin++;
+    }
+    return cjk >= 2 && cjk >= latin * 0.5;
+  }
+  function needsTr(text){
+    var t = String(text == null ? "" : text).trim();
+    return !!t && /[A-Za-z]/.test(t) && !isChineseLike(t);
+  }
+  function translateItems(items, opts){
+    opts = opts || {};
+    var list = (items || []).map(function(it, i){
+      if(typeof it === "string") it = {text: it};
+      return {
+        id: (it && it.id !== undefined) ? it.id : i,
+        text: String(it && it.text != null ? it.text : ""),
+        kind: (it && it.kind) || "paragraph",
+        rank: (it && it.rank !== undefined) ? it.rank : i,
+        is_first: !!(it && it.is_first)
+      };
+    });
+    function fallback(){ return list.map(function(it){ return {text: it.text, ok: false}; }); }
+    if(!list.length) return Promise.resolve([]);
+    var body = {
+      items: list,
+      target_lang: "zh",
+      mode: opts.mode || "smart",
+      scene: opts.scene || "search",
+      query: opts.query != null ? opts.query : (lastQuery || ""),
+      full: !!opts.full
+    };
+    return api("/api/translate", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)}).then(function(r){
+      var arr = (r.ok && r.data) ? (r.data.results || r.data.items || r.data.translations || null) : null;
+      if(!arr || !arr.length) return fallback();
+      return list.map(function(it, i){
+        var e = arr[i];
+        if(e && typeof e === "object"){
+          var tr = typeof e.translated === "string" ? e.translated : (typeof e.text === "string" ? e.text : "");
+          var ok = (e.is_translated === true) || (e.is_translated === undefined && typeof e.translated === "string" && tr !== it.text);
+          return {text: ok ? tr : it.text, ok: ok && tr !== it.text};
+        }
+        if(typeof e === "string") return {text: e, ok: e !== it.text};
+        return {text: it.text, ok: false};
+      });
+    }).catch(fallback);
+  }
+  function showView(name){
+    ["login","search","reader","admin"].forEach(function(v){
+      if(v===name) show("view-"+v); else hide("view-"+v);
+    });
+    var top = $("top-actions");
+    top.innerHTML = "";
+    if(name==="search" || name==="reader" || name==="admin"){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn small"; b.textContent = "退出登录";
+      b.addEventListener("click", logout);
+      top.appendChild(b);
+    }
+    window.scrollTo(0,0);
+  }
+
+  function checkSession(){
+    return api("/api/me").then(function(r){
+      if(r.ok && r.data && r.data.ok){ showView("search"); renderQuick(); renderHistoryHint(); }
+      else showView("login");
+    }).catch(function(){ showView("login"); });
+  }
+  $("login-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var token = $("token-input").value.trim();
+    var msg = $("login-msg");
+    if(!token){ setMsg(msg, "请输入访问凭证。"); return; }
+    var btn = $("login-btn"); btn.disabled = true; btn.textContent = "验证中…";
+    api("/api/login", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({token: token})})
+      .then(function(r){
+        if(r.ok && r.data && r.data.ok){
+          $("token-input").value = "";
+          setMsg(msg, "");
+          showView("search"); renderQuick(); renderHistoryHint();
+        } else {
+          setMsg(msg, (r.data && r.data.error) || "凭证无效或已过期，请向站长索要新凭证。");
+        }
+      }).catch(function(){ setMsg(msg, "网络异常，请稍后再试。"); })
+      .then(function(){ btn.disabled = false; btn.textContent = "进入"; });
+  });
+  function logout(){
+    api("/api/logout", {method:"POST"}).catch(function(){}).then(function(){
+      showView("login");
+    });
+  }
+
+  function getHistory(){
+    try { var v = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); return Array.isArray(v) ? v : []; }
+    catch(e){ return []; }
+  }
+  function pushHistory(q){
+    var list = getHistory().filter(function(x){ return x !== q; });
+    list.unshift(q); list = list.slice(0, 20);
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); } catch(e){}
+  }
+  function renderHistoryHint(){
+    var list = getHistory();
+    $("search-status").textContent = list.length ? ("最近搜索：" + list.slice(0,5).join(" · ")) : "";
+  }
+  $("clear-history-btn").addEventListener("click", function(){
+    try { localStorage.removeItem(HISTORY_KEY); } catch(e){}
+    renderHistoryHint();
+    $("search-status").textContent = "搜索历史已清空。";
+  });
+  function renderQuick(){
+    var row = $("quick-row"); row.innerHTML = "";
+    var list = ["新闻","百科","教程"];
+    try {
+      var saved = JSON.parse(localStorage.getItem(QUICK_KEY) || "null");
+      if(Array.isArray(saved) && saved.length) list = saved;
+    } catch(e){}
+    list.forEach(function(word){
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = word;
+      b.addEventListener("click", function(){ $("q-input").value = word; doSearch(word); });
+      row.appendChild(b);
+    });
+  }
+  function fmtTime(v){
+    if(!v) return "";
+    var d = new Date(v);
+    if(isNaN(d.getTime())) return String(v);
+    return d.toLocaleString();
+  }
+  var lastItems = [];
+  var lastQuery = "";
+  function renderResults(){
+    var box = $("results"); box.innerHTML = "";
+    lastItems.forEach(function(it, idx){
+      var url = it.url || "";
+      var div = document.createElement("div");
+      div.className = "result";
+      var h3 = document.createElement("h3");
+      h3.textContent = (it.showingTr && it.trTitle) ? it.trTitle : it.titleOrig;
+      var meta = document.createElement("p");
+      meta.className = "meta";
+      meta.textContent = [it.host, it.when].filter(Boolean).join(" · ");
+      var snip = document.createElement("p");
+      snip.className = "snippet";
+      snip.textContent = (it.showingTr && it.trSnippet) ? it.trSnippet : it.snippetOrig;
+      var actions = document.createElement("div");
+      actions.className = "actions";
+      var readBtn = document.createElement("button");
+      readBtn.type = "button";
+      readBtn.className = "btn small primary";
+      readBtn.textContent = "读正文";
+      if(url) readBtn.addEventListener("click", function(){ openReader(url, it.titleOrig); });
+      else readBtn.style.display = "none";
+      var origin = document.createElement("a");
+      origin.className = "btn small";
+      origin.textContent = "原文";
+      if(url){ origin.href = url; origin.target = "_blank"; origin.rel = "noopener noreferrer"; }
+      else origin.style.display = "none";
+      actions.appendChild(readBtn);
+      actions.appendChild(origin);
+      if(trMode !== "off" && (it.trTitle || it.trSnippet || needsTr(it.titleOrig) || needsTr(it.snippetOrig)) && (it.trTitle || it.trSnippet || !isChineseLike(it.titleOrig))){
+        var trBtn = document.createElement("button");
+        trBtn.type = "button";
+        trBtn.className = "btn small";
+        trBtn.textContent = (it.trTitle || it.trSnippet) ? (it.showingTr ? "看原文" : "看译文") : "翻译本条";
+        trBtn.addEventListener("click", function(){
+          if(it.trTitle || it.trSnippet){ it.showingTr = !it.showingTr; renderResults(); }
+          else translateItem(idx);
+        });
+        actions.appendChild(trBtn);
+      }
+      div.appendChild(h3); div.appendChild(meta); div.appendChild(snip); div.appendChild(actions);
+      box.appendChild(div);
+    });
+  }
+  function translateItem(idx){
+    var it = lastItems[idx]; if(!it) return;
+    translateItems([
+      {id: "r" + idx + "-title", text: it.titleOrig, kind: "title", rank: idx},
+      {id: "r" + idx + "-summary", text: it.snippetOrig, kind: "summary", rank: idx}
+    ], {mode: "single", scene: "search", query: lastQuery}).then(function(out){
+      var any = false;
+      if(out[0] && out[0].ok){ it.trTitle = out[0].text; any = true; }
+      if(out[1] && out[1].ok){ it.trSnippet = out[1].text; any = true; }
+      if(any){ it.showingTr = true; renderResults(); }
+      else $("search-status").textContent = "翻译失败，已保留原文。";
+    });
+  }
+  function applySmartTranslation(){
+    var slice = lastItems.slice(0, 10);
+    if(!slice.length) return;
+    var items = [];
+    slice.forEach(function(it, i){
+      if(needsTr(it.titleOrig)) items.push({id: "r" + i + "-title", text: it.titleOrig, kind: "title", rank: i});
+      if(needsTr(it.snippetOrig)) items.push({id: "r" + i + "-summary", text: it.snippetOrig, kind: "summary", rank: i});
+    });
+    if(!items.length) return;
+    translateItems(items, {mode: "smart", scene: "search", query: lastQuery}).then(function(out){
+      var any = false;
+      var byId = {};
+      out.forEach(function(o, j){ if(items[j]) byId[items[j].id] = o; });
+      slice.forEach(function(it, i){
+        var t = byId["r" + i + "-title"], sn = byId["r" + i + "-summary"];
+        if(t && t.ok){ it.trTitle = t.text; any = true; }
+        if(sn && sn.ok){ it.trSnippet = sn.text; any = true; }
+        if(it.trTitle || it.trSnippet) it.showingTr = true;
+      });
+      renderResults();
+      if(!any) $("search-status").textContent = "翻译未配置或失败，已保留原文。";
+    });
+  }
+  function doSearch(q){
+    q = (q || "").trim();
+    var status = $("search-status");
+    if(!q){ status.textContent = "请输入关键词。"; $("q-input").focus(); return; }
+    lastQuery = q;
+    pushHistory(q); renderHistoryHint();
+    status.textContent = "搜索中…";
+    $("results").innerHTML = "";
+    hide("results-empty");
+    $("search-btn").disabled = true;
+    api("/api/search?q=" + encodeURIComponent(q)).then(function(r){
+      $("search-btn").disabled = false;
+      if(r.status === 401){ showView("login"); return; }
+      if(!r.ok || !r.data || r.data.ok === false){
+        status.textContent = (r.data && r.data.error) || "搜索失败，请稍后再试。";
+        show("results-empty"); $("results-empty").textContent = "没有搜到结果，或搜索服务暂时不可用。";
+        return;
+      }
+      var items = (r.data.results || r.data.items || []);
+      lastItems = items.map(function(it){
+        var url = it.url || it.link || "";
+        var host = "";
+        try { host = url ? new URL(url).hostname : ""; } catch(e){}
+        host = host || it.source || it.domain || "";
+        return {
+          url: url,
+          titleOrig: it.title || url || "无标题",
+          snippetOrig: it.snippet || it.summary || it.abstract || "",
+          host: host,
+          when: fmtTime(it.time || it.date || it.published || ""),
+          trTitle: "", trSnippet: "", showingTr: false
+        };
+      });
+      status.textContent = items.length ? ("找到 " + items.length + " 条结果") : "没有找到相关结果，换个关键词试试。";
+      if(!items.length) show("results-empty");
+      renderResults();
+      if(trMode === "smart") applySmartTranslation();
+    }).catch(function(){
+      $("search-btn").disabled = false;
+      status.textContent = "网络异常，搜索失败。";
+      show("results-empty");
+    });
+  }
+  var trSelect = $("tr-mode");
+  if(trSelect){
+    trSelect.value = trMode;
+    trSelect.addEventListener("change", function(){
+      trMode = trSelect.value;
+      try { localStorage.setItem(TR_KEY, trMode); } catch(e){}
+      if(trMode === "off"){
+        lastItems.forEach(function(it){ it.showingTr = false; });
+        renderResults();
+        revertReaderTranslations();
+      }
+      if(trMode === "smart"){ applySmartTranslation(); autoTranslateReader(); }
+      if(trMode === "manual") renderResults();
+    });
+  }
+  $("search-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    doSearch($("q-input").value);
+  });
+
+  var readerFont = 17;
+  try {
+    var savedFont = parseInt(localStorage.getItem(FONT_KEY) || "", 10);
+    if(savedFont >= 14 && savedFont <= 24) readerFont = savedFont;
+  } catch(e){}
+  function applyFont(){
+    document.documentElement.style.setProperty("--reader-size", readerFont + "px");
+    try { localStorage.setItem(FONT_KEY, String(readerFont)); } catch(e){}
+  }
+  applyFont();
+  $("font-up-btn").addEventListener("click", function(){ readerFont = Math.min(24, readerFont + 1); applyFont(); });
+  $("font-down-btn").addEventListener("click", function(){ readerFont = Math.max(14, readerFont - 1); applyFont(); });
+  $("reader-back-btn").addEventListener("click", function(){ showView("search"); });
+
+  var readerTranslatedAll = false;
+  var readerTitleOrig = "";
+  var readerTitleTranslated = false;
+  function readerParagraphs(){
+    return Array.prototype.slice.call(document.querySelectorAll("#reader-body p"));
+  }
+  function nodeOrigText(node){
+    if(node.dataset && node.dataset.orig !== undefined) return node.dataset.orig;
+    if(node.dataset && node.dataset.raw !== undefined) return node.dataset.raw;
+    return node.textContent;
+  }
+  function collectTextNodes(root){
+    var out = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while((n = walker.nextNode())){
+      if(n.nodeValue && n.parentElement && !n.parentElement.closest(".tr-para-btn")) out.push(n);
+    }
+    return out;
+  }
+  function applyTranslatedText(node, translated){
+    if(node.dataset.origHtml === undefined) node.dataset.origHtml = node.innerHTML;
+    var hasLinkOrImg = !!node.querySelector("a,img");
+    if(hasLinkOrImg){
+      var keepBtn = node.querySelector ? node.querySelector(".tr-para-btn") : null;
+      node.textContent = "";
+      node.appendChild(document.createTextNode(translated));
+      if(keepBtn) node.appendChild(keepBtn);
+      return;
+    }
+    var texts = collectTextNodes(node).filter(function(t){ return !t.parentElement.closest("a"); });
+    if(!texts.length){
+      var first = document.createTextNode(translated);
+      var btn = node.querySelector ? node.querySelector(".tr-para-btn") : null;
+      if(btn) node.insertBefore(first, btn); else node.appendChild(first);
+      return;
+    }
+    texts[0].nodeValue = translated;
+    for(var i = 1; i < texts.length; i++) texts[i].nodeValue = "";
+  }
+  var boundLinks = (typeof WeakSet !== "undefined") ? new WeakSet() : null;
+  function bindReaderLinks(scope){
+    Array.prototype.slice.call((scope || document).querySelectorAll("a")).forEach(function(a){
+      var target = a.dataset.proxyUrl || "";
+      if(!target) return;
+      if(boundLinks){ if(boundLinks.has(a)) return; boundLinks.add(a); }
+      else if(a.dataset.bound) return;
+      a.dataset.bound = "1";
+      a.addEventListener("click", function(ev){
+        ev.preventDefault();
+        ev.stopPropagation();
+        openReader(target, a.textContent.trim());
+      }, true);
+    });
+  }
+  function restoreNode(node){
+    var b = node.querySelector ? node.querySelector(".tr-para-btn") : null;
+    if(b) b.remove();
+    if(node.dataset.origHtml !== undefined) node.innerHTML = node.dataset.origHtml;
+    delete node.dataset.orig;
+    if(b){ node.appendChild(document.createTextNode(" ")); node.appendChild(b); b.textContent = "翻译本段"; }
+    node.querySelectorAll("a").forEach(function(a){ a.removeAttribute("data-bound"); });
+    bindReaderLinks(node);
+  }
+  function setNodeText(node, text){ applyTranslatedText(node, text); }
+  function revertReaderTranslations(){
+    Array.prototype.slice.call(document.querySelectorAll("#reader-body h1,#reader-body h2,#reader-body h3,#reader-body h4,#reader-body h5,#reader-body h6,#reader-body p")).forEach(function(n){
+      if(n.dataset && n.dataset.orig !== undefined) restoreNode(n);
+      var b = n.querySelector ? n.querySelector(".tr-para-btn") : null;
+      if(b) b.textContent = "翻译本段";
+    });
+    if(readerTitleOrig){ $("reader-title").textContent = readerTitleOrig; readerTitleTranslated = false; }
+    readerTranslatedAll = false;
+    var allBtn = $("tr-all-btn");
+    if(allBtn) allBtn.textContent = "翻译全文";
+  }
+  function decorateReaderParagraphs(){
+    var firstP = readerParagraphs()[0] || null;
+    readerParagraphs().forEach(function(p){
+      if(p.closest("pre") || p.closest("blockquote")) return;
+      if(p.querySelector(".tr-para-btn")) return;
+      if(p.dataset.raw === undefined) p.dataset.raw = p.textContent;
+      if(!needsTr(p.dataset.raw)) return;
+      if(p.dataset.origHtml === undefined) p.dataset.origHtml = p.innerHTML;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "tr-para-btn"; b.textContent = "翻译本段";
+      b.addEventListener("click", function(ev){
+        ev.preventDefault();
+        if(p.dataset.orig !== undefined){
+          restoreNode(p);
+          return;
+        }
+        var orig = nodeOrigText(p);
+        translateItems([{id: "para", text: orig, kind: "paragraph", rank: 0, is_first: p === firstP}], {mode: "single", scene: "article", query: lastQuery}).then(function(out){
+          if(out[0] && out[0].ok){
+            p.dataset.orig = orig;
+            applyTranslatedText(p, out[0].text);
+            b.textContent = "看原文";
+          } else {
+            setMsg($("reader-msg"), "翻译失败，已保留原文。", "ok");
+          }
+        });
+      });
+      p.appendChild(document.createTextNode(" "));
+      p.appendChild(b);
+    });
+  }
+  function autoTranslateReader(){
+    if(trMode !== "smart") return;
+    var body = $("reader-body");
+    if(!body || !body.innerHTML) return;
+    var nodes = [];
+    Array.prototype.slice.call(body.querySelectorAll("h1,h2,h3,h4,h5,h6")).forEach(function(h){ if(!h.closest("blockquote")) nodes.push(h); });
+    var ps = readerParagraphs().filter(function(p){ return !p.closest("blockquote"); });
+    if(ps.length && nodes.indexOf(ps[0]) < 0) nodes.push(ps[0]);
+    var q = (lastQuery || "").trim().toLowerCase();
+    if(q) ps.forEach(function(p){
+      if(p.textContent.toLowerCase().indexOf(q) >= 0 && nodes.indexOf(p) < 0) nodes.push(p);
+    });
+    var items = [];
+    var hasTitle = !!(readerTitleOrig && needsTr(readerTitleOrig) && !readerTitleTranslated);
+    if(hasTitle) items.push({id: "rtitle", text: readerTitleOrig, kind: "title", rank: 0});
+    var base = items.length;
+    nodes.forEach(function(n, i){
+      items.push({id: "n" + i, text: nodeOrigText(n), kind: /^H[1-6]$/.test(n.tagName) ? "heading" : "paragraph", rank: i, is_first: n === ps[0]});
+    });
+    if(!items.length) return;
+    var texts = items.map(function(it){ return it.text; });
+    translateItems(items, {mode: "smart", scene: "article", query: lastQuery}).then(function(out){
+      var any = false;
+      if(hasTitle && out[0] && out[0].ok){
+        $("reader-title").textContent = out[0].text;
+        readerTitleTranslated = true;
+        any = true;
+      }
+      nodes.forEach(function(n, i){
+        var o = out[base + i];
+        if(o && o.ok){
+          if(n.dataset.orig === undefined) n.dataset.orig = texts[base + i];
+          applyTranslatedText(n, o.text);
+          var b = n.querySelector ? n.querySelector(".tr-para-btn") : null;
+          if(b) b.textContent = "看原文";
+          any = true;
+        }
+      });
+      if(!any) setMsg($("reader-msg"), "翻译未配置或失败，已保留原文。", "ok");
+    });
+  }
+  $("tr-all-btn").addEventListener("click", function(){
+    if(readerTranslatedAll){ revertReaderTranslations(); return; }
+    var ps = readerParagraphs().filter(function(p){ return !p.closest("blockquote"); });
+    if(!ps.length) return;
+    var texts = ps.map(nodeOrigText);
+    var items = texts.map(function(t, i){ return {id: "p" + i, text: t, kind: "paragraph", rank: i, is_first: i === 0}; });
+    translateItems(items, {mode: "smart", scene: "article", query: lastQuery, full: true}).then(function(out){
+      var any = false;
+      ps.forEach(function(p, i){
+        if(out[i] && out[i].ok){
+          if(p.dataset.orig === undefined) p.dataset.orig = texts[i];
+          setNodeText(p, out[i].text);
+          var b = p.querySelector(".tr-para-btn");
+          if(b) b.textContent = "看原文";
+          any = true;
+        }
+      });
+      if(any){ readerTranslatedAll = true; $("tr-all-btn").textContent = "显示原文"; }
+      else setMsg($("reader-msg"), "翻译失败，已保留原文。", "ok");
+    });
+  });
+
+  var SANITIZE_BLOCKED = {script:1, style:1, iframe:1, object:1, embed:1, svg:1, form:1, button:1, input:1, select:1, textarea:1, video:1, audio:1, canvas:1, map:1, noscript:1, link:1, meta:1, title:1, base:1};
+  var SANITIZE_ALLOWED = {p:1, h1:1, h2:1, h3:1, h4:1, h5:1, h6:1, ul:1, ol:1, li:1, blockquote:1, pre:1, code:1, strong:1, em:1, b:1, i:1, a:1, img:1, br:1, hr:1, span:1, small:1, sub:1, sup:1, figcaption:1, figure:1, div:1, section:1, article:1};
+  function sanitizeNode(node){
+    Array.prototype.slice.call(node.childNodes).forEach(function(child){
+      if(child.nodeType === 3) return;
+      if(child.nodeType !== 1){ child.remove(); return; }
+      var tag = child.tagName.toLowerCase();
+      if(SANITIZE_BLOCKED[tag]){ child.remove(); return; }
+      sanitizeNode(child);
+      if(!SANITIZE_ALLOWED[tag]){
+        var parent = child.parentNode;
+        while(child.firstChild) parent.insertBefore(child.firstChild, child);
+        child.remove();
+        return;
+      }
+      Array.prototype.slice.call(child.attributes).forEach(function(attr){
+        var name = attr.name.toLowerCase();
+        var keep = (tag === "a" && name === "href") || (tag === "img" && (name === "src" || name === "alt"));
+        if(!keep) child.removeAttribute(attr.name);
+      });
+    });
+  }
+  function sanitizeArticle(html, articleUrl){
+    var tpl = document.createElement("template");
+    tpl.innerHTML = String(html || "");
+    sanitizeNode(tpl.content);
+    var baseForResolve = articleUrl || location.href;
+    tpl.content.querySelectorAll("img").forEach(function(img){
+      var src = (img.getAttribute("src") || "").trim();
+      if(!src){ img.remove(); return; }
+      if(/^data:/i.test(src)) return;
+      if(src.indexOf(BASE + "/api/image") === 0){ img.src = src; return; }
+      var resolved = null;
+      try { resolved = new URL(src, baseForResolve); } catch(e){}
+      if(!resolved || (resolved.protocol !== "http:" && resolved.protocol !== "https:")){ img.remove(); return; }
+      if(resolved.pathname.indexOf(BASE + "/api/image") === 0){ img.src = resolved.pathname + resolved.search; return; }
+      img.src = BASE + "/api/image?url=" + encodeURIComponent(resolved.href);
+    });
+    tpl.content.querySelectorAll("a").forEach(function(a){
+      var href = (a.getAttribute("href") || "").trim();
+      if(!href || href.charAt(0) === "#"){ a.removeAttribute("href"); return; }
+      var resolved = null;
+      try { resolved = new URL(href, baseForResolve); } catch(e){}
+      if(!resolved){ a.removeAttribute("href"); return; }
+      if(resolved.pathname.indexOf(BASE + "/api/article") === 0){
+        var target = resolved.searchParams.get("url");
+        if(target){ a.dataset.proxyUrl = target; a.href = target; }
+        else a.removeAttribute("href");
+        return;
+      }
+      if(resolved.protocol === "http:" || resolved.protocol === "https:"){
+        a.href = resolved.href;
+        a.dataset.proxyUrl = resolved.href;
+      } else {
+        a.removeAttribute("href");
+      }
+      a.setAttribute("rel", "noopener noreferrer");
+    });
+    return tpl.content;
+  }
+  function openReader(url, title){
+    showView("reader");
+    readerTranslatedAll = false;
+    readerTitleOrig = title || "";
+    readerTitleTranslated = false;
+    var allBtn = $("tr-all-btn");
+    if(allBtn) allBtn.textContent = "翻译全文";
+    $("reader-title").textContent = title || "正文";
+    $("reader-meta").textContent = url || "";
+    var originBtn = $("reader-origin-btn");
+    if(url){ originBtn.href = url; originBtn.style.display = ""; } else { originBtn.style.display = "none"; }
+    var body = $("reader-body");
+    body.innerHTML = "";
+    var msg = $("reader-msg");
+    setMsg(msg, "正在经站内代理读取正文…", "ok");
+    api("/api/article?url=" + encodeURIComponent(url)).then(function(r){
+      if(r.status === 401){ showView("login"); return; }
+      var data = r.data || {};
+      if(data.title){ $("reader-title").textContent = data.title; readerTitleOrig = data.title; }
+      var meta = [data.author, fmtTime(data.date || "")].filter(Boolean).join(" · ");
+      $("reader-meta").textContent = meta ? (meta + (url ? "　来源：" + url : "")) : url;
+      setMsg(msg, "");
+      if(!r.ok || data.ok === false || !data.html){
+        setMsg(msg, (data.error || "正文读取失败。") + (url ? " 可点右上角「原文」直连打开。" : ""));
+        if(data.text){
+          var pre = document.createElement("pre");
+          pre.textContent = data.text;
+          body.appendChild(pre);
+        }
+        return;
+      }
+      body.appendChild(sanitizeArticle(data.html, url));
+      bindReaderLinks(body);
+      decorateReaderParagraphs();
+      autoTranslateReader();
+    }).catch(function(){
+      setMsg(msg, "网络异常，正文读取失败。" + (url ? " 可点右上角「原文」直连打开。" : ""));
+    });
+  }
+
+  var adminToken = "";
+  try { adminToken = sessionStorage.getItem(ADMIN_KEY) || ""; } catch(e){}
+  function adminHeaders(extra){
+    var h = {"Content-Type":"application/json"};
+    if(adminToken) h["X-Admin-Token"] = adminToken;
+    if(extra) for(var k in extra) h[k] = extra[k];
+    return h;
+  }
+  function adminApi(path, options){
+    options = options || {};
+    options.headers = adminHeaders(options.headers);
+    return api(path, options);
+  }
+  $("open-admin-btn").addEventListener("click", function(){
+    showView("admin");
+    if(adminToken){ $("admin-panel").classList.remove("hidden"); loadAdminList(); }
+  });
+  $("admin-back-btn").addEventListener("click", function(){ showView("search"); });
+  $("admin-login-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    adminToken = $("admin-token-input").value.trim();
+    var msg = $("admin-login-msg");
+    if(!adminToken){ setMsg(msg, "请输入站长口令。"); return; }
+    try { sessionStorage.setItem(ADMIN_KEY, adminToken); } catch(e){}
+    adminApi("/api/admin/list").then(function(r){
+      if(r.ok && r.data && r.data.ok !== false){
+        setMsg(msg, "");
+        $("admin-panel").classList.remove("hidden");
+        renderAdminList(r.data);
+      } else {
+        setMsg(msg, (r.data && r.data.error) || "口令不正确，或后台未启用（容器未设置站长口令环境变量）。");
+      }
+    }).catch(function(){ setMsg(msg, "网络异常，后台连接失败。"); });
+  });
+  function renderAdminList(data){
+    var body = $("admin-list-body"); body.innerHTML = "";
+    var items = (data && (data.tokens || data.items || data.list)) || [];
+    $("admin-list-empty").style.display = items.length ? "none" : "";
+    items.forEach(function(it){
+      var tr = document.createElement("tr");
+      var id = it.id || "";
+      var expires = it.expires_at || it.expiresAt || "";
+      var lastUsed = it.last_used_at || it.lastUsedAt || "";
+      var status = it.revoked ? "已吊销" : (it.expired ? "已过期" : "有效");
+      var daysLeft = "";
+      if(expires && !it.revoked && !it.expired){
+        var ms = new Date(expires).getTime() - Date.now();
+        if(!isNaN(ms)) daysLeft = "（剩 " + Math.max(0, Math.ceil(ms/86400000)) + " 天）";
+      }
+      var tdNote = document.createElement("td"); tdNote.textContent = it.note || "—";
+      var tdExp = document.createElement("td"); tdExp.textContent = (expires ? fmtTime(expires) : "—") + daysLeft;
+      var tdUsed = document.createElement("td"); tdUsed.textContent = lastUsed ? fmtTime(lastUsed) : "从未使用";
+      var tdSt = document.createElement("td"); tdSt.textContent = status;
+      var tdOps = document.createElement("td");
+      var wrap = document.createElement("div"); wrap.className = "row-actions";
+      var renewBtn = document.createElement("button");
+      renewBtn.type = "button"; renewBtn.className = "btn"; renewBtn.textContent = "续期30天";
+      renewBtn.addEventListener("click", function(){
+        if(!id) return;
+        if(!window.confirm("续期30天？\n备注：" + (it.note || "—") + "\n到期：" + (expires || "—"))) return;
+        adminApi("/api/admin/renew", {method:"POST", body: JSON.stringify({id: id, days: 30})}).then(function(r){
+          if(r.ok && r.data && r.data.ok !== false){ loadAdminList(); }
+          else setMsg($("admin-list-msg"), (r.data && r.data.error) || "续期失败。");
+        }).catch(function(){ setMsg($("admin-list-msg"), "网络异常，续期失败。"); });
+      });
+      var revokeBtn = document.createElement("button");
+      revokeBtn.type = "button"; revokeBtn.className = "btn"; revokeBtn.textContent = "吊销";
+      revokeBtn.addEventListener("click", function(){
+        if(!id) return;
+        if(!window.confirm("吊销这张凭证？吊销后已有登录立即失效。")) return;
+        adminApi("/api/admin/revoke", {method:"POST", body: JSON.stringify({id: id})}).then(function(r){
+          if(r.ok && r.data && r.data.ok !== false){ loadAdminList(); }
+          else setMsg($("admin-list-msg"), (r.data && r.data.error) || "吊销失败。");
+        }).catch(function(){ setMsg($("admin-list-msg"), "网络异常，吊销失败。"); });
+      });
+      wrap.appendChild(renewBtn); wrap.appendChild(revokeBtn);
+      tdOps.appendChild(wrap);
+      tr.appendChild(tdNote); tr.appendChild(tdExp); tr.appendChild(tdUsed); tr.appendChild(tdSt); tr.appendChild(tdOps);
+      body.appendChild(tr);
+    });
+  }
+  function loadAdminList(){
+    var msg = $("admin-list-msg");
+    adminApi("/api/admin/list").then(function(r){
+      if(r.status === 401 || r.status === 403){
+        $("admin-panel").classList.add("hidden");
+        setMsg($("admin-login-msg"), (r.data && r.data.error) || "口令已失效，请重新输入。");
+        adminToken = "";
+        try { sessionStorage.removeItem(ADMIN_KEY); } catch(e){}
+        return;
+      }
+      if(r.ok && r.data && r.data.ok !== false){ setMsg(msg, ""); renderAdminList(r.data); }
+      else setMsg(msg, (r.data && r.data.error) || "列表读取失败。");
+    }).catch(function(){ setMsg(msg, "网络异常，列表读取失败。"); });
+  }
+  $("admin-refresh-btn").addEventListener("click", loadAdminList);
+  $("issue-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var note = $("issue-note").value.trim();
+    var days = parseInt($("issue-days").value, 10) || 30;
+    var msg = $("issue-msg");
+    var btn = $("issue-btn"); btn.disabled = true;
+    adminApi("/api/admin/issue", {method:"POST", body: JSON.stringify({note: note, days: days})}).then(function(r){
+      btn.disabled = false;
+      var token = r.data && (r.data.token || r.data.plaintext || r.data.credential);
+      if(r.ok && token){
+        setMsg(msg, "");
+        $("issue-once-value").textContent = token;
+        show("issue-once");
+        $("issue-note").value = "";
+        loadAdminList();
+      } else {
+        setMsg(msg, (r.data && r.data.error) || "颁发失败。");
+      }
+    }).catch(function(){ btn.disabled = false; setMsg(msg, "网络异常，颁发失败。"); });
+  });
+  $("issue-once-close").addEventListener("click", function(){
+    $("issue-once-value").textContent = "";
+    hide("issue-once");
+  });
+
+  checkSession();
+})();
+</script>
+</body>
+</html>
