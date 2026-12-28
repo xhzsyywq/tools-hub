@@ -29,7 +29,7 @@
   .btn:hover{background:var(--surface2)}
   .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
   .btn.primary:hover{opacity:.92}
-  .btn.small{min-height:40px;padding:7px 14px;font-size:14px}
+  .btn.small{min-height:44px;padding:10px 14px;font-size:14px}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
   .login-box{max-width:440px;margin:8vh auto 0}
   h1{font-size:22px;margin:0 0 6px}
@@ -44,7 +44,7 @@
   .msg.ok{display:block;background:var(--surface2);color:var(--text);border:1px solid var(--line)}
   .wide{width:100%;margin-top:18px}
   .search-row{display:flex;gap:10px;flex-wrap:wrap}
-  .search-row input[type="search"]{flex:1 1 240px}
+  .search-row input[type="search"]{flex:1 1 180px;min-width:0}
   .search-row .btn{flex:0 0 auto}
   .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .quick button{min-height:40px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:14px;cursor:pointer}
@@ -58,7 +58,7 @@
   .result h3 a{color:var(--text);text-decoration:none}
   .result h3 a:hover{text-decoration:underline}
   .meta{color:var(--sub);font-size:13px;margin:0 0 6px;word-break:break-all}
-  .snippet{margin:0 0 10px;font-size:15px;overflow-wrap:anywhere}
+  .snippet{margin:0 0 10px;font-size:15px;overflow-wrap:anywhere;overflow-x:clip}
   .actions{display:flex;gap:8px;flex-wrap:wrap}
   .reader-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
   .reader-meta{color:var(--sub);font-size:13px;margin:0 0 12px;word-break:break-all}
@@ -78,7 +78,7 @@
   th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;word-break:break-all}
   th{color:var(--sub);font-weight:600}
   .row-actions{display:flex;gap:6px;flex-wrap:wrap}
-  .row-actions .btn{min-height:40px;padding:6px 12px;font-size:14px}
+  .row-actions .btn{min-height:44px;padding:10px 12px;font-size:14px}
   .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
   .secret-once{word-break:break-all;background:var(--surface2);border:1px dashed var(--line);border-radius:12px;padding:12px;margin-top:12px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -87,7 +87,7 @@
   .tr-row{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
   .tr-row label{font-weight:600;font-size:14px}
   .tr-row select{width:auto;min-height:44px}
-  .tr-para-btn{min-height:36px;padding:4px 12px;margin-left:6px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--sub);font:inherit;font-size:12px;cursor:pointer;vertical-align:middle}
+  .tr-para-btn{min-height:44px;padding:10px 12px;margin-left:6px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--sub);font:inherit;font-size:12px;cursor:pointer;vertical-align:middle}
   .tr-para-btn:hover{color:var(--text)}
   footer.note{color:var(--sub);font-size:13px;margin-top:28px;text-align:center}
 </style>
@@ -200,7 +200,7 @@
           <button class="btn small" type="button" id="admin-refresh-btn">刷新列表</button>
         </div>
         <div id="admin-list-msg" class="msg" role="alert"></div>
-        <div style="overflow-x:auto">
+        <div>
           <table>
             <thead><tr><th>备注</th><th>有效期</th><th>最后使用</th><th>状态</th><th>操作</th></tr></thead>
             <tbody id="admin-list-body"></tbody>
@@ -557,6 +557,14 @@
   }
   function applyTranslatedText(node, translated){
     if(node.dataset.origHtml === undefined) node.dataset.origHtml = node.innerHTML;
+    var hasLinkOrImg = !!node.querySelector("a,img");
+    if(hasLinkOrImg){
+      var keepBtn = node.querySelector ? node.querySelector(".tr-para-btn") : null;
+      node.textContent = "";
+      node.appendChild(document.createTextNode(translated));
+      if(keepBtn) node.appendChild(keepBtn);
+      return;
+    }
     var texts = collectTextNodes(node).filter(function(t){ return !t.parentElement.closest("a"); });
     if(!texts.length){
       var first = document.createTextNode(translated);
