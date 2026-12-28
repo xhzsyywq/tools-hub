@@ -271,3 +271,31 @@ if (typeof document !== 'undefined') {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {countText, base64Encode, base64Decode, urlEncode, urlDecode, formatJSON, minifyJSON, friendlyJSONError};
 }
+
+// 顶栏时钟与主题切换（与全站其他页一致）
+(function () {
+  var dEl = document.getElementById('navDate');
+  var cEl = document.getElementById('navClock');
+  function tick() {
+    var n = new Date();
+    if (dEl) dEl.textContent = n.getFullYear() + '/' + (n.getMonth() + 1) + '/' + n.getDate();
+    if (cEl) cEl.textContent = [n.getHours(), n.getMinutes(), n.getSeconds()].map(function (v) { return String(v).padStart(2, '0'); }).join(':');
+  }
+  tick();
+  setInterval(tick, 1000);
+  var light = document.getElementById('btnLight');
+  var dark = document.getElementById('btnDark');
+  function sync() {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (light) light.setAttribute('aria-pressed', String(!isDark));
+    if (dark) dark.setAttribute('aria-pressed', String(isDark));
+  }
+  function setTheme(darkMode) {
+    document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
+    try { localStorage.setItem('sw-theme', darkMode ? 'dark' : 'light'); } catch (e) {}
+    sync();
+  }
+  if (light) light.addEventListener('click', function () { setTheme(false); });
+  if (dark) dark.addEventListener('click', function () { setTheme(true); });
+  sync();
+})();
