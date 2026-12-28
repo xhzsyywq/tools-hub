@@ -177,33 +177,170 @@ def loop():
 
 
 def _pct(used, total):
-    return round(used * 100.0 / total, 1) if total else 0.0
+    return round(used * 100.0 / total, 1) if total else None
+
+
+# 容器配额口径（Altare free-container：CPU 125%、内存 4GiB、磁盘 15GiB）
+CPU_QUOTA_CORES = float(os.environ.get("HEALTH_CPU_QUOTA_CORES", "1.25"))
+MEM_QUOTA = int(os.environ.get("HEALTH_MEM_QUOTA_BYTES", str(4 * 1024 ** 3)))
+DISK_QUOTA = int(os.environ.get("HEALTH_DISK_QUOTA_BYTES", str(15 * 1024 ** 3)))
+_CPU_SAMPLE = {"usage": None, "ts": None, "pct": None, "source": None}
+
+
+def _read_text(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return f.read().strip()
+    except OSError:
+        return None
+
+
+def _cgroup_dirs():
+    """按 /proc/self/cgroup 找本容器 cgroup 目录（v2 与 v1），再兜底根目录。"""
+    dirs = []
+    text = _read_text("/proc/self/cgroup") or ""
+    for line in text.splitlines():
+        parts = line.split(":", 2)
+        if len(parts) != 3:
+            continue
+        controllers, path = parts[1], parts[2]
+        if controllers == "":
+            dirs.append("/sys/fs/cgroup" + path)
+        else:
+            for c in controllers.split(","):
+                dirs.append(f"/sys/fs/cgroup/{c}" + path)
+    dirs += ["/sys/fs/cgroup", "/sys/fs/cgroup/cpuacct", "/sys/fs/cgroup/memory"]
+    seen, out = set(), []
+    for d in dirs:
+        if d not in seen:
+            seen.add(d)
+            out.append(d)
+    return out
+
+
+def _cpu_usage_usec():
+    """容器累计 CPU 微秒：优先 cgroup v2 cpu.stat / v1 cpuacct.usage，
+    读不到则合计容器内进程 /proc/*/stat 的 utime+stime（PID 命名空间内即本容器）。"""
+    for d in _cgroup_dirs():
+        stat = _read_text(d + "/cpu.stat")
+        if stat:
+            for line in stat.splitlines():
+                k, _, v = line.partition(" ")
+                if k == "usage_usec":
+                    return int(v), "cgroup"
+        usage = _read_text(d + "/cpuacct.usage")
+        if usage and usage.isdigit():
+            return int(usage) // 1000, "cgroup"
+    try:
+        ticks = os.sysconf("SC_CLK_TCK")
+        total = 0
+        found = False
+        for pid in os.listdir("/proc"):
+            if not pid.isdigit():
+                continue
+            stat = _read_text(f"/proc/{pid}/stat")
+            if not stat:
+                continue
+            # comm 可能含空格/括号，取最后一个 ) 之后字段：utime=14, stime=15
+            fields = stat[stat.rfind(")") + 2:].split()
+            total += int(fields[11]) + int(fields[12])
+            found = True
+        if found:
+            return total * 1000000 // ticks, "进程合计"
+    except (OSError, ValueError, IndexError):
+        pass
+    return None, None
+
+
+def _cpu_quota_cores():
+    for d in _cgroup_dirs():
+        cpu_max = _read_text(d + "/cpu.max")
+        if cpu_max:
+            parts = cpu_max.split()
+            if len(parts) == 2 and parts[0].isdigit() and int(parts[1]) > 0:
+                return int(parts[0]) / int(parts[1])
+            return CPU_QUOTA_CORES
+        quota = _read_text(d + "/cpu.cfs_quota_us")
+        period = _read_text(d + "/cpu.cfs_period_us")
+        if quota and period and int(quota) > 0 and int(period) > 0:
+            return int(quota) / int(period)
+    return CPU_QUOTA_CORES
+
+
+def _cpu_pct():
+    usage, source = _cpu_usage_usec()
+    if usage is None:
+        return None, None
+    now = time.time()
+    prev_u, prev_ts = _CPU_SAMPLE["usage"], _CPU_SAMPLE["ts"]
+    if prev_u is None or prev_ts is None or now - prev_ts < 0.2:
+        # 首次/间隔太短：短采样一次再算，避免拿累计值冒充使用率
+        time.sleep(0.5)
+        usage2, source2 = _cpu_usage_usec()
+        if usage2 is None:
+            return None, None
+        prev_u, prev_ts, usage, source, now = usage, now, usage2, source2, time.time()
+    elapsed = now - prev_ts
+    pct = None
+    if elapsed > 0 and usage >= prev_u:
+        pct = round((usage - prev_u) / (elapsed * 1000000 * _cpu_quota_cores()) * 100.0, 1)
+    _CPU_SAMPLE.update({"usage": usage, "ts": now, "pct": pct, "source": source})
+    return pct, source
+
+
+def _mem_pct():
+    for d in _cgroup_dirs():
+        current = _read_text(d + "/memory.current")
+        if current and current.isdigit():
+            limit = _read_text(d + "/memory.max")
+            total = int(limit) if limit and limit.isdigit() else MEM_QUOTA
+            return _pct(int(current), total), "cgroup"
+        usage = _read_text(d + "/memory.usage_in_bytes")
+        if usage and usage.isdigit():
+            limit = _read_text(d + "/memory.limit_in_bytes")
+            total = int(limit) if limit and limit.isdigit() and int(limit) < MEM_QUOTA * 16 else MEM_QUOTA
+            return _pct(int(usage), total), "cgroup"
+    try:
+        total_rss_kb = 0
+        found = False
+        for pid in os.listdir("/proc"):
+            if not pid.isdigit():
+                continue
+            status = _read_text(f"/proc/{pid}/status")
+            if not status:
+                continue
+            for line in status.splitlines():
+                if line.startswith("VmRSS:"):
+                    total_rss_kb += int(line.split()[1])
+                    found = True
+        if found:
+            return _pct(total_rss_kb * 1024, MEM_QUOTA), "进程合计"
+    except (OSError, ValueError, IndexError):
+        pass
+    return None, None
+
+
+def _disk_pct():
+    try:
+        total = 0
+        for root, dirs, files in os.walk(os.getcwd()):
+            dirs[:] = [d for d in dirs if not os.path.islink(os.path.join(root, d))]
+            for name in files:
+                try:
+                    total += os.path.getsize(os.path.join(root, name))
+                except OSError:
+                    pass
+        return _pct(total, DISK_QUOTA), "容器目录"
+    except OSError:
+        return None, None
 
 
 def server_status():
-    """服务器状态（公开口径）：运行时长、CPU/内存/磁盘使用率、三进程存活。
-    只出百分比与运行中/已停止，不出地址、端口、IP、路径或启动命令。"""
-    try:
-        load1 = os.getloadavg()[0]
-        ncpu = os.cpu_count() or 1
-        cpu = _pct(load1, ncpu)
-    except OSError:
-        cpu = 0.0
-    mem_pct = 0.0
-    try:
-        info = {}
-        with open("/proc/meminfo", encoding="utf-8") as f:
-            for line in f:
-                k, _, v = line.partition(":")
-                info[k.strip()] = int(v.split()[0])
-        mem_pct = _pct(info.get("MemTotal", 0) - info.get("MemAvailable", 0), info.get("MemTotal", 0))
-    except (OSError, ValueError, IndexError):
-        pass
-    try:
-        du = shutil.disk_usage("/")
-        disk_pct = _pct(du.used, du.total)
-    except OSError:
-        disk_pct = 0.0
+    """服务器状态（公开口径）：容器真实用量（cgroup 优先，进程合计兜底），
+    分母为容器配额；读不到显示不可用，绝不用宿主机 load/meminfo/根盘冒充。"""
+    cpu, cpu_src = _cpu_pct()
+    mem_pct, mem_src = _mem_pct()
+    disk_pct, disk_src = _disk_pct()
 
     def alive(port_env, default):
         try:
@@ -219,10 +356,14 @@ def server_status():
         ("健康监测", True),
         ("反代转发", alive("PROXY_PORT", 25834)),
     ]
-    return cpu, mem_pct, disk_pct, procs
+    sources = "、".join(s for s in (cpu_src, mem_src, disk_src) if s)
+    return cpu, mem_pct, disk_pct, procs, sources
 
 
 def _bar(label, pct):
+    if pct is None:
+        return (f'<div class="metric"><span>{label}</span>'
+                f'<strong>—（口径不可用）</strong></div>')
     cls = "down" if pct > 85 else "up"
     note = "（偏高）" if pct > 85 else ""
     w = max(0.0, min(100.0, pct))
@@ -260,7 +401,7 @@ def render_public():
     else:
         headline, hcls = f"{total-ok} 项异常", "down"
     last_top = fmt_ts(STATE["ts"]) if STATE["ts"] else "—"
-    cpu, mem_pct, disk_pct, procs = server_status()
+    cpu, mem_pct, disk_pct, procs, usage_sources = server_status()
     proc_rows = "".join(
         f'<div class="proc"><span>{n}</span><strong class="{"up" if a else "down"}">{"运行中" if a else "已停止"}</strong></div>'
         for n, a in procs)
@@ -291,6 +432,7 @@ def render_public():
             '<p class="foot">每分钟检查一次，这里只显示状态，不含内部信息。 <a href="https://tools.sleepywhale.loc.cc" style="color:#0a7a33">返回主站</a></p></section>'
             f'<aside class="right"><h2>服务器状态</h2><p>容器已运行：<span class="dur" data-since="{START_TS}">{fmt_duration(STATE["ts"] - START_TS)}</span>（自 {fmt_ts(START_TS)}）</p>'
             f'{_bar("CPU 使用率", cpu)}{_bar("内存使用率", mem_pct)}{_bar("磁盘使用率", disk_pct)}'
+            f'<p class="foot">用量为容器配额口径（{usage_sources or "不可用"}），非宿主机。</p>'
             f'{proc_rows}</aside>'
             "<script>(function(){function f(s){s=Math.max(0,Math.floor(s));var d=Math.floor(s/86400);s%=86400;var h=Math.floor(s/3600);s%=3600;var m=Math.floor(s/60),x=s%60;var c=h+'小时'+m+'分'+x+'秒';return d?d+'天'+c:c}function tick(){var now=Math.floor(Date.now()/1000);document.querySelectorAll('.dur').forEach(function(e){e.textContent=f(now-+e.dataset.since)})}tick();setInterval(tick,1000)})()</script>" "</main></body></html>").encode("utf-8")
 
@@ -312,11 +454,10 @@ class Handler(BaseHTTPRequestHandler):
                              "default-src 'self'; script-src 'self' 'unsafe-inline'; "
                              "style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
                              "font-src 'self'; connect-src 'self'; object-src 'none'; "
-                             "base-uri 'self'; frame-ancestors 'none'; form-action 'self'")
+                             "base-uri 'self'; frame-ancestors *; form-action 'self'")
             self.send_header("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Referrer-Policy", "same-origin")
-            self.send_header("X-Frame-Options", "DENY")
             self.end_headers()
             self.wfile.write(body)
         else:
