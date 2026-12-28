@@ -299,3 +299,36 @@ if (typeof module !== 'undefined' && module.exports) {
   if (dark) dark.addEventListener('click', function () { setTheme(true); });
   sync();
 })();
+
+/* 三工具卡统一折叠：默认收起只露工具名行，点开才用；页头说明保持展开 */
+(function () {
+  if (typeof document === 'undefined') return;
+  var toolsFold = [
+    ["btn-word-count-toggle", "word-count-collapse-wrap", "word-count-collapse-inner", "字数统计"],
+    ["btn-codec-toggle", "codec-collapse-wrap", "codec-collapse-inner", "Base64 / URL 编解码"],
+    ["btn-json-toggle", "json-collapse-wrap", "json-collapse-inner", "JSON 格式化"]
+  ];
+  function applyToolFold(btn, wrap, inner, expanded, titleText) {
+    btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+    var lbl = expanded ? ("收起" + titleText) : ("展开" + titleText);
+    btn.setAttribute("aria-label", lbl); btn.title = lbl;
+    wrap.classList.toggle("is-collapsed", !expanded);
+    inner.setAttribute("aria-hidden", expanded ? "false" : "true");
+    inner.inert = !expanded;
+  }
+  function initToolFolds() {
+    toolsFold.forEach(function (cfg) {
+      var btn = document.getElementById(cfg[0]);
+      var wrap = document.getElementById(cfg[1]);
+      var inner = document.getElementById(cfg[2]);
+      if (!btn || !wrap || !inner) return;
+      applyToolFold(btn, wrap, inner, false, cfg[3]);
+      btn.addEventListener("click", function () {
+        var expanded = btn.getAttribute("aria-expanded") !== "true";
+        applyToolFold(btn, wrap, inner, expanded, cfg[3]);
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initToolFolds);
+  else initToolFolds();
+})();

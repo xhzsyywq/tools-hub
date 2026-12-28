@@ -105,3 +105,107 @@ var artTrack = document.getElementById("artCarouselTrack");
     });
   }
 })();
+
+  /* 图注折叠（例外）：图片保持可见，只折图注长文本——超两行才折只露首行+箭头，短图注保持展开。
+     resize 后重新判断：缩窄变长应变为可折叠，加宽变短应恢复展开（保存原文以便还原）。 */
+  var artCaptionSeq = 0;
+  function artCaptionChevron() {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("class", "collapse-chevron"); svg.setAttribute("width", "16"); svg.setAttribute("height", "16");
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2"); svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
+    var path = document.createElementNS(ns, "path"); path.setAttribute("d", "M9 5l7 7-7 7"); svg.appendChild(path);
+    return svg;
+  }
+  function artCaptionIsLong(cap) {
+    var lh = parseFloat(window.getComputedStyle(cap).lineHeight);
+    if (!lh || !isFinite(lh)) lh = 24;
+    return cap.scrollHeight > lh * 2.35;
+  }
+  function artCaptionFoldOne(cap) {
+    if (cap._artFoldBtn) return;
+    var text = (cap.textContent || "").trim();
+    if (!text) return;
+    /* 保存原始节点以便加宽变短时还原（深克隆） */
+    var origNodes = [];
+    for (var n = 0; n < cap.childNodes.length; n++) origNodes.push(cap.childNodes[n].cloneNode(true));
+    cap._artOrigNodes = origNodes;
+    cap._artOrigText = text;
+    if (!artCaptionIsLong(cap)) return;
+    artCaptionSeq += 1;
+    var wrapId = "art-caption-collapse-" + artCaptionSeq;
+    var innerId = "art-caption-inner-" + artCaptionSeq;
+    var bEl = cap.querySelector("b");
+    var headTitle = bEl ? (bEl.textContent || "").trim() : "";
+    var bodyText = headTitle ? text.slice(headTitle.length).replace(/^\s*[·・\-—]\s*/, "") : text;
+    var wrapBox = document.createElement("div");
+    wrapBox.className = "art-caption-fold";
+    var head = document.createElement("div");
+    head.className = "fold-head";
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "fold-head-btn";
+    btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", wrapId);
+    var lblCollapsed = headTitle ? ("展开说明：" + headTitle) : "展开说明";
+    btn.setAttribute("aria-label", lblCollapsed); btn.title = lblCollapsed;
+    var titleEl = document.createElement("span");
+    titleEl.className = "fold-head-title";
+    titleEl.textContent = headTitle ? ("说明 · " + headTitle) : "说明";
+    btn.appendChild(titleEl); btn.appendChild(artCaptionChevron());
+    head.appendChild(btn);
+    var wrap = document.createElement("div");
+    wrap.className = "collapse-wrap is-collapsed"; wrap.id = wrapId;
+    var inner = document.createElement("div");
+    inner.className = "collapse-inner"; inner.id = innerId;
+    inner.setAttribute("aria-hidden", "true"); inner.inert = true;
+    var bodyEl2 = document.createElement("div");
+    bodyEl2.className = "art-caption-body"; bodyEl2.textContent = bodyText || text;
+    inner.appendChild(bodyEl2); wrap.appendChild(inner);
+    wrapBox.appendChild(head); wrapBox.appendChild(wrap);
+    while (cap.firstChild) cap.removeChild(cap.firstChild);
+    cap.appendChild(wrapBox);
+    cap._artFoldBtn = btn;
+    (function (btnEl, wrapEl, innerEl, titleText, collapsedLabel) {
+      var expandedCap = false;
+      btnEl.addEventListener("click", function () {
+        expandedCap = !expandedCap;
+        btnEl.setAttribute("aria-expanded", expandedCap ? "true" : "false");
+        var lbl = expandedCap ? ("收起说明" + (titleText ? "：" + titleText : "")) : collapsedLabel;
+        btnEl.setAttribute("aria-label", lbl); btnEl.title = lbl;
+        wrapEl.classList.toggle("is-collapsed", !expandedCap);
+        innerEl.setAttribute("aria-hidden", expandedCap ? "false" : "true");
+        innerEl.inert = !expandedCap;
+      });
+    })(btn, wrap, inner, headTitle, lblCollapsed);
+  }
+  function artCaptionUnfoldOne(cap) {
+    var nodes = cap._artOrigNodes;
+    if (!nodes) return;
+    while (cap.firstChild) cap.removeChild(cap.firstChild);
+    nodes.forEach(function (nd) { cap.appendChild(nd.cloneNode(true)); });
+    delete cap._artOrigNodes; delete cap._artOrigText; delete cap._artFoldBtn;
+  }
+  function enhanceArtCaptions() {
+    var caps = document.querySelectorAll("figure.art-item figcaption");
+    for (var i = 0; i < caps.length; i++) {
+      var cap = caps[i];
+      var folded = !!cap._artFoldBtn;
+      if (!folded) { artCaptionFoldOne(cap); continue; }
+      /* 已折叠：换回原文节点量测是否还超两行；变短则保持普通图注，仍长则重新折叠并恢复展开态 */
+      var btn = cap._artFoldBtn;
+      var wasExpanded = btn && btn.getAttribute("aria-expanded") === "true";
+      artCaptionUnfoldOne(cap);
+      if (artCaptionIsLong(cap)) {
+        artCaptionFoldOne(cap);
+        if (wasExpanded && cap._artFoldBtn) cap._artFoldBtn.click();
+      }
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", enhanceArtCaptions);
+  else enhanceArtCaptions();
+  var artCaptionResizeTimer = null;
+  window.addEventListener("resize", function () {
+    if (artCaptionResizeTimer) clearTimeout(artCaptionResizeTimer);
+    artCaptionResizeTimer = setTimeout(enhanceArtCaptions, 180);
+  });

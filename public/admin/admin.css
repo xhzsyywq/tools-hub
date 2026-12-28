@@ -142,20 +142,34 @@ button:focus-visible,input:focus-visible,a:focus-visible,.switch:focus-visible{o
 .visit-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 var(--space-4)}
 @media(min-width:681px){.visit-collapse-grid,.visit-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:680px){.visit-stat{flex-basis:100%}}
-.mat-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap}.mat-head h2{margin:0}#btn-mat-toggle{min-height:44px;min-width:44px;padding:9px}#btn-mat-toggle[hidden]{display:none}
-/* 折叠箭头不套玻璃；导航悬停只换底色不位移（.back-link 同理） */
+.mat-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap}.mat-head h2{margin:0}
+/* 样板折叠统一口径：标题行整行即按钮（48px 高、右侧 16px 小箭头），无圆形描边按钮、无框无阴影；动效全站统一 220ms ease-out，展开箭头转 90 度。关 JS（html:not(.js)）内容全展开可见。 */
+/* 既有小箭头按钮（留言管理/访问统计区仍在用）：与标题行同款 220ms ease-out + 转 90 度，仅尺寸保留紧凑命中区，不再另设一套动效 */
 .collapse-toggle{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:9px;background:transparent;border:1px solid transparent;border-radius:8px;color:var(--sub)}
 .collapse-toggle:hover{background:var(--surface2);color:var(--text)}
 .collapse-toggle[hidden]{display:none}
-.collapse-chevron{flex:none;transition:transform 260ms ease-in-out}
+.collapse-chevron{flex:none;transition:transform 220ms ease-out}
 .collapse-toggle[aria-expanded="true"] .collapse-chevron{transform:rotate(90deg)}
 .collapse-toggle[aria-expanded="false"] .collapse-chevron{transform:rotate(0deg)}
-.collapse-wrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows 260ms ease-in-out,opacity 200ms ease-in-out;opacity:1}
-.collapse-wrap.is-collapsed{grid-template-rows:0fr;opacity:0}
+.fold-head{margin:0}
+.fold-head-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 2px;background:transparent;border:0;border-radius:8px;color:var(--text);font:inherit;font-size:var(--font-md);font-weight:700;text-align:left;cursor:pointer;transition:background-color 220ms ease-out,color 220ms ease-out}
+.fold-head-btn:not(:disabled):active{transform:none;transition-duration:100ms}
+.fold-head-title{flex:none;white-space:nowrap}
+.fold-head-summary{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sub);font-size:var(--font-sm);font-weight:400}
+.fold-head-btn .collapse-chevron{flex:none;color:var(--sub);transition:transform 220ms ease-out}
+.fold-head-btn[aria-expanded="true"] .collapse-chevron{transform:rotate(90deg)}
+.fold-head-btn[aria-expanded="false"] .collapse-chevron{transform:rotate(0deg)}
+@media (hover:hover) and (pointer:fine){.fold-head-btn:not(:disabled):hover{background:var(--surface2)}}
+.fold-head-btn:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+.collapse-wrap{display:grid;grid-template-rows:1fr;overflow:hidden;visibility:visible;transition:grid-template-rows 220ms ease-out,visibility 0s linear 0s;opacity:1}
+.collapse-wrap.is-collapsed{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 220ms ease-out,visibility 0s linear 220ms;opacity:0}
+html:not(.js) .collapse-wrap{grid-template-rows:1fr;visibility:visible;opacity:1}
 .collapse-inner{overflow:hidden;min-height:0;min-width:0}
 .collapse-inner[aria-hidden="true"]{visibility:hidden}
-@media (prefers-reduced-motion:reduce){.collapse-wrap{transition:none}.collapse-chevron{transition:none}button,.switch,.tag-pill{transition:background-color 120ms ease,color 120ms ease,border-color 120ms ease}button:not(:disabled):active,.switch:not(:disabled):active,.tag-pill:not(:disabled):active{transform:none}}
-@media(max-width:680px){.shell{width:calc(100% - 32px);padding-top:16px}.page-head{align-items:flex-start;flex-direction:column;gap:20px;padding-right:132px}.account{align-items:flex-end}.settings-menu{align-items:flex-end}.theme-switch{justify-content:flex-start}.site-footer{justify-content:flex-start}.card{padding:18px}.upload-fields{grid-template-columns:minmax(0,1fr)}.upload-fields button{width:100%}.gb-actions button,.actions button,.mat-actions button{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.collapse-wrap,.collapse-wrap.is-collapsed{transition:none}.collapse-chevron,.fold-head-btn .collapse-chevron,.collapse-toggle .collapse-chevron{transition:none}button,.switch,.tag-pill{transition:background-color 120ms ease,color 120ms ease,border-color 120ms ease}button:not(:disabled):active,.switch:not(:disabled):active,.tag-pill:not(:disabled):active{transform:none}}
+@media(max-width:680px){.shell{width:calc(100% - 32px);padding-top:16px}.page-head{align-items:flex-start;flex-direction:column;gap:20px;padding-right:132px}.account{align-items:flex-end}.settings-menu{align-items:flex-end}.theme-switch{justify-content:flex-start}.site-footer{justify-content:flex-start}.card{padding:18px}.upload-fields{grid-template-columns:minmax(0,1fr)}.upload-fields button{width:100%}.gb-actions button,.actions button{flex:1 1 auto}.mat-actions button{flex:1 1 120px}}
+/* 窄屏标题行两态同款：摘要永远在标题下一行完整显示（允许增高），箭头靠右与标题同行居中；桌面保持单行同行完整 */
+@media(max-width:680px){.fold-head-btn{flex-wrap:wrap;align-items:center}.fold-head-title{order:1}.fold-head-btn .collapse-chevron{order:2;margin-left:auto}.fold-head-summary{order:3;flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip}}
 @media(max-width:390px){.page-head{padding-right:0}.settings-menu{position:absolute;top:0;right:0}.account{margin-right:0}}
 @media(max-width:360px){.shell{width:calc(100% - 16px)}.login-card{width:320px;max-width:calc(100vw - 16px)}}
 @media(max-width:335px){.shell{width:100%}.login-card{max-width:100%}}
@@ -165,7 +179,11 @@ button:focus-visible,input:focus-visible,a:focus-visible,.switch:focus-visible{o
 .item-list li{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 14px}.item-list .mat-label,.item-list .gb-main{flex:1 1 260px;min-width:0}.mat-actions,.gb-actions{flex:0 0 auto;margin-top:0}.gb-meta{display:block;margin-top:4px;color:var(--sub);font-size:var(--font-sm);overflow-wrap:anywhere}
 #mat-msg.is-error,#gb-msg.is-error,#up-status.is-error{color:var(--err)}
 .upload-fields .hint,.upload-fields #up-status,.upload-fields #up-progress-wrap,.upload-fields #up-dup-warning{grid-column:1/-1}
-@media(max-width:680px){.item-list li{display:block}.mat-actions,.gb-actions{display:flex;flex-direction:column}.mat-actions button,.gb-actions button{flex:1 1 auto;width:100%}}
+@media(max-width:680px){#gb-list li{display:block}.gb-actions{display:flex;flex-direction:column}.gb-actions button{flex:1 1 auto;width:100%}.mat-actions{flex-direction:row}.mat-actions button{width:auto}}
+/* 样板B：资料条目操作区整行横排（改标签/删除资料并排），窄屏装不下自然换行；桌面恢复与标题同行 */
+#list .mat-actions{flex:1 1 100%}
+#list .mat-actions button{flex:1 1 120px;min-height:44px}
+@media(min-width:681px){#list .mat-actions{flex:0 0 auto}}
 @media(min-width:681px){.settings-panel{top:calc(100% + 106px);right:calc(100% + var(--space-4))}}
 @media(min-width:391px) and (max-width:680px){.settings-panel{top:auto;bottom:calc(100% + var(--space-1))}}
 /* 私有搜索凭证面板：复用双主题令牌；签发区单列、一次框大字、列表卡片式、按钮44px、390无横溢 */
@@ -184,17 +202,44 @@ button:focus-visible,input:focus-visible,a:focus-visible,.switch:focus-visible{o
 #ps-copy-msg.is-error{color:var(--err)}
 #ps-list-wrap{margin-top:var(--space-2);min-width:0}
 .ps-empty{color:var(--sub)}
-.ps-card{min-width:0;padding:14px 0;border-top:1px solid var(--line)}
+/* 凭证条目：无框、只一条分隔线；标题行横排（备注+状态+到期+尾号），操作横排成行 */
+.ps-card{min-width:0;padding:10px 0;border-top:1px solid var(--line)}
 .ps-card:first-child{border-top:0;padding-top:4px}
-.ps-note{display:block;font-weight:700;overflow-wrap:anywhere}
-.ps-meta{display:block;margin-top:4px;color:var(--sub);font-size:var(--font-sm);overflow-wrap:anywhere}
-.ps-tail{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap}
-.ps-status{display:inline-block;margin-top:6px;padding:2px 10px;border:1px solid var(--line-strong);border-radius:999px;font-size:var(--font-xs);font-weight:700;color:var(--accent-text);background:var(--surface2)}
+.ps-row-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-width:0}
+.ps-note{font-weight:700;overflow-wrap:anywhere;min-width:0}
+.ps-status{flex:none;display:inline-block;padding:2px 10px;border:1px solid var(--line-strong);border-radius:999px;font-size:var(--font-xs);font-weight:700;color:var(--accent-text);background:var(--surface2)}
 .ps-status.is-revoked{color:var(--danger-text);border-color:var(--danger-border)}
 .ps-status.is-expired{color:var(--sub)}
+.ps-meta{color:var(--sub);font-size:var(--font-sm);overflow-wrap:anywhere;min-width:0}
+.ps-tail{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap}
 .ps-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.ps-actions select{flex:1 1 130px;min-width:0;min-height:44px;padding:9px 10px;border:1px solid var(--input-border);border-radius:var(--radius-input);background:var(--input-bg);color:var(--text);font-size:16px}
+.ps-actions select{flex:1 1 120px;min-width:0;min-height:44px;padding:9px 10px;border:1px solid var(--input-border);border-radius:var(--radius-input);background:var(--input-bg);color:var(--text);font-size:16px}
 .ps-actions select:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
-.ps-actions button{flex:1 1 130px}
-.ps-actions .btn-danger-ghost{flex:1 1 130px}
-@media(max-width:680px){.ps-issue-fields{grid-template-columns:minmax(0,1fr)}.ps-issue-fields button{width:100%}.ps-once-actions button{flex:1 1 100%}.ps-actions button,.ps-actions select{flex:1 1 100%}}
+.ps-actions button{flex:1 1 120px;min-height:44px}
+.ps-actions .btn-danger-ghost{flex:1 1 120px}
+.ps-delete-hint{display:block;margin-top:6px;color:var(--sub);font-size:var(--font-sm)}
+/* 换发/吊销/删除三按钮恒同行：窄屏减内边距也不换行成全宽，禁用只变灰不掉行；原因小字在按钮行下方 */
+.ps-actions.ps-ops-row{flex-wrap:nowrap}
+.ps-actions.ps-ops-row button{flex:1 1 0;min-width:0;padding:9px 6px}
+@media(max-width:680px){.ps-issue-fields{grid-template-columns:minmax(0,1fr)}.ps-issue-fields button{width:100%}.ps-once-actions button{flex:1 1 100%}.ps-actions button,.ps-actions select{flex:1 1 calc(50% - 4px);min-width:0}}
+
+/* 末尾兜底：操作行三按钮恒等宽同行，压过上方 50% 两列规则与危险按钮基宽 */
+.ps-actions.ps-ops-row{flex-wrap:nowrap}
+.ps-actions.ps-ops-row button{flex:1 1 0;min-width:0}
+.ps-actions select:disabled{opacity:.55;cursor:not-allowed;background:var(--disabled-bg);color:var(--disabled-text)}
+
+/* 其余五区同款折叠：留言条目操作横排（拒绝/硬删等并排，装不下自然换行不横溢）、数据维护按钮横排 */
+.gb-actions{gap:8px}
+.gb-actions button{min-height:44px}
+.actions button{min-height:44px}
+@media(max-width:680px){.gb-actions button,.actions button{flex:1 1 auto}.gb-actions{flex-wrap:wrap}.actions{flex-wrap:wrap}}
+
+/* 数据维护三按钮同行并排：窄屏减内边距不掉行成全宽竖堆 */
+#ops-heading .fold-head-btn + .collapse-wrap .actions{flex-wrap:nowrap}
+.actions button{min-width:0}
+@media(max-width:680px){.actions{flex-wrap:nowrap}.actions button{flex:1 1 0;padding-left:6px;padding-right:6px}}
+
+/* 留言条目操作横排兜底：压过旧移动端竖排规则，通过/拒绝/硬删并排，窄屏减内边距不横溢 */
+#gb-list .gb-actions{flex-direction:row;flex-wrap:nowrap}
+#gb-list .gb-actions button{flex:1 1 0;width:auto;min-width:0}
+@media(max-width:680px){#gb-list .gb-actions button{padding-left:6px;padding-right:6px}}

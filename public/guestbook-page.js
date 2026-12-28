@@ -27,30 +27,27 @@
   var submitting = false;
   var lengthError = false;
   var loadSequence = 0;
-  var toggleBtn = document.getElementById("btn-gb-toggle-home");
-  var wrapEl = document.getElementById("guestbook-collapse-wrap");
-  var innerEl = document.getElementById("guestbook-collapse-inner");
-  var gbExpanded = true;
   var gbHasItems = false;
-
-  function applyGbCollapsed() {
-    if (!toggleBtn || !wrapEl || !innerEl) return;
-    toggleBtn.hidden = false; // 同时控制留言表单，空列表时也可收起
-    toggleBtn.setAttribute("aria-expanded", gbExpanded ? "true" : "false");
-    var label = gbExpanded ? "收起留言" : "展开留言";
-    toggleBtn.setAttribute("aria-label", label);
-    toggleBtn.title = label;
-    wrapEl.classList.toggle("is-collapsed", !gbExpanded);
-    innerEl.setAttribute("aria-hidden", gbExpanded ? "false" : "true");
-    innerEl.inert = !gbExpanded;
+  var gbItemSeq = 0;
+  function gbChevronSvg(){
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("class", "collapse-chevron"); svg.setAttribute("width", "16"); svg.setAttribute("height", "16");
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2"); svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
+    var path = document.createElementNS(ns, "path"); path.setAttribute("d", "M9 5l7 7-7 7"); svg.appendChild(path);
+    return svg;
   }
-  if (toggleBtn) {
-    toggleBtn.addEventListener("click", function () {
-      gbExpanded = !gbExpanded;
-      applyGbCollapsed();
-    });
+  function applyGbItemCollapsed(btn, wrap, inner, expanded, labelText){
+    btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+    var lbl = expanded ? ("收起" + labelText) : ("展开" + labelText);
+    btn.setAttribute("aria-label", lbl); btn.title = lbl;
+    wrap.classList.toggle("is-collapsed", !expanded);
+    inner.setAttribute("aria-hidden", expanded ? "false" : "true");
+    inner.inert = !expanded;
   }
-
+  function applyGbCollapsed(){ /* 区级折叠收编为条目折叠：列表常显，表单在折叠区外常显 */ }
   // 服务端 created_at 为 UTC 的 "YYYY-MM-DD HH:mm:ss"（SQLite datetime('now')），
   // 须按 UTC 解析再转浏览器本地时区显示；旧写法直接截取字符串会慢 8 小时（UTC+8）。
   // 越界值（如 2026-13-40 25:99:99）经 Date.UTC 会进位成错误日期，须先按真实日历校验，
@@ -108,7 +105,7 @@
     while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
     if (!Array.isArray(rows) || !rows.length) {
       gbHasItems = false;
-      gbExpanded = true;
+      /* 条目折叠：无区级展开态 */
       var empty = document.createElement("li");
       empty.className = "gb-empty";
       empty.textContent = "还没有留言，来留第一句。";
@@ -120,37 +117,50 @@
     rows.forEach(function (row) {
       var li = document.createElement("li");
       li.className = "gb-item";
-      var head = document.createElement("div");
-      head.className = "gb-head";
-      var name = document.createElement("span");
-      name.className = "gb-name";
-      name.textContent = String(row.nickname || "匿名访客");
-      var city = document.createElement("span");
-      city.className = "gb-city";
-      city.textContent = row.geo_city ? "城市 " + String(row.geo_city) : "";
-      var time = document.createElement("time");
-      time.className = "gb-time";
-      time.textContent = formatTime(row.created_at);
-      var dt = timeDateTimeAttr(row.created_at);
-      if (dt) time.setAttribute("datetime", dt);
-      head.appendChild(name);
-      if (row.geo_city) head.appendChild(city);
-      head.appendChild(time);
+      gbItemSeq += 1;
+      var wrapId = "gb-item-collapse-" + gbItemSeq;
+      var innerId = "gb-item-inner-" + gbItemSeq;
+      var nameText = String(row.nickname || "匿名访客");
+      var timeText = formatTime(row.created_at);
+      var head = document.createElement("h3");
+      head.className = "fold-head";
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "fold-head-btn";
+      btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", wrapId);
+      btn.setAttribute("aria-label", "展开" + nameText + "的留言"); btn.title = "展开" + nameText + "的留言";
+      var nameEl = document.createElement("span");
+      nameEl.className = "fold-head-title gb-name"; nameEl.textContent = nameText;
+      var summary = document.createElement("span");
+      summary.className = "fold-head-summary";
+      summary.textContent = [row.geo_city ? "城市 " + String(row.geo_city) : "", timeText].filter(Boolean).join(" · ");
+      btn.appendChild(nameEl); btn.appendChild(summary); btn.appendChild(gbChevronSvg());
+      head.appendChild(btn); li.appendChild(head);
+      var wrap = document.createElement("div");
+      wrap.className = "collapse-wrap is-collapsed"; wrap.id = wrapId;
+      var inner = document.createElement("div");
+      inner.className = "collapse-inner"; inner.id = innerId;
+      inner.setAttribute("aria-hidden", "true"); inner.inert = true;
       var body = document.createElement("p");
       body.className = "gb-content";
-      // 只用 textContent：留言里的 HTML 一律按纯文本显示，不执行。
       body.textContent = String(row.content || "");
-      li.appendChild(head);
-      li.appendChild(body);
+      var meta = document.createElement("p");
+      meta.className = "gb-meta-line";
+      meta.textContent = [row.geo_city ? "城市 " + String(row.geo_city) : "", timeText].filter(Boolean).join(" · ");
+      inner.appendChild(body); inner.appendChild(meta);
+      wrap.appendChild(inner); li.appendChild(wrap);
+      var itemExpanded = false;
+      btn.addEventListener("click", function(){
+        itemExpanded = !itemExpanded;
+        applyGbItemCollapsed(btn, wrap, inner, itemExpanded, nameText + "的留言");
+      });
       listEl.appendChild(li);
-    });
-    applyGbCollapsed();
+    });    applyGbCollapsed();
   }
 
   function renderLoadFailed() {
     while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
     gbHasItems = true;
-    gbExpanded = true;
+    /* 条目折叠：无区级展开态 */
     var li = document.createElement("li");
     li.className = "gb-empty";
     li.appendChild(document.createTextNode("留言加载失败，"));

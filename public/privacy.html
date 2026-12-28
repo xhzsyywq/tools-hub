@@ -123,18 +123,6 @@
   .card h3{font-size:21px;margin:3px 0 7px;line-height:1.35}
   .card p{color:var(--sub);line-height:1.7;margin:0;font-size:15px}
   .card .link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:15px}
-  .collapse-wrap{display:grid;grid-template-rows:1fr;overflow:hidden;visibility:visible;transition:grid-template-rows .26s cubic-bezier(.2,0,0,1),visibility 0s linear 0s}
-  .collapse-wrap.is-collapsed{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .26s cubic-bezier(.2,0,0,1),visibility 0s linear .26s}
-  .collapse-inner{overflow:hidden;min-height:0;min-width:0}
-  .collapse-head{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
-  .collapse-toggle{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:50%;color:var(--sub);font:inherit;cursor:pointer;box-shadow:0 2px 6px var(--glass-sh);transition:transform .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease}
-  .collapse-toggle[hidden]{display:none}
-  .collapse-chevron{flex:none;transition:transform 260ms cubic-bezier(.2,0,0,1)}
-  .collapse-toggle[aria-expanded="true"] .collapse-chevron{transform:rotate(90deg)}
-  .collapse-toggle[aria-expanded="false"] .collapse-chevron{transform:rotate(0deg)}
-  @media (hover:hover) and (pointer:fine){.collapse-toggle:hover{border-color:var(--accent-text);color:var(--text)}}
-  .collapse-toggle:active{transform:translateY(1px) scale(.99);transition-duration:100ms}
-  html:not(.js) .collapse-wrap{grid-template-rows:1fr}
   html:not(.js) .theme{display:none}
   .rows{list-style:none;margin:18px 0 0;padding:0}
   .rows li{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;transition:background-color .18s ease,transform .18s ease,border-color .18s ease}
@@ -228,6 +216,27 @@
   .health-modal-close:hover{background:var(--surface2,rgba(0,0,0,.04))}
   .health-modal-mail{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:44px;margin-top:4px;color:var(--sub,#666);font-size:13px;word-break:break-all}
   .footer-rules a[href^="https://deepsleep"]{font-weight:700;color:var(--accent-text)}
+
+  /* 统一折叠口径（样板定版）：标题行整行按钮、16px 小箭头无圆框、摘要在标题下一行、220ms ease-out、关 JS 全展开 */
+  .fold-head{margin:0}
+  .fold-head-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 2px;background:transparent;border:0;border-radius:8px;color:var(--text);font:inherit;font-size:1rem;font-weight:700;text-align:left;cursor:pointer;transition:background-color 220ms ease-out,color 220ms ease-out}
+  .fold-head-title{flex:none;white-space:nowrap}
+  .fold-head-summary{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sub);font-size:.85rem;font-weight:400}
+  .fold-head-btn .collapse-chevron{flex:none;color:var(--sub);transition:transform 220ms ease-out}
+  .fold-head-btn[aria-expanded="true"] .collapse-chevron{transform:rotate(90deg)}
+  .fold-head-btn[aria-expanded="false"] .collapse-chevron{transform:rotate(0deg)}
+  @media (hover:hover) and (pointer:fine){.fold-head-btn:hover{background:var(--surface2)}}
+  .fold-head-btn:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+  .collapse-wrap{display:grid;grid-template-rows:1fr;overflow:hidden;visibility:visible;transition:grid-template-rows 220ms ease-out,visibility 0s linear 0s}
+  .collapse-wrap.is-collapsed{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 220ms ease-out,visibility 0s linear 220ms}
+  .collapse-inner{overflow:hidden;min-height:0;min-width:0}
+  .collapse-inner[aria-hidden="true"]{visibility:hidden}
+  .collapse-chevron{flex:none;transition:transform 220ms ease-out}
+  html:not(.js) .collapse-wrap{grid-template-rows:1fr;visibility:visible}
+  @media (prefers-reduced-motion:reduce){.collapse-wrap,.collapse-wrap.is-collapsed{transition:none}.collapse-chevron,.fold-head-btn .collapse-chevron{transition:none}}
+  @media(max-width:680px){.fold-head-btn{flex-wrap:wrap;align-items:center}.fold-head-title{order:1}.fold-head-btn .collapse-chevron{order:2;margin-left:auto}.fold-head-summary{order:3;flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip}}
+
+  .doc section .fold-head-btn{font-size:clamp(20px,3vw,24px)}
 </style>
 </head>
 <body>
@@ -256,7 +265,8 @@
   </nav>
 
   <section id="privacy">
-    <h2>访客信息说明</h2>
+    <h2 class="fold-head"><button type="button" class="fold-head-btn" id="btn-privacy-toggle" aria-expanded="false" aria-controls="privacy-collapse-wrap" aria-label="展开访客信息说明"><span class="fold-head-title">访客信息说明</span><svg class="collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button></h2>
+    <div class="collapse-wrap" id="privacy-collapse-wrap"><div class="collapse-inner" id="privacy-collapse-inner">
     <p>本站是一个个人小站，内容包括小工具与学习资料，浏览不需要注册或登录。<strong>本站不做广告追踪</strong>，不接入广告网络，不出售或出租访客信息。</p>
     <h3>我们收集的信息</h3>
     <ul>
@@ -268,20 +278,24 @@
     <p>除上述外，本站不收集账号注册信息、不收集精确位置、不做跨站追踪、不接入第三方统计脚本或广告 SDK，也不加载外部字体或 CDN。站内小工具都在你本机浏览器处理，不外发到服务器。</p>
     <h3>你的选择</h3>
     <p>你可以拒绝首页的 Cookie 提示，拒绝后本站不再上报访问统计、不再新发访客 Cookie，浏览、留言、切换主题都照常；随时清除浏览器数据即可重置主题偏好与已选项。不提交留言即不会产生留言记录；若需删除已发布留言，请通过站内留言说明，站主会处理。</p>
+  </div></div>
   </section>
 
   <section id="cookie">
-    <h2>Cookie</h2>
+    <h2 class="fold-head"><button type="button" class="fold-head-btn" id="btn-cookie-toggle" aria-expanded="false" aria-controls="cookie-collapse-wrap" aria-label="展开Cookie"><span class="fold-head-title">Cookie</span><svg class="collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button></h2>
+    <div class="collapse-wrap" id="cookie-collapse-wrap"><div class="collapse-inner" id="cookie-collapse-inner">
     <p>本站只用必要的 Cookie 和浏览器本地存储做两件事。首页底部会弹出提示，你可以选择接受或拒绝；拒绝不影响正常使用（浏览、留言、切换主题都照常）：</p>
     <ul>
       <li><strong>记住你的深浅主题等偏好：</strong>主题偏好保存在浏览器本地，只在你本地生效、方便下次打开沿用；接受后上报访问统计时，会一并带上当前浅色/深色档位汇总。</li>
       <li><strong>分清新访客和回访、汇总统计访问：</strong>接受后才会发本站的访客 Cookie（保留 90 天）用来认回访，并以汇总形式记录页面、日期、访问次数和粗粒度档位（设备与浏览器大类、屏幕与清晰度档、是否触控、深浅主题、语言大类、停留时长粗档），用来改进体验、适配不同设备；只报粗档，不报精确秒数或完整浏览器信息。服务器只留汇总计数，不留访客明细；拒绝或未选择时不发 Cookie、不上报统计。</li>
     </ul>
     <p>本站不做广告追踪，不把访客信息出售或用于营销。你的选择只存在浏览器本地；清掉浏览器数据后会重新询问。</p>
+  </div></div>
   </section>
 
   <section id="prohibited">
-    <h2>禁止内容</h2>
+    <h2 class="fold-head"><button type="button" class="fold-head-btn" id="btn-prohibited-toggle" aria-expanded="false" aria-controls="prohibited-collapse-wrap" aria-label="展开禁止内容"><span class="fold-head-title">禁止内容</span><svg class="collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button></h2>
+    <div class="collapse-wrap" id="prohibited-collapse-wrap"><div class="collapse-inner" id="prohibited-collapse-inner">
     <p>本站留言区与任何公开提交入口禁止发布以下内容，包括但不限于：</p>
     <ul>
       <li>涉政与时事政治内容，以及任何政治讨论、政治表态与相关引流；</li>
@@ -296,15 +310,18 @@
     <p><strong>处理方式：</strong>留言先审后发，审核通过后才会显示；违规或疑似违规内容不予显示，可不经通知删除、拒绝显示或限制提交，不另行解释。</p>
     <p>提交留言即表示你已阅读并同意本说明，并保证内容不属于上述禁止范围。请勿在留言中填写任何个人敏感信息。留言为先审后发：站主审核通过后才会公开显示，未通过的内容不会展示。</p>
     <p>本隐私政策、Cookie 说明、禁止内容与资源使用说明会不定期更新，更新后以站内页面为准。</p>
+  </div></div>
   </section>
 
   <section id="resources">
-    <h2>资源使用</h2>
+    <h2 class="fold-head"><button type="button" class="fold-head-btn" id="btn-resources-toggle" aria-expanded="false" aria-controls="resources-collapse-wrap" aria-label="展开资源使用"><span class="fold-head-title">资源使用</span><svg class="collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button></h2>
+    <div class="collapse-wrap" id="resources-collapse-wrap"><div class="collapse-inner" id="resources-collapse-inner">
     <p>本站图片等资源仅供个人学习、欣赏与非商业使用。</p>
     <ul>
       <li>禁止商用、转售及用于付费产品或服务；</li>
       <li>未经授权不得作商业宣传。</li>
     </ul>
+  </div></div>
   </section>
 </main>
 

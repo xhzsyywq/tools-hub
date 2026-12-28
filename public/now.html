@@ -205,6 +205,28 @@
   .health-modal-close:hover{background:var(--surface2,rgba(0,0,0,.04))}
   .health-modal-mail{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:44px;margin-top:4px;color:var(--sub,#666);font-size:13px;word-break:break-all}
   .footer-rules a[href^="https://deepsleep"]{font-weight:700;color:var(--accent-text)}
+
+  /* 统一折叠口径（样板定版）：标题行整行按钮、16px 小箭头无圆框、摘要在标题下一行、220ms ease-out、关 JS 全展开 */
+  .fold-head{margin:0}
+  .fold-head-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 2px;background:transparent;border:0;border-radius:8px;color:var(--text);font:inherit;font-size:1rem;font-weight:700;text-align:left;cursor:pointer;transition:background-color 220ms ease-out,color 220ms ease-out}
+  .fold-head-title{flex:none;white-space:nowrap}
+  .fold-head-summary{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sub);font-size:.85rem;font-weight:400}
+  .fold-head-btn .collapse-chevron{flex:none;color:var(--sub);transition:transform 220ms ease-out}
+  .fold-head-btn[aria-expanded="true"] .collapse-chevron{transform:rotate(90deg)}
+  .fold-head-btn[aria-expanded="false"] .collapse-chevron{transform:rotate(0deg)}
+  @media (hover:hover) and (pointer:fine){.fold-head-btn:hover{background:var(--surface2)}}
+  .fold-head-btn:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+  .collapse-wrap{display:grid;grid-template-rows:1fr;overflow:hidden;visibility:visible;transition:grid-template-rows 220ms ease-out,visibility 0s linear 0s}
+  .collapse-wrap.is-collapsed{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 220ms ease-out,visibility 0s linear 220ms}
+  .collapse-inner{overflow:hidden;min-height:0;min-width:0}
+  .collapse-inner[aria-hidden="true"]{visibility:hidden}
+  .collapse-chevron{flex:none;transition:transform 220ms ease-out}
+  html:not(.js) .collapse-wrap{grid-template-rows:1fr;visibility:visible}
+  @media (prefers-reduced-motion:reduce){.collapse-wrap,.collapse-wrap.is-collapsed{transition:none}.collapse-chevron,.fold-head-btn .collapse-chevron{transition:none}}
+  @media(max-width:680px){.fold-head-btn{flex-wrap:wrap;align-items:center}.fold-head-title{order:1}.fold-head-btn .collapse-chevron{order:2;margin-left:auto}.fold-head-summary{order:3;flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip}}
+
+  .now-section .fold-head-btn{font-size:clamp(20px,3vw,24px)}
+  .now-section h2 span[data-now-title]{min-width:0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -234,24 +256,24 @@
 
   <div id="nowBody" aria-live="polite">
     <section class="now-section" data-now-section="doing">
-      <h2><svg class="feather" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg><span data-now-title>正在做的事</span></h2>
-      <ul class="now-list" data-now-list>
+      <h2 class="fold-head"><button type="button" class="fold-head-btn" data-now-toggle aria-controls="now-collapse-1" aria-expanded="false" aria-label="展开正在做的事"><svg class="feather" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg><span data-now-title>正在做的事</span><svg class="collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button></h2>
+      <div class="collapse-wrap" id="now-collapse-1"><div class="collapse-inner" id="now-inner-1"><ul class="now-list" data-now-list>
         <li>在维护这个小站：把工具和学习资料整理好，方便随时打开来用。</li>
         <li>站里有资料要补、留言要看，日常更新都会先过一遍再放上来。</li>
-      </ul>
+      </ul></div></div>
     </section>
     <section class="now-section" data-now-section="reading">
-      <h2><svg class="feather" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg><span data-now-title>在读的书</span></h2>
-      <ul class="now-list" data-now-list>
+      <h2 class="fold-head"><button type="button" class="fold-head-btn" data-now-toggle aria-controls="now-collapse-2" aria-expanded="false" aria-label="展开在读的书"><svg class="feather" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg><span data-now-title>在读的书</span><svg class="collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button></h2>
+      <div class="collapse-wrap" id="now-collapse-2"><div class="collapse-inner" id="now-inner-2"><ul class="now-list" data-now-list>
         <li>手边放着几本还没读完的书，空下来就接着往下看。</li>
-      </ul>
+      </ul></div></div>
     </section>
     <section class="now-section" data-now-section="watching">
-      <h2><svg class="feather" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg><span data-now-title>最近的关注</span></h2>
-      <ul class="now-list" data-now-list>
+      <h2 class="fold-head"><button type="button" class="fold-head-btn" data-now-toggle aria-controls="now-collapse-3" aria-expanded="false" aria-label="展开最近的关注"><svg class="feather" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg><span data-now-title>最近的关注</span><svg class="collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button></h2>
+      <div class="collapse-wrap" id="now-collapse-3"><div class="collapse-inner" id="now-inner-3"><ul class="now-list" data-now-list>
         <li>最近在留意一些顺手的小工具和好用的资料，觉得不错就收进站里。</li>
         <li>这个页面会不定期更新，改了什么、补了什么，都会在这里留一句。</li>
-      </ul>
+      </ul></div></div>
     </section>
   </div>
 

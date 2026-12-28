@@ -105,18 +105,6 @@
   }
   .page-lede{color:var(--ink-2);margin:0;max-width:38em}
   /* ---------- 学习资料（自首页原样迁入） ---------- */
-  .collapse-wrap{display:grid;grid-template-rows:1fr;overflow:hidden;visibility:visible;transition:grid-template-rows .26s cubic-bezier(.2,0,0,1),visibility 0s linear 0s}
-  .collapse-wrap.is-collapsed{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .26s cubic-bezier(.2,0,0,1),visibility 0s linear .26s}
-  .collapse-inner{overflow:hidden;min-height:0;min-width:0}
-  .collapse-head{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
-  .collapse-toggle{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:50%;color:var(--sub);font:inherit;cursor:pointer;box-shadow:0 2px 6px var(--glass-sh);transition:transform .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease}
-  .collapse-toggle[hidden]{display:none}
-  .collapse-chevron{flex:none;transition:transform 260ms cubic-bezier(.2,0,0,1)}
-  .collapse-toggle[aria-expanded="true"] .collapse-chevron{transform:rotate(90deg)}
-  .collapse-toggle[aria-expanded="false"] .collapse-chevron{transform:rotate(0deg)}
-  @media (hover:hover) and (pointer:fine){.collapse-toggle:hover{border-color:var(--accent-text);color:var(--text)}}
-  .collapse-toggle:active{transform:translateY(1px) scale(.99);transition-duration:100ms}
-  html:not(.js) .collapse-wrap{grid-template-rows:1fr}
   .section-note{font-size:13px;color:var(--faint);line-height:1.65;margin-top:12px}
   .status-panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px}
   .status-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--sub);font-size:14px}
@@ -231,6 +219,33 @@
   .health-modal-close:hover{background:var(--surface2,rgba(0,0,0,.04))}
   .health-modal-mail{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:44px;margin-top:4px;color:var(--sub,#666);font-size:13px;word-break:break-all}
   .footer-rules a[href^="https://deepsleep"]{font-weight:700;color:var(--accent-text)}
+
+  /* 统一折叠口径（样板定版）：标题行整行按钮、16px 小箭头无圆框、摘要在标题下一行、220ms ease-out、关 JS 全展开 */
+  .fold-head{margin:0}
+  .fold-head-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 2px;background:transparent;border:0;border-radius:8px;color:var(--text);font:inherit;font-size:1rem;font-weight:700;text-align:left;cursor:pointer;transition:background-color 220ms ease-out,color 220ms ease-out}
+  .fold-head-title{flex:none;white-space:nowrap}
+  .fold-head-summary{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sub);font-size:.85rem;font-weight:400}
+  .fold-head-btn .collapse-chevron{flex:none;color:var(--sub);transition:transform 220ms ease-out}
+  .fold-head-btn[aria-expanded="true"] .collapse-chevron{transform:rotate(90deg)}
+  .fold-head-btn[aria-expanded="false"] .collapse-chevron{transform:rotate(0deg)}
+  @media (hover:hover) and (pointer:fine){.fold-head-btn:hover{background:var(--surface2)}}
+  .fold-head-btn:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+  .collapse-wrap{display:grid;grid-template-rows:1fr;overflow:hidden;visibility:visible;transition:grid-template-rows 220ms ease-out,visibility 0s linear 0s}
+  .collapse-wrap.is-collapsed{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 220ms ease-out,visibility 0s linear 220ms}
+  .collapse-inner{overflow:hidden;min-height:0;min-width:0}
+  .collapse-inner[aria-hidden="true"]{visibility:hidden}
+  .collapse-chevron{flex:none;transition:transform 220ms ease-out}
+  html:not(.js) .collapse-wrap{grid-template-rows:1fr;visibility:visible}
+  @media (prefers-reduced-motion:reduce){.collapse-wrap,.collapse-wrap.is-collapsed{transition:none}.collapse-chevron,.fold-head-btn .collapse-chevron{transition:none}}
+  @media(max-width:680px){.fold-head-btn{flex-wrap:wrap;align-items:center}.fold-head-title{order:1}.fold-head-btn .collapse-chevron{order:2;margin-left:auto}.fold-head-summary{order:3;flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip}}
+
+  .mat-item{padding:2px 0;border-bottom:1px solid var(--line)}
+  .mat-item:last-child{border-bottom:0}
+  .mat-item .fold-head-title{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;white-space:normal}
+  .mat-item-detail{padding:2px 2px 12px;color:var(--sub);font-size:.92rem;line-height:1.6}
+  .mat-item-detail .mat-open{display:inline-flex;align-items:center;min-height:44px;margin-top:6px}
+  .mat-row-tags{display:inline-flex;flex-wrap:wrap;gap:6px}
+  .mat-item .fold-head-summary{min-width:0}
 </style>
 </head>
 <body>
@@ -255,11 +270,11 @@
   <div class="page-head">
     <p class="page-meta"><span>由 Mousa 维护</span><span aria-hidden="true">·</span><span>图片 / PDF / 表格</span></p>
     <h1>学习资料</h1>
-    <p class="page-lede">点标题旁的小箭头可以收起或展开列表；搜索和筛选一直留在外面，不受影响。</p>
+    <p class="page-lede">点每条资料的标题行可以展开看详情和打开链接；搜索和筛选一直留在外面，不受影响。</p>
   </div>
 
   <section class="mat-section" id="materials" aria-label="学习资料">
-    <h2>资料列表 <span class="collapse-head"><button id="btn-mat-toggle-home" type="button" class="collapse-toggle" aria-expanded="true" aria-controls="materials-collapse-wrap" aria-label="收起资料" title="收起资料" hidden><svg class="collapse-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button></span></h2>
+    <h2>资料列表</h2>
     <div class="status-panel">
       <div class="status-line" role="status">
         <span class="status-dot" aria-hidden="true"></span>
@@ -275,9 +290,7 @@
         <p class="mat-tag-label" id="materialsTagLabel">按标签</p>
         <div id="materialsTagFilters" class="mat-tag-filters" role="group" aria-labelledby="materialsTagLabel"></div>
       </div>
-      <div class="collapse-wrap" id="materials-collapse-wrap">
-        <div class="collapse-inner" id="materials-collapse-inner">
-          <ul class="type-rows" id="materialsList">
+      <ul class="type-rows" id="materialsList">
             <li>
               <span class="type-name">图片</span>
               <span class="type-desc">截图、图示与照片类资料</span>
@@ -293,9 +306,7 @@
               <span class="type-desc">数据表与清单</span>
               <span class="type-count">— 份</span>
             </li>
-          </ul>
-        </div>
-      </div>
+      </ul>
     </div>
     <p class="section-note">有新的好资料，我会接着往里添。</p>
   </section>
