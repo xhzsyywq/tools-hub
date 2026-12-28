@@ -28,6 +28,7 @@
 <meta name="theme-color" content="#F5F5F7" />
 <title>sleepywhale · Mousa 的小站</title>
 <script src="/js-init.js"></script>
+<script src="/health-banner.js?v=20261228-1"></script>
 <style>
   /* 正式站设计系统：v14 定版（评审分支 ffa2c698，预览 SHA 26e1053a…c427）令牌与配方。
      玻璃只用于装饰小图标（.icon-chip）；导航/主按钮/主题开关/折叠箭头不套玻璃。 */
@@ -236,6 +237,11 @@
   .footer-bottom a{display:inline-flex;align-items:center;min-height:44px;padding:4px 6px;color:var(--sub);font-size:14px;text-decoration:none}
   .footer-bottom a:hover{color:var(--accent-text);text-decoration:underline}
   @media (max-width:760px){.footer-bar{flex-direction:column;gap:6px}.footer-rules{gap:2px 16px}}
+
+  .health-banner{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;justify-content:center;padding:10px 16px;background:var(--accent);color:#fff;font-size:14px;line-height:1.5;text-align:center}
+  .health-banner a{display:inline-flex;align-items:center;min-height:44px;padding:4px 6px;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  .health-banner a:hover{text-decoration:none}
+  .footer-rules a[href^="https://deepsleep"]{font-weight:700;color:var(--accent-text)}
 </style>
 </head>
 <body>
@@ -407,6 +413,7 @@
         <a href="/privacy.html#cookie">Cookie</a>
         <a href="/privacy.html#prohibited">禁止内容</a>
         <a href="/privacy.html#resources">资源使用</a>
+        <a href="https://deepsleep.go.altare.global/health">健康检查</a>
       </nav>
     </div>
     <div class="footer-bottom">
