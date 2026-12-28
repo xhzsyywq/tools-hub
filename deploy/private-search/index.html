@@ -19,7 +19,7 @@
     --img-fallback:#E9EEF3; --line-strong:#C9CDD3; --accent-ink:#FFFFFF;
     --glass-sh:rgba(21,36,58,.10); --shadow-pop:0 12px 32px rgba(0,0,0,.16);
     --radius-card:24px;
-    --res-title:var(--accent-text); --res-visited:#1A6390; --res-snippet:#474747; --res-crumb:#4D5156;
+    --res-title:var(--accent-text); --res-visited:var(--btn-hover); --res-snippet:#474747; --res-crumb:#4D5156;
     --reader-size:17px;
   }
   html[data-theme="dark"]{
@@ -29,7 +29,7 @@
     --focus-ring:#7FD4F2; --btn-hover:#1A6390; --btn-active:#145274; --disabled-bg:#263449; --disabled-text:#7E9BB0;
     --img-fallback:#122434; --line-strong:#3A5578;
     --glass-sh:rgba(0,0,0,.35); --shadow-pop:0 12px 32px rgba(0,0,0,.45);
-    --res-title:var(--accent-text); --res-visited:#8CB8FF; --res-snippet:#A8C5D4; --res-crumb:#7E9BB0;
+    --res-title:var(--accent-text); --res-visited:var(--sub); --res-snippet:#A8C5D4; --res-crumb:#7E9BB0;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -79,7 +79,9 @@
   .hist-clear{width:100%;min-height:44px;border:none;border-top:1px solid var(--line);background:transparent;color:var(--accent-text);font:inherit;font-size:14px;cursor:pointer;margin-top:4px;border-radius:0 0 10px 10px}
   .hist-clear:hover{background:var(--surface2)}
   .search-row .btn{flex:0 0 auto}
-  .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .quick-label{font-size:14px;color:var(--sub);white-space:nowrap}
+  .read-note{white-space:nowrap}
   .quick button{min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--sub);font:inherit;font-size:14px;cursor:pointer}
   .quick button:hover{background:var(--surface2);color:var(--text)}
   .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 4px}
@@ -107,7 +109,7 @@
   .res-crumb{font-size:12px;line-height:18px;color:var(--res-crumb);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .result h3{font-size:20px;line-height:26px;font-weight:400;margin:6px 0 3px;overflow-wrap:anywhere}
   .result h3 a{color:var(--res-title);text-decoration:none}
-  .result h3 a:visited,.result h3 a.is-visited{color:var(--res-visited)}
+  .result h3 a:visited,.result h3 a.is-visited{color:var(--res-visited);text-decoration:underline;text-underline-offset:3px}
   .result h3 a:hover{text-decoration:underline}
   .snippet{margin:0 0 8px;font-size:14px;line-height:22px;color:var(--res-snippet);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .snippet mark{background:transparent;color:inherit;font-weight:700}
@@ -156,7 +158,7 @@
   .hidden{display:none !important}
   .tr-para-btn{min-height:44px;padding:10px 12px;margin-left:6px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--sub);font:inherit;font-size:12px;cursor:pointer;vertical-align:middle}
   .tr-para-btn:hover{color:var(--text)}
-  footer.note{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 26px;color:var(--faint);font-size:13px}
+  footer.note{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 26px;color:var(--sub);font-size:13px}
   @media (max-width:640px){
     .wrap{padding:14px 16px 32px}
     .top-in{padding:8px 12px;gap:6px 8px}
@@ -215,7 +217,7 @@
       <p class="hint" style="margin:12px 0 0">结果来自站内搜索服务。每条结果可点标题在站内读正文，或点「原文」新标签直连。</p>
     </form>
     <div class="results-col" id="results-col">
-      <div class="chips" id="filter-chips" role="group" aria-label="按类型筛选结果">
+      <div class="chips" id="filter-chips" role="group" aria-label="分类筛选">
         <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">全部</button>
       </div>
       <p class="status" id="search-status" role="status"></p>
@@ -518,6 +520,7 @@
 
   function renderQuick(){
     var row = $("quick-row"); row.innerHTML = "";
+    var ql = document.createElement("span"); ql.className = "quick-label"; ql.textContent = "快捷搜索："; row.appendChild(ql);
     var list = ["新闻","百科","教程"];
     try {
       var saved = JSON.parse(localStorage.getItem(QUICK_KEY) || "null");
@@ -529,6 +532,37 @@
       b.addEventListener("click", function(){ $("q-input").value = word; doSearch(word); });
       row.appendChild(b);
     });
+  }
+  function parseDateText(raw){
+    if(raw === null || raw === undefined) return "";
+    var curYear = new Date().getFullYear();
+    function fmt(d){
+      if(!d || isNaN(d.getTime())) return "";
+      var y = d.getFullYear();
+      if(y < 1990 || y > curYear + 1) return "";
+      return y + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日";
+    }
+    if(typeof raw === "number" || (typeof raw === "string" && /^\d+$/.test(raw.trim()))){
+      var n = Number(raw);
+      if(!isFinite(n)) return "";
+      if(n >= 1e12) return fmt(new Date(n));
+      if(n >= 1e9) return fmt(new Date(n * 1000));
+      return "";
+    }
+    var str = String(raw).trim();
+    if(!str) return "";
+    if(/^\d{4}$/.test(str)) return "";
+    if(/^\d{1,2}\/\d{1,2}\/\d{4}/.test(str)) return "";
+    var m = str.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})(?:[T ].*)?$/)
+         || str.match(/^(\d{4})年(\d{1,2})月(\d{1,2})日.*$/);
+    if(m){
+      var y = +m[1], mo = +m[2], da = +m[3];
+      var d0 = new Date(y, mo - 1, da);
+      if(d0.getFullYear() !== y || d0.getMonth() !== mo - 1 || d0.getDate() !== da) return "";
+      return fmt(d0);
+    }
+    if(/^\d{4}-\d{2}-\d{2}T/.test(str) || /^\d{4}-\d{2}-\d{2} \d{2}:/.test(str)) return fmt(new Date(str));
+    return "";
   }
   function fmtTime(v){
     if(!v) return "";
@@ -554,6 +588,13 @@
     var ta = document.createElement("textarea");
     ta.innerHTML = t;
     return ta.value;
+  }
+  function favLetterOf(it){
+    var name = String((it && it.siteName) || "").trim();
+    if(name) return name.charAt(0).toUpperCase();
+    var h = String((it && it.host) || "").trim();
+    if(h) return h.charAt(0).toUpperCase();
+    return "?";
   }
   function hostOf(url){
     try { return url ? new URL(url).hostname : ""; } catch(e){ return ""; }
@@ -639,7 +680,7 @@
       emp.className = "hint"; emp.style.margin = "0";
       emp.textContent = "这一类没有匹配的结果，试试「全部」。" ;
       box.appendChild(emp);
-      $("result-meta").textContent = "显示 0 / 共 " + lastItems.length + " 条";
+      $("result-meta").textContent = "显示 0 / 共 " + list.length + " 条";
       return;
     }
     var visible = list.slice(0, shownCount);
@@ -669,11 +710,7 @@
       }
     });
     var meta = $("result-meta");
-    if(lastElapsedSec !== null && lastElapsedSec !== undefined){
-      meta.textContent = "显示 " + visible.length + " / 共 " + lastItems.length + " 条 · 约 " + lastItems.length + " 条结果（" + lastElapsedSec.toFixed(2) + " 秒）";
-    } else {
-      meta.textContent = "显示 " + visible.length + " / 共 " + lastItems.length + " 条";
-    }
+    meta.textContent = "显示 " + visible.length + " / 共 " + list.length + " 条" + ((lastElapsedSec !== null && lastElapsedSec !== undefined) ? " · " + lastElapsedSec.toFixed(2) + " 秒" : "");
     if(lm){
       if(visible.length < list.length){
         var lb = document.createElement("button");
@@ -702,12 +739,12 @@
         img.addEventListener("error", function(){
           fav.innerHTML = "";
           var lt = document.createElement("span"); lt.className = "fav-letter";
-          lt.textContent = (it.host.charAt(0) || "?").toUpperCase();
+          lt.textContent = favLetterOf(it);
           fav.appendChild(lt);
         });
         fav.appendChild(img);
       } else {
-        var lt2 = document.createElement("span"); lt2.className = "fav-letter"; lt2.textContent = "?";
+        var lt2 = document.createElement("span"); lt2.className = "fav-letter"; lt2.textContent = favLetterOf(it);
         fav.appendChild(lt2);
       }
       var headText = document.createElement("div"); headText.className = "res-head-text";
@@ -727,21 +764,24 @@
         a.addEventListener("click", function(ev){
           ev.preventDefault();
           markVisited(it);
+          a.classList.add("is-visited");
           openReader(url, it.titleOrig);
         });
         h3.appendChild(a);
       } else {
         h3.textContent = titleText;
       }
-      var readNote = document.createElement("span");
-      readNote.className = "hint";
-      readNote.style.cssText = "font-size:12px;margin:0 0 0 8px;white-space:nowrap";
-      readNote.textContent = "阅读正文";
-      h3.appendChild(readNote);
+      if(url){
+        var readNote = document.createElement("span");
+        readNote.className = "hint read-note";
+        readNote.style.cssText = "font-size:12px;margin:0 0 0 8px;white-space:nowrap";
+        readNote.textContent = "阅读正文";
+        h3.appendChild(readNote);
+      }
       var snip = document.createElement("p");
       snip.className = "snippet";
       var snipText = (it.showingTr && it.trSnippet) ? it.trSnippet : it.snippetOrig;
-      if(it.dateText) snip.appendChild(document.createTextNode(it.dateText + " · "));
+      if(it.dateText && snipText && String(snipText).trim() !== "") snip.appendChild(document.createTextNode(it.dateText + " · "));
       appendHighlighted(snip, snipText, lastQuery);
       var actions = document.createElement("div");
       actions.className = "actions";
@@ -850,12 +890,8 @@
       lastItems = items.map(function(it){
         var url = decodeEntities(pickField(it, ["url","link","href"]));
         var host = hostOf(url) || decodeEntities(pickField(it, ["source","domain","host","site","site_name"])) || "";
-        var dateRaw = pickField(it, ["date","published_at","publishedAt","published","time","pub_date","pubDate"]);
-        var dateText = "";
-        if(dateRaw !== null && dateRaw !== undefined && String(dateRaw).trim() !== ""){
-          var d = new Date(dateRaw);
-          if(!isNaN(d.getTime())) dateText = d.toLocaleDateString();
-        }
+        var dateRaw = pickField(it, ["date","published_at","publishedAt","published","time","pub_date","pubDate","publishedDate","published_date"]);
+        var dateText = parseDateText(dateRaw);
         return {
           url: url,
           titleOrig: decodeEntities(pickField(it, ["title","name"]) || url || "无标题"),
@@ -868,7 +904,7 @@
         };
       });
       hide("results-empty");
-      status.textContent = items.length ? ("找到 " + items.length + " 条结果") : "没有找到相关结果，换个关键词试试。";
+      status.textContent = items.length ? "" : "没有找到相关结果，换个关键词试试。";
       if(!items.length){
         show("results-empty");
         $("results-empty").textContent = "没有找到相关结果，换个关键词试试。";
@@ -1009,7 +1045,7 @@
   applyFont();
   $("font-up-btn").addEventListener("click", function(){ readerFont = Math.min(24, readerFont + 1); applyFont(); });
   $("font-down-btn").addEventListener("click", function(){ readerFont = Math.max(14, readerFont - 1); applyFont(); });
-  $("reader-back-btn").addEventListener("click", function(){ showView("search"); });
+  $("reader-back-btn").addEventListener("click", function(){ showView("search"); renderResults(); });
 
   var readerTranslatedAll = false;
   var readerTitleOrig = "";
