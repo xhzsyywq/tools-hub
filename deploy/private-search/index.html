@@ -624,10 +624,16 @@
         return;
       }
       body.innerHTML = data.html;
+      body.querySelectorAll("img").forEach(function(img){
+        var src = img.getAttribute("src") || "";
+        if(/^https?:\/\//i.test(src) && src.indexOf(BASE + "/api/image") !== 0){
+          img.src = BASE + "/api/image?url=" + encodeURIComponent(src);
+        }
+      });
       body.querySelectorAll("a").forEach(function(a){
         a.addEventListener("click", function(ev){
           var href = a.getAttribute("href") || "";
-          if(/^https?:\/\//i.test(href) || href.indexOf(BASE + "/api/article") === 0){
+          if((/^https?:\/\//i.test(href) && href.indexOf(BASE + "/api/") !== 0) || href.indexOf(BASE + "/api/article") === 0){
             ev.preventDefault();
             openReader(href, a.textContent.trim());
           }
