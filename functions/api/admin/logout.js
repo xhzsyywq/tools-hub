@@ -6,6 +6,7 @@ import { requireOwner, deny, jsonResponse } from './_auth.js';
 const CLEAR_COOKIES = [
   'admin_session=; Path=/api/admin; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Lax',
   'admin_session=; Path=/api/visit; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Lax',
+  'admin_session=; Path=/api/private-search; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Lax',
 ];
 
 export async function onRequestPost({ request, env }) {
