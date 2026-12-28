@@ -29,7 +29,7 @@ from collections import deque
 from datetime import datetime, timedelta, timezone
 from http.client import HTTPResponse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from html import escape as html_escape
+from html import escape as html_escape, unescape as html_unescape
 from html.parser import HTMLParser
 
 BASE = "/private-search"
@@ -130,6 +130,7 @@ class Store:
         rec = {
             "id": uuid.uuid4().hex[:16],
             "hash": sha256_hex(token),
+            "tail": token[-4:],  # 仅后4位，供控制台列表辨识；存量旧凭证无此字段
             "note": note or "",
             "tier": tier,
             "created_at": created.isoformat().replace("+00:00", "Z"),
@@ -192,9 +193,46 @@ class Store:
                     return dict(rec)
         return None
 
+    def rotate(self, cid, tier_override=None):
+        """换发：吊销旧凭证并签发新凭证（note 沿用，tier 默认沿用旧档位）。
+
+        返回 (新明文 token, 新记录)；旧凭证不存在返回 None。
+        吊销与签发在同一把锁内完成；旧会话因凭证被吊销而实时失效。
+        """
+        with self.lock:
+            old = None
+            for rec in self.credentials.values():
+                if rec["id"] == cid:
+                    old = rec
+                    break
+            if old is None:
+                return None
+            old["revoked"] = True
+            tier = tier_override or old.get("tier") or "7d"
+            if tier not in TIERS:
+                tier = "7d"
+            token = secrets.token_urlsafe(32)
+            created = datetime.now(timezone.utc)
+            rec = {
+                "id": uuid.uuid4().hex[:16],
+                "hash": sha256_hex(token),
+                "tail": token[-4:],
+                "note": old.get("note") or "",
+                "tier": tier,
+                "created_at": created.isoformat().replace("+00:00", "Z"),
+                "expires_at": TIERS[tier](created).isoformat().replace("+00:00", "Z"),
+                "revoked": False,
+                "last_used_at": None,
+            }
+            self.credentials[rec["hash"]] = rec
+            self._save_locked()
+            return token, dict(rec)
+
 def public_rec(rec):
     out = {k: rec[k] for k in ("id", "note", "tier", "created_at",
                                "expires_at", "revoked", "last_used_at")}
+    # tail：新凭证为 token 后4位；存量旧凭证无此字段时返回 ****（不编造）
+    out["tail"] = rec.get("tail") or "****"
     out["expired"] = parse_iso(rec["expires_at"]) <= datetime.now(timezone.utc)
     out["status"] = "revoked" if rec.get("revoked") else ("expired" if out["expired"] else "active")
     return out
@@ -371,6 +409,16 @@ def decode_body(body, content_type):
     return body.decode("utf-8", "replace")
 
 # --- 正文提取与消毒（纯标准库 HTMLParser） --------------------------------------
+# 实体解码口径（与 Cue 审计确认）：
+# - 正文路径 Extractor(convert_charrefs=True)：HTMLParser 已对文本节点与属性
+#   值（title/meta/href/src/alt）各解码一次，handle_data/title/meta 拿到的是
+#   解码后文本，html 输出再 escape 一次即正确；此处再 unescape 会双重解码
+#   （源 &amp;amp; -> &amp; -> &，html 回写成 &amp; 改变原意），故正文路径不加解码。
+# - 搜索透传路径（RustXNG 原样 JSON）：上游若把抓取到的 HTML 转义文本原样
+#   放进 title/snippet 等展示字段，前端 textContent 直显会看到 &amp; &quot; &#39;
+#   原文。此路径未经过 HTMLParser，必须在后端对展示字段做且仅做一次
+#   html.unescape；url/link 等链接字段不解码（其 &amp; 由前端设 href 时浏览器
+#   按属性规则处理，且避免 &amp; 误吞后续参数名如 &copy= 的双重解码风险）。
 SKIP_TAGS = {"script", "style", "iframe", "object", "embed", "svg", "form",
              "nav", "header", "footer", "aside", "noscript", "button",
              "select", "textarea", "input", "video", "audio", "canvas", "map"}
@@ -1027,6 +1075,27 @@ class Handler(BaseHTTPRequestHandler):
                               "last_used_at": rec.get("last_used_at")})
 
     # 搜索透传（容器内 RustXNG JSON 接口，不经 25834）
+    # 展示字段（title/snippet/summary/abstract/source/domain）只解码一次 HTML
+    # 实体；url/link/date 等非展示字段原样透传，JSON 形状不变（见上方解码口径）。
+    _SEARCH_DISPLAY_FIELDS = ("title", "snippet", "summary", "abstract",
+                              "source", "domain")
+
+    def _unescape_search_payload(self, payload):
+        """对已解析的搜索 JSON 做展示字段一次解码；非 dict/list 原样返回。"""
+        if isinstance(payload, dict):
+            for key in self._SEARCH_DISPLAY_FIELDS:
+                val = payload.get(key)
+                if isinstance(val, str) and "&" in val:
+                    payload[key] = html_unescape(val)
+            for val in payload.values():
+                if isinstance(val, (dict, list)):
+                    self._unescape_search_payload(val)
+        elif isinstance(payload, list):
+            for item in payload:
+                if isinstance(item, (dict, list)):
+                    self._unescape_search_payload(item)
+        return payload
+
     def _api_search(self, qs):
         if self._require_auth() is None:
             return
@@ -1044,12 +1113,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._send_json(502, {"error": "upstream_unavailable",
                                          "message": "搜索上游暂不可用"})
         try:
-            json.loads(data.decode("utf-8"))
+            payload = json.loads(data.decode("utf-8"))
         except ValueError:
             return self._send_json(502, {"error": "upstream_bad_response",
                                          "message": "搜索上游返回异常"})
-        self._send_bytes(200, data, "application/json; charset=utf-8",
-                         {"Cache-Control": "no-store"})
+        payload = self._unescape_search_payload(payload)
+        self._send_json(200, payload)
 
     # 正文代理
     def _api_article(self, qs):
@@ -1161,7 +1230,7 @@ class Handler(BaseHTTPRequestHandler):
     def _admin_post(self, path):
         if not self._admin_ok():
             return
-        m = re.match(re.escape(BASE) + r"/api/admin/credentials/([\w\-]+)/(revoke|renew)$", path)
+        m = re.match(re.escape(BASE) + r"/api/admin/credentials/([\w\-]+)/(revoke|renew|rotate)$", path)
         body = self._json_body()
         # 定版颁发：POST /api/admin/credentials {note, tier}
         # 兼容 002：POST /api/admin/issue {note, days}
@@ -1175,7 +1244,7 @@ class Handler(BaseHTTPRequestHandler):
             out["ok"] = True
             out["token"] = token  # 明文仅此一次显示，库中只存哈希
             return self._send_json(201, out)
-        # 定版：/credentials/{id}/revoke|renew；兼容 002：/revoke|/renew {id, ...}
+        # 定版：/credentials/{id}/revoke|renew|rotate；兼容 002：/revoke|/renew {id, ...}
         cid = action = None
         if m:
             cid, action = m.group(1), m.group(2)
@@ -1190,6 +1259,22 @@ class Handler(BaseHTTPRequestHandler):
                     return self._send_json(404, {"error": "not_found", "message": "凭证不存在"})
                 out = public_rec(rec); out["ok"] = True
                 return self._send_json(200, out)
+            if action == "rotate":
+                # 换发：旧凭证吊销 + 新凭证签发（明文仅此一次）；tier 缺省沿用旧档位
+                tier_override = None
+                if str(body.get("tier") or ""):
+                    if str(body.get("tier")) not in TIERS:
+                        return self._send_json(400, {"error": "bad_tier",
+                                                     "message": "档位须为：%s" % ", ".join(TIERS)})
+                    tier_override = str(body.get("tier"))
+                rotated = STORE.rotate(cid, tier_override)
+                if rotated is None:
+                    return self._send_json(404, {"error": "not_found", "message": "凭证不存在"})
+                token, rec = rotated
+                out = public_rec(rec)
+                out["ok"] = True
+                out["token"] = token  # 新明文仅此一次显示，库中只存哈希
+                return self._send_json(201, out)
             if str(body.get("tier") or "") and str(body.get("tier")) not in TIERS:
                 return self._send_json(400, {"error": "bad_tier",
                                              "message": "档位须为：%s" % ", ".join(TIERS)})
