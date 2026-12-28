@@ -32,6 +32,9 @@ export async function makeSessionCookie(env){
 export async function makeVisitSessionCookie(env){
   return makeSessionCookieForPath(env, '/api/visit');
 }
+export async function makePrivateSearchSessionCookie(env){
+  return makeSessionCookieForPath(env, '/api/private-search');
+}
 export async function checkSession(request, env){
   const tokens = [];
   for (const item of (request.headers.get('Cookie') || '').split(';')) {
