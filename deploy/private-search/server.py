@@ -817,6 +817,37 @@ class Handler(BaseHTTPRequestHandler):
                 return part[len(name) + 1:]
         return ""
 
+    def _client_ip(self):
+        """登录限速用的来源 IP。
+
+        本服务只监听回环并由同容器反代按 /private-search 转发。对端是回环时
+        才认反代写的 X-Forwarded-For（取链最左真实访客）/X-Real-IP；
+        对端非回环（被误直连）时忽略一切转发头，防伪造绕过限速。
+        """
+        peer = self.client_address[0]
+        try:
+            peer_ip = ipaddress.ip_address(peer)
+        except ValueError:
+            return peer
+        if not peer_ip.is_loopback:
+            return peer
+        xff = self.headers.get("X-Forwarded-For", "")
+        if xff:
+            first = xff.split(",")[0].strip()
+            try:
+                ipaddress.ip_address(first)
+                return first
+            except ValueError:
+                pass
+        real = (self.headers.get("X-Real-IP", "") or "").strip()
+        if real:
+            try:
+                ipaddress.ip_address(real)
+                return real
+            except ValueError:
+                pass
+        return peer
+
     def _current_cred(self):
         """会话 Cookie -> 凭证记录（实时复检吊销/过期，吊销立即失效）。"""
         token = self._cookie(COOKIE_NAME)
@@ -948,7 +979,7 @@ class Handler(BaseHTTPRequestHandler):
 
     # 登录 / 登出
     def _login(self):
-        ip = self.client_address[0]
+        ip = self._client_ip()
         if login_blocked(ip):
             return self._send_json(429, {"error": "rate_limited",
                                          "message": "登录失败次数过多，请稍后再试"},

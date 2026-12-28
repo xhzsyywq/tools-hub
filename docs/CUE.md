@@ -2711,3 +2711,5 @@ DDL 前 Mousa 确认已给：站内留言口径已确认（Turso 新增、每 IP
 - 2026-12-28 16:58 +0800 001 后端对齐 Cue 三线定版：页面只留同目录 index.html 一份（取消 pages/ 落点，静态服务显式拦 server.py/README/凭证数据文件不对外）；入口直连 Altare 子域 /private-search（Cookie Path=/private-search 不变，主站不放入口不转发）；翻译协议保持 items/target_lang/mode/full/query 与 original/translated/is_translated 定版形状供 002 适配；登录登出页面统一走 /api/login|logout，后端保留无 /api 别名兼容。未合 main、未部署，等 002 新 HEAD 真联调。
 
 - 2026-12-28 17:00 +0800 001 后端端口定版：默认监听由 18101 改 18100（Cue 定版与 004 三分流统一，环境变量 PRIVATE_SEARCH_PORT 仍可覆盖），README 同步三处；仅 server.py 一行与 README 口径变更，页面单份/静态拦截/翻译形状/路径双兼容不变。未合 main、未部署。
+
+- 2026-12-28 17:08 +0800 001 后端认反代真实来源 IP：新增 _client_ip()——对端为回环时才认 X-Forwarded-For 最左地址（004 反代链式追加，本地实测收到「访客, 127.0.0.1」）与 X-Real-IP 并校验为合法 IP，对端非回环忽略一切转发头防伪造；登录失败限速改按该真实 IP 计数（原按连接对端，反代后全是回环会互相污染）。本地验证：访客 A 连错 5 次后第 6 次 429、访客 B 与无转发头与坏转发值均正常 401 互不污染。未合 main、未部署。
