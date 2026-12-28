@@ -14,10 +14,12 @@
 """
 import json
 import os
+import smtplib
 import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
+from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from threading import Thread
 
@@ -26,6 +28,12 @@ INTERVAL = int(os.environ.get("HEALTH_INTERVAL", "60"))
 RECORD = os.environ.get("HEALTH_RECORD", "health-records.jsonl")
 START_FILE = os.environ.get("HEALTH_START_FILE", "health-start.txt")
 TIMEOUT = 12
+# 邮箱告警（老板定发 asi 邮箱；发件凭据只走容器环境变量，不入仓）：
+# 连续 3 轮 Down（约 3 分钟）才发、恢复发一条、00:00-08:00 只记录次日汇总。
+ALERT_TO = os.environ.get("HEALTH_ALERT_TO", "asiamarier245@gmail.com")
+ALERT_ROUNDS = 3
+ALERT_STATE = {}
+PENDING_NIGHT = []
 
 # 公开名, 探活地址（仅后台记录，公开页不展示地址/路径）
 TARGETS = [
@@ -38,9 +46,9 @@ TARGETS = [
     ("资料库", "https://tools.sleepywhale.loc.cc/api/materials?source=turso"),
     ("资料备份", "https://tools.sleepywhale.loc.cc/api/materials?source=neon"),
     ("资料归档", "https://tools.sleepywhale.loc.cc/api/materials?source=tidb"),
-    # 缺口项：确切 URL 待站长补齐后经环境变量启用，默认不探、不猜
-    # ("辅助服务", os.environ.get("UPPCODER_HEALTH_URL", "")),
-    # ("临时监测", os.environ.get("BOTKEEP_KUMA_URL", "")),
+    ("辅助服务", "https://yoj7ebs8-express-sleepywhale-helper.apps-6.websson.cloud/health"),
+    ("临时监测", "https://sleepywhale-uptime-kuma.bot-keep.xyz/"),
+    # 仍缺：Wispbyte 启动后地址待补齐，补齐前不探、不猜
 ]
 
 STATE = {"ts": 0, "results": []}
@@ -68,6 +76,52 @@ def fmt_ts(ts):
     return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
 
+def send_mail(subject, body):
+    host = os.environ.get("HEALTH_SMTP_HOST", "")
+    if not host:
+        return False  # 未配发件通道则只记录不发送，待站长配 SMTP 后自动生效
+    user = os.environ.get("HEALTH_SMTP_USER", "")
+    pwd = os.environ.get("HEALTH_SMTP_PASS", "")
+    port = int(os.environ.get("HEALTH_SMTP_PORT", "587"))
+    msg = EmailMessage()
+    msg["To"] = ALERT_TO
+    msg["Subject"] = subject
+    msg.set_content(body)
+    try:
+        with smtplib.SMTP(host, port, timeout=20) as s:
+            s.starttls()
+            if user:
+                s.login(user, pwd)
+            s.send_message(msg)
+        return True
+    except Exception:
+        return False
+
+
+def alert_step(result):
+    name = result["name"]
+    st = ALERT_STATE.setdefault(name, {"down_rounds": 0, "alerted": False})
+    hour = datetime.fromtimestamp(STATE["ts"], tz=timezone.utc).hour
+    night = 0 <= hour < 8
+    if not result["up"]:
+        st["down_rounds"] += 1
+        if st["down_rounds"] >= ALERT_ROUNDS and not st["alerted"]:
+            st["alerted"] = True
+            text = f"{name} 连续 {st['down_rounds']} 轮不正常，请查看健康检查。"
+            if night:
+                PENDING_NIGHT.append(text)
+            else:
+                send_mail("健康检查：服务不正常", text)
+    else:
+        if st["alerted"]:
+            st["alerted"] = False
+            st["down_rounds"] = 0
+            if not night:
+                send_mail("健康检查：服务恢复", f"{name} 已恢复正常。")
+        else:
+            st["down_rounds"] = 0
+
+
 def probe(name, url):
     t = time.time()
     try:
@@ -90,6 +144,11 @@ def loop():
         res = [probe(n, u) for n, u in TARGETS]
         STATE["ts"] = int(time.time())
         STATE["results"] = res
+        for r in res:
+            alert_step(r)
+        if PENDING_NIGHT and not (0 <= datetime.fromtimestamp(STATE["ts"], tz=timezone.utc).hour < 8):
+            send_mail("健康检查：夜间汇总", "\n".join(PENDING_NIGHT))
+            PENDING_NIGHT.clear()
         try:
             with open(RECORD, "a", encoding="utf-8") as f:
                 f.write(json.dumps({"ts": STATE["ts"], "results": res}, ensure_ascii=False) + "\n")

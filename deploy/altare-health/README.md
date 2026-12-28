@@ -52,6 +52,8 @@ now 页      ● 正常
 资料库      ● 正常
 资料备份    ● 正常
 资料归档    ● 正常
+辅助服务    ● 正常
+临时监测    ● 正常
 绿色代表正常，红色代表不正常。本页只报告网站当前监控依赖情况。
 ```
 
@@ -70,8 +72,10 @@ now 页      ● 正常
 | 资料库 | https://tools.sleepywhale.loc.cc/api/materials?source=turso |
 | 资料备份 | https://tools.sleepywhale.loc.cc/api/materials?source=neon（只探存活，不展示其地址/凭据） |
 | 资料归档 | https://tools.sleepywhale.loc.cc/api/materials?source=tidb |
+| 辅助服务 | https://yoj7ebs8-express-sleepywhale-helper.apps-6.websson.cloud/health |
+| 临时监测 | https://sleepywhale-uptime-kuma.bot-keep.xyz/ |
 
-缺口项默认不探、不猜：Uppcoder helper、Botkeep Kuma（临时）、Wispbyte（未启动）——确切地址见所需资料清单。
+仍缺项默认不探、不猜：Wispbyte 启动后地址待补齐（见所需资料清单第 4 项）。
 
 ## 资源与共存
 
@@ -90,10 +94,11 @@ now 页      ● 正常
 3. RustXNG 搜索不降级：本地单样本 api 与直连均 200；容器共存后延迟待部署后复测。
 4. 重启恢复：`start.sh` 逻辑已就绪；真容器重启未执行（需站长批准+本人登录控制台），列为待办。
 
-## Down 告警提案（只提案，未接外部 webhook）
+## Down 告警（已接邮箱逻辑，待配发件通道）
 
-- 渠道：状态页红标 + 页脚/置顶条跳转；站长邮箱摘要或机器人凭据待站长确认后再接，凭据只进容器环境配置，不入仓。
-- 阈值：连续 3 轮（约 3 分钟）Down 才告警，恢复时发一条恢复通知，00:00–08:00 只记录次日汇总。
+- 渠道：发老板 asi 邮箱（`asiamarier245@gmail.com`，已写为默认收件人）；发件 SMTP 凭据只走容器环境变量（`HEALTH_SMTP_HOST/USER/PASS/PORT`），未配通道时只记录不发送，配好后自动生效，凭据不入仓。
+- 阈值（按原提案）：连续 3 轮 Down（约 3 分钟）才发一条，恢复时再发一条恢复通知，00:00–08:00 只记录、天亮后汇总发送。
+- Altare 现状补充：健康口部署前为 404（正常，部署后才有），api 口 200、RustXNG 正常，与老板私发一致。
 
 ## 所需资料清单（经 Cue 私发转交，不在群里要、不猜）
 
