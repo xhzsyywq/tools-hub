@@ -168,3 +168,33 @@ button:focus-visible,input:focus-visible,a:focus-visible,.switch:focus-visible{o
 @media(max-width:680px){.item-list li{display:block}.mat-actions,.gb-actions{display:flex;flex-direction:column}.mat-actions button,.gb-actions button{flex:1 1 auto;width:100%}}
 @media(min-width:681px){.settings-panel{top:calc(100% + 106px);right:calc(100% + var(--space-4))}}
 @media(min-width:391px) and (max-width:680px){.settings-panel{top:auto;bottom:calc(100% + var(--space-1))}}
+/* 私有搜索凭证面板：复用双主题令牌；签发区单列、一次框大字、列表卡片式、按钮44px、390无横溢 */
+.ps-issue-fields{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;align-items:end;gap:var(--space-2)}
+.ps-issue-fields select{width:100%;min-width:0;min-height:44px;padding:9px 10px;border:1px solid var(--input-border);border-radius:var(--radius-input);background:var(--input-bg);color:var(--text);font-size:16px}
+.ps-issue-fields select:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+#ps-msg:not(:empty){margin:10px 0;color:var(--ok)}
+#ps-msg.is-error{color:var(--err)}
+#ps-once{margin-top:var(--space-3);padding:var(--space-3);border:1px solid var(--accent);border-radius:var(--radius-btn);background:var(--surface2)}
+#ps-once[hidden]{display:none}
+.ps-once-title{margin:0 0 var(--space-1);font-weight:700;color:var(--accent-text)}
+.ps-once-value{margin:0;padding:12px;border:1px solid var(--line);border-radius:var(--radius-input);background:var(--card);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1rem;line-height:1.5;overflow-wrap:anywhere;word-break:break-all;user-select:all}
+.ps-once-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--space-2)}
+.ps-once-actions button{flex:1 1 160px}
+#ps-copy-msg:not(:empty){margin-top:8px;color:var(--ok)}
+#ps-copy-msg.is-error{color:var(--err)}
+#ps-list-wrap{margin-top:var(--space-2);min-width:0}
+.ps-empty{color:var(--sub)}
+.ps-card{min-width:0;padding:14px 0;border-top:1px solid var(--line)}
+.ps-card:first-child{border-top:0;padding-top:4px}
+.ps-note{display:block;font-weight:700;overflow-wrap:anywhere}
+.ps-meta{display:block;margin-top:4px;color:var(--sub);font-size:var(--font-sm);overflow-wrap:anywhere}
+.ps-tail{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.ps-status{display:inline-block;margin-top:6px;padding:2px 10px;border:1px solid var(--line-strong);border-radius:999px;font-size:var(--font-xs);font-weight:700;color:var(--accent-text);background:var(--surface2)}
+.ps-status.is-revoked{color:var(--danger-text);border-color:var(--danger-border)}
+.ps-status.is-expired{color:var(--sub)}
+.ps-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ps-actions select{flex:1 1 130px;min-width:0;min-height:44px;padding:9px 10px;border:1px solid var(--input-border);border-radius:var(--radius-input);background:var(--input-bg);color:var(--text);font-size:16px}
+.ps-actions select:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+.ps-actions button{flex:1 1 130px}
+.ps-actions .btn-danger-ghost{flex:1 1 130px}
+@media(max-width:680px){.ps-issue-fields{grid-template-columns:minmax(0,1fr)}.ps-issue-fields button{width:100%}.ps-once-actions button{flex:1 1 100%}.ps-actions button,.ps-actions select{flex:1 1 100%}}

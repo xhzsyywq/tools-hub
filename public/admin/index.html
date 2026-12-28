@@ -88,6 +88,33 @@
           <p class="hint">待审留言通过后会公开显示；拒绝会下架，硬删不可恢复。</p>
           <p id="gb-msg" role="status" aria-live="polite"></p><div class="collapse-wrap" id="gb-collapse-wrap"><div class="collapse-inner" id="gb-collapse-inner"><ul id="gb-list" class="item-list"></ul></div></div>
         </section>
+        <section class="card" aria-labelledby="ps-heading">
+          <h2 id="ps-heading">私有搜索凭证</h2>
+          <p class="hint">为私有搜索签发访问凭证。新密钥只在签发/换发成功时显示一次，请立刻保存；关闭后无法再查看原文，只能换发新密钥。</p>
+          <p id="ps-msg" role="status" aria-live="polite"></p>
+          <div class="ps-issue-fields">
+            <label>备注<input id="ps-note" placeholder="如 本人手机" autocomplete="off"></label>
+            <label>有效期<select id="ps-tier">
+              <option value="3d">3 天</option>
+              <option value="7d" selected>7 天</option>
+              <option value="15d">15 天</option>
+              <option value="30d">30 天</option>
+              <option value="6m">6 个月</option>
+              <option value="1y">1 年</option>
+            </select></label>
+            <button id="btn-ps-issue" type="button">颁发新凭证</button>
+          </div>
+          <div id="ps-once" hidden>
+            <p class="ps-once-title">新密钥（只显示一次，请立刻保存）</p>
+            <p id="ps-once-value" class="ps-once-value"></p>
+            <div class="ps-once-actions">
+              <button id="btn-ps-copy" type="button">一键复制</button>
+              <button id="btn-ps-close-once" type="button" class="btn-ghost">关闭（不再显示）</button>
+            </div>
+            <p id="ps-copy-msg" role="status" aria-live="polite"></p>
+          </div>
+          <div id="ps-list-wrap"><p class="hint">登录后加载凭证列表。</p></div>
+        </section>
         <section class="card" aria-labelledby="ops-heading">
           <h2 id="ops-heading">数据维护</h2>
           <div class="actions"><button id="btn-gb-export" type="button">导出已通过留言到 TiDB 归档</button><button id="btn-consistency" type="button">备份一致性检查</button><button id="btn-logout" type="button" class="btn-ghost">退出登录</button></div>
