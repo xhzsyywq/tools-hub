@@ -26,6 +26,7 @@
   <meta name="theme-color" content="#F5F5F7" />
   <title>小工具 · sleepywhale</title>
   <script src="/js-init.js"></script>
+  <script src="/health-banner.js?v=20261228-4"></script>
   <style>
   :root{
     --bg:#F5F5F7; --surface:#FFFFFF; --surface2:#FBFBFD; --text:#1D1D1F; --sub:#6E6E73; --faint:#86868B;
@@ -78,16 +79,79 @@
     @media(max-width:560px){.wrap{width:min(100% - 28px,920px)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tool{border-radius:12px}select{max-width:100%}}
     html.theme-anim body{transition:background-color .18s ease,color .18s ease}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms !important;animation-delay:0ms !important;transition-duration:.01ms !important;transition-delay:0ms !important}}
+    header.top{position:sticky;top:0;z-index:50;padding:0;background:var(--navbg);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+    .top-in{display:flex;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:8px 20px}
+    .logo{font-weight:700;font-size:17px;white-space:nowrap;flex:none;color:var(--text);min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+    .logo span{color:var(--accent-text)}
+    .navlinks{display:flex;justify-content:flex-start;gap:4px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;flex:1;min-width:0;padding:8px 2px}
+    .navlinks::-webkit-scrollbar{display:none}
+    .navlinks a{color:var(--sub);font-size:15px;padding:10px 12px;border-radius:999px;white-space:nowrap;word-break:keep-all;min-height:44px;display:inline-flex;align-items:center;flex:none;text-decoration:none;transition:transform .18s ease,background-color .18s ease,color .18s ease}
+    @media (hover:hover) and (pointer:fine){.navlinks a:hover{color:var(--text);background:var(--surface2)}}
+    .nav-clock{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--faint);white-space:nowrap;flex:none;margin-left:auto}
+    .nav-clock .mono{font-family:var(--mono)}
+    .theme{display:flex;gap:6px;flex:none}
+    .theme button{min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font-family:inherit;transition:transform .18s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
+    .theme button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px rgba(0,0,0,.18)}
+    @media (hover:hover) and (pointer:fine){.theme button:hover{filter:brightness(.96)}}
+    .theme button:active,.navlinks a:active{transform:translateY(1px) scale(.99);transition-duration:100ms}
+    footer{border-top:1px solid var(--line);margin-top:40px}
+    .footer-inner{display:block;padding-top:18px;padding-bottom:26px;color:var(--faint);font-size:13px}
+    .footer-bar{display:flex;align-items:flex-start;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding-top:28px}
+    .footer-brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:17px;color:var(--sub)}
+    .footer-note{color:var(--sub);font-size:14px;line-height:1.7;margin:10px 0 0;max-width:26em}
+    .footer-rules{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px}
+    .footer-rules a{display:inline-flex;align-items:center;min-height:44px;padding:4px 2px;color:var(--sub);font-size:14px;text-decoration:none}
+    .footer-rules a:hover{color:var(--accent-text);text-decoration:underline}
+    .footer-rules a[href^="https://deepsleep"]{font-weight:700;color:var(--accent-text)}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;padding-bottom:26px;margin-top:18px;color:var(--faint);font-size:13px}
+    .footer-bottom a{display:inline-flex;align-items:center;min-height:44px;padding:4px 6px;color:var(--sub);font-size:14px;text-decoration:none}
+    .footer-bottom a:hover{color:var(--accent-text);text-decoration:underline}
+    .health-modal-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.45)}
+    .health-modal{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:400px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+    .health-modal-text{margin:0;font-size:15px;line-height:1.7}
+    .health-modal-primary{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:18px;padding:10px 16px;border-radius:12px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none}
+    .health-modal-primary:hover{opacity:.92}
+    .health-modal-close{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:10px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+    .health-modal-close:hover{background:var(--surface2)}
+    .health-modal-mail{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:44px;margin-top:4px;color:var(--sub);font-size:13px;word-break:break-all}
+    @media (max-width:760px){.footer-bar{flex-direction:column;gap:6px}.footer-rules{gap:2px 16px}}
+    @media (max-width:900px){.nav-clock{display:none}}
+    @media (max-width:760px){
+      .top-in{gap:6px 8px;padding:8px 12px;flex-wrap:wrap}
+      .logo{font-size:16px}
+      .theme{margin-left:auto}
+      .navlinks{order:3;flex-basis:100%;border-top:1px solid var(--line);padding-top:2px;justify-content:flex-start;gap:4px}
+      .navlinks a{font-size:14px;padding:10px 9px;min-width:44px;min-height:44px}
+      .theme button{padding:8px 12px;font-size:13px;min-height:44px}
+    }
+    @media (max-width:400px){
+      .top-in{gap:6px 6px}
+      .logo{font-size:15px}
+      .navlinks{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;overflow:visible}
+      .navlinks a{padding:10px 2px;font-size:13px;min-width:0;min-height:44px;justify-content:center}
+      .theme{gap:6px}
+      .theme button{padding:8px 8px;font-size:12px}
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <a class="home-link" href="/">← 回首页</a>
-      <h1>小工具</h1>
-      <p class="intro">就这三个小工具。东西只在你浏览器里处理，不会发出去。</p>
+  <header class="top" id="nav">
+    <div class="top-in">
+      <a class="logo" href="/" aria-label="sleepywhale 回首页">sleepy<span>whale</span></a>
+      <nav class="navlinks" aria-label="主导航">
+        <a href="/now.html">现在</a><a href="/tools.html">工具</a><a href="/materials">学习资料</a><a href="/art.html">美术欣赏</a><a href="/guestbook">留言</a>
+      </nav>
+      <div class="nav-clock" aria-label="当前时间"><span id="navDate"></span><span class="mono" id="navClock">--:--:--</span></div>
+      <div class="theme" role="group" aria-label="主题切换，浅色或深色">
+        <button type="button" id="btnLight" aria-pressed="true">☀ 浅色</button>
+        <button type="button" id="btnDark" aria-pressed="false">🌙 深色</button>
+      </div>
     </div>
   </header>
+  <div class="wrap" style="padding-top:20px">
+    <h1>小工具</h1>
+    <p class="intro">就这三个小工具。东西只在你浏览器里处理，不会发出去。</p>
+  </div>
   <main class="wrap">
     <section class="tool" id="word-count" aria-labelledby="wcTitle">
       <h2 id="wcTitle">字数统计</h2>
@@ -142,6 +206,27 @@
       <p class="privacy">都在你浏览器里算，输入的内容不会发到任何服务器。</p>
     </section>
   </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-bar">
+        <div class="footer-brand-col">
+          <span class="footer-brand"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg> sleepywhale</span>
+          <p class="footer-note">由 Mousa 维护的个人网站，整理小工具与学习资料，内容不用登录就能看。</p>
+        </div>
+        <nav class="footer-rules" aria-label="隐私与规则">
+          <a href="/privacy.html#privacy">隐私政策</a>
+          <a href="/privacy.html#cookie">Cookie</a>
+          <a href="/privacy.html#prohibited">禁止内容</a>
+          <a href="/privacy.html#resources">资源使用</a>
+          <a href="https://deepsleep.go.altare.global/health">健康检查</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>sleepywhale · 个人小站，不用登录</span>
+        <a href="/">回首页 ↑</a>
+      </div>
+    </div>
+  </footer>
   <script src="/tools.js"></script>
 </body>
 </html>

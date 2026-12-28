@@ -2,6 +2,7 @@
    健康检查直达 Altare 容器自身地址，不经主站域名，主站全挂时收藏直达照样能进。 */
 (function () {
   var HEALTH_URL = 'https://deepsleep.go.altare.global/health';
+  var ADMIN_EMAIL = 'deepysleep@muse.ai';
   var shown = false;
   var dismissed = false;
 
@@ -41,8 +42,8 @@
 
     var mail = document.createElement('a');
     mail.className = 'health-modal-mail';
-    mail.href = 'mailto:asiamarier245@gmail.com';
-    mail.textContent = '联系网站管理员：asiamarier245@gmail.com';
+    mail.href = 'mailto:' + ADMIN_EMAIL;
+    mail.textContent = '联系网站管理员：' + ADMIN_EMAIL;
 
     card.appendChild(text);
     card.appendChild(link);
@@ -73,7 +74,7 @@
         if (url && sameOrigin(url) && res && res.status >= 500) showModal();
         return res;
       }).catch(function (err) {
-        if (url && sameOrigin(url)) showModal();
+        if (url && sameOrigin(url) && !(err && err.name === 'AbortError')) showModal();
         throw err;
       });
     };
