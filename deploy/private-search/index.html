@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>私有搜索 · 测试功能</title>
 <meta name="theme-color" content="#F5F5F7">
-<script>(function(){try{var t=localStorage.getItem('sw-theme');if(t!=='dark'&&t!=='light')t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-theme-resolved',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script>(function(){try{var t=localStorage.getItem('sw-theme');if(t!=='dark'&&t!=='light')t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-theme-resolved',t);document.documentElement.classList.add('js');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <style>
   /* 设计令牌对齐主站 public/index.html v14 定版（浅色青绿 / 深色蓝系，data-theme 切换同主站）；
      仅结果条角色色用任务书功能色（标题/visited/摘要/面包屑），其余皮肤全部走主站令牌。 */
@@ -166,6 +166,18 @@
     #results-box{padding:4px 16px}
     .search-row .btn{padding:0 16px}
   }
+  /* 管理区统一折叠：标题行整行可点 + 摘要在标题下一行 + 16px 小箭头，220ms ease-out，关 JS 全展开 */
+  .fold-head{border-top:1px solid var(--line);margin-top:22px}
+  .fold-head-btn{width:100%;min-height:48px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:10px 2px;background:none;border:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+  .fold-head-title{font-size:16px;font-weight:700;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+  .fold-head-summary{flex:1 1 100%;min-width:0;font-size:13px;line-height:1.5;color:var(--sub);overflow-wrap:anywhere}
+  .fold-head-chevron{flex:none;width:16px;height:16px;margin-left:auto;color:var(--sub);transition:transform 220ms ease-out}
+  .fold-head-btn[aria-expanded="true"] .fold-head-chevron{transform:rotate(90deg)}
+  .collapse-wrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows 220ms ease-out}
+  .collapse-inner{min-height:0;overflow:hidden}
+  html.js .collapse-wrap.is-collapsed{grid-template-rows:0fr}
+  html:not(.js) .collapse-wrap{grid-template-rows:1fr !important}
+  @media (prefers-reduced-motion: reduce){.collapse-wrap,.fold-head-chevron{transition:none}}
 </style>
 </head>
 <body>
@@ -263,7 +275,15 @@
         <button class="btn wide" type="submit">连接后台</button>
       </form>
       <div id="admin-panel" class="hidden">
-        <hr style="border:none;border-top:1px solid var(--line);margin:22px 0">
+        <div class="fold-head">
+          <button class="fold-head-btn" type="button" id="btn-admin-toggle" aria-expanded="false" aria-controls="admin-collapse-wrap">
+            <span class="fold-head-title">颁发与凭证列表</span>
+            <svg class="fold-head-chevron" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+            <span class="fold-head-summary" id="admin-summary">连接后台后显示凭证数量</span>
+          </button>
+        </div>
+        <div class="collapse-wrap is-collapsed" id="admin-collapse-wrap">
+          <div class="collapse-inner" id="admin-collapse-inner">
         <form id="issue-form" autocomplete="off">
           <div class="grid2">
             <div>
@@ -303,6 +323,8 @@
           </table>
         </div>
         <p class="hint" id="admin-list-empty">暂无记录。</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1355,11 +1377,45 @@
     options.headers = adminHeaders(options.headers);
     return api(path, options);
   }
+  var adminPanelExpanded = false;
+  function adminChevronSvg(){
+    return '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
+  }
+  function adminSetSummary(items){
+    var el = $("admin-summary"); if(!el) return;
+    if(!Array.isArray(items)){ el.textContent = "连接后台后显示凭证数量"; return; }
+    if(!items.length){ el.textContent = "暂无已颁发凭证"; return; }
+    var revoked = 0, expired = 0;
+    items.forEach(function(it){ if(it && it.revoked) revoked++; else if(it && it.expired) expired++; });
+    var parts = ["共 " + items.length + " 条"];
+    if(revoked) parts.push("已吊销 " + revoked + " 条");
+    if(expired) parts.push("已过期 " + expired + " 条");
+    el.textContent = parts.join(" · ");
+  }
+  function applyAdminCollapsed(){
+    var btn = $("btn-admin-toggle"), wrap = $("admin-collapse-wrap"), inner = $("admin-collapse-inner");
+    if(!btn || !wrap) return;
+    btn.setAttribute("aria-expanded", adminPanelExpanded ? "true" : "false");
+    wrap.classList.toggle("is-collapsed", !adminPanelExpanded);
+    if(inner){ if(adminPanelExpanded) inner.removeAttribute("inert"); else inner.setAttribute("inert", ""); }
+  }
+  function setAdminPanelExpanded(expanded){
+    adminPanelExpanded = !!expanded;
+    applyAdminCollapsed();
+  }
+  function initAdminFold(){
+    var btn = $("btn-admin-toggle");
+    if(btn && !btn.dataset.foldBound){
+      btn.dataset.foldBound = "1";
+      btn.addEventListener("click", function(){ setAdminPanelExpanded(!adminPanelExpanded); });
+    }
+    applyAdminCollapsed();
+  }
   function openAdmin(){
     var back = $("admin-back-btn");
     if(back) back.textContent = loggedIn ? "← 返回搜索" : "← 返回登录";
     showView("admin");
-    if(adminToken){ $("admin-panel").classList.remove("hidden"); loadAdminList(); }
+    if(adminToken){ $("admin-panel").classList.remove("hidden"); setAdminPanelExpanded(false); loadAdminList(); }
   }
   $("open-admin-btn").addEventListener("click", function(){ closeTopMenu(); openAdmin(); });
   $("open-admin-login-btn").addEventListener("click", openAdmin);
@@ -1374,6 +1430,7 @@
       if(r.ok && r.data && r.data.ok !== false){
         setMsg(msg, "");
         $("admin-panel").classList.remove("hidden");
+        setAdminPanelExpanded(false);
         renderAdminList(r.data);
       } else {
         setMsg(msg, (r.data && r.data.error) || "口令不正确，或后台未启用（容器未设置站长口令环境变量）。");
@@ -1381,6 +1438,7 @@
     }).catch(function(){ setMsg(msg, "网络异常，后台连接失败。"); });
   });
   function renderAdminList(data){
+    adminSetSummary((data && (data.tokens || data.items || data.list)) || []);
     var body = $("admin-list-body"); body.innerHTML = "";
     var items = (data && (data.tokens || data.items || data.list)) || [];
     $("admin-list-empty").style.display = items.length ? "none" : "";
@@ -1454,6 +1512,7 @@
       if(r.ok && token){
         setMsg(msg, "");
         $("issue-once-value").textContent = token;
+        setAdminPanelExpanded(true);
         show("issue-once");
         $("issue-note").value = "";
         loadAdminList();
@@ -1467,6 +1526,7 @@
     hide("issue-once");
   });
 
+  initAdminFold();
   renderChips();
   syncClearBtn();
   checkSession();
