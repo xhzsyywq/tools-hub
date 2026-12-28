@@ -130,6 +130,7 @@ class Store:
         rec = {
             "id": uuid.uuid4().hex[:16],
             "hash": sha256_hex(token),
+            "tail": token[-4:],  # 仅后4位，供控制台列表辨识；存量旧凭证无此字段
             "note": note or "",
             "tier": tier,
             "created_at": created.isoformat().replace("+00:00", "Z"),
@@ -192,9 +193,46 @@ class Store:
                     return dict(rec)
         return None
 
+    def rotate(self, cid, tier_override=None):
+        """换发：吊销旧凭证并签发新凭证（note 沿用，tier 默认沿用旧档位）。
+
+        返回 (新明文 token, 新记录)；旧凭证不存在返回 None。
+        吊销与签发在同一把锁内完成；旧会话因凭证被吊销而实时失效。
+        """
+        with self.lock:
+            old = None
+            for rec in self.credentials.values():
+                if rec["id"] == cid:
+                    old = rec
+                    break
+            if old is None:
+                return None
+            old["revoked"] = True
+            tier = tier_override or old.get("tier") or "7d"
+            if tier not in TIERS:
+                tier = "7d"
+            token = secrets.token_urlsafe(32)
+            created = datetime.now(timezone.utc)
+            rec = {
+                "id": uuid.uuid4().hex[:16],
+                "hash": sha256_hex(token),
+                "tail": token[-4:],
+                "note": old.get("note") or "",
+                "tier": tier,
+                "created_at": created.isoformat().replace("+00:00", "Z"),
+                "expires_at": TIERS[tier](created).isoformat().replace("+00:00", "Z"),
+                "revoked": False,
+                "last_used_at": None,
+            }
+            self.credentials[rec["hash"]] = rec
+            self._save_locked()
+            return token, dict(rec)
+
 def public_rec(rec):
     out = {k: rec[k] for k in ("id", "note", "tier", "created_at",
                                "expires_at", "revoked", "last_used_at")}
+    # tail：新凭证为 token 后4位；存量旧凭证无此字段时返回 ****（不编造）
+    out["tail"] = rec.get("tail") or "****"
     out["expired"] = parse_iso(rec["expires_at"]) <= datetime.now(timezone.utc)
     out["status"] = "revoked" if rec.get("revoked") else ("expired" if out["expired"] else "active")
     return out
@@ -1161,7 +1199,7 @@ class Handler(BaseHTTPRequestHandler):
     def _admin_post(self, path):
         if not self._admin_ok():
             return
-        m = re.match(re.escape(BASE) + r"/api/admin/credentials/([\w\-]+)/(revoke|renew)$", path)
+        m = re.match(re.escape(BASE) + r"/api/admin/credentials/([\w\-]+)/(revoke|renew|rotate)$", path)
         body = self._json_body()
         # 定版颁发：POST /api/admin/credentials {note, tier}
         # 兼容 002：POST /api/admin/issue {note, days}
@@ -1175,7 +1213,7 @@ class Handler(BaseHTTPRequestHandler):
             out["ok"] = True
             out["token"] = token  # 明文仅此一次显示，库中只存哈希
             return self._send_json(201, out)
-        # 定版：/credentials/{id}/revoke|renew；兼容 002：/revoke|/renew {id, ...}
+        # 定版：/credentials/{id}/revoke|renew|rotate；兼容 002：/revoke|/renew {id, ...}
         cid = action = None
         if m:
             cid, action = m.group(1), m.group(2)
@@ -1190,6 +1228,22 @@ class Handler(BaseHTTPRequestHandler):
                     return self._send_json(404, {"error": "not_found", "message": "凭证不存在"})
                 out = public_rec(rec); out["ok"] = True
                 return self._send_json(200, out)
+            if action == "rotate":
+                # 换发：旧凭证吊销 + 新凭证签发（明文仅此一次）；tier 缺省沿用旧档位
+                tier_override = None
+                if str(body.get("tier") or ""):
+                    if str(body.get("tier")) not in TIERS:
+                        return self._send_json(400, {"error": "bad_tier",
+                                                     "message": "档位须为：%s" % ", ".join(TIERS)})
+                    tier_override = str(body.get("tier"))
+                rotated = STORE.rotate(cid, tier_override)
+                if rotated is None:
+                    return self._send_json(404, {"error": "not_found", "message": "凭证不存在"})
+                token, rec = rotated
+                out = public_rec(rec)
+                out["ok"] = True
+                out["token"] = token  # 新明文仅此一次显示，库中只存哈希
+                return self._send_json(201, out)
             if str(body.get("tier") or "") and str(body.get("tier")) not in TIERS:
                 return self._send_json(400, {"error": "bad_tier",
                                              "message": "档位须为：%s" % ", ".join(TIERS)})

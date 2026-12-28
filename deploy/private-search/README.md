@@ -55,10 +55,11 @@ python3 server.py
 | `GET /private-search/api/article?url=` | 正文代理（已消毒 HTML + 纯文本双份） | `{title, author, date, html, text, mode(html/text/error), source_url, final_url, truncated, truncated_note?}`；失败 502 同结构并保留 `source_url` 原文链接 |
 | `GET /private-search/api/image?url=` | 图片代理（仅图片类型，约 5MB 上限） | 图片二进制直出 |
 | `POST /private-search/api/translate` | 翻译（最小可用版，见下） | `{mode, scene, target_lang, upstream_configured, translated_count, cached_count, results[]}` |
-| `GET /private-search/api/admin/credentials`（别名 `/api/admin/list`） | 凭证列表（无明文/无哈希） | `{ok, credentials[]}`，每条含 `id/note/tier/created_at/expires_at/revoked/expired/status/last_used_at` |
-| `POST /private-search/api/admin/credentials`（别名 `/api/admin/issue`） | 颁发凭证 | 入参 `{note, tier}`，`tier` ∈ `3d/7d/15d/30d/6m/1y`；响应含 `token`（明文仅此一次）与 `ok:true` |
+| `GET /private-search/api/admin/credentials`（别名 `/api/admin/list`） | 凭证列表（无明文/无哈希，仅尾号辨识） | `{ok, credentials[]}`，每条含 `id/note/tier/tail/created_at/expires_at/revoked/expired/status/last_used_at` |
+| `POST /private-search/api/admin/credentials`（别名 `/api/admin/issue`） | 颁发凭证 | 入参 `{note, tier}`，`tier` ∈ `3d/7d/15d/30d/6m/1y`；响应含 `token`（明文仅此一次）、`tail`（token 后 4 位）与 `ok:true` |
 | `POST /private-search/api/admin/credentials/{id}/revoke`（别名 `/api/admin/revoke` 入参 `{id}`） | 吊销（旧会话立即失效） | 凭证公开字段 + `ok:true` |
 | `POST /private-search/api/admin/credentials/{id}/renew`（别名 `/api/admin/renew` 入参 `{id}`） | 续期（在原到期日或当前时间较晚者上叠加档位，并恢复可用） | 凭证公开字段 + `ok:true` |
+| `POST /private-search/api/admin/credentials/{id}/rotate` | 换发（吊销旧凭证并签发新凭证，旧会话立即失效） | 入参可选 `{tier}`（缺省沿用旧档位，`note` 沿用旧备注）；响应含新 `token`（明文仅此一次）、新 `id`、`tail`、`expires_at` 与 `ok:true`；旧凭证不存在 404 |
 
 兼容说明：002 页面用相对路径 `/api/...`（基址 `/private-search`）与 `{days}` 颁发/续期。后端已兼容：`/api/login`、`/api/logout` 别名；管理别名 `/api/admin/list|issue|revoke|renew`；`{days}` 就近映射六档（≤3→3d、≤7→7d、≤15→15d、≤45→30d、≤240→6m、其余→1y）。**定版路径以上表 `/private-search/api/admin/...` 为准**，别名仅为减少 002 改动。
 
@@ -108,5 +109,6 @@ python3 server.py
 
 - 仅 http/https；拒绝私网/回环/链路本地/容器元数据/保留网段与单标签主机名；DNS 解析后逐 IP 复检并直连已校验 IP（防 rebinding），重定向逐跳复检。
 - 正文 HTML 消毒后才返回；图片仅代理图片类型；响应约 5MB 上限截断提示；抓取超时 15 秒明确报错并保留原文链接。
+- 凭证库只存哈希与 `tail`（token 后 4 位，供控制台列表辨识）；列表/公开记录不返回明文 token 与完整哈希。存量旧凭证无 `tail` 时返回 `****`，不编造。
 - 凭证只存哈希，明文仅颁发显示一次；登录失败限速 + 单凭证接口限速；日志不记录请求行。
 - 密钥/口令只写环境变量名，值由站长在控制台自填；本包不含任何真实密钥。
