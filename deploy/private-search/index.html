@@ -54,7 +54,7 @@
   .status{color:var(--sub);font-size:14px;margin:10px 0 0;min-height:22px}
   .result{padding:16px 0;border-bottom:1px solid var(--line)}
   .result:last-child{border-bottom:none}
-  .result h3{margin:0 0 4px;font-size:17px;line-height:1.45}
+  .result h3{margin:0 0 4px;font-size:17px;line-height:1.45;overflow-wrap:anywhere}
   .result h3 a{color:var(--text);text-decoration:none}
   .result h3 a:hover{text-decoration:underline}
   .meta{color:var(--sub);font-size:13px;margin:0 0 6px;word-break:break-all}
@@ -62,11 +62,13 @@
   .actions{display:flex;gap:8px;flex-wrap:wrap}
   .reader-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
   .reader-meta{color:var(--sub);font-size:13px;margin:0 0 12px;word-break:break-all}
-  .reader-body{font-size:var(--reader-size,17px);line-height:1.85;word-wrap:break-word}
+  .reader-body{font-size:var(--reader-size,17px);line-height:1.85;overflow-wrap:anywhere}
   .reader-body p{margin:0 0 1em}
   .reader-body img{max-width:100%;height:auto;border-radius:10px}
   .reader-body a{color:var(--accent)}
-  .reader-body h1,.reader-body h2,.reader-body h3{line-height:1.4}
+  .reader-body h1,.reader-body h2,.reader-body h3,.reader-body h4,.reader-body h5,.reader-body h6{line-height:1.4;overflow-wrap:anywhere}
+  #reader-title{overflow-wrap:anywhere}
+  .card{min-width:0}
   .reader-body pre{white-space:pre-wrap;word-break:break-word;background:var(--surface2);padding:12px;border-radius:10px;overflow:auto}
   .reader-body blockquote{margin:0 0 1em;padding:4px 0 4px 14px;border-left:4px solid var(--line);color:var(--sub)}
   .fontctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -240,20 +242,54 @@
   var TR_KEY = "ps_translate_mode_v1";
   var trMode = "off";
   try { var savedMode = localStorage.getItem(TR_KEY); if(savedMode==="smart"||savedMode==="manual") trMode = savedMode; } catch(e){}
-  function translateTexts(texts, scene){
-    var clean = texts.map(function(t){ return t==null ? "" : String(t); });
-    function fallback(){ return clean.map(function(t){ return {text:t, ok:false}; }); }
-    if(!clean.length) return Promise.resolve([]);
-    return api("/api/translate", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({texts: clean, target:"zh", scene: scene})}).then(function(r){
-      var arr = null;
-      if(r.ok && r.data) arr = r.data.translations || r.data.items || r.data.results || null;
+  function isChineseLike(text){
+    var t = String(text == null ? "" : text);
+    var cjk = 0, latin = 0;
+    for(var i = 0; i < t.length; i++){
+      var c = t.charCodeAt(i);
+      if((c >= 0x4e00 && c <= 0x9fff) || (c >= 0x3040 && c <= 0x30ff) || (c >= 0xac00 && c <= 0xd7af)) cjk++;
+      else if((c >= 65 && c <= 90) || (c >= 97 && c <= 122)) latin++;
+    }
+    return cjk >= 2 && cjk >= latin * 0.5;
+  }
+  function needsTr(text){
+    var t = String(text == null ? "" : text).trim();
+    return !!t && /[A-Za-z]/.test(t) && !isChineseLike(t);
+  }
+  function translateItems(items, opts){
+    opts = opts || {};
+    var list = (items || []).map(function(it, i){
+      if(typeof it === "string") it = {text: it};
+      return {
+        id: (it && it.id !== undefined) ? it.id : i,
+        text: String(it && it.text != null ? it.text : ""),
+        kind: (it && it.kind) || "paragraph",
+        rank: (it && it.rank !== undefined) ? it.rank : i,
+        is_first: !!(it && it.is_first)
+      };
+    });
+    function fallback(){ return list.map(function(it){ return {text: it.text, ok: false}; }); }
+    if(!list.length) return Promise.resolve([]);
+    var body = {
+      items: list,
+      target_lang: "zh",
+      mode: opts.mode || "smart",
+      scene: opts.scene || "search",
+      query: opts.query != null ? opts.query : (lastQuery || ""),
+      full: !!opts.full
+    };
+    return api("/api/translate", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)}).then(function(r){
+      var arr = (r.ok && r.data) ? (r.data.results || r.data.items || r.data.translations || null) : null;
       if(!arr || !arr.length) return fallback();
-      return clean.map(function(t, i){
-        var it = arr[i];
-        if(typeof it === "string") return {text: it, ok: it !== t};
-        if(it && typeof it.text === "string") return {text: it.text, ok: it.translated !== false && it.text !== t};
-        if(it && typeof it.translation === "string") return {text: it.translation, ok: it.translation !== t};
-        return {text:t, ok:false};
+      return list.map(function(it, i){
+        var e = arr[i];
+        if(e && typeof e === "object"){
+          var tr = typeof e.translated === "string" ? e.translated : (typeof e.text === "string" ? e.text : "");
+          var ok = (e.is_translated === true) || (e.is_translated === undefined && typeof e.translated === "string" && tr !== it.text);
+          return {text: ok ? tr : it.text, ok: ok && tr !== it.text};
+        }
+        if(typeof e === "string") return {text: e, ok: e !== it.text};
+        return {text: it.text, ok: false};
       });
     }).catch(fallback);
   }
@@ -371,7 +407,7 @@
       else origin.style.display = "none";
       actions.appendChild(readBtn);
       actions.appendChild(origin);
-      if(trMode !== "off"){
+      if(trMode !== "off" && (it.trTitle || it.trSnippet || needsTr(it.titleOrig) || needsTr(it.snippetOrig))){
         var trBtn = document.createElement("button");
         trBtn.type = "button";
         trBtn.className = "btn small";
@@ -388,7 +424,10 @@
   }
   function translateItem(idx){
     var it = lastItems[idx]; if(!it) return;
-    translateTexts([it.titleOrig, it.snippetOrig], "search").then(function(out){
+    translateItems([
+      {id: "r" + idx + "-title", text: it.titleOrig, kind: "title", rank: idx},
+      {id: "r" + idx + "-summary", text: it.snippetOrig, kind: "summary", rank: idx}
+    ], {mode: "single", scene: "search", query: lastQuery}).then(function(out){
       var any = false;
       if(out[0] && out[0].ok){ it.trTitle = out[0].text; any = true; }
       if(out[1] && out[1].ok){ it.trSnippet = out[1].text; any = true; }
@@ -399,9 +438,12 @@
   function applySmartTranslation(){
     var slice = lastItems.slice(0, 10);
     if(!slice.length) return;
-    var texts = [];
-    slice.forEach(function(it){ texts.push(it.titleOrig); texts.push(it.snippetOrig); });
-    translateTexts(texts, "search").then(function(out){
+    var items = [];
+    slice.forEach(function(it, i){
+      items.push({id: "r" + i + "-title", text: it.titleOrig, kind: "title", rank: i});
+      items.push({id: "r" + i + "-summary", text: it.snippetOrig, kind: "summary", rank: i});
+    });
+    translateItems(items, {mode: "smart", scene: "search", query: lastQuery}).then(function(out){
       var any = false;
       slice.forEach(function(it, i){
         var t = out[i*2], sn = out[i*2+1];
@@ -491,6 +533,8 @@
   $("reader-back-btn").addEventListener("click", function(){ showView("search"); });
 
   var readerTranslatedAll = false;
+  var readerTitleOrig = "";
+  var readerTitleTranslated = false;
   function readerParagraphs(){
     return Array.prototype.slice.call(document.querySelectorAll("#reader-body p"));
   }
@@ -499,44 +543,84 @@
     if(node.dataset && node.dataset.raw !== undefined) return node.dataset.raw;
     return node.textContent;
   }
-  function setNodeText(node, text){
-    var b = node.querySelector ? node.querySelector(".tr-para-btn") : null;
-    node.textContent = text;
-    if(b){ node.appendChild(document.createTextNode(" ")); node.appendChild(b); }
+  function collectTextNodes(root){
+    var out = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while((n = walker.nextNode())){
+      if(n.nodeValue && n.parentElement && !n.parentElement.closest(".tr-para-btn")) out.push(n);
+    }
+    return out;
   }
+  function applyTranslatedText(node, translated){
+    if(node.dataset.origHtml === undefined) node.dataset.origHtml = node.innerHTML;
+    var texts = collectTextNodes(node).filter(function(t){ return !t.parentElement.closest("a"); });
+    if(!texts.length){
+      var first = document.createTextNode(translated);
+      var btn = node.querySelector ? node.querySelector(".tr-para-btn") : null;
+      if(btn) node.insertBefore(first, btn); else node.appendChild(first);
+      return;
+    }
+    texts[0].nodeValue = translated;
+    for(var i = 1; i < texts.length; i++) texts[i].nodeValue = "";
+  }
+  var boundLinks = (typeof WeakSet !== "undefined") ? new WeakSet() : null;
+  function bindReaderLinks(scope){
+    Array.prototype.slice.call((scope || document).querySelectorAll("a")).forEach(function(a){
+      var target = a.dataset.proxyUrl || "";
+      if(!target) return;
+      if(boundLinks){ if(boundLinks.has(a)) return; boundLinks.add(a); }
+      else if(a.dataset.bound) return;
+      a.dataset.bound = "1";
+      a.addEventListener("click", function(ev){
+        ev.preventDefault();
+        ev.stopPropagation();
+        openReader(target, a.textContent.trim());
+      }, true);
+    });
+  }
+  function restoreNode(node){
+    var b = node.querySelector ? node.querySelector(".tr-para-btn") : null;
+    if(b) b.remove();
+    if(node.dataset.origHtml !== undefined) node.innerHTML = node.dataset.origHtml;
+    delete node.dataset.orig;
+    if(b){ node.appendChild(document.createTextNode(" ")); node.appendChild(b); b.textContent = "翻译本段"; }
+    node.querySelectorAll("a").forEach(function(a){ a.removeAttribute("data-bound"); });
+    bindReaderLinks(node);
+  }
+  function setNodeText(node, text){ applyTranslatedText(node, text); }
   function revertReaderTranslations(){
-    Array.prototype.slice.call(document.querySelectorAll("#reader-body h1,#reader-body h2,#reader-body h3,#reader-body p")).forEach(function(n){
-      if(n.dataset && n.dataset.orig !== undefined){
-        setNodeText(n, n.dataset.orig);
-        delete n.dataset.orig;
-      }
+    Array.prototype.slice.call(document.querySelectorAll("#reader-body h1,#reader-body h2,#reader-body h3,#reader-body h4,#reader-body h5,#reader-body h6,#reader-body p")).forEach(function(n){
+      if(n.dataset && n.dataset.orig !== undefined) restoreNode(n);
       var b = n.querySelector ? n.querySelector(".tr-para-btn") : null;
       if(b) b.textContent = "翻译本段";
     });
+    if(readerTitleOrig){ $("reader-title").textContent = readerTitleOrig; readerTitleTranslated = false; }
     readerTranslatedAll = false;
     var allBtn = $("tr-all-btn");
     if(allBtn) allBtn.textContent = "翻译全文";
   }
   function decorateReaderParagraphs(){
+    var firstP = readerParagraphs()[0] || null;
     readerParagraphs().forEach(function(p){
       if(p.closest("pre") || p.closest("blockquote")) return;
       if(p.querySelector(".tr-para-btn")) return;
       if(p.dataset.raw === undefined) p.dataset.raw = p.textContent;
+      if(!needsTr(p.dataset.raw)) return;
+      if(p.dataset.origHtml === undefined) p.dataset.origHtml = p.innerHTML;
       var b = document.createElement("button");
       b.type = "button"; b.className = "tr-para-btn"; b.textContent = "翻译本段";
       b.addEventListener("click", function(ev){
         ev.preventDefault();
         if(p.dataset.orig !== undefined){
-          setNodeText(p, p.dataset.orig);
-          delete p.dataset.orig;
-          b.textContent = "翻译本段";
+          restoreNode(p);
           return;
         }
         var orig = nodeOrigText(p);
-        translateTexts([orig], "article").then(function(out){
+        translateItems([{id: "para", text: orig, kind: "paragraph", rank: 0, is_first: p === firstP}], {mode: "single", scene: "article", query: lastQuery}).then(function(out){
           if(out[0] && out[0].ok){
             p.dataset.orig = orig;
-            setNodeText(p, out[0].text);
+            applyTranslatedText(p, out[0].text);
             b.textContent = "看原文";
           } else {
             setMsg($("reader-msg"), "翻译失败，已保留原文。", "ok");
@@ -552,21 +636,36 @@
     var body = $("reader-body");
     if(!body || !body.innerHTML) return;
     var nodes = [];
-    Array.prototype.slice.call(body.querySelectorAll("h1,h2,h3")).forEach(function(h){ nodes.push(h); });
+    Array.prototype.slice.call(body.querySelectorAll("h1,h2,h3,h4,h5,h6")).forEach(function(h){ if(!h.closest("blockquote")) nodes.push(h); });
     var ps = readerParagraphs().filter(function(p){ return !p.closest("blockquote"); });
-    if(ps.length) nodes.push(ps[0]);
+    if(ps.length && nodes.indexOf(ps[0]) < 0) nodes.push(ps[0]);
     var q = (lastQuery || "").trim().toLowerCase();
     if(q) ps.forEach(function(p){
       if(p.textContent.toLowerCase().indexOf(q) >= 0 && nodes.indexOf(p) < 0) nodes.push(p);
     });
-    if(!nodes.length) return;
-    var texts = nodes.map(nodeOrigText);
-    translateTexts(texts, "article").then(function(out){
+    var items = [];
+    var hasTitle = !!(readerTitleOrig && needsTr(readerTitleOrig) && !readerTitleTranslated);
+    if(hasTitle) items.push({id: "rtitle", text: readerTitleOrig, kind: "title", rank: 0});
+    var base = items.length;
+    nodes.forEach(function(n, i){
+      items.push({id: "n" + i, text: nodeOrigText(n), kind: /^H[1-6]$/.test(n.tagName) ? "heading" : "paragraph", rank: i, is_first: n === ps[0]});
+    });
+    if(!items.length) return;
+    var texts = items.map(function(it){ return it.text; });
+    translateItems(items, {mode: "smart", scene: "article", query: lastQuery}).then(function(out){
       var any = false;
+      if(hasTitle && out[0] && out[0].ok){
+        $("reader-title").textContent = out[0].text;
+        readerTitleTranslated = true;
+        any = true;
+      }
       nodes.forEach(function(n, i){
-        if(out[i] && out[i].ok){
-          if(n.dataset.orig === undefined) n.dataset.orig = texts[i];
-          setNodeText(n, out[i].text);
+        var o = out[base + i];
+        if(o && o.ok){
+          if(n.dataset.orig === undefined) n.dataset.orig = texts[base + i];
+          applyTranslatedText(n, o.text);
+          var b = n.querySelector ? n.querySelector(".tr-para-btn") : null;
+          if(b) b.textContent = "看原文";
           any = true;
         }
       });
@@ -578,7 +677,8 @@
     var ps = readerParagraphs().filter(function(p){ return !p.closest("blockquote"); });
     if(!ps.length) return;
     var texts = ps.map(nodeOrigText);
-    translateTexts(texts, "article").then(function(out){
+    var items = texts.map(function(t, i){ return {id: "p" + i, text: t, kind: "paragraph", rank: i, is_first: i === 0}; });
+    translateItems(items, {mode: "smart", scene: "article", query: lastQuery, full: true}).then(function(out){
       var any = false;
       ps.forEach(function(p, i){
         if(out[i] && out[i].ok){
@@ -594,9 +694,70 @@
     });
   });
 
+  var SANITIZE_BLOCKED = {script:1, style:1, iframe:1, object:1, embed:1, svg:1, form:1, button:1, input:1, select:1, textarea:1, video:1, audio:1, canvas:1, map:1, noscript:1, link:1, meta:1, title:1, base:1};
+  var SANITIZE_ALLOWED = {p:1, h1:1, h2:1, h3:1, h4:1, h5:1, h6:1, ul:1, ol:1, li:1, blockquote:1, pre:1, code:1, strong:1, em:1, b:1, i:1, a:1, img:1, br:1, hr:1, span:1, small:1, sub:1, sup:1, figcaption:1, figure:1, div:1, section:1, article:1};
+  function sanitizeNode(node){
+    Array.prototype.slice.call(node.childNodes).forEach(function(child){
+      if(child.nodeType === 3) return;
+      if(child.nodeType !== 1){ child.remove(); return; }
+      var tag = child.tagName.toLowerCase();
+      if(SANITIZE_BLOCKED[tag]){ child.remove(); return; }
+      sanitizeNode(child);
+      if(!SANITIZE_ALLOWED[tag]){
+        var parent = child.parentNode;
+        while(child.firstChild) parent.insertBefore(child.firstChild, child);
+        child.remove();
+        return;
+      }
+      Array.prototype.slice.call(child.attributes).forEach(function(attr){
+        var name = attr.name.toLowerCase();
+        var keep = (tag === "a" && name === "href") || (tag === "img" && (name === "src" || name === "alt"));
+        if(!keep) child.removeAttribute(attr.name);
+      });
+    });
+  }
+  function sanitizeArticle(html, articleUrl){
+    var tpl = document.createElement("template");
+    tpl.innerHTML = String(html || "");
+    sanitizeNode(tpl.content);
+    var baseForResolve = articleUrl || location.href;
+    tpl.content.querySelectorAll("img").forEach(function(img){
+      var src = (img.getAttribute("src") || "").trim();
+      if(!src){ img.remove(); return; }
+      if(/^data:/i.test(src)) return;
+      var resolved = null;
+      try { resolved = new URL(src, baseForResolve); } catch(e){}
+      if(!resolved || (resolved.protocol !== "http:" && resolved.protocol !== "https:")){ img.remove(); return; }
+      if(resolved.pathname.indexOf(BASE + "/api/image") === 0){ img.src = resolved.href; return; }
+      img.src = BASE + "/api/image?url=" + encodeURIComponent(resolved.href);
+    });
+    tpl.content.querySelectorAll("a").forEach(function(a){
+      var href = (a.getAttribute("href") || "").trim();
+      if(!href || href.charAt(0) === "#"){ a.removeAttribute("href"); return; }
+      var resolved = null;
+      try { resolved = new URL(href, baseForResolve); } catch(e){}
+      if(!resolved){ a.removeAttribute("href"); return; }
+      if(resolved.pathname.indexOf(BASE + "/api/article") === 0){
+        var target = resolved.searchParams.get("url");
+        if(target){ a.dataset.proxyUrl = target; a.href = target; }
+        else a.removeAttribute("href");
+        return;
+      }
+      if(resolved.protocol === "http:" || resolved.protocol === "https:"){
+        a.href = resolved.href;
+        a.dataset.proxyUrl = resolved.href;
+      } else {
+        a.removeAttribute("href");
+      }
+      a.setAttribute("rel", "noopener noreferrer");
+    });
+    return tpl.content;
+  }
   function openReader(url, title){
     showView("reader");
     readerTranslatedAll = false;
+    readerTitleOrig = title || "";
+    readerTitleTranslated = false;
     var allBtn = $("tr-all-btn");
     if(allBtn) allBtn.textContent = "翻译全文";
     $("reader-title").textContent = title || "正文";
@@ -610,7 +771,7 @@
     api("/api/article?url=" + encodeURIComponent(url)).then(function(r){
       if(r.status === 401){ showView("login"); return; }
       var data = r.data || {};
-      if(data.title) $("reader-title").textContent = data.title;
+      if(data.title){ $("reader-title").textContent = data.title; readerTitleOrig = data.title; }
       var meta = [data.author, fmtTime(data.date || "")].filter(Boolean).join(" · ");
       $("reader-meta").textContent = meta ? (meta + (url ? "　来源：" + url : "")) : url;
       setMsg(msg, "");
@@ -623,22 +784,8 @@
         }
         return;
       }
-      body.innerHTML = data.html;
-      body.querySelectorAll("img").forEach(function(img){
-        var src = img.getAttribute("src") || "";
-        if(/^https?:\/\//i.test(src) && src.indexOf(BASE + "/api/image") !== 0){
-          img.src = BASE + "/api/image?url=" + encodeURIComponent(src);
-        }
-      });
-      body.querySelectorAll("a").forEach(function(a){
-        a.addEventListener("click", function(ev){
-          var href = a.getAttribute("href") || "";
-          if((/^https?:\/\//i.test(href) && href.indexOf(BASE + "/api/") !== 0) || href.indexOf(BASE + "/api/article") === 0){
-            ev.preventDefault();
-            openReader(href, a.textContent.trim());
-          }
-        });
-      });
+      body.appendChild(sanitizeArticle(data.html, url));
+      bindReaderLinks(body);
       decorateReaderParagraphs();
       autoTranslateReader();
     }).catch(function(){
@@ -705,6 +852,7 @@
       renewBtn.type = "button"; renewBtn.className = "btn"; renewBtn.textContent = "续期30天";
       renewBtn.addEventListener("click", function(){
         if(!id) return;
+        if(!window.confirm("续期30天？\n备注：" + (it.note || "—") + "\n到期：" + (expires || "—"))) return;
         adminApi("/api/admin/renew", {method:"POST", body: JSON.stringify({id: id, days: 30})}).then(function(r){
           if(r.ok && r.data && r.data.ok !== false){ loadAdminList(); }
           else setMsg($("admin-list-msg"), (r.data && r.data.error) || "续期失败。");
