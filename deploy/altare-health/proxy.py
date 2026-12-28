@@ -30,7 +30,16 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", "0") or "0")
         body = self.rfile.read(length) if length else None
         headers = {k: v for k, v in self.headers.items()
-                   if k.lower() not in ("host", "connection")}
+                   if k.lower() not in ("host", "connection", "x-forwarded-for", "x-real-ip", "x-forwarded-proto")}
+        # 真实来源 IP：取直连对端地址写 X-Real-IP，并把已有 XFF 链追加在后；
+        # 登录限速按此 IP 计（反代后对端为回环/内网时由 001 侧配合认这两个头）。
+        client_ip = self.client_address[0]
+        prior = self.headers.get("X-Forwarded-For", "")
+        headers["X-Forwarded-For"] = f"{prior}, {client_ip}" if prior else client_ip
+        headers["X-Real-IP"] = client_ip
+        proto = self.headers.get("X-Forwarded-Proto", "")
+        if proto:
+            headers["X-Forwarded-Proto"] = proto
         conn = http.client.HTTPConnection(host, port, timeout=30)
         try:
             conn.request(self.command, self.path, body=body, headers=headers)
