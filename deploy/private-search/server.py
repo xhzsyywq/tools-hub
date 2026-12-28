@@ -228,6 +228,24 @@ class Store:
             self._save_locked()
             return token, dict(rec)
 
+    def delete(self, cid):
+        """硬删除：仅已吊销/已过期记录可删，生效中拒绝（防误删在用凭证）。
+
+        返回 (结果, 记录快照)：结果为 "ok"/"not_found"/"active"。
+        删除后记录从库中彻底移除，列表不再出现，单条接口一律 404。
+        """
+        with self.lock:
+            for h, rec in list(self.credentials.items()):
+                if rec["id"] == cid:
+                    expired = parse_iso(rec["expires_at"]) <= datetime.now(timezone.utc)
+                    if not rec.get("revoked") and not expired:
+                        return "active", dict(rec)
+                    snapshot = dict(rec)
+                    del self.credentials[h]
+                    self._save_locked()
+                    return "ok", snapshot
+        return "not_found", None
+
 def public_rec(rec):
     out = {k: rec[k] for k in ("id", "note", "tier", "created_at",
                                "expires_at", "revoked", "last_used_at")}
@@ -995,6 +1013,21 @@ class Handler(BaseHTTPRequestHandler):
             except Exception:
                 pass
 
+    def do_DELETE(self):
+        parsed = urllib.parse.urlparse(self.path)
+        path = parsed.path.rstrip("/") or "/"
+        try:
+            if path.startswith(BASE + "/api/admin/"):
+                return self._admin_delete(path)
+            self._send_json(404, {"error": "not_found"})
+        except BrokenPipeError:
+            pass
+        except Exception:
+            try:
+                self._send_json(500, {"error": "internal_error", "message": "服务内部错误"})
+            except Exception:
+                pass
+
     do_HEAD = do_GET
 
     # 页面入口与静态文件（唯一一份页面：同目录 index.html，即 deploy/private-search/index.html）
@@ -1285,6 +1318,28 @@ class Handler(BaseHTTPRequestHandler):
             out = public_rec(rec); out["ok"] = True
             return self._send_json(200, out)
         self._send_json(404, {"error": "not_found"})
+
+    def _admin_delete(self, path):
+        """DELETE /api/admin/credentials/{id}：硬删除（仅已吊销/已过期）。
+
+        成功 200（同 revoke 形状：公开字段 + ok:true + deleted:true）；
+        不存在 404；生效中 409 credential_active（先吊销再删）。
+        """
+        if not self._admin_ok():
+            return
+        m = re.match(re.escape(BASE) + r"/api/admin/credentials/([\w\-]+)$", path)
+        if not m:
+            return self._send_json(404, {"error": "not_found"})
+        result, rec = STORE.delete(m.group(1))
+        if result == "not_found":
+            return self._send_json(404, {"error": "not_found", "message": "凭证不存在"})
+        if result == "active":
+            return self._send_json(409, {"error": "credential_active",
+                                         "message": "凭证仍生效中，请先吊销（revoke）后再删除"})
+        out = public_rec(rec)
+        out["ok"] = True
+        out["deleted"] = True
+        return self._send_json(200, out)
 
 if __name__ == "__main__":
     ThreadingHTTPServer((BIND_HOST, PORT), Handler).serve_forever()
