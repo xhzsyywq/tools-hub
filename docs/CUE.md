@@ -2775,3 +2775,7 @@ DDL 前 Mousa 确认已给：站内留言口径已确认（Turso 新增、每 IP
 结论：有条件通过，阻断项 0，前置条件 1 项。证据目录：/workspace/style-proposal-20261227/console-ps-panel-review-98cb3c1/（REVIEW.md + frames/ 8 帧）。已读技能：frontend-design、ui-ux-pro-max、taste-skill、hallmark、impeccable、unslop。基线 origin/main f702682，只改 public/admin/index.html、public/admin/admin.css、functions/api/admin/panel-source.js 三文件，已核 diff。本地假接口实测（未用真实凭据、未向生产写数据）：层级/签发区/六档/列表脱敏（只显示备注、到期、剩余、状态、尾号••后4）/一次框大框与复制成功反馈/换发·吊销·续期二次确认/按钮与下拉 ≥44px/390·320 无横溢/深浅双主题令牌一致/未登录态 #panel 不渲染且列表零渲染，均通过。001 rotate 后端未上线不记为面板阻断，联调另行安排。
 
 前置条件 PS-R1：psSetBusy 恢复时无差别启用全部按钮，任意操作后已吊销行的换发/吊销变可点（帧 03 可见），与初次渲染禁用口径矛盾；合并部署前须按行状态恢复禁用并复验销项。建议级（不阻断）：S1 列表失败时占位文案仍为「登录后加载凭证列表。」宜改失败口径；S2 已吊销行 meta「已过期」与 pill「已吊销」叠读宜简化；S3 320px 尾号折行可 nowrap 微调；S4 一次框关闭按钮维持现状、联调真机复核热区。既有卡片差异登记：本卡位于留言管理与数据维护之间、无折叠箭头、状态 pill 为新件、续期下拉默认 30 天与原档位无关（确认框已复述档位兜底）。
+
+## 2026-12-28 控制台凭证面板 PS-R1 销项复验（002 分支 126a48e，美术）
+
+结论：PS-R1 销项，S1–S3 三项均通过，无回退，原「有条件通过」前置条件已满足，可进入与 001 的统一联调。证据目录：/workspace/style-proposal-20261227/console-ps-panel-review-98cb3c1/（REVIEW.md 末尾「PS-R1 销项复验」小节 + r1-fix/frames/ 6 帧）。已读技能同前节。diff 核对：98cb3c1..126a48e 只动 functions/api/admin/panel-source.js 与 public/admin/admin.css 两文件，index.html、_headers 零差异。本地假接口实测：签发一次后逐行状态与初次渲染完全一致（已吊销行换发/吊销仍禁用、无编号行全禁用），再吊销一行后该行即时转已吊销且禁用、其余行不变，续期后仍一致；S1 失败文案「凭证列表加载失败，可刷新页面重试。」、S2 已吊销行 meta 改「—」、S3 320px 尾号 ••后4 不拆行，均通过；390/320 浅深无横溢，按钮 46px、下拉 44px 无回退。
