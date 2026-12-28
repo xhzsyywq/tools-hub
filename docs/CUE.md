@@ -2707,3 +2707,5 @@ DDL 前 Mousa 确认已给：站内留言口径已确认（Turso 新增、每 IP
 - **接口定版**：用户接口 `/private-search/login|logout`（别名 `/api/login|logout`）、`/private-search/api/me|search|article|image|translate`；管理接口定版 `/private-search/api/admin/credentials[/{id}/revoke|renew]`，口令走 `X-Admin-Token` 头，未设环境变量 `PRIVATE_ADMIN_TOKEN` 时后台 503 禁用；兼容 002 已交契约的 `/api/admin/list|issue|revoke|renew` 与 `{days}` 入参、`/api/login|logout`，列表返回 `tokens/items/list` 别名与 `expired/status` 字段。正文 `html` 为后端已消毒 HTML 并附 `text` 纯文本版。002 页面文件落点 `deploy/private-search/pages/`，单端口反代分流与启动拉起归 004。
 - **本地实测（假 RustXNG + 假翻译源）**：主测试 39/39、002 契约联调 10/10、翻译源未配置回退 2/2、SSRF 生产开关拦截 8/8、过期凭证拒绝通过；进程 RSS 约 27MB（目标 ≤512MB）。明细见 `docs/PRIVATE-SEARCH-BACKEND-20261228.md` 结果表。
 - **边界**：未合 main、未部署容器、未登录外部控制台、未填环境变量值、未发邮件/GitHub 评论；密钥只写环境变量名不入仓。真机/真实登录测试与部署验收留清单待老板/Cue 执行。
+
+- 2026-12-28 16:58 +0800 001 后端对齐 Cue 三线定版：页面只留同目录 index.html 一份（取消 pages/ 落点，静态服务显式拦 server.py/README/凭证数据文件不对外）；入口直连 Altare 子域 /private-search（Cookie Path=/private-search 不变，主站不放入口不转发）；翻译协议保持 items/target_lang/mode/full/query 与 original/translated/is_translated 定版形状供 002 适配；登录登出页面统一走 /api/login|logout，后端保留无 /api 别名兼容。未合 main、未部署，等 002 新 HEAD 真联调。

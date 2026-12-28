@@ -34,7 +34,9 @@ from html.parser import HTMLParser
 
 BASE = "/private-search"
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAGES_DIR = os.path.join(HERE, "pages")
+# 页面只留一份：同目录 index.html（002 的 deploy/private-search/index.html），不设 pages/ 子目录。
+PAGES_DIR = HERE
+INDEX_FILE = os.path.join(HERE, "index.html")
 
 # --- 环境变量（只写变量名，不写值） -------------------------------------------
 PORT = int(os.environ.get("PRIVATE_SEARCH_PORT", "18101"))
@@ -916,9 +918,9 @@ class Handler(BaseHTTPRequestHandler):
 
     do_HEAD = do_GET
 
-    # 页面入口与静态文件（002 的页面落点：deploy/private-search/pages/）
+    # 页面入口与静态文件（唯一一份页面：同目录 index.html，即 deploy/private-search/index.html）
     def _serve_entry(self):
-        index = os.path.join(PAGES_DIR, "index.html")
+        index = INDEX_FILE
         if os.path.isfile(index):
             with open(index, "rb") as f:
                 return self._send_bytes(200, f.read(), STATIC_TYPES[".html"],
@@ -931,6 +933,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send_json(404, {"error": "not_found"})
         safe = os.path.normpath(rel).replace("\\", "/")
         if safe.startswith("../") or safe == ".." or os.path.isabs(safe):
+            return self._send_json(404, {"error": "not_found"})
+        # 只允许页面静态资源；后端源码、文档与凭证数据文件绝不对外（PAGES_DIR 即本目录，须显式拦）
+        if safe in ("server.py", "README.md", "private-search-data.json") or safe.endswith(".py"):
             return self._send_json(404, {"error": "not_found"})
         full = os.path.join(PAGES_DIR, safe)
         if not os.path.isfile(full) or os.path.commonpath([full, PAGES_DIR]) != PAGES_DIR:
