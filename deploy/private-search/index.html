@@ -149,12 +149,6 @@
   table{width:100%;border-collapse:collapse;font-size:14px}
   th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;word-break:break-all}
   th{color:var(--sub);font-weight:600}
-  .row-actions{display:flex;gap:6px;flex-wrap:wrap}
-  .row-actions .btn{min-height:44px;padding:10px 12px;font-size:14px}
-  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
-  .secret-once{word-break:break-all;background:var(--surface2);border:1px dashed var(--line);border-radius:12px;padding:12px;margin-top:12px}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  @media (max-width:640px){.grid2{grid-template-columns:1fr}}
   .hidden{display:none !important}
   .tr-para-btn{min-height:44px;padding:10px 12px;margin-left:6px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--sub);font:inherit;font-size:12px;cursor:pointer;vertical-align:middle}
   .tr-para-btn:hover{color:var(--text)}
@@ -166,18 +160,6 @@
     #results-box{padding:4px 16px}
     .search-row .btn{padding:0 16px}
   }
-  /* 管理区统一折叠：标题行整行可点 + 摘要在标题下一行 + 16px 小箭头，220ms ease-out，关 JS 全展开 */
-  .fold-head{border-top:1px solid var(--line);margin-top:22px}
-  .fold-head-btn{width:100%;min-height:48px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:10px 2px;background:none;border:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
-  .fold-head-title{font-size:16px;font-weight:700;line-height:1.4;min-width:0;overflow-wrap:anywhere}
-  .fold-head-summary{flex:1 1 100%;min-width:0;font-size:13px;line-height:1.5;color:var(--sub);overflow-wrap:anywhere}
-  .fold-head-chevron{flex:none;width:16px;height:16px;margin-left:auto;color:var(--sub);transition:transform 220ms ease-out}
-  .fold-head-btn[aria-expanded="true"] .fold-head-chevron{transform:rotate(90deg)}
-  .collapse-wrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows 220ms ease-out}
-  .collapse-inner{min-height:0;overflow:hidden}
-  html.js .collapse-wrap.is-collapsed{grid-template-rows:0fr}
-  html:not(.js) .collapse-wrap{grid-template-rows:1fr !important}
-  @media (prefers-reduced-motion: reduce){.collapse-wrap,.fold-head-chevron{transition:none}}
 </style>
 </head>
 <body>
@@ -191,7 +173,6 @@
       <div class="ps-menu-wrap" id="ps-menu-wrap" style="display:none">
         <button class="btn small" id="top-menu-btn" type="button" aria-haspopup="true" aria-expanded="false">菜单</button>
         <div class="ps-menu hidden" id="top-menu" role="menu">
-          <button class="ps-menu-item" id="open-admin-btn" type="button" role="menuitem">站长颁发管理</button>
           <button class="ps-menu-item" id="top-logout-btn" type="button" role="menuitem">退出登录</button>
         </div>
       </div>
@@ -208,10 +189,6 @@
       <div id="login-msg" class="msg" role="alert"></div>
       <button class="btn primary wide" type="submit" id="login-btn">进入</button>
     </form>
-    <div class="toolbar" style="margin-top:12px">
-      <span class="spacer"></span>
-      <button class="btn small" type="button" id="open-admin-login-btn">站长颁发管理</button>
-    </div>
   </section>
 
   <section id="view-search" class="hidden">
@@ -261,73 +238,6 @@
     </article>
   </section>
 
-  <section id="view-admin" class="hidden">
-    <div class="reader-head">
-      <button class="btn small" type="button" id="admin-back-btn">← 返回搜索</button>
-    </div>
-    <div class="card">
-      <h1 style="margin-top:0">站长颁发管理</h1>
-      <p class="hint">先输入站长口令（只存在于本机浏览器当次会话，关页即忘）。口令未在容器环境变量里设置时，后台会拒绝使用。</p>
-      <form id="admin-login-form" autocomplete="off">
-        <label class="f" for="admin-token-input">站长口令</label>
-        <input id="admin-token-input" type="password" autocomplete="off" placeholder="PRIVATE_ADMIN_TOKEN">
-        <div id="admin-login-msg" class="msg" role="alert"></div>
-        <button class="btn wide" type="submit">连接后台</button>
-      </form>
-      <div id="admin-panel" class="hidden">
-        <div class="fold-head">
-          <button class="fold-head-btn" type="button" id="btn-admin-toggle" aria-expanded="false" aria-controls="admin-collapse-wrap">
-            <span class="fold-head-title">颁发与凭证列表</span>
-            <svg class="fold-head-chevron" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
-            <span class="fold-head-summary" id="admin-summary">连接后台后显示凭证数量</span>
-          </button>
-        </div>
-        <div class="collapse-wrap is-collapsed" id="admin-collapse-wrap">
-          <div class="collapse-inner" id="admin-collapse-inner">
-        <form id="issue-form" autocomplete="off">
-          <div class="grid2">
-            <div>
-              <label class="f" for="issue-note">备注（可选）</label>
-              <input id="issue-note" type="text" maxlength="60" placeholder="给谁用的、什么用途">
-            </div>
-            <div>
-              <label class="f" for="issue-days">有效期</label>
-              <select id="issue-days">
-                <option value="3">3 天</option>
-                <option value="7">7 天</option>
-                <option value="15">15 天</option>
-                <option value="30" selected>30 天</option>
-                <option value="180">6 个月</option>
-                <option value="365">1 年</option>
-              </select>
-            </div>
-          </div>
-          <div id="issue-msg" class="msg" role="alert"></div>
-          <button class="btn primary wide" type="submit" id="issue-btn">颁发新凭证</button>
-        </form>
-        <div id="issue-once" class="secret-once hidden">
-          <div style="font-weight:700;margin-bottom:6px">新凭证（只显示这一次，请立刻保存）</div>
-          <div class="mono" id="issue-once-value"></div>
-          <div style="margin-top:8px"><button class="btn small" type="button" id="issue-once-close">我已保存，关闭</button></div>
-        </div>
-        <hr style="border:none;border-top:1px solid var(--line);margin:22px 0">
-        <div class="toolbar" style="margin-top:0">
-          <strong>已颁发凭证</strong><span class="spacer"></span>
-          <button class="btn small" type="button" id="admin-refresh-btn">刷新列表</button>
-        </div>
-        <div id="admin-list-msg" class="msg" role="alert"></div>
-        <div>
-          <table>
-            <thead><tr><th>备注</th><th>有效期</th><th>最后使用</th><th>状态</th><th>操作</th></tr></thead>
-            <tbody id="admin-list-body"></tbody>
-          </table>
-        </div>
-        <p class="hint" id="admin-list-empty">暂无记录。</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <footer class="note">私有搜索为测试功能，仅持凭证者可用。搜索历史只存本机浏览器，可随时清空。</footer>
 </div>
@@ -339,7 +249,6 @@
   var HISTORY_KEY = "ps_history_v1";
   var QUICK_KEY = "ps_quick_v1";
   var FONT_KEY = "ps_reader_font_v1";
-  var ADMIN_KEY = "ps_admin_token_session";
 
   function $(id){ return document.getElementById(id); }
   function show(id){ $(id).classList.remove("hidden"); }
@@ -436,7 +345,7 @@
   function showView(name){
     if(name === "search" || name === "reader") loggedIn = true;
     else if(name === "login") loggedIn = false;
-    ["login","search","reader","admin"].forEach(function(v){
+    ["login","search","reader"].forEach(function(v){
       if(v===name) show("view-"+v); else hide("view-"+v);
     });
     var menuWrap = $("ps-menu-wrap");
@@ -1364,173 +1273,6 @@
     });
   }
 
-  var adminToken = "";
-  try { adminToken = sessionStorage.getItem(ADMIN_KEY) || ""; } catch(e){}
-  function adminHeaders(extra){
-    var h = {"Content-Type":"application/json"};
-    if(adminToken) h["X-Admin-Token"] = adminToken;
-    if(extra) for(var k in extra) h[k] = extra[k];
-    return h;
-  }
-  function adminApi(path, options){
-    options = options || {};
-    options.headers = adminHeaders(options.headers);
-    return api(path, options);
-  }
-  var adminPanelExpanded = false;
-  function adminChevronSvg(){
-    return '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
-  }
-  function adminSetSummary(items){
-    var el = $("admin-summary"); if(!el) return;
-    if(!Array.isArray(items)){ el.textContent = "连接后台后显示凭证数量"; return; }
-    if(!items.length){ el.textContent = "暂无已颁发凭证"; return; }
-    var revoked = 0, expired = 0;
-    items.forEach(function(it){ if(it && it.revoked) revoked++; else if(it && it.expired) expired++; });
-    var parts = ["共 " + items.length + " 条"];
-    if(revoked) parts.push("已吊销 " + revoked + " 条");
-    if(expired) parts.push("已过期 " + expired + " 条");
-    el.textContent = parts.join(" · ");
-  }
-  function applyAdminCollapsed(){
-    var btn = $("btn-admin-toggle"), wrap = $("admin-collapse-wrap"), inner = $("admin-collapse-inner");
-    if(!btn || !wrap) return;
-    // 先解除/设置 inert，再切视觉折叠类：展开时控件必须先可点，禁存储等异常也不得卡住解除动作（本函数不读写存储）
-    if(inner){ if(adminPanelExpanded){ inner.removeAttribute("inert"); inner.inert = false; } else { inner.setAttribute("inert", ""); inner.inert = true; } }
-    btn.setAttribute("aria-expanded", adminPanelExpanded ? "true" : "false");
-    wrap.classList.toggle("is-collapsed", !adminPanelExpanded);
-  }
-  function setAdminPanelExpanded(expanded){
-    adminPanelExpanded = !!expanded;
-    applyAdminCollapsed();
-  }
-  function initAdminFold(){
-    var btn = $("btn-admin-toggle");
-    if(btn && !btn.dataset.foldBound){
-      btn.dataset.foldBound = "1";
-      btn.addEventListener("click", function(){
-        try { setAdminPanelExpanded(!adminPanelExpanded); }
-        catch(e){ adminPanelExpanded = !adminPanelExpanded; applyAdminCollapsed(); }
-      });
-    }
-    applyAdminCollapsed();
-  }
-  function openAdmin(){
-    var back = $("admin-back-btn");
-    if(back) back.textContent = loggedIn ? "← 返回搜索" : "← 返回登录";
-    showView("admin");
-    if(adminToken){ $("admin-panel").classList.remove("hidden"); setAdminPanelExpanded(false); loadAdminList(); }
-  }
-  $("open-admin-btn").addEventListener("click", function(){ closeTopMenu(); openAdmin(); });
-  $("open-admin-login-btn").addEventListener("click", openAdmin);
-  $("admin-back-btn").addEventListener("click", function(){ showView(loggedIn ? "search" : "login"); });
-  $("admin-login-form").addEventListener("submit", function(ev){
-    ev.preventDefault();
-    adminToken = $("admin-token-input").value.trim();
-    var msg = $("admin-login-msg");
-    if(!adminToken){ setMsg(msg, "请输入站长口令。"); return; }
-    try { sessionStorage.setItem(ADMIN_KEY, adminToken); } catch(e){}
-    adminApi("/api/admin/list").then(function(r){
-      if(r.ok && r.data && r.data.ok !== false){
-        setMsg(msg, "");
-        $("admin-panel").classList.remove("hidden");
-        setAdminPanelExpanded(false);
-        renderAdminList(r.data);
-      } else {
-        setMsg(msg, (r.data && r.data.error) || "口令不正确，或后台未启用（容器未设置站长口令环境变量）。");
-      }
-    }).catch(function(){ setMsg(msg, "网络异常，后台连接失败。"); });
-  });
-  function renderAdminList(data){
-    adminSetSummary((data && (data.tokens || data.items || data.list)) || []);
-    var body = $("admin-list-body"); body.innerHTML = "";
-    var items = (data && (data.tokens || data.items || data.list)) || [];
-    $("admin-list-empty").style.display = items.length ? "none" : "";
-    items.forEach(function(it){
-      var tr = document.createElement("tr");
-      var id = it.id || "";
-      var expires = it.expires_at || it.expiresAt || "";
-      var lastUsed = it.last_used_at || it.lastUsedAt || "";
-      var status = it.revoked ? "已吊销" : (it.expired ? "已过期" : "有效");
-      var daysLeft = "";
-      if(expires && !it.revoked && !it.expired){
-        var ms = new Date(expires).getTime() - Date.now();
-        if(!isNaN(ms)) daysLeft = "（剩 " + Math.max(0, Math.ceil(ms/86400000)) + " 天）";
-      }
-      var tdNote = document.createElement("td"); tdNote.textContent = it.note || "—";
-      var tdExp = document.createElement("td"); tdExp.textContent = (expires ? fmtTime(expires) : "—") + daysLeft;
-      var tdUsed = document.createElement("td"); tdUsed.textContent = lastUsed ? fmtTime(lastUsed) : "从未使用";
-      var tdSt = document.createElement("td"); tdSt.textContent = status;
-      var tdOps = document.createElement("td");
-      var wrap = document.createElement("div"); wrap.className = "row-actions";
-      var renewBtn = document.createElement("button");
-      renewBtn.type = "button"; renewBtn.className = "btn"; renewBtn.textContent = "续期30天";
-      renewBtn.addEventListener("click", function(){
-        if(!id) return;
-        if(!window.confirm("续期30天？\n备注：" + (it.note || "—") + "\n到期：" + (expires || "—"))) return;
-        adminApi("/api/admin/renew", {method:"POST", body: JSON.stringify({id: id, days: 30})}).then(function(r){
-          if(r.ok && r.data && r.data.ok !== false){ loadAdminList(); }
-          else setMsg($("admin-list-msg"), (r.data && r.data.error) || "续期失败。");
-        }).catch(function(){ setMsg($("admin-list-msg"), "网络异常，续期失败。"); });
-      });
-      var revokeBtn = document.createElement("button");
-      revokeBtn.type = "button"; revokeBtn.className = "btn"; revokeBtn.textContent = "吊销";
-      revokeBtn.addEventListener("click", function(){
-        if(!id) return;
-        if(!window.confirm("吊销这张凭证？吊销后已有登录立即失效。")) return;
-        adminApi("/api/admin/revoke", {method:"POST", body: JSON.stringify({id: id})}).then(function(r){
-          if(r.ok && r.data && r.data.ok !== false){ loadAdminList(); }
-          else setMsg($("admin-list-msg"), (r.data && r.data.error) || "吊销失败。");
-        }).catch(function(){ setMsg($("admin-list-msg"), "网络异常，吊销失败。"); });
-      });
-      wrap.appendChild(renewBtn); wrap.appendChild(revokeBtn);
-      tdOps.appendChild(wrap);
-      tr.appendChild(tdNote); tr.appendChild(tdExp); tr.appendChild(tdUsed); tr.appendChild(tdSt); tr.appendChild(tdOps);
-      body.appendChild(tr);
-    });
-  }
-  function loadAdminList(){
-    var msg = $("admin-list-msg");
-    adminApi("/api/admin/list").then(function(r){
-      if(r.status === 401 || r.status === 403){
-        $("admin-panel").classList.add("hidden");
-        setMsg($("admin-login-msg"), (r.data && r.data.error) || "口令已失效，请重新输入。");
-        adminToken = "";
-        try { sessionStorage.removeItem(ADMIN_KEY); } catch(e){}
-        return;
-      }
-      if(r.ok && r.data && r.data.ok !== false){ setMsg(msg, ""); renderAdminList(r.data); }
-      else setMsg(msg, (r.data && r.data.error) || "列表读取失败。");
-    }).catch(function(){ setMsg(msg, "网络异常，列表读取失败。"); });
-  }
-  $("admin-refresh-btn").addEventListener("click", loadAdminList);
-  $("issue-form").addEventListener("submit", function(ev){
-    ev.preventDefault();
-    var note = $("issue-note").value.trim();
-    var days = parseInt($("issue-days").value, 10) || 30;
-    var msg = $("issue-msg");
-    var btn = $("issue-btn"); btn.disabled = true;
-    adminApi("/api/admin/issue", {method:"POST", body: JSON.stringify({note: note, days: days})}).then(function(r){
-      btn.disabled = false;
-      var token = r.data && (r.data.token || r.data.plaintext || r.data.credential);
-      if(r.ok && token){
-        setMsg(msg, "");
-        $("issue-once-value").textContent = token;
-        setAdminPanelExpanded(true);
-        show("issue-once");
-        $("issue-note").value = "";
-        loadAdminList();
-      } else {
-        setMsg(msg, (r.data && r.data.error) || "颁发失败。");
-      }
-    }).catch(function(){ btn.disabled = false; setMsg(msg, "网络异常，颁发失败。"); });
-  });
-  $("issue-once-close").addEventListener("click", function(){
-    $("issue-once-value").textContent = "";
-    hide("issue-once");
-  });
-
-  initAdminFold();
   renderChips();
   syncClearBtn();
   checkSession();
