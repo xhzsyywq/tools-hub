@@ -1,10 +1,23 @@
 // POST /api/private-search/credentials/{id}/revoke — 吊销凭证
 // POST /api/private-search/credentials/{id}/renew  — 续期凭证
 // POST /api/private-search/credentials/{id}/rotate — 换发新密钥：吊销旧的并签发新的，响应含新 token 明文仅此一次
+// DELETE /api/private-search/credentials/{id} — 硬删除记录（仅已吊销/已过期；生效中上游拒绝，先吊销再删）
 import { forwardToUpstream, pickBody, readJsonBody } from '../_forward.js';
 import { jsonResponse } from '../../admin/_auth.js';
 
 const ID_RE = /^[\w-]+$/;
+
+export async function onRequestDelete({ request, env, params }) {
+  const id = params && params.id ? String(params.id) : '';
+  if (!ID_RE.test(id)) {
+    return jsonResponse({ error: 'not_found', message: '凭证不存在' }, 404);
+  }
+  // 单次直通 Altare 原生 DELETE；响应与状态码透传（含生效中 409、不存在 404）。
+  return forwardToUpstream(request, env, {
+    upstreamPath: `/api/admin/credentials/${encodeURIComponent(id)}`,
+    method: 'DELETE',
+  });
+}
 
 export async function onRequestPost({ request, env, params }) {
   const url = new URL(request.url);
