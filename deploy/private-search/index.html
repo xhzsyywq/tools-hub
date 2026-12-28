@@ -58,7 +58,7 @@
   .result h3 a{color:var(--text);text-decoration:none}
   .result h3 a:hover{text-decoration:underline}
   .meta{color:var(--sub);font-size:13px;margin:0 0 6px;word-break:break-all}
-  .snippet{margin:0 0 10px;font-size:15px}
+  .snippet{margin:0 0 10px;font-size:15px;overflow-wrap:anywhere}
   .actions{display:flex;gap:8px;flex-wrap:wrap}
   .reader-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
   .reader-meta{color:var(--sub);font-size:13px;margin:0 0 12px;word-break:break-all}
@@ -407,7 +407,7 @@
       else origin.style.display = "none";
       actions.appendChild(readBtn);
       actions.appendChild(origin);
-      if(trMode !== "off" && (it.trTitle || it.trSnippet || needsTr(it.titleOrig) || needsTr(it.snippetOrig))){
+      if(trMode !== "off" && (it.trTitle || it.trSnippet || needsTr(it.titleOrig) || needsTr(it.snippetOrig)) && (it.trTitle || it.trSnippet || !isChineseLike(it.titleOrig))){
         var trBtn = document.createElement("button");
         trBtn.type = "button";
         trBtn.className = "btn small";
@@ -440,13 +440,16 @@
     if(!slice.length) return;
     var items = [];
     slice.forEach(function(it, i){
-      items.push({id: "r" + i + "-title", text: it.titleOrig, kind: "title", rank: i});
-      items.push({id: "r" + i + "-summary", text: it.snippetOrig, kind: "summary", rank: i});
+      if(needsTr(it.titleOrig)) items.push({id: "r" + i + "-title", text: it.titleOrig, kind: "title", rank: i});
+      if(needsTr(it.snippetOrig)) items.push({id: "r" + i + "-summary", text: it.snippetOrig, kind: "summary", rank: i});
     });
+    if(!items.length) return;
     translateItems(items, {mode: "smart", scene: "search", query: lastQuery}).then(function(out){
       var any = false;
+      var byId = {};
+      out.forEach(function(o, j){ if(items[j]) byId[items[j].id] = o; });
       slice.forEach(function(it, i){
-        var t = out[i*2], sn = out[i*2+1];
+        var t = byId["r" + i + "-title"], sn = byId["r" + i + "-summary"];
         if(t && t.ok){ it.trTitle = t.text; any = true; }
         if(sn && sn.ok){ it.trSnippet = sn.text; any = true; }
         if(it.trTitle || it.trSnippet) it.showingTr = true;
@@ -725,10 +728,11 @@
       var src = (img.getAttribute("src") || "").trim();
       if(!src){ img.remove(); return; }
       if(/^data:/i.test(src)) return;
+      if(src.indexOf(BASE + "/api/image") === 0){ img.src = src; return; }
       var resolved = null;
       try { resolved = new URL(src, baseForResolve); } catch(e){}
       if(!resolved || (resolved.protocol !== "http:" && resolved.protocol !== "https:")){ img.remove(); return; }
-      if(resolved.pathname.indexOf(BASE + "/api/image") === 0){ img.src = resolved.href; return; }
+      if(resolved.pathname.indexOf(BASE + "/api/image") === 0){ img.src = resolved.pathname + resolved.search; return; }
       img.src = BASE + "/api/image?url=" + encodeURIComponent(resolved.href);
     });
     tpl.content.querySelectorAll("a").forEach(function(a){
