@@ -529,6 +529,7 @@
     list.forEach(function(word){
       var b = document.createElement("button");
       b.type = "button"; b.textContent = word;
+      b.setAttribute("aria-label", "快捷搜索：" + word);
       b.addEventListener("click", function(){ $("q-input").value = word; doSearch(word); });
       row.appendChild(b);
     });
@@ -553,15 +554,28 @@
     if(!str) return "";
     if(/^\d{4}$/.test(str)) return "";
     if(/^\d{1,2}\/\d{1,2}\/\d{4}/.test(str)) return "";
-    var m = str.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})(?:[T ].*)?$/)
-         || str.match(/^(\d{4})年(\d{1,2})月(\d{1,2})日.*$/);
+    // 带时间后缀：只接受合法 ISO 时间，非法后缀一律隐藏（不只看日期前缀）
+    var hasTimeSuffix = /[T ]\d/.test(str) || /T\S/.test(str);
+    if(hasTimeSuffix){
+      if(!/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?$/.test(str)) return "";
+      var tp = str.match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?/);
+      if(tp){
+        var th = +tp[4], tm = +tp[5], ts = tp[6] === undefined ? 0 : +tp[6];
+        if(th > 23 || tm > 59 || ts > 59) return "";
+      }
+      var d1 = new Date(str.replace(" ", "T"));
+      if(isNaN(d1.getTime())) return "";
+      return fmt(d1);
+    }
+    if(/[T ]\S/.test(str)) return "";
+    var m = str.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/)
+         || str.match(/^(\d{4})年(\d{1,2})月(\d{1,2})日$/);
     if(m){
       var y = +m[1], mo = +m[2], da = +m[3];
       var d0 = new Date(y, mo - 1, da);
       if(d0.getFullYear() !== y || d0.getMonth() !== mo - 1 || d0.getDate() !== da) return "";
       return fmt(d0);
     }
-    if(/^\d{4}-\d{2}-\d{2}T/.test(str) || /^\d{4}-\d{2}-\d{2} \d{2}:/.test(str)) return fmt(new Date(str));
     return "";
   }
   function fmtTime(v){
@@ -710,7 +724,7 @@
       }
     });
     var meta = $("result-meta");
-    meta.textContent = "显示 " + visible.length + " / 共 " + list.length + " 条" + ((lastElapsedSec !== null && lastElapsedSec !== undefined) ? " · " + lastElapsedSec.toFixed(2) + " 秒" : "");
+    meta.textContent = "显示 " + appended + " / 共 " + list.length + " 条" + ((lastElapsedSec !== null && lastElapsedSec !== undefined) ? " · " + lastElapsedSec.toFixed(2) + " 秒" : "");
     if(lm){
       if(visible.length < list.length){
         var lb = document.createElement("button");
@@ -720,7 +734,7 @@
       } else if(list.length){
         var done = document.createElement("p");
         done.className = "loadmore-done";
-        done.textContent = "已显示全部 " + list.length + " 条";
+        done.textContent = "显示 " + appended + " / 共 " + list.length + " 条";
         lm.appendChild(done);
       }
     }
@@ -778,11 +792,14 @@
         readNote.textContent = "阅读正文";
         h3.appendChild(readNote);
       }
-      var snip = document.createElement("p");
-      snip.className = "snippet";
       var snipText = (it.showingTr && it.trSnippet) ? it.trSnippet : it.snippetOrig;
-      if(it.dateText && snipText && String(snipText).trim() !== "") snip.appendChild(document.createTextNode(it.dateText + " · "));
-      appendHighlighted(snip, snipText, lastQuery);
+      var snip = null;
+      if(snipText && String(snipText).trim() !== ""){
+        snip = document.createElement("p");
+        snip.className = "snippet";
+        if(it.dateText) snip.appendChild(document.createTextNode(it.dateText + " · "));
+        appendHighlighted(snip, snipText, lastQuery);
+      }
       var actions = document.createElement("div");
       actions.className = "actions";
       var origin = document.createElement("a");
@@ -802,7 +819,9 @@
         });
         actions.appendChild(trBtn);
       }
-      div.appendChild(head); div.appendChild(h3); div.appendChild(snip); div.appendChild(actions);
+      div.appendChild(head); div.appendChild(h3);
+      if(snip) div.appendChild(snip);
+      div.appendChild(actions);
       return div;
   }
   var lastElapsedSec = null;
