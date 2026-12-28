@@ -1,3 +1,4 @@
-Contact: https://tools.sleepywhale.loc.cc/
+Contact: mailto:deepysleep@muse.ai
+Policy: https://tools.sleepywhale.loc.cc/privacy.html#prohibited
 Expires: 2027-12-27T09:47:00+08:00
 Preferred-Languages: zh
