@@ -168,8 +168,8 @@ html:not(.js) .collapse-wrap{grid-template-rows:1fr;visibility:visible;opacity:1
 .collapse-inner[aria-hidden="true"]{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.collapse-wrap,.collapse-wrap.is-collapsed{transition:none}.collapse-chevron,.fold-head-btn .collapse-chevron,.collapse-toggle .collapse-chevron{transition:none}button,.switch,.tag-pill{transition:background-color 120ms ease,color 120ms ease,border-color 120ms ease}button:not(:disabled):active,.switch:not(:disabled):active,.tag-pill:not(:disabled):active{transform:none}}
 @media(max-width:680px){.shell{width:calc(100% - 32px);padding-top:16px}.page-head{align-items:flex-start;flex-direction:column;gap:20px;padding-right:132px}.account{align-items:flex-end}.settings-menu{align-items:flex-end}.theme-switch{justify-content:flex-start}.site-footer{justify-content:flex-start}.card{padding:18px}.upload-fields{grid-template-columns:minmax(0,1fr)}.upload-fields button{width:100%}.gb-actions button,.actions button{flex:1 1 100%}.mat-actions button{flex:1 1 120px}}
-/* 窄屏标题行：摘要装不下时整行换到第二行（48px 为起点、允许增高），不靠省略号吃掉摘要；桌面保持单行省略 */
-@media(max-width:680px){.fold-head-btn{flex-wrap:wrap}.fold-head-btn .collapse-chevron{order:2;margin-left:auto}.fold-head-summary{order:3;flex:1 1 100%}}
+/* 窄屏标题行两态同款：摘要永远在标题下一行完整显示（允许增高），箭头靠右与标题同行居中；桌面保持单行同行完整 */
+@media(max-width:680px){.fold-head-btn{flex-wrap:wrap;align-items:center}.fold-head-title{order:1}.fold-head-btn .collapse-chevron{order:2;margin-left:auto}.fold-head-summary{order:3;flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip}}
 @media(max-width:390px){.page-head{padding-right:0}.settings-menu{position:absolute;top:0;right:0}.account{margin-right:0}}
 @media(max-width:360px){.shell{width:calc(100% - 16px)}.login-card{width:320px;max-width:calc(100vw - 16px)}}
 @media(max-width:335px){.shell{width:100%}.login-card{max-width:100%}}
@@ -218,4 +218,12 @@ html:not(.js) .collapse-wrap{grid-template-rows:1fr;visibility:visible;opacity:1
 .ps-actions button{flex:1 1 120px;min-height:44px}
 .ps-actions .btn-danger-ghost{flex:1 1 120px}
 .ps-delete-hint{display:block;margin-top:6px;color:var(--sub);font-size:var(--font-sm)}
+/* 换发/吊销/删除三按钮恒同行：窄屏减内边距也不换行成全宽，禁用只变灰不掉行；原因小字在按钮行下方 */
+.ps-actions.ps-ops-row{flex-wrap:nowrap}
+.ps-actions.ps-ops-row button{flex:1 1 0;min-width:0;padding:9px 6px}
 @media(max-width:680px){.ps-issue-fields{grid-template-columns:minmax(0,1fr)}.ps-issue-fields button{width:100%}.ps-once-actions button{flex:1 1 100%}.ps-actions button,.ps-actions select{flex:1 1 calc(50% - 4px);min-width:0}}
+
+/* 末尾兜底：操作行三按钮恒等宽同行，压过上方 50% 两列规则与危险按钮基宽 */
+.ps-actions.ps-ops-row{flex-wrap:nowrap}
+.ps-actions.ps-ops-row button{flex:1 1 0;min-width:0}
+.ps-actions select:disabled{opacity:.55;cursor:not-allowed;background:var(--disabled-bg);color:var(--disabled-text)}
