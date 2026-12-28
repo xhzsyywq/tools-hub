@@ -82,6 +82,11 @@
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   @media (max-width:640px){.grid2{grid-template-columns:1fr}}
   .hidden{display:none !important}
+  .tr-row{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+  .tr-row label{font-weight:600;font-size:14px}
+  .tr-row select{width:auto;min-height:44px}
+  .tr-para-btn{min-height:36px;padding:4px 12px;margin-left:6px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--sub);font:inherit;font-size:12px;cursor:pointer;vertical-align:middle}
+  .tr-para-btn:hover{color:var(--text)}
   footer.note{color:var(--sub);font-size:13px;margin-top:28px;text-align:center}
 </style>
 </head>
@@ -111,6 +116,7 @@
         <input id="q-input" type="search" placeholder="搜点什么…" aria-label="搜索关键词">
         <button class="btn primary" type="submit" id="search-btn">搜索</button>
       </div>
+      <div class="tr-row"><label for="tr-mode">翻译</label><select id="tr-mode"><option value="off">不翻译</option><option value="smart">智能翻译（前10条重点）</option><option value="manual">手动单条翻译</option></select><span class="hint" style="margin:0">只翻标题与摘要重点，原文可切回</span></div>
       <div class="quick" id="quick-row" aria-label="快捷站点"></div>
       <p class="hint" style="margin:12px 0 0">结果来自站内搜索服务。每条结果可点「读正文」在站内阅读，或点「原文」新标签直连。</p>
     </form>
@@ -130,6 +136,7 @@
     <div class="reader-head">
       <button class="btn small" type="button" id="reader-back-btn">← 返回结果</button>
       <a class="btn small" id="reader-origin-btn" href="#" target="_blank" rel="noopener noreferrer">原文</a>
+      <button class="btn small" type="button" id="tr-all-btn">翻译全文</button>
       <span class="spacer"></span>
       <span class="fontctl" aria-label="字号调节">
         <button type="button" id="font-down-btn" aria-label="减小字号">A−</button>
@@ -230,6 +237,26 @@
       });
     });
   }
+  var TR_KEY = "ps_translate_mode_v1";
+  var trMode = "off";
+  try { var savedMode = localStorage.getItem(TR_KEY); if(savedMode==="smart"||savedMode==="manual") trMode = savedMode; } catch(e){}
+  function translateTexts(texts, scene){
+    var clean = texts.map(function(t){ return t==null ? "" : String(t); });
+    function fallback(){ return clean.map(function(t){ return {text:t, ok:false}; }); }
+    if(!clean.length) return Promise.resolve([]);
+    return api("/api/translate", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({texts: clean, target:"zh", scene: scene})}).then(function(r){
+      var arr = null;
+      if(r.ok && r.data) arr = r.data.translations || r.data.items || r.data.results || null;
+      if(!arr || !arr.length) return fallback();
+      return clean.map(function(t, i){
+        var it = arr[i];
+        if(typeof it === "string") return {text: it, ok: it !== t};
+        if(it && typeof it.text === "string") return {text: it.text, ok: it.translated !== false && it.text !== t};
+        if(it && typeof it.translation === "string") return {text: it.translation, ok: it.translation !== t};
+        return {text:t, ok:false};
+      });
+    }).catch(fallback);
+  }
   function showView(name){
     ["login","search","reader","admin"].forEach(function(v){
       if(v===name) show("view-"+v); else hide("view-"+v);
@@ -313,10 +340,84 @@
     if(isNaN(d.getTime())) return String(v);
     return d.toLocaleString();
   }
+  var lastItems = [];
+  var lastQuery = "";
+  function renderResults(){
+    var box = $("results"); box.innerHTML = "";
+    lastItems.forEach(function(it, idx){
+      var url = it.url || "";
+      var div = document.createElement("div");
+      div.className = "result";
+      var h3 = document.createElement("h3");
+      h3.textContent = (it.showingTr && it.trTitle) ? it.trTitle : it.titleOrig;
+      var meta = document.createElement("p");
+      meta.className = "meta";
+      meta.textContent = [it.host, it.when].filter(Boolean).join(" · ");
+      var snip = document.createElement("p");
+      snip.className = "snippet";
+      snip.textContent = (it.showingTr && it.trSnippet) ? it.trSnippet : it.snippetOrig;
+      var actions = document.createElement("div");
+      actions.className = "actions";
+      var readBtn = document.createElement("button");
+      readBtn.type = "button";
+      readBtn.className = "btn small primary";
+      readBtn.textContent = "读正文";
+      if(url) readBtn.addEventListener("click", function(){ openReader(url, it.titleOrig); });
+      else readBtn.style.display = "none";
+      var origin = document.createElement("a");
+      origin.className = "btn small";
+      origin.textContent = "原文";
+      if(url){ origin.href = url; origin.target = "_blank"; origin.rel = "noopener noreferrer"; }
+      else origin.style.display = "none";
+      actions.appendChild(readBtn);
+      actions.appendChild(origin);
+      if(trMode !== "off"){
+        var trBtn = document.createElement("button");
+        trBtn.type = "button";
+        trBtn.className = "btn small";
+        trBtn.textContent = (it.trTitle || it.trSnippet) ? (it.showingTr ? "看原文" : "看译文") : "翻译本条";
+        trBtn.addEventListener("click", function(){
+          if(it.trTitle || it.trSnippet){ it.showingTr = !it.showingTr; renderResults(); }
+          else translateItem(idx);
+        });
+        actions.appendChild(trBtn);
+      }
+      div.appendChild(h3); div.appendChild(meta); div.appendChild(snip); div.appendChild(actions);
+      box.appendChild(div);
+    });
+  }
+  function translateItem(idx){
+    var it = lastItems[idx]; if(!it) return;
+    translateTexts([it.titleOrig, it.snippetOrig], "search").then(function(out){
+      var any = false;
+      if(out[0] && out[0].ok){ it.trTitle = out[0].text; any = true; }
+      if(out[1] && out[1].ok){ it.trSnippet = out[1].text; any = true; }
+      if(any){ it.showingTr = true; renderResults(); }
+      else $("search-status").textContent = "翻译失败，已保留原文。";
+    });
+  }
+  function applySmartTranslation(){
+    var slice = lastItems.slice(0, 10);
+    if(!slice.length) return;
+    var texts = [];
+    slice.forEach(function(it){ texts.push(it.titleOrig); texts.push(it.snippetOrig); });
+    translateTexts(texts, "search").then(function(out){
+      var any = false;
+      slice.forEach(function(it, i){
+        var t = out[i*2], sn = out[i*2+1];
+        if(t && t.ok){ it.trTitle = t.text; any = true; }
+        if(sn && sn.ok){ it.trSnippet = sn.text; any = true; }
+        if(it.trTitle || it.trSnippet) it.showingTr = true;
+      });
+      renderResults();
+      if(!any) $("search-status").textContent = "翻译未配置或失败，已保留原文。";
+    });
+  }
   function doSearch(q){
     q = (q || "").trim();
     var status = $("search-status");
     if(!q){ status.textContent = "请输入关键词。"; $("q-input").focus(); return; }
+    lastQuery = q;
     pushHistory(q); renderHistoryHint();
     status.textContent = "搜索中…";
     $("results").innerHTML = "";
@@ -331,47 +432,43 @@
         return;
       }
       var items = (r.data.results || r.data.items || []);
-      status.textContent = items.length ? ("找到 " + items.length + " 条结果") : "没有找到相关结果，换个关键词试试。";
-      var box = $("results"); box.innerHTML = "";
-      items.forEach(function(it){
+      lastItems = items.map(function(it){
         var url = it.url || it.link || "";
-        var title = it.title || url || "无标题";
         var host = "";
         try { host = url ? new URL(url).hostname : ""; } catch(e){}
         host = host || it.source || it.domain || "";
-        var when = fmtTime(it.time || it.date || it.published || "");
-        var div = document.createElement("div");
-        div.className = "result";
-        var h3 = document.createElement("h3");
-        h3.textContent = title;
-        var meta = document.createElement("p");
-        meta.className = "meta";
-        meta.textContent = [host, when].filter(Boolean).join(" · ");
-        var snip = document.createElement("p");
-        snip.className = "snippet";
-        snip.textContent = it.snippet || it.summary || it.abstract || "";
-        var actions = document.createElement("div");
-        actions.className = "actions";
-        var readBtn = document.createElement("button");
-        readBtn.type = "button";
-        readBtn.className = "btn small primary";
-        readBtn.textContent = "读正文";
-        if(url) readBtn.addEventListener("click", function(){ openReader(url, title); });
-        else readBtn.style.display = "none";
-        var origin = document.createElement("a");
-        origin.className = "btn small";
-        origin.textContent = "原文";
-        if(url){ origin.href = url; origin.target = "_blank"; origin.rel = "noopener noreferrer"; }
-        else origin.style.display = "none";
-        actions.appendChild(readBtn);
-        actions.appendChild(origin);
-        div.appendChild(h3); div.appendChild(meta); div.appendChild(snip); div.appendChild(actions);
-        box.appendChild(div);
+        return {
+          url: url,
+          titleOrig: it.title || url || "无标题",
+          snippetOrig: it.snippet || it.summary || it.abstract || "",
+          host: host,
+          when: fmtTime(it.time || it.date || it.published || ""),
+          trTitle: "", trSnippet: "", showingTr: false
+        };
       });
+      status.textContent = items.length ? ("找到 " + items.length + " 条结果") : "没有找到相关结果，换个关键词试试。";
+      if(!items.length) show("results-empty");
+      renderResults();
+      if(trMode === "smart") applySmartTranslation();
     }).catch(function(){
       $("search-btn").disabled = false;
       status.textContent = "网络异常，搜索失败。";
       show("results-empty");
+    });
+  }
+  var trSelect = $("tr-mode");
+  if(trSelect){
+    trSelect.value = trMode;
+    trSelect.addEventListener("change", function(){
+      trMode = trSelect.value;
+      try { localStorage.setItem(TR_KEY, trMode); } catch(e){}
+      if(trMode === "off"){
+        lastItems.forEach(function(it){ it.showingTr = false; });
+        renderResults();
+        revertReaderTranslations();
+      }
+      if(trMode === "smart"){ applySmartTranslation(); autoTranslateReader(); }
+      if(trMode === "manual") renderResults();
     });
   }
   $("search-form").addEventListener("submit", function(ev){
@@ -393,8 +490,115 @@
   $("font-down-btn").addEventListener("click", function(){ readerFont = Math.max(14, readerFont - 1); applyFont(); });
   $("reader-back-btn").addEventListener("click", function(){ showView("search"); });
 
+  var readerTranslatedAll = false;
+  function readerParagraphs(){
+    return Array.prototype.slice.call(document.querySelectorAll("#reader-body p"));
+  }
+  function nodeOrigText(node){
+    if(node.dataset && node.dataset.orig !== undefined) return node.dataset.orig;
+    if(node.dataset && node.dataset.raw !== undefined) return node.dataset.raw;
+    return node.textContent;
+  }
+  function setNodeText(node, text){
+    var b = node.querySelector ? node.querySelector(".tr-para-btn") : null;
+    node.textContent = text;
+    if(b){ node.appendChild(document.createTextNode(" ")); node.appendChild(b); }
+  }
+  function revertReaderTranslations(){
+    Array.prototype.slice.call(document.querySelectorAll("#reader-body h1,#reader-body h2,#reader-body h3,#reader-body p")).forEach(function(n){
+      if(n.dataset && n.dataset.orig !== undefined){
+        setNodeText(n, n.dataset.orig);
+        delete n.dataset.orig;
+      }
+      var b = n.querySelector ? n.querySelector(".tr-para-btn") : null;
+      if(b) b.textContent = "翻译本段";
+    });
+    readerTranslatedAll = false;
+    var allBtn = $("tr-all-btn");
+    if(allBtn) allBtn.textContent = "翻译全文";
+  }
+  function decorateReaderParagraphs(){
+    readerParagraphs().forEach(function(p){
+      if(p.closest("pre") || p.closest("blockquote")) return;
+      if(p.querySelector(".tr-para-btn")) return;
+      if(p.dataset.raw === undefined) p.dataset.raw = p.textContent;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "tr-para-btn"; b.textContent = "翻译本段";
+      b.addEventListener("click", function(ev){
+        ev.preventDefault();
+        if(p.dataset.orig !== undefined){
+          setNodeText(p, p.dataset.orig);
+          delete p.dataset.orig;
+          b.textContent = "翻译本段";
+          return;
+        }
+        var orig = nodeOrigText(p);
+        translateTexts([orig], "article").then(function(out){
+          if(out[0] && out[0].ok){
+            p.dataset.orig = orig;
+            setNodeText(p, out[0].text);
+            b.textContent = "看原文";
+          } else {
+            setMsg($("reader-msg"), "翻译失败，已保留原文。", "ok");
+          }
+        });
+      });
+      p.appendChild(document.createTextNode(" "));
+      p.appendChild(b);
+    });
+  }
+  function autoTranslateReader(){
+    if(trMode !== "smart") return;
+    var body = $("reader-body");
+    if(!body || !body.innerHTML) return;
+    var nodes = [];
+    Array.prototype.slice.call(body.querySelectorAll("h1,h2,h3")).forEach(function(h){ nodes.push(h); });
+    var ps = readerParagraphs().filter(function(p){ return !p.closest("blockquote"); });
+    if(ps.length) nodes.push(ps[0]);
+    var q = (lastQuery || "").trim().toLowerCase();
+    if(q) ps.forEach(function(p){
+      if(p.textContent.toLowerCase().indexOf(q) >= 0 && nodes.indexOf(p) < 0) nodes.push(p);
+    });
+    if(!nodes.length) return;
+    var texts = nodes.map(nodeOrigText);
+    translateTexts(texts, "article").then(function(out){
+      var any = false;
+      nodes.forEach(function(n, i){
+        if(out[i] && out[i].ok){
+          if(n.dataset.orig === undefined) n.dataset.orig = texts[i];
+          setNodeText(n, out[i].text);
+          any = true;
+        }
+      });
+      if(!any) setMsg($("reader-msg"), "翻译未配置或失败，已保留原文。", "ok");
+    });
+  }
+  $("tr-all-btn").addEventListener("click", function(){
+    if(readerTranslatedAll){ revertReaderTranslations(); return; }
+    var ps = readerParagraphs().filter(function(p){ return !p.closest("blockquote"); });
+    if(!ps.length) return;
+    var texts = ps.map(nodeOrigText);
+    translateTexts(texts, "article").then(function(out){
+      var any = false;
+      ps.forEach(function(p, i){
+        if(out[i] && out[i].ok){
+          if(p.dataset.orig === undefined) p.dataset.orig = texts[i];
+          setNodeText(p, out[i].text);
+          var b = p.querySelector(".tr-para-btn");
+          if(b) b.textContent = "看原文";
+          any = true;
+        }
+      });
+      if(any){ readerTranslatedAll = true; $("tr-all-btn").textContent = "显示原文"; }
+      else setMsg($("reader-msg"), "翻译失败，已保留原文。", "ok");
+    });
+  });
+
   function openReader(url, title){
     showView("reader");
+    readerTranslatedAll = false;
+    var allBtn = $("tr-all-btn");
+    if(allBtn) allBtn.textContent = "翻译全文";
     $("reader-title").textContent = title || "正文";
     $("reader-meta").textContent = url || "";
     var originBtn = $("reader-origin-btn");
@@ -429,6 +633,8 @@
           }
         });
       });
+      decorateReaderParagraphs();
+      autoTranslateReader();
     }).catch(function(){
       setMsg(msg, "网络异常，正文读取失败。" + (url ? " 可点右上角「原文」直连打开。" : ""));
     });
