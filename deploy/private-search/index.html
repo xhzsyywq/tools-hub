@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>私有搜索 · 测试功能</title>
 <meta name="theme-color" content="#F5F5F7">
-<script>(function(){try{var t=localStorage.getItem('sw-theme');if(t!=='dark'&&t!=='light')t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-theme-resolved',t);document.documentElement.classList.add('js');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script>(function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('sw-theme');if(t!=='dark'&&t!=='light')t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-theme-resolved',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <style>
   /* 设计令牌对齐主站 public/index.html v14 定版（浅色青绿 / 深色蓝系，data-theme 切换同主站）；
      仅结果条角色色用任务书功能色（标题/visited/摘要/面包屑），其余皮肤全部走主站令牌。 */
@@ -1395,9 +1395,10 @@
   function applyAdminCollapsed(){
     var btn = $("btn-admin-toggle"), wrap = $("admin-collapse-wrap"), inner = $("admin-collapse-inner");
     if(!btn || !wrap) return;
+    // 先解除/设置 inert，再切视觉折叠类：展开时控件必须先可点，禁存储等异常也不得卡住解除动作（本函数不读写存储）
+    if(inner){ if(adminPanelExpanded){ inner.removeAttribute("inert"); inner.inert = false; } else { inner.setAttribute("inert", ""); inner.inert = true; } }
     btn.setAttribute("aria-expanded", adminPanelExpanded ? "true" : "false");
     wrap.classList.toggle("is-collapsed", !adminPanelExpanded);
-    if(inner){ if(adminPanelExpanded) inner.removeAttribute("inert"); else inner.setAttribute("inert", ""); }
   }
   function setAdminPanelExpanded(expanded){
     adminPanelExpanded = !!expanded;
@@ -1407,7 +1408,10 @@
     var btn = $("btn-admin-toggle");
     if(btn && !btn.dataset.foldBound){
       btn.dataset.foldBound = "1";
-      btn.addEventListener("click", function(){ setAdminPanelExpanded(!adminPanelExpanded); });
+      btn.addEventListener("click", function(){
+        try { setAdminPanelExpanded(!adminPanelExpanded); }
+        catch(e){ adminPanelExpanded = !adminPanelExpanded; applyAdminCollapsed(); }
+      });
     }
     applyAdminCollapsed();
   }
