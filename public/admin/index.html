@@ -80,8 +80,11 @@
       <div id="gb-panel" style="display:none">
         <section class="card" aria-labelledby="gb-heading">
           <h2 class="fold-head" id="gb-heading"><button type="button" class="fold-head-btn" id="btn-gb-toggle" aria-expanded="false" aria-controls="gb-collapse-wrap" aria-label="展开留言管理"><span class="fold-head-title">留言管理</span><span class="fold-head-summary" id="gb-summary">待审与已发布留言</span><span id="gb-pending-count" hidden></span><svg class="collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button></h2>
+          <div class="collapse-wrap" id="gb-collapse-wrap"><div class="collapse-inner" id="gb-collapse-inner">
           <p class="hint">待审留言通过后会公开显示；拒绝会下架，硬删不可恢复。</p>
-          <p id="gb-msg" role="status" aria-live="polite"></p><div class="collapse-wrap" id="gb-collapse-wrap"><div class="collapse-inner" id="gb-collapse-inner"><ul id="gb-list" class="item-list"></ul></div></div>
+          <p id="gb-msg" role="status" aria-live="polite"></p>
+          <ul id="gb-list" class="item-list"></ul>
+          </div></div>
         </section>
         <section class="card" aria-labelledby="ps-heading">
           <h2 class="fold-head" id="ps-heading"><button type="button" class="fold-head-btn" id="btn-ps-toggle" aria-expanded="false" aria-controls="ps-collapse-wrap" aria-label="展开私有搜索凭证"><span class="fold-head-title">私有搜索凭证</span><span class="fold-head-summary" id="ps-summary">共 0 条</span><svg class="collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button></h2>

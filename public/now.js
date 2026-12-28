@@ -79,9 +79,27 @@
     inner.setAttribute("aria-hidden", expanded ? "false" : "true");
     inner.inert = !expanded;
   }
+  function bindNowStaticSection(section) {
+    var btn = section.querySelector("[data-now-toggle]");
+    if (!btn || btn.getAttribute("data-now-bound") === "1") return;
+    var wrapId = btn.getAttribute("aria-controls");
+    var wrap = wrapId ? document.getElementById(wrapId) : null;
+    var inner = wrap ? wrap.querySelector(".collapse-inner") : null;
+    if (!wrap || !inner) return;
+    btn.setAttribute("data-now-bound", "1");
+    var span = section.querySelector("[data-now-title]");
+    var titleText = span ? span.textContent : "现在";
+    var expandedNow = btn.getAttribute("aria-expanded") === "true";
+    applyNowFold(btn, wrap, inner, expandedNow, titleText);
+    btn.addEventListener("click", function(){
+      expandedNow = !expandedNow;
+      applyNowFold(btn, wrap, inner, expandedNow, titleText);
+    });
+  }
   function enhanceNowSection(section, titleText) {
     var ul = section.querySelector("ul.now-list");
-    if (!ul || section.querySelector("[data-now-toggle]")) return;
+    if (!ul) return;
+    if (section.querySelector("[data-now-toggle]")) { bindNowStaticSection(section); return; }
     nowFoldSeq += 1;
     var wrapId = "now-collapse-" + nowFoldSeq;
     var innerId = "now-inner-" + nowFoldSeq;
