@@ -22,7 +22,7 @@ PRIVATE_SEARCH_UPSTREAM_PORT=<RustXNG 容器内监听端口，与反代 RUSTXNG_
 python3 server.py
 ```
 
-- 默认监听 `127.0.0.1:18101`（`PRIVATE_SEARCH_HOST` / `PRIVATE_SEARCH_PORT` 可调），只接受容器内反代按路径 `/private-search` 转发，不直接对外。注意：004 三分流里私有服务端口暂写 18100，整合时须与本默认 18101 统一为一个值（改环境变量或改分流，二选一写死）。
+- 默认监听 `127.0.0.1:18100`（Cue 定版与 004 三分流统一端口；`PRIVATE_SEARCH_HOST` / `PRIVATE_SEARCH_PORT` 环境变量仍可覆盖），只接受容器内反代按路径 `/private-search` 转发，不直接对外。
 - 搜索上游走容器内 `http://127.0.0.1:<端口>/search?q=..&format=json`（`PRIVATE_SEARCH_UPSTREAM_HOST/PORT`，其次读部署包既有 `RUSTXNG_UPSTREAM_HOST/PORT`；默认值 `8080` 仅占位，真实端口以站长确认值为准，禁止在不可改处写死猜测值）。
 - 内存目标 ≤512MB：纯标准库实现，本地实测进程 RSS 约 27MB。
 
@@ -39,7 +39,7 @@ python3 server.py
 
 - 页面只有一份：`deploy/private-search/index.html`（002 分支交付）。后端 `GET /private-search` 直接读同目录 `index.html`；静态引用经 `/private-search/<相对路径>` 提供，但后端源码、README 与凭证数据文件显式拦截不对外。
 - 未放页面时 `GET /private-search` 返回最小登录占位（后端自带），不影响接口联调。
-- 004（部署包整合）需在单端口反代中把 `/private-search` 前缀转给本服务（`127.0.0.1:18101`），其余路径与 `/health` 逻辑不动；`start.sh` 拉起顺序建议：RustXNG → 健康监测 → 私有搜索 → 反代（由 004 落码，本包不碰既有文件）。
+- 004（部署包整合）需在单端口反代中把 `/private-search` 前缀转给本服务（`127.0.0.1:18100`），其余路径与 `/health` 逻辑不动；`start.sh` 拉起顺序建议：RustXNG → 健康监测 → 私有搜索 → 反代（由 004 落码，本包不碰既有文件）。
 
 ## 接口契约（定版）
 
@@ -90,7 +90,7 @@ python3 server.py
 | 变量 | 默认 | 说明 |
 |---|---|---|
 | `PRIVATE_ADMIN_TOKEN` | 未设置=后台禁用 | 站长管理令牌（X-Admin-Token 比对） |
-| `PRIVATE_SEARCH_HOST` / `PRIVATE_SEARCH_PORT` | `127.0.0.1` / `18101` | 本服务监听 |
+| `PRIVATE_SEARCH_HOST` / `PRIVATE_SEARCH_PORT` | `127.0.0.1` / `18100` | 本服务监听（Cue 定版与三分流统一 18100，环境变量可覆盖） |
 | `PRIVATE_SEARCH_DATA_FILE` | `./private-search-data.json` | 凭证哈希存储文件 |
 | `PRIVATE_SEARCH_UPSTREAM_HOST` / `PRIVATE_SEARCH_UPSTREAM_PORT` | 回退 `RUSTXNG_UPSTREAM_*`，占位 `8080` | RustXNG 容器内上游 |
 | `PRIVATE_SEARCH_UPSTREAM_TIMEOUT` | `20` | 搜索上游超时（秒） |

@@ -39,7 +39,7 @@ PAGES_DIR = HERE
 INDEX_FILE = os.path.join(HERE, "index.html")
 
 # --- 环境变量（只写变量名，不写值） -------------------------------------------
-PORT = int(os.environ.get("PRIVATE_SEARCH_PORT", "18101"))
+PORT = int(os.environ.get("PRIVATE_SEARCH_PORT", "18100"))
 BIND_HOST = os.environ.get("PRIVATE_SEARCH_HOST", "127.0.0.1")
 DATA_FILE = os.environ.get(
     "PRIVATE_SEARCH_DATA_FILE", os.path.join(HERE, "private-search-data.json"))

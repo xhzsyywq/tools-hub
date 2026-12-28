@@ -2709,3 +2709,5 @@ DDL 前 Mousa 确认已给：站内留言口径已确认（Turso 新增、每 IP
 - **边界**：未合 main、未部署容器、未登录外部控制台、未填环境变量值、未发邮件/GitHub 评论；密钥只写环境变量名不入仓。真机/真实登录测试与部署验收留清单待老板/Cue 执行。
 
 - 2026-12-28 16:58 +0800 001 后端对齐 Cue 三线定版：页面只留同目录 index.html 一份（取消 pages/ 落点，静态服务显式拦 server.py/README/凭证数据文件不对外）；入口直连 Altare 子域 /private-search（Cookie Path=/private-search 不变，主站不放入口不转发）；翻译协议保持 items/target_lang/mode/full/query 与 original/translated/is_translated 定版形状供 002 适配；登录登出页面统一走 /api/login|logout，后端保留无 /api 别名兼容。未合 main、未部署，等 002 新 HEAD 真联调。
+
+- 2026-12-28 17:00 +0800 001 后端端口定版：默认监听由 18101 改 18100（Cue 定版与 004 三分流统一，环境变量 PRIVATE_SEARCH_PORT 仍可覆盖），README 同步三处；仅 server.py 一行与 README 口径变更，页面单份/静态拦截/翻译形状/路径双兼容不变。未合 main、未部署。
