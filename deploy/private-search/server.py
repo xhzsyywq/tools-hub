@@ -29,7 +29,7 @@ from collections import deque
 from datetime import datetime, timedelta, timezone
 from http.client import HTTPResponse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from html import escape as html_escape
+from html import escape as html_escape, unescape as html_unescape
 from html.parser import HTMLParser
 
 BASE = "/private-search"
@@ -409,6 +409,16 @@ def decode_body(body, content_type):
     return body.decode("utf-8", "replace")
 
 # --- 正文提取与消毒（纯标准库 HTMLParser） --------------------------------------
+# 实体解码口径（与 Cue 审计确认）：
+# - 正文路径 Extractor(convert_charrefs=True)：HTMLParser 已对文本节点与属性
+#   值（title/meta/href/src/alt）各解码一次，handle_data/title/meta 拿到的是
+#   解码后文本，html 输出再 escape 一次即正确；此处再 unescape 会双重解码
+#   （源 &amp;amp; -> &amp; -> &，html 回写成 &amp; 改变原意），故正文路径不加解码。
+# - 搜索透传路径（RustXNG 原样 JSON）：上游若把抓取到的 HTML 转义文本原样
+#   放进 title/snippet 等展示字段，前端 textContent 直显会看到 &amp; &quot; &#39;
+#   原文。此路径未经过 HTMLParser，必须在后端对展示字段做且仅做一次
+#   html.unescape；url/link 等链接字段不解码（其 &amp; 由前端设 href 时浏览器
+#   按属性规则处理，且避免 &amp; 误吞后续参数名如 &copy= 的双重解码风险）。
 SKIP_TAGS = {"script", "style", "iframe", "object", "embed", "svg", "form",
              "nav", "header", "footer", "aside", "noscript", "button",
              "select", "textarea", "input", "video", "audio", "canvas", "map"}
@@ -1065,6 +1075,27 @@ class Handler(BaseHTTPRequestHandler):
                               "last_used_at": rec.get("last_used_at")})
 
     # 搜索透传（容器内 RustXNG JSON 接口，不经 25834）
+    # 展示字段（title/snippet/summary/abstract/source/domain）只解码一次 HTML
+    # 实体；url/link/date 等非展示字段原样透传，JSON 形状不变（见上方解码口径）。
+    _SEARCH_DISPLAY_FIELDS = ("title", "snippet", "summary", "abstract",
+                              "source", "domain")
+
+    def _unescape_search_payload(self, payload):
+        """对已解析的搜索 JSON 做展示字段一次解码；非 dict/list 原样返回。"""
+        if isinstance(payload, dict):
+            for key in self._SEARCH_DISPLAY_FIELDS:
+                val = payload.get(key)
+                if isinstance(val, str) and "&" in val:
+                    payload[key] = html_unescape(val)
+            for val in payload.values():
+                if isinstance(val, (dict, list)):
+                    self._unescape_search_payload(val)
+        elif isinstance(payload, list):
+            for item in payload:
+                if isinstance(item, (dict, list)):
+                    self._unescape_search_payload(item)
+        return payload
+
     def _api_search(self, qs):
         if self._require_auth() is None:
             return
@@ -1082,12 +1113,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._send_json(502, {"error": "upstream_unavailable",
                                          "message": "搜索上游暂不可用"})
         try:
-            json.loads(data.decode("utf-8"))
+            payload = json.loads(data.decode("utf-8"))
         except ValueError:
             return self._send_json(502, {"error": "upstream_bad_response",
                                          "message": "搜索上游返回异常"})
-        self._send_bytes(200, data, "application/json; charset=utf-8",
-                         {"Cache-Control": "no-store"})
+        payload = self._unescape_search_payload(payload)
+        self._send_json(200, payload)
 
     # 正文代理
     def _api_article(self, qs):
