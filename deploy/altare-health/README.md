@@ -22,7 +22,7 @@
 | 路径 | 转发 | 说明 |
 |---|---|---|
 | `/health` | 健康监测（容器内 18099） | 不变，公开只读隐私口径 |
-| `/private-search`、`/private-search/...` | 私有搜索服务（容器内新端口，默认 18100） | 带边界匹配：`/private-searchx` 不命中、走 RustXNG；含任务书接口 `GET /private-search`、`POST /private-search/login`、`POST /private-search/logout`、`GET /private-search/api/search?q=`、`GET /private-search/api/article?url=`、`GET /private-search/api/image?url=` 及 admin 接口；搜索走容器内 127.0.0.1 的 RustXNG JSON 接口（由 001 服务本体实现，本包只分流不改接口） |
+| `/private-search`、`/private-search/...` | 私有搜索服务（容器内新端口，默认 18100） | 带边界匹配：`/private-searchx` 不命中、走 RustXNG；页面只留一份 `deploy/private-search/index.html`（002 这份），后端与分流都引用这一份，不留第二份；路径统一走 `/private-search/api/me|login|logout|search|article|translate|image`，管理走 `/private-search/api/admin/*`（001 后端保留无 /api 的 login/logout 别名兼容，页面只用 api/ 这套）；翻译按 001 后端形状：请求 items（带 kind/rank/is_first）+ target_lang + mode/full/query，返回 original/translated/is_translated；搜索走容器内 127.0.0.1 的 RustXNG JSON 接口（由 001 服务本体实现，本包只分流不改接口） |
 | 其余全部 | RustXNG 上游原样转发 | 根路径与 `/search` 等不截获、不改写 |
 
 启动顺序（`start.sh`）：RustXNG 共存（站长原启动命令）→ 健康监测 → 私有服务 → 反代监听 25834。私有服务本体未合入前跳过该步，该前缀回 502，其余分流不受影响。
@@ -43,9 +43,9 @@
 ### 五步部署清单（老板本人登录控制台执行，部署前先报 Mousa）
 
 1. 确认现行 RustXNG 启动命令与上游端口，原样记下不改动；确认 001 私有服务交付文件与启动命令。
-2. 把 `monitor.py`、`proxy.py`、`start.sh` 与 001 私有服务文件放入容器工作目录。
+2. 把 `monitor.py`、`proxy.py`、`start.sh` 与 001 私有服务文件、`deploy/private-search/index.html` 放入容器工作目录（页面只一份）。
 3. 启动命令指向 `start.sh`，在控制台环境变量填上表变量（`RUSTXNG_UPSTREAM_PORT`、私有端口、SMTP 凭据如需）。
-4. 重启容器一次，逐项验证：`/health` 出公开页、根路径与搜索仍为 RustXNG、`/private-search` 出私有页、故意坏地址判红。
+4. 重启容器一次，逐项验证：`/health` 出公开页、根路径与搜索仍为 RustXNG、`/private-search` 出私有页、故意坏地址判红。私有服务上容器前不要单独部署三分流那版，只更新健康页文件。
 5. 管理员/凭证由老板本人按任务书自设（随机凭证只存哈希），本包不含任何密钥。
 
 ### 回滚办法

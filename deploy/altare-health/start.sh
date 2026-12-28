@@ -15,7 +15,8 @@ export RUSTXNG_UPSTREAM_PORT="${RUSTXNG_UPSTREAM_PORT:-8080}"
 # ${RUSTXNG_START_CMD:-}
 python3 monitor.py &
 MONITOR_PID=$!
-# 私有搜索服务（001 定版合入后启用，文件名以 001 交付为准）：
-# if [ -f private_search.py ]; then python3 private_search.py & PRIVATE_PID=$!; fi
+# 私有搜索服务（001 定版合入后启用）：页面只认 deploy/private-search/index.html 一份，
+# 后端入口以 001 交付的服务文件为准（保留 /api 别名兼容），本脚本不另起第二份页面。
+# if [ -f ../private-search/server.py ]; then python3 ../private-search/server.py & PRIVATE_PID=$!; fi
 sleep 2
 exec python3 proxy.py
