@@ -12,8 +12,45 @@
 ## 单端口定版与共存方式（老板私发锁定）
 
 - Altare 只映射单端口 **25834**，子域 `deepsleep.go.altare.global`；不走第二端口、不另开应用，直达地址不变。
-- 共存方式：容器内轻量反代 `proxy.py` 只监听 25834——`/health` 转给容器内监测服务（18099），其余路径原样转 RustXNG 上游。只转发不改搜索逻辑，002 落码零改动。
+- 共存方式：容器内轻量反代 `proxy.py` 只监听 25834 三分流——`/health` 转监测（18099）、`/private-search` 转私有服务（18100，待 001 定版合入）、其余原样转 RustXNG。只转发不改搜索逻辑。
 - 启动顺序见 `start.sh`：先 RustXNG（站长原启动命令/原上游端口，由站长在控制台确认后填入 `RUSTXNG_UPSTREAM_PORT` 与原启动命令，不猜端口）→ 监测 → 反代。重启由控制台启动命令指向 `start.sh` 自恢复。
+
+## 私有搜索容器集成（004 分流设计，基线 317151c，待 001 接口定版合入）
+
+单端口 25834 三分流（`proxy.py`，顺序即优先级）：
+
+| 路径 | 转发 | 说明 |
+|---|---|---|
+| `/health` | 健康监测（容器内 18099） | 不变，公开只读隐私口径 |
+| `/private-search`、`/private-search/...` | 私有搜索服务（容器内新端口，默认 18100） | 带边界匹配：`/private-searchx` 不命中、走 RustXNG；含任务书接口 `GET /private-search`、`POST /private-search/login`、`POST /private-search/logout`、`GET /private-search/api/search?q=`、`GET /private-search/api/article?url=`、`GET /private-search/api/image?url=` 及 admin 接口；搜索走容器内 127.0.0.1 的 RustXNG JSON 接口（由 001 服务本体实现，本包只分流不改接口） |
+| 其余全部 | RustXNG 上游原样转发 | 根路径与 `/search` 等不截获、不改写 |
+
+启动顺序（`start.sh`）：RustXNG 共存（站长原启动命令）→ 健康监测 → 私有服务 → 反代监听 25834。私有服务本体未合入前跳过该步，该前缀回 502，其余分流不受影响。
+
+### 环境变量清单（只写变量名，值在控制台填，不入仓）
+
+| 变量名 | 用途 | 默认/备注 |
+|---|---|---|
+| `PROXY_PORT` | 反代对外监听端口 | 25834（Altare 单端口，不改） |
+| `HEALTH_PORT` / `HEALTH_UPSTREAM_HOST` | 健康监测容器内端口/上游 | 18099 / 127.0.0.1 |
+| `PRIVATE_PORT` / `PRIVATE_UPSTREAM_HOST` | 私有搜索容器内新端口/上游 | 18100 / 127.0.0.1 |
+| `RUSTXNG_UPSTREAM_PORT` / `RUSTXNG_UPSTREAM_HOST` | RustXNG 原上游端口/地址 | 站长控制台确认后填，不猜 |
+| `RUSTXNG_START_CMD` | RustXNG 原启动命令 | 控制台现行命令原样，已单独拉起可空 |
+| `HEALTH_INTERVAL` | 探活间隔秒数 | 60 |
+| `HEALTH_ALERT_TO` | 告警收件人 | asi 邮箱（默认已填） |
+| `HEALTH_SMTP_HOST` / `HEALTH_SMTP_USER` / `HEALTH_SMTP_PASS` / `HEALTH_SMTP_PORT` | 发件通道（凭据类） | 只填容器环境配置，不入仓、不进文档 |
+
+### 五步部署清单（老板本人登录控制台执行，部署前先报 Mousa）
+
+1. 确认现行 RustXNG 启动命令与上游端口，原样记下不改动；确认 001 私有服务交付文件与启动命令。
+2. 把 `monitor.py`、`proxy.py`、`start.sh` 与 001 私有服务文件放入容器工作目录。
+3. 启动命令指向 `start.sh`，在控制台环境变量填上表变量（`RUSTXNG_UPSTREAM_PORT`、私有端口、SMTP 凭据如需）。
+4. 重启容器一次，逐项验证：`/health` 出公开页、根路径与搜索仍为 RustXNG、`/private-search` 出私有页、故意坏地址判红。
+5. 管理员/凭证由老板本人按任务书自设（随机凭证只存哈希），本包不含任何密钥。
+
+### 回滚办法
+
+恢复控制台原启动命令（去掉 `start.sh` 指向）并重启一次即回滚：25834 与子域指向不变、RustXNG 原路径立即恢复，`/health` 与 `/private-search` 停用（回 404/原样），数据均为可丢弃本地记录、无需清理。
 
 ## 公开状态页隐私口径（已按老板口径改版）
 

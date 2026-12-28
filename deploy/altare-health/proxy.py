@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Altare 单端口共存反代（25834）。
+"""Altare 单端口三分流反代（25834）。
 
 Altare 只映射单端口 25834、子域 deepsleep.go.altare.global。本反代只监听
-该端口：/health 转给容器内监测服务，其余路径原样转 RustXNG，不改搜索逻辑。
-纯标准库转发公开请求，不记录凭据，不展示后台信息。
+该端口，按路径分流（顺序即优先级）：
+  /health          -> 健康监测服务（容器内 18099）
+  /private-search  -> 私有搜索服务（容器内新端口，默认 18100）
+  其余             -> RustXNG 原样转发，不改搜索逻辑
+前缀匹配带边界：/private-search 与 /private-search/... 命中，
+/private-searchx 不命中、仍走 RustXNG，避免误截获。
+纯标准库转发，不记录凭据，不展示后台信息。001 接口定版后合入。
 """
 import os
 import http.client
@@ -12,6 +17,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 LISTEN_PORT = int(os.environ.get("PROXY_PORT", "25834"))
 HEALTH_HOST = os.environ.get("HEALTH_UPSTREAM_HOST", "127.0.0.1")
 HEALTH_PORT = int(os.environ.get("HEALTH_PORT", "18099"))
+PRIVATE_HOST = os.environ.get("PRIVATE_UPSTREAM_HOST", "127.0.0.1")
+PRIVATE_PORT = int(os.environ.get("PRIVATE_PORT", "18100"))
 RUST_HOST = os.environ.get("RUSTXNG_UPSTREAM_HOST", "127.0.0.1")
 RUST_PORT = int(os.environ.get("RUSTXNG_UPSTREAM_PORT", "8080"))
 
@@ -49,6 +56,8 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path == "/health":
             self._forward(HEALTH_HOST, HEALTH_PORT)
+        elif path == "/private-search" or path.startswith("/private-search/"):
+            self._forward(PRIVATE_HOST, PRIVATE_PORT)
         else:
             self._forward(RUST_HOST, RUST_PORT)
 

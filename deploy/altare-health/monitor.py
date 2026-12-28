@@ -158,26 +158,42 @@ def loop():
 
 
 def render_public():
-    """公开页：只出服务名、红/绿状态、服务持续日期，不出地址/路径/码/耗时。"""
+    """公开页：服务名、红/绿状态、延迟毫秒、持续日期、最后检查时间。
+    红项延迟显示「无响应」；不出内部地址、端口、状态码、IP 等后台信息。"""
     rows = []
+    ok = 0
     for r in STATE["results"]:
         cls = "up" if r["up"] else "down"
         dot = "●" if r["up"] else "●"
         label = "正常" if r["up"] else "不正常"
-        rows.append(f'<tr><td>{r["name"]}</td><td class="{cls}">{dot} {label}</td></tr>')
-    body = "\n".join(rows) or "<tr><td colspan=2>探测中…</td></tr>"
+        delay = f'{r["ms"]}ms' if r["up"] else "无响应"
+        if r["up"]:
+            ok += 1
+        rows.append(
+            f'<li class="card"><span class="name">{r["name"]}</span>'
+            f'<span class="{cls}">{dot} {label}</span>'
+            f'<span class="delay">{delay}</span></li>')
+    body = "\n".join(rows) or '<li class="card">探测中…</li>'
     days = max(0, (STATE["ts"] - START_TS) // 86400) if STATE["ts"] else 0
+    total = len(STATE["results"])
+    summary = f"整体状态：{ok} 项正常" + (f"，{total-ok} 项不正常" if total > ok else "") if total else "整体状态：探测中…"
+    last = fmt_ts(STATE["ts"]) if STATE["ts"] else "—"
     return ("<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
             "<title>健康检查</title><style>"
-            "body{font-family:system-ui,sans-serif;margin:24px;color:#111}"
+            "*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:20px;color:#111;background:#f7f7f7}"
+            "main{max-width:640px;margin:0 auto}h1{font-size:22px;margin:0 0 8px}"
+            "p{margin:6px 0;font-size:14px;color:#444}ul{list-style:none;margin:14px 0;padding:0}"
+            ".card{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid #e3e3e3;border-radius:10px;padding:12px 14px;margin:0 0 8px;flex-wrap:wrap}"
+            ".name{font-weight:600}.delay{color:#666;font-size:13px;white-space:nowrap}"
             ".up{color:#0a7a33;font-weight:700}.down{color:#b00020;font-weight:700}"
-            "table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:8px 14px}"
-            "</style></head><body><h1>健康检查</h1>"
+            "</style></head><body><main><h1>健康检查</h1>"
+            f"<p><strong>{summary}</strong>（共 {total} 项）</p>"
             f"<p>服务持续日期：自 {fmt_ts(START_TS)} 起已运行 {days} 天（持续监控中）</p>"
-            "<table><tr><th>服务</th><th>状态</th></tr>"
-            f"{body}</table>"
+            f"<p>最后检查时间：{last}</p>"
+            f"<ul>{body}</ul>"
             "<p>绿色代表正常，红色代表不正常。本页只报告网站当前监控依赖情况。</p>"
+            "</main></body>"
             "</body></html>").encode("utf-8")
 
 
