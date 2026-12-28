@@ -1,32 +1,56 @@
-/* 服务异常置顶条：平时隐藏；页面关键资源或本站接口加载失败时显示。
+/* 服务异常弹窗：平时隐藏；页面关键资源或本站接口加载失败时居中弹出小页面。
    健康检查直达 Altare 容器自身地址，不经主站域名，主站全挂时收藏直达照样能进。 */
 (function () {
   var HEALTH_URL = 'https://deepsleep.go.altare.global/health';
   var shown = false;
+  var dismissed = false;
 
-  function showBanner() {
-    if (shown) return;
+  function hideModal() {
+    var overlay = document.getElementById('health-modal-overlay');
+    if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    dismissed = true;
+  }
+
+  function showModal() {
+    if (shown || dismissed) return;
     shown = true;
-    var bar = document.createElement('div');
-    bar.className = 'health-banner';
-    bar.setAttribute('role', 'alert');
-    var text = document.createElement('span');
-    text.className = 'health-banner-text';
-    text.textContent = '网站服务出现错误，请查看';
+    var overlay = document.createElement('div');
+    overlay.className = 'health-modal-overlay';
+    overlay.id = 'health-modal-overlay';
+    var card = document.createElement('div');
+    card.className = 'health-modal';
+    card.setAttribute('role', 'alertdialog');
+    card.setAttribute('aria-modal', 'true');
+    card.setAttribute('aria-labelledby', 'health-modal-title');
+
+    var text = document.createElement('p');
+    text.className = 'health-modal-text';
+    text.id = 'health-modal-title';
+    text.textContent = '你仍可浏览部分页面，可能会出现部分问题，详情请查看健康检查';
+
     var link = document.createElement('a');
+    link.className = 'health-modal-primary';
     link.href = HEALTH_URL;
     link.textContent = '健康检查';
-    var tail = document.createElement('span');
-    tail.className = 'health-banner-text';
-    tail.textContent = '，详情请联系网站管理员 ';
+
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'health-modal-close';
+    closeBtn.textContent = '继续浏览';
+    closeBtn.addEventListener('click', hideModal);
+
     var mail = document.createElement('a');
+    mail.className = 'health-modal-mail';
     mail.href = 'mailto:asiamarier245@gmail.com';
-    mail.textContent = 'asiamarier245@gmail.com';
-    bar.appendChild(text);
-    bar.appendChild(link);
-    bar.appendChild(tail);
-    bar.appendChild(mail);
-    document.body.insertBefore(bar, document.body.firstChild);
+    mail.textContent = '联系网站管理员：asiamarier245@gmail.com';
+
+    card.appendChild(text);
+    card.appendChild(link);
+    card.appendChild(closeBtn);
+    card.appendChild(mail);
+    overlay.appendChild(card);
+    document.body.appendChild(overlay);
+    try { link.focus(); } catch (e) {}
   }
 
   function sameOrigin(url) {
@@ -46,20 +70,20 @@
       var url = '';
       try { url = typeof args[0] === 'string' ? args[0] : (args[0] && args[0].url) || ''; } catch (e) {}
       return origFetch.apply(this, args).then(function (res) {
-        if (url && sameOrigin(url) && res && res.status >= 500) showBanner();
+        if (url && sameOrigin(url) && res && res.status >= 500) showModal();
         return res;
       }).catch(function (err) {
-        if (url && sameOrigin(url)) showBanner();
+        if (url && sameOrigin(url)) showModal();
         throw err;
       });
     };
   }
 
-  /* 关键脚本加载失败时显示（脚本在文档流中排在置顶条脚本之后时生效） */
+  /* 关键脚本加载失败时显示（脚本在文档流中排在弹窗脚本之后时生效） */
   document.addEventListener('error', function (e) {
     var t = e.target;
-    if (t && (t.tagName === 'SCRIPT' || t.tagName === 'LINK') && t.src) showBanner();
+    if (t && (t.tagName === 'SCRIPT' || t.tagName === 'LINK') && t.src) showModal();
   }, true);
 
-  window.sleepywhaleHealthBanner = { show: showBanner, url: HEALTH_URL };
+  window.sleepywhaleHealthBanner = { show: showModal, url: HEALTH_URL };
 })();

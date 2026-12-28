@@ -13,7 +13,7 @@
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="theme-color" content="#F5F5F7" />
 <script src="/js-init.js"></script>
-<script src="/health-banner.js?v=20261228-1"></script>
+<script src="/health-banner.js?v=20261228-2"></script>
 <style>
   :root{
     --bg:#F5F5F7; --surface:#FFFFFF; --surface2:#FBFBFD; --text:#1D1D1F; --sub:#6E6E73; --faint:#86868B;
@@ -79,9 +79,14 @@
   .footer-bottom a:hover{color:var(--accent-text);text-decoration:underline}
   @media (max-width:760px){.footer-bar{flex-direction:column;gap:6px}.footer-rules{gap:2px 16px}}
 
-  .health-banner{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;justify-content:center;padding:10px 16px;background:var(--accent);color:#fff;font-size:14px;line-height:1.5;text-align:center}
-  .health-banner a{display:inline-flex;align-items:center;min-height:44px;padding:4px 6px;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-  .health-banner a:hover{text-decoration:none}
+  .health-modal-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.45)}
+  .health-modal{box-sizing:border-box;width:100%;max-width:420px;padding:24px 22px;border-radius:16px;background:var(--surface,#fff);color:var(--text,#222);text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+  .health-modal-text{margin:0;font-size:16px;line-height:1.65}
+  .health-modal-primary{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:18px;padding:10px 16px;border-radius:12px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none}
+  .health-modal-primary:hover{opacity:.92}
+  .health-modal-close{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:10px;padding:10px 16px;border:1px solid var(--line,#ccc);border-radius:12px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+  .health-modal-close:hover{background:var(--surface2,rgba(0,0,0,.04))}
+  .health-modal-mail{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:44px;margin-top:4px;color:var(--sub,#666);font-size:13px;word-break:break-all}
   .footer-rules a[href^="https://deepsleep"]{font-weight:700;color:var(--accent-text)}
 </style>
 </head>
