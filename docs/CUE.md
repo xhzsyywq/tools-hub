@@ -2769,3 +2769,9 @@ DDL 前 Mousa 确认已给：站内留言口径已确认（Turso 新增、每 IP
 - **证据帧（仓外，390×844 PNG，宽 ≤800、单张 ≤150KB，已逐张打开自检）**：`/workspace/style-proposal-20261227/private-search-review-d2f49fe/01-login-390.png`（未登录登录页含新入口，40,849 字节）、`/workspace/style-proposal-20261227/private-search-review-d2f49fe/02-admin-loggedout-390.png`（未登录管理页含「返回登录」，43,516 字节）；完整报告同目录 `REVIEW.md`。
 - **背景登记（本节不展开）**：整包 `6909cd9` 已部署，私有搜索上线可用；健康页 `monitor.py` 尚未换新版仍为旧简表，等老板换 `6909cd9` 版重启监测后由 004 复验；老板另提把凭证管理搬进主站控制台（Cue 已提换发版方案待老板点头），此为新需求未派工。
 - **范围声明**：本节只登记 `d2f49fe` 差分复核结论与上述背景，不改业务代码、不合 main、不部署。
+
+## 2026-12-28 控制台私有搜索凭证面板设计复核（002 分支 98cb3c1，美术）
+
+结论：有条件通过，阻断项 0，前置条件 1 项。证据目录：/workspace/style-proposal-20261227/console-ps-panel-review-98cb3c1/（REVIEW.md + frames/ 8 帧）。已读技能：frontend-design、ui-ux-pro-max、taste-skill、hallmark、impeccable、unslop。基线 origin/main f702682，只改 public/admin/index.html、public/admin/admin.css、functions/api/admin/panel-source.js 三文件，已核 diff。本地假接口实测（未用真实凭据、未向生产写数据）：层级/签发区/六档/列表脱敏（只显示备注、到期、剩余、状态、尾号••后4）/一次框大框与复制成功反馈/换发·吊销·续期二次确认/按钮与下拉 ≥44px/390·320 无横溢/深浅双主题令牌一致/未登录态 #panel 不渲染且列表零渲染，均通过。001 rotate 后端未上线不记为面板阻断，联调另行安排。
+
+前置条件 PS-R1：psSetBusy 恢复时无差别启用全部按钮，任意操作后已吊销行的换发/吊销变可点（帧 03 可见），与初次渲染禁用口径矛盾；合并部署前须按行状态恢复禁用并复验销项。建议级（不阻断）：S1 列表失败时占位文案仍为「登录后加载凭证列表。」宜改失败口径；S2 已吊销行 meta「已过期」与 pill「已吊销」叠读宜简化；S3 320px 尾号折行可 nowrap 微调；S4 一次框关闭按钮维持现状、联调真机复核热区。既有卡片差异登记：本卡位于留言管理与数据维护之间、无折叠箭头、状态 pill 为新件、续期下拉默认 30 天与原档位无关（确认框已复述档位兜底）。
