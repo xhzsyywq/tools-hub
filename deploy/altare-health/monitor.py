@@ -22,6 +22,7 @@ from datetime import datetime, timezone
 from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from threading import Thread
+import shutil
 
 PORT = int(os.environ.get("HEALTH_PORT", "18099"))
 INTERVAL = int(os.environ.get("HEALTH_INTERVAL", "60"))
@@ -70,6 +71,16 @@ def started_at():
 
 
 START_TS = started_at()
+
+
+def fmt_duration(seconds):
+    """持续时长：不足一天只显示时分秒，满一天带天数。"""
+    seconds = max(0, int(seconds))
+    d, rem = divmod(seconds, 86400)
+    h, rem = divmod(rem, 3600)
+    m, sec = divmod(rem, 60)
+    core = f"{h}小时{m}分{sec}秒"
+    return f"{d}天{core}" if d else core
 
 
 def fmt_ts(ts):
@@ -145,6 +156,8 @@ def loop():
         STATE["ts"] = int(time.time())
         STATE["results"] = res
         for r in res:
+            prev = next((x for x in STATE["results"] if x["name"] == r["name"]), None)
+            r["since"] = prev.get("since", STATE["ts"]) if (prev and prev["up"] and r["up"]) else STATE["ts"]  # 转红轮重置，红项从变红时起算
             alert_step(r)
         if PENDING_NIGHT and not (0 <= datetime.fromtimestamp(STATE["ts"], tz=timezone.utc).hour < 8):
             send_mail("健康检查：夜间汇总", "\n".join(PENDING_NIGHT))
@@ -157,44 +170,121 @@ def loop():
         time.sleep(INTERVAL)
 
 
+def _pct(used, total):
+    return round(used * 100.0 / total, 1) if total else 0.0
+
+
+def server_status():
+    """服务器状态（公开口径）：运行时长、CPU/内存/磁盘使用率、三进程存活。
+    只出百分比与运行中/已停止，不出地址、端口、IP、路径或启动命令。"""
+    try:
+        load1 = os.getloadavg()[0]
+        ncpu = os.cpu_count() or 1
+        cpu = _pct(load1, ncpu)
+    except OSError:
+        cpu = 0.0
+    mem_pct = 0.0
+    try:
+        info = {}
+        with open("/proc/meminfo", encoding="utf-8") as f:
+            for line in f:
+                k, _, v = line.partition(":")
+                info[k.strip()] = int(v.split()[0])
+        mem_pct = _pct(info.get("MemTotal", 0) - info.get("MemAvailable", 0), info.get("MemTotal", 0))
+    except (OSError, ValueError, IndexError):
+        pass
+    try:
+        du = shutil.disk_usage("/")
+        disk_pct = _pct(du.used, du.total)
+    except OSError:
+        disk_pct = 0.0
+
+    def alive(port_env, default):
+        try:
+            import socket
+            port = int(os.environ.get(port_env, str(default)))
+            with socket.create_connection(("127.0.0.1", port), timeout=2):
+                return True
+        except Exception:
+            return False
+
+    procs = [
+        ("搜索服务", alive("RUSTXNG_UPSTREAM_PORT", 8080)),
+        ("健康监测", True),
+        ("反代转发", alive("PROXY_PORT", 25834)),
+    ]
+    return cpu, mem_pct, disk_pct, procs
+
+
+def _bar(label, pct):
+    cls = "down" if pct > 85 else "up"
+    note = "（偏高）" if pct > 85 else ""
+    w = max(0.0, min(100.0, pct))
+    return (f'<div class="metric"><span>{label}</span><strong class="{cls}">{pct:.1f}%{note}</strong>'
+            f'<span class="track"><span class="fill {cls}" style="width:{w:.1f}%"></span></span></div>')
+
+
 def render_public():
-    """公开页：服务名、红/绿状态、延迟毫秒、持续日期、最后检查时间。
+    """公开页：顶部结论、异常置顶卡片、右侧服务器状态；60 秒自动刷新。
     红项延迟显示「无响应」；不出内部地址、端口、状态码、IP 等后台信息。"""
+    results = sorted(STATE["results"], key=lambda r: (r["up"], r["name"]))
+    ok = sum(1 for r in STATE["results"] if r["up"])
+    total = len(STATE["results"])
     rows = []
-    ok = 0
-    for r in STATE["results"]:
+    for r in results:
         cls = "up" if r["up"] else "down"
         dot = "●" if r["up"] else "●"
         label = "正常" if r["up"] else "不正常"
         delay = f'{r["ms"]}ms' if r["up"] else "无响应"
-        if r["up"]:
-            ok += 1
+        since_ts = int(r.get("since", STATE["ts"]))
+        since = fmt_duration(STATE["ts"] - since_ts)
+        last = fmt_ts(STATE["ts"]) if STATE["ts"] else "—"
         rows.append(
             f'<li class="card"><span class="name">{r["name"]}</span>'
             f'<span class="{cls}">{dot} {label}</span>'
-            f'<span class="delay">{delay}</span></li>')
+            f'<span class="delay">延迟 {delay}</span>'
+            f'<span class="meta">已持续正常：<span class="dur" data-since="{since_ts}">{since}</span></span>'
+            f'<span class="meta">最后检查：{last}</span></li>')
     body = "\n".join(rows) or '<li class="card">探测中…</li>'
     days = max(0, (STATE["ts"] - START_TS) // 86400) if STATE["ts"] else 0
-    total = len(STATE["results"])
-    summary = f"整体状态：{ok} 项正常" + (f"，{total-ok} 项不正常" if total > ok else "") if total else "整体状态：探测中…"
-    last = fmt_ts(STATE["ts"]) if STATE["ts"] else "—"
+    if not total:
+        headline, hcls = "探测中…", ""
+    elif ok == total:
+        headline, hcls = f"全部正常 {ok}/{total}", "up"
+    else:
+        headline, hcls = f"{total-ok} 项异常", "down"
+    last_top = fmt_ts(STATE["ts"]) if STATE["ts"] else "—"
+    cpu, mem_pct, disk_pct, procs = server_status()
+    proc_rows = "".join(
+        f'<div class="proc"><span>{n}</span><strong class="{"up" if a else "down"}">{"运行中" if a else "已停止"}</strong></div>'
+        for n, a in procs)
     return ("<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+            "<meta http-equiv=\"refresh\" content=\"60\">"
             "<title>健康检查</title><style>"
             "*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:20px;color:#111;background:#f7f7f7}"
-            "main{max-width:640px;margin:0 auto}h1{font-size:22px;margin:0 0 8px}"
+            ".layout{display:flex;gap:18px;max-width:980px;margin:0 auto;align-items:flex-start}"
+            ".left{flex:1.4;min-width:0}.right{flex:1;min-width:240px;background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:16px}"
+            "@media(max-width:760px){.layout{flex-direction:column}.right{width:100%}}"
+            "h1{font-size:22px;margin:0 0 8px}.headline{font-size:26px;font-weight:800;margin:6px 0}"
             "p{margin:6px 0;font-size:14px;color:#444}ul{list-style:none;margin:14px 0;padding:0}"
-            ".card{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid #e3e3e3;border-radius:10px;padding:12px 14px;margin:0 0 8px;flex-wrap:wrap}"
-            ".name{font-weight:600}.delay{color:#666;font-size:13px;white-space:nowrap}"
+            ".card{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid #e3e3e3;border-radius:10px;padding:12px 14px;margin:0 0 8px;flex-wrap:wrap}"
+            ".name{font-weight:600}.delay,.meta{color:#666;font-size:13px;white-space:nowrap}"
             ".up{color:#0a7a33;font-weight:700}.down{color:#b00020;font-weight:700}"
-            "</style></head><body><main><h1>健康检查</h1>"
-            f"<p><strong>{summary}</strong>（共 {total} 项）</p>"
-            f"<p>服务持续日期：自 {fmt_ts(START_TS)} 起已运行 {days} 天（持续监控中）</p>"
-            f"<p>最后检查时间：{last}</p>"
-            f"<ul>{body}</ul>"
-            "<p>绿色代表正常，红色代表不正常。本页只报告网站当前监控依赖情况。</p>"
-            "</main></body>"
-            "</body></html>").encode("utf-8")
+            ".metric{margin:12px 0}.metric span:first-child{display:block;font-size:14px;margin-bottom:4px}"
+            ".track{display:block;height:8px;background:#eee;border-radius:99px;overflow:hidden;margin-top:4px}"
+            ".fill{display:block;height:100%}.fill.up{background:#0a7a33}.fill.down{background:#b00020}"
+            ".proc{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #eee;font-size:14px}"
+            ".foot{font-size:12px;color:#888}"
+            "</style></head><body><main class=\"layout\">"
+            f'<section class="left"><h1>健康检查</h1><p class="headline {hcls}">{headline}</p>'
+            f'<p>服务持续日期：自 {fmt_ts(START_TS)} 起已运行 <span class="dur" data-since="{START_TS}">{fmt_duration(STATE["ts"] - START_TS)}</span>（持续监控中）</p>'
+            f"<p>最后检查时间：{last_top}</p><ul>{body}</ul>"
+            '<p class="foot">每分钟检查一次，这里只显示状态，不含内部信息。</p></section>'
+            f'<aside class="right"><h2>服务器状态</h2><p>容器已运行：<span class="dur" data-since="{START_TS}">{fmt_duration(STATE["ts"] - START_TS)}</span>（自 {fmt_ts(START_TS)}）</p>'
+            f'{_bar("CPU 使用率", cpu)}{_bar("内存使用率", mem_pct)}{_bar("磁盘使用率", disk_pct)}'
+            f'{proc_rows}</aside>'
+            "<script>(function(){function f(s){s=Math.max(0,Math.floor(s));var d=Math.floor(s/86400);s%=86400;var h=Math.floor(s/3600);s%=3600;var m=Math.floor(s/60),x=s%60;var c=h+'小时'+m+'分'+x+'秒';return d?d+'天'+c:c}function tick(){var now=Math.floor(Date.now()/1000);document.querySelectorAll('.dur').forEach(function(e){e.textContent=f(now-+e.dataset.since)})}tick();setInterval(tick,1000)})()</script>" "</main></body></html>").encode("utf-8")
 
 
 class Handler(BaseHTTPRequestHandler):
