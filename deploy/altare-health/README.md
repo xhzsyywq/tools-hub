@@ -37,6 +37,9 @@
 | `RUSTXNG_UPSTREAM_PORT` / `RUSTXNG_UPSTREAM_HOST` | RustXNG 原上游端口/地址 | 站长控制台确认后填，不猜 |
 | `RUSTXNG_START_CMD` | RustXNG 原启动命令 | 控制台现行命令原样，已单独拉起可空 |
 | `HEALTH_INTERVAL` | 探活间隔秒数 | 60 |
+| `PRIVATE_ADMIN_TOKEN` | 私有搜索站长令牌（管理接口门禁） | 只填容器环境配置，不入仓；未设时管理接口拒绝 |
+| `PRIVATE_SEARCH_PORT` | 私有搜索服务容器内监听端口 | 18100（与反代转发对齐；`PRIVATE_PORT` 为反代侧同端口别名） |
+| `PRIVATE_SEARCH_ALLOW_PRIVATE_TEST` | 私有搜索测试放行开关（放行本机/内网地址调试） | 生产须为 0（不设即 0），仅本地调试时设 1 |
 | `HEALTH_ALERT_TO` | 告警收件人 | asi 邮箱（默认已填） |
 | `HEALTH_SMTP_HOST` / `HEALTH_SMTP_USER` / `HEALTH_SMTP_PASS` / `HEALTH_SMTP_PORT` | 发件通道（凭据类） | 只填容器环境配置，不入仓、不进文档 |
 
